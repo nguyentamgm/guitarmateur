@@ -2,7 +2,7 @@ import type { SessionCopy } from '../types';
 
 export const en: SessionCopy = {
   title: 'The sad chord in a happy key: vi',
-  summary: 'Meet the vi chord — the only minor chord most pop songs use — and hear how it softens the progression.',
+  summary: 'Meet the vi chord — a common minor chord in pop progressions — and hear how it softens the progression.',
   goal: 'After this session you can spot the vi chord by ear, play I–V–vi–IV and I–vi–IV–V, and know how vi fits into the key.',
   needs: 'A guitar in tune. About 15 minutes.',
   recap: [
@@ -31,10 +31,10 @@ export const en: SessionCopy = {
     play: {
       title: 'Play',
       body: [
-        'Play the four chords in G: G (I), D (V), Em (vi), and C (IV).',
+        'Play the four chords in G on your guitar: G (I), D (V), Em (vi), and C (IV) are all open chords you know.',
         'In the first loop (I–V–vi–IV), the vi chord steps in right after the tension of V.',
         'In the second loop (I–vi–IV–V), vi follows I immediately to create an emotional early lift.',
-        'Switch the key to D: I is D, V is A, IV is G, and vi is Bm. Because Bm has no open shape, it is played as a barre chord on fret 2.',
+        'Switch the key chip to D to hear the same numbers higher: I is D, V is A, IV is G, and vi is Bm. Because Bm is a barre chord (taught in session 14), listen to the app and follow the names on D rather than trying to barre Bm yet.',
       ],
     },
     challenge: {
@@ -68,7 +68,7 @@ export const en: SessionCopy = {
       intro: 'Play I–V–vi–IV at 80 BPM. Notice how vi (Em) softens the progression between V (D) and IV (C).',
     },
     loopB: {
-      intro: 'Now try I–vi–IV–V. In the key of D, vi is Bm: because Bm has no open shape, it is played as a barre chord at fret 2.',
+      intro: 'Now try I–vi–IV–V. Play along in G with open chords; when you switch to D, listen to the app and follow the names (Bm is a barre chord taught in session 14).',
     },
     fill: {
       intro: 'Four bars, bar 1 is always I. Listen, identify where the vi chord (and IV or V) lands, then check.',

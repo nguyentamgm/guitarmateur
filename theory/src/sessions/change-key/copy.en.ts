@@ -23,8 +23,8 @@ export const en: SessionCopy = {
       title: 'Understand',
       body: [
         'To change key (to transpose), keep the numbers and start from another root.',
-        'The table gives I, IV, V in four keys. C needs the F chord, which is a barre chord: session 14.',
-        'A capo is a clamp across one fret; it raises every open chord by that many semitones. Play the shapes of G with a capo on fret 2 and the song sounds in A.',
+        'The table gives I, IV, V in four keys. For the C row, listen to the app and read the chord names: C needs the F chord, which is a barre chord taught in session 14, so you do not need to play F on guitar yet.',
+        'On guitar, you can already play the progressions in G, D and A with familiar open chords. A capo is a clamp across one fret; it raises every open chord by that many semitones—play the shapes of G with a capo on fret 2 and the song sounds in A.',
       ],
     },
     play: {

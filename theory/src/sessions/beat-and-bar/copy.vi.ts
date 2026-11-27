@@ -28,8 +28,8 @@ export const vi: SessionCopy = {
     play: {
       title: 'Chơi đàn',
       body: [
-        'Am là một hợp âm mới (hình hợp âm sẽ chỉ cách bấm). Quạt xuống một lần trên mỗi phách.',
-        'Hai bar đầu chơi Em, rồi hai bar tiếp theo chơi Am. Hãy bắt đầu di chuyển các ngón tay từ phách 4, để ngón chạm dây đúng phách 1.',
+        'Am là một hợp âm mới (hình hợp âm sẽ chỉ cách bấm). Để ý dấu × ở dây 6 và chấm buông ở dây 5: bỏ dây 6 và bắt đầu quạt từ dây 5 buông.',
+        'Quạt xuống một lần trên mỗi phách. Hai bar đầu chơi Em (cả sáu dây), rồi hai bar tiếp theo chơi Am (từ dây 5). Hãy bắt đầu di chuyển các ngón tay từ phách 4, để ngón chạm dây đúng phách 1.',
         'Nếu bạn bị trễ, hãy giảm tempo xuống.',
         'Các chữ số La Mã nhỏ i và iv phía trên hợp âm sẽ được giải thích trong một buổi học sau.',
       ],
@@ -57,7 +57,7 @@ export const vi: SessionCopy = {
       intro: 'Đếm to theo các con số: 1 2 3 4.',
     },
     shapes: {
-      intro: 'Đặt ngón tay cho Em và Am. Quạt qua các dây để nghe từng hợp âm.',
+      intro: 'Đặt ngón tay cho Em và Am. Với Em bạn quạt cả sáu dây; với Am, dấu × trên dây 6 nghĩa là bỏ dây 6 và bắt đầu quạt từ dây 5 buông.',
     },
     slow: {
       intro: 'Quạt xuống một lần trên mỗi phách. Hai bar Em, rồi hai bar Am.',

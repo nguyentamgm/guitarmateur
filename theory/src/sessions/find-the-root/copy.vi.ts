@@ -6,7 +6,7 @@ export const vi: SessionCopy = {
   goal: 'Sau buổi học này bạn có thể nghe khi nào đoạn nhạc đã kết thúc trọn vẹn, ngân nga root của nó và tìm nốt đó trên dây to nhất.',
   needs: 'Một cây đàn guitar đã lên dây chuẩn. Khoảng 15 phút.',
   recap: [
-    'Hợp âm trưởng nghe tươi sáng và hợp âm thứ nghe trầm buồn.',
+    'Hợp âm trưởng nghe tươi sáng và hợp âm thứ nghe trầm buồn; E và Em có cùng một root là E.',
     'Âm nhạc có phách đều đặn, và bạn đếm nó 1 2 3 4.',
     'Bạn có thể quạt một hợp âm một lần trên mỗi phách.',
   ],
@@ -21,10 +21,10 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Mỗi bài nhạc có một nốt mà ở đó nó nghỉ lại và nghe như về nhà (trong nhạc lý thường gọi là âm chủ). Nốt đó gọi là nốt root (nốt gốc).',
-        'Tập hợp các nốt và hợp âm quanh root đó là giọng của bài nhạc. Khi nói "bài này ở giọng G", G là root.',
-        'Lên một phím là nốt kế tiếp: cao hơn nửa cung.',
-        'Trên dây to nhất, các nốt lần lượt là E (dây buông), F (phím 1), G (phím 3), A (phím 5), B (phím 7), C (phím 8) và D (phím 10).',
+        'Mỗi hợp âm có root riêng (E và Em đều có root là E), và cả bài nhạc cũng có một root chung nơi toàn bộ vòng hợp âm nghỉ lại và nghe như về nhà (trong nhạc lý thường gọi là âm chủ).',
+        'Tập hợp các nốt và hợp âm quanh root đó là giọng của bài nhạc. Khi nói "bài này ở giọng G", G là root của giọng.',
+        'Một phím là nửa cung; hai phím là một cung. Trên dây 6, E–F (phím 0–1) và B–C (phím 7–8) chỉ cách nhau một phím (nửa cung), không có phím nào ở giữa.',
+        'Giữa F (phím 1) và G (phím 3) là phím 2, mang hai tên gọi: F♯ (cao hơn F một phím) hoặc G♭ (thấp hơn G một phím). Các nốt tự nhiên còn lại trên dây 6 là A (phím 5) và D (phím 10).',
       ],
     },
     play: {

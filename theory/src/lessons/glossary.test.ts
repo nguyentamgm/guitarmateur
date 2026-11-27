@@ -15,9 +15,7 @@ const rules = avoidRules(glossary);
  * Exceptions where an avoided term is permitted in copy, e.g. for a one-time
  * clarifying gloss when introducing a concept for beginners.
  */
-const EXCEPTIONS: ReadonlySet<string> = new Set([
-  'session:find-the-root.parts.understand.body.0:nốt gốc',
-]);
+const EXCEPTIONS: ReadonlySet<string> = new Set([]);
 
 /** Every string in a value, with its path: 'blues.steps.blueNote.body.0'. */
 function strings(value: unknown, path: string): [string, string][] {

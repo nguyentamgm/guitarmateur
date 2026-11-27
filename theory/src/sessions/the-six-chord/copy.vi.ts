@@ -2,7 +2,7 @@ import type { SessionCopy } from '../types';
 
 export const vi: SessionCopy = {
   title: 'Hợp âm trầm trong giọng trưởng: vi',
-  summary: 'Làm quen với hợp âm vi — hợp âm thứ duy nhất mà phần lớn bài pop sử dụng — và lắng nghe cách nó làm dịu vòng hợp âm.',
+  summary: 'Làm quen với hợp âm vi — một hợp âm thứ thường gặp trong vòng pop — và lắng nghe cách nó làm dịu vòng hợp âm.',
   goal: 'Sau buổi học này bạn có thể nhận ra hợp âm vi bằng tai, chơi I–V–vi–IV và I–vi–IV–V, và biết hợp âm vi nằm ở đâu trong giọng.',
   needs: 'Một cây đàn guitar đã lên dây chuẩn. Khoảng 15 phút.',
   recap: [
@@ -31,10 +31,10 @@ export const vi: SessionCopy = {
     play: {
       title: 'Chơi đàn',
       body: [
-        'Hãy chơi bốn hợp âm trong giọng G: G (I), D (V), Em (vi) và C (IV).',
+        'Chơi bốn hợp âm ở giọng G trên đàn của bạn: G (I), D (V), Em (vi) và C (IV) đều là hợp âm mở quen thuộc.',
         'Trong vòng lặp đầu tiên (I–V–vi–IV), hợp âm vi xuất hiện ngay sau sức căng của V.',
         'Trong vòng lặp thứ hai (I–vi–IV–V), vi đi liền sau I tạo nên bước chuyển cảm xúc sâu lắng ngay từ đầu.',
-        'Khi đổi sang giọng D: I là D, V là A, IV là G và vi là Bm. Vì Bm không có open shape nên được bấm dưới dạng hợp âm chặn ở phím 2.',
+        'Chuyển sang giọng D để nghe cùng các con số ở cao độ mới: I là D, V là A, IV là G và vi là Bm. Vì Bm là hợp âm chặn (dạy ở buổi 14), hãy nghe app phát và đọc tên hợp âm ở giọng D thay vì cố bấm chặn Bm ngay lúc này.',
       ],
     },
     challenge: {
@@ -68,7 +68,7 @@ export const vi: SessionCopy = {
       intro: 'Chơi I–V–vi–IV ở 80 BPM. Hãy lắng nghe cách vi (Em) làm dịu vòng hợp âm giữa V (D) và IV (C).',
     },
     loopB: {
-      intro: 'Bây giờ hãy thử I–vi–IV–V. Trong giọng D, vi là Bm: vì Bm không có open shape nên được bấm dạng hợp âm chặn ở phím 2.',
+      intro: 'Bây giờ thử I–vi–IV–V. Chơi theo giọng G bằng hợp âm mở; khi chuyển sang giọng D, hãy nghe app và đọc tên hợp âm (Bm là hợp âm chặn dạy ở buổi 14).',
     },
     fill: {
       intro: 'Bốn bar, bar 1 luôn là I. Lắng nghe, nhận biết vị trí của hợp âm vi (và IV hoặc V), rồi kiểm tra.',

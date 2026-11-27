@@ -22,9 +22,9 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Để đổi giọng (transpose), hãy giữ nguyên các số La Mã và bắt đầu từ một nốt root mới.',
-        'Bảng dưới đây cho bạn các hợp âm I, IV, V trong bốn giọng. Giọng C cần hợp âm F là hợp âm chặn: buổi 14.',
-        'Capo là một chiếc kẹp ngang qua một phím đàn; nó nâng mọi hợp âm thế bấm mở lên bấy nhiêu nửa cung. Bấm các shape của giọng G với capo ở ngăn 2 thì bài hát sẽ vang ra giọng A.',
+        'Để đổi giọng (transpose), hãy giữ nguyên các số La Mã và bắt đầu từ một root mới.',
+        'Bảng dưới đây cho I, IV, V trong bốn giọng. Với hàng giọng C, hãy bấm nghe app và đọc tên hợp âm: giọng C cần hợp âm F là hợp âm chặn (dạy ở buổi 14), nên lúc này bạn chưa cần tự bấm F.',
+        'Trên đàn, bạn đã chơi được các vòng ở giọng G, D và A bằng những hợp âm mở quen thuộc. Capo là một chiếc kẹp ngang qua một phím đàn; nó nâng mọi hợp âm thế bấm mở lên bấy nhiêu nửa cung—bấm các shape của giọng G với capo ở phím 2 thì bài hát sẽ vang ra giọng A.',
       ],
     },
     play: {

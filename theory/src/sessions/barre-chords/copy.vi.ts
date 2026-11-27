@@ -23,16 +23,16 @@ export const vi: SessionCopy = {
       title: 'Hiểu',
       body: [
         'Hợp âm chặn là một shape mở được đẩy lên cao trên cần đàn, với ngón trỏ đóng vai trò như chiếc capo.',
-        'Shape E lấy tên từ nốt dưới ngón chặn trên dây 6; shape A lấy tên từ dây 5.',
+        'Shape E lấy tên từ nốt dưới ngón chặn trên dây 6; shape A lấy tên từ dây 5 (dây 5 buông là A, nên phím 1 là B♭, phím 2 là B, phím 3 là C).',
         'Hai shape, mười hai phím đàn: chơi được mọi hợp âm trưởng và thứ.',
       ],
     },
     play: {
       title: 'Chơi đàn',
       body: [
-        'Lời khuyên thật lòng: hợp âm chặn cần vài tuần luyện tập, không phải vài phút.',
-        'Bấm sát thanh phím, giữ ngón cái phía sau cần đàn và kiểm tra từng dây một.',
-        'Tập F và B♭ trước; dây bị rè lúc đầu là chuyện bình thường.',
+        'Lời khuyên thật lòng: hợp âm chặn cần vài tuần luyện tập, không phải vài phút. Từ buổi này bạn bắt đầu tự bấm hợp âm chặn.',
+        'Bấm sát thanh phím, giữ ngón cái phía sau cần đàn, và tự gảy riêng dây root trước (dây 6 với shape E, dây 5 với shape A) rồi mới quạt cả hợp âm.',
+        'Tập F (dây 6, phím 1) và B♭ (dây 5, phím 1) trước; dây bị rè lúc đầu là chuyện bình thường.',
         'Một mẹo hình ảnh: với I là hợp âm chặn shape E, IV là shape A cùng phím và V là shape A cao hơn hai phím.',
       ],
     },
@@ -62,13 +62,13 @@ export const vi: SessionCopy = {
       intro: 'Shape E lấy tên từ nốt dưới ngón chặn trên dây 6.',
     },
     aShape: {
-      intro: 'Shape A lấy tên từ nốt dưới ngón chặn trên dây 5.',
+      intro: 'Shape A lấy tên từ nốt dưới ngón chặn trên dây 5: dây 5 buông (0) là A, nên phím 1 là B♭, phím 2 là B, phím 3 là C.',
     },
     inF: {
-      intro: 'F, B♭ và C ở giọng F trưởng. Bấm sát thanh phím và kiểm tra từng dây một.',
+      intro: 'F (dây 6, phím 1), B♭ (dây 5, phím 1) và C (dây 5, phím 3) ở giọng F trưởng. Gảy riêng dây root trước rồi mới quạt cả hợp âm.',
     },
     bm: {
-      intro: 'Bm là shape Am được chặn ở phím 2. Giữ ngón cái phía sau cần đàn.',
+      intro: 'Bm là shape Am được chặn ở phím 2 (nốt B trên dây 5). Gảy dây 5 trước rồi mới quạt.',
     },
     loop: {
       intro: 'Chơi I–IV–V–I ở giọng F, rồi chuyển sang B♭. Với I là shape E, IV là shape A cùng phím và V cao hơn hai phím.',
