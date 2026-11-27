@@ -22,7 +22,7 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Trong các vòng đang tập, hợp âm đổi ở phách 1 và kéo dài một hoặc hai bar (một số bài cũng đổi ở phách 3).',
+        'Hợp âm thường đổi ở phách 1 và kéo dài một hoặc hai bar.',
         'Trong nhịp 4/4, một nốt hoặc một lần quạt kéo dài trọn một phách có thể chia đều thành hai nốt móc đơn: đếm "1 và 2 và 3 và 4 và". Tay bạn vung xuống ở các số và vung lên ở các tiếng "và", như con lắc đồng hồ, ngay cả khi không chạm dây.',
         'Đặt mẫu D-D-D-DU dưới tám vị trí đó: đánh xuống (D) ở 1, 2, 3, 4 và đánh lên (U) chỉ ở "và" cuối. Ở ba lượt lên đầu (-), tay vẫn đi qua nhưng không chạm dây—dấu gạch (-) không phải dấu lặng, vì dây vẫn đang ngân.',
       ],

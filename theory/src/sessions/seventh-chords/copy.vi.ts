@@ -22,18 +22,16 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Thêm một nốt nữa vào hợp âm trưởng, nốt cách root một cung bên dưới (viết là ♭7), và bạn có hợp âm 7 (tên đầy đủ: dominant 7).',
-        'Ví dụ, D trở thành D7.',
-        'Trên hợp âm V, nốt phụ này nằm cách bậc 3 của hợp âm I đúng nửa cung và nghiêng hẳn về nó: đó là lý do vì sao V7 → I nghe dứt khoát như vậy.',
-        'Sách bài hát hay ghi "G7", "D7"; giờ bạn đã hiểu số 7 mang ý nghĩa gì.',
+        'Thêm một nốt cách root một cung bên dưới (viết là ♭7) vào hợp âm trưởng để tạo hợp âm dominant 7 (1, 3, 5, ♭7). Chữ 7 nói về cấu tạo hợp âm: ví dụ G7 là G–B–D thêm F, còn D7 là D–F♯–A thêm C.',
+        'Chữ số La Mã V nói về vị trí và vai trò so với âm chủ: G7 là V7 trong giọng C (F rơi nửa cung xuống E của C), còn D7 là V7 trong giọng G (C rơi nửa cung xuống B của G).',
+        'Bạn có thể tự thử G → G7 → C trên đàn thật để nghe F → E. Khi bấm Phát ở giọng G bên dưới, hãy nghe D7 → G: nốt C (♭7 của D7) hạ nửa cung xuống B (bậc 3 của G).',
       ],
     },
     play: {
       title: 'Chơi đàn',
       body: [
         'So sánh ba cặp hợp âm, mỗi cặp gồm một hợp âm V và hợp âm V7 tương ứng: D và D7 ở giọng G, A và A7 ở giọng D, E và E7 ở giọng A. Trong mỗi cặp, chỉ một ngón tay thay đổi.',
-        'Sau đó quạt I–IV–V7–I trong các giọng G, D và A.',
-        'Hãy lắng nghe hợp âm V7 hút mạnh mẽ về I ở hợp âm kết thúc.',
+        'Sau đó quạt I–IV–V7–I bắt đầu ở giọng G (G–C–D7–G), nghe C (♭7 của D7) xuống B (bậc 3 của G), rồi thử sang giọng D và A.',
       ],
     },
     challenge: {
@@ -63,7 +61,7 @@ export const vi: SessionCopy = {
       intro: 'Chỉ tập trung vào phần đầu: quan sát nốt ♭7 của V7 nghiêng về bậc 3 của I (V7 → I). Vòng ii–V–I sẽ học sau.',
     },
     inG: {
-      intro: 'Trong giọng G: V là D và V7 là D7. Để ý chỉ có một ngón tay thay đổi vị trí.',
+      intro: 'Trong giọng G: V là D và V7 là D7. Để ý chỉ có một ngón tay thay đổi để thêm C (♭7 của D7).',
     },
     inD: {
       intro: 'Trong giọng D: V là A và V7 là A7. Nhấc một ngón tay ra để tạo nốt ♭7.',
@@ -72,7 +70,7 @@ export const vi: SessionCopy = {
       intro: 'Trong giọng A: V là E và V7 là E7. Tương tự, chỉ cần đổi một ngón tay.',
     },
     loop: {
-      intro: 'Quạt I–IV–V7–I ở 85 BPM. Lắng nghe V7 dẫn thẳng vòng hợp âm về I. Hãy thử ở các giọng G, D và A.',
+      intro: 'Quạt I–IV–V7–I ở 85 BPM, bắt đầu ở giọng G (D7 → G: nghe C xuống nửa cung về B). Sau đó thử ở giọng D và A.',
     },
     with7: {
       intro: 'Giai điệu quen thuộc, lần này có thêm V7: hãy dùng nó ở nơi giai điệu chuẩn bị về nhà.',

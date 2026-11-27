@@ -22,13 +22,15 @@ export const vi: SessionCopy = {
     play: {
       title: 'Chơi',
       body: [
+        'Trong blues giọng A, I7, IV7 và V7 lần lượt là A7, D7 và E7. Nghe A7 ở bar 1 (nơi nghỉ của vòng), E7 ở bar 9 (chuẩn bị quay lại), rồi A7 ở đầu lượt kế tiếp (hoặc bar 11–12). Dù mang cấu tạo dominant 7, A7 vẫn tạo cảm giác đã về nhà.',
         'Phát backing giọng A và đếm ba nhóm, mỗi nhóm bốn bar. Cuối bar 4, nói “tới D7”, rồi quạt D7 vào phách 1 của bar 5. Làm tương tự với E7 ở bar 9 và D7 ở bar 10. Chỉ cần quạt một lần ở phách 1. Dùng phần còn lại của bar để đếm nhịp.',
       ],
     },
     challenge: {
       title: 'Thử thách',
       body: [
-        'Nghe hết một vòng và đếm theo trước khi điền chỗ trống. Sau khi kiểm tra, quay lại sơ đồ 12 bar ở phần Hiểu. Bật Quick change để nghe D7 ở bar 2, hoặc bật Turnaround để nghe E7 ở bar 12 dẫn về A7.',
+        'Nghe hết một vòng và đếm theo trước khi điền chỗ trống (dạng standard: A7 ở bar 1–4, 7–8, 11–12; D7 ở bar 5–6, 10; E7 ở bar 9).',
+        'Sau khi kiểm tra, quay lại sơ đồ 12 bar ở phần Hiểu. Bật Quick change để đưa D7 vào bar 2, hoặc bật Turnaround để đặt E7 ở bar 12 dẫn về A7 ở bar 1.',
       ],
     },
   },
@@ -47,7 +49,7 @@ export const vi: SessionCopy = {
     },
     form: {
       intro:
-        'Giữ giọng A và tắt cả hai công tắc. Khi backing chạy, nhìn ba hàng, mỗi hàng bốn bar. A7 (I7) chạy suốt hàng đầu, D7 (IV7) mở đầu hàng hai và E7 (V7) mở đầu hàng ba.',
+        'Giữ giọng A và tắt cả hai công tắc (dạng standard). A7 (I7) nằm ở bar 1–4, 7–8 và 11–12; D7 (IV7) ở bar 5–6 và 10; E7 (V7) ở bar 9. Để ý A7 vẫn nghe như điểm nghỉ dù có cấu tạo dominant 7. Bật Quick change sẽ đưa D7 vào bar 2; bật Turnaround sẽ đặt E7 ở bar 12.',
     },
     open: {
       intro:

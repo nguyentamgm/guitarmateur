@@ -2,7 +2,7 @@ import type { SessionCopy } from '../types';
 
 export const vi: SessionCopy = {
   title: 'Hợp âm ngoài giọng',
-  summary: 'Nhận biết các hợp âm mượn ngoài giọng: nghe ba hợp âm khách phổ biến nhất (♭VII, iv, III7) và chơi các vòng lặp của chúng.',
+  summary: 'Nhận biết các hợp âm ngoài giọng: phân biệt hợp âm mượn từ giọng thứ (♭VII, iv) với V/vi (III7) và chơi các vòng lặp của chúng.',
   goal: 'Sau buổi học này bạn có thể nghe ra khi một bài hát dùng hợp âm ngoài giọng, và gọi tên ba hợp âm phổ biến nhất.',
   needs: 'Một cây đàn guitar đã lên dây chuẩn. Khoảng 15 phút.',
   recap: [
@@ -22,9 +22,9 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Bài hát mượn các hợp âm ngoài giọng để tạo thêm màu sắc và sự bất ngờ.',
-        'Ba hợp âm khách xuất hiện nhiều nhất, đặt cạnh hợp âm mà chúng thay thế:',
-        '♭VII (hợp âm trưởng thấp hơn I một cung: ở giọng G là F) mang âm hưởng rock; iv (hợp âm IV đổi thành thứ: Cm) nghe hoài niệm, thường đứng ngay sau IV; III7 (B7) là hợp âm dominant 7 hút về vi, tương tự như V7 hút về I.',
+        'Hợp âm ngoài giọng đi vào bài theo hai cách khác nhau, minh hoạ ở giọng G:',
+        '1. Mượn từ giọng thứ cùng âm chủ (G minor): ♭VII (F) và iv (Cm) tạo màu rock hoặc hoài niệm (trong giọng C trưởng, hai hợp âm tương ứng là B♭ và Fm).',
+        '2. Hướng tạm về vi (gọi là V/vi): III7 (B7) → vi (Em) đóng vai V7 dẫn vào Em nhờ D♯ đi lên nửa cung về E (trong giọng C trưởng là E7 → Am, với G♯ → A).',
       ],
     },
     play: {
@@ -66,10 +66,10 @@ export const vi: SessionCopy = {
       intro: 'iv: hợp âm IV chuyển thành thứ: Cm. Nghe hoài niệm, thường xuất hiện ngay sau IV.',
     },
     three7: {
-      intro: 'III7: B7 là hợp âm dominant 7 hút về vi, tương tự như V7 hút về I.',
+      intro: 'III7 (V/vi) ở giọng G: B7 hút về Em (vi) khi D♯ đi lên nửa cung tới E.',
     },
     fill: {
-      intro: 'Bốn bar; một bar có thể là hợp âm khách. Nếu nghe lạ, hãy thử ba hợp âm khách: ♭VII, iv hoặc III7.',
+      intro: 'Bốn bar ở giọng G (hoặc đổi sang D bằng nút chọn giọng); một bar có thể là hợp âm ngoài giọng. Hãy thử ♭VII, iv hoặc III7.',
       ask: 'Chọn một số La Mã cho mỗi bar',
       allRight: 'Hoàn toàn chính xác: mọi hợp âm đều khớp!',
       someWrong: 'Hãy kiểm tra lại những bar có hợp âm ngoài giọng.',

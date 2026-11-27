@@ -22,17 +22,17 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'C major và A minor dùng chung đúng bảy nốt: A, B, C, D, E, F, G. A minor được gọi là relative minor (giọng song song) của C major.',
+        'C major và A minor ở dạng tự nhiên dùng chung đúng bảy nốt: A, B, C, D, E, F, G. A minor được gọi là relative minor (giọng song song) của C major.',
         'Nếu coi C là nhà (I), âm nhạc nghe tươi sáng. Nếu coi A là nhà (i), âm nhạc chuyển sang màu trầm lắng và sâu sắc hơn.',
-        'Vì sao hợp âm V lại là hợp âm trưởng thay vì hợp âm thứ? Trong tự nhiên, hợp âm bậc 5 của giọng thứ là hợp âm thứ (v, tức Em trong A minor). Nhưng hợp âm v thứ thiếu nốt dẫn sắc bén để kéo dứt khoát về i. Nâng nốt thứ 7 lên nửa cung (từ G lên G♯) sẽ biến v thành hợp âm trưởng V (E) hoặc dominant 7 (E7). Sức kéo này tạo nên cái kết đầy kịch tính đặc trưng của các giọng thứ.',
+        'Lúc nào ta nâng bậc 7? Trong dạng tự nhiên, hợp âm bậc 5 là hợp âm thứ (v, tức Em trong A minor). Khi muốn kéo dứt khoát về A (i) ở cuối câu—như vòng 1 bên dưới—ta nâng nốt bậc 7 lên nửa cung (G lên G♯). G♯ là bậc 3 của hợp âm E trưởng và chỉ cách A nửa cung, biến v (Em) thành V trưởng (E) hoặc dominant 7 (E7).',
       ],
     },
     play: {
       title: 'Chơi đàn',
       body: [
-        'Làm quen với ba hợp âm cốt lõi của A minor: Am (i), Dm (iv) và E (V).',
-        'Trong vòng lặp đầu tiên (i–iv–V–i), hãy cảm nhận sức kéo mạnh mẽ của hợp âm trưởng V (E) khi giải toả về lại Am.',
-        'Trong vòng lặp thứ hai (i–VI–VII–i), vòng hợp âm đi qua F và G trước khi về lại Am. Lưu ý: F không có open shape nên được bấm dạng hợp âm chặn ở phím 1.',
+        'Trên đàn của bạn, hãy hát G → A rồi G♯ → A. Chơi Em → Am, sau đó E → Am: nghe G♯ (bậc 3 của E) kéo nửa cung về A.',
+        'Làm quen với ba hợp âm của vòng 1 ở A minor: Am (i), Dm (iv) và E (V). Trong i–iv–V–i, hãy cảm nhận E kéo về lại Am.',
+        'Trong vòng lặp thứ hai (i–VI–VII–i, dùng dạng tự nhiên), vòng đi qua F và G trước khi về lại Am. Lưu ý: F không có open shape nên được bấm dạng hợp âm chặn ở phím 1.',
       ],
     },
     challenge: {
