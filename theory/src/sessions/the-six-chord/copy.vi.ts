@@ -25,7 +25,7 @@ export const vi: SessionCopy = {
         'Dựng một triad trên bậc 6 của scale G major (nốt E) và bạn có hợp âm E minor: Em.',
         'Vì là hợp âm thứ, người chơi đàn viết nó bằng số La Mã chữ thường: vi.',
         'Để ý rằng Em (E–G–B) chia sẻ hai nốt với G (G–B–D). Đó là lý do vi mang lại cảm giác gần như về nhà: êm dịu như hợp âm I, nhưng phảng phất nét buồn.',
-        'Cùng với I, IV và V, hợp âm vi hoàn thiện bộ "bốn hợp âm" quen thuộc trong hàng trăm bài hát nổi tiếng.',
+        'Cùng với I, IV và V, vi là một hợp âm thứ rất thường gặp trong các vòng pop (trong giọng trưởng còn có các hợp âm thứ khác là ii và iii—tức Am và Bm trong giọng G).',
       ],
     },
     play: {

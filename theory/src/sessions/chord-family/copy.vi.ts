@@ -21,10 +21,10 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Xây dựng một hợp âm trên mỗi nốt của scale và bạn có các hợp âm của giọng.',
-        'Ba hợp âm trên bậc 1, 4 và 5 là hợp âm trưởng, và đó là những hợp âm bài hát dùng nhiều nhất.',
-        'Người chơi đàn viết chúng bằng số La Mã: I, IV, V. Trong giọng G: I = G, IV = C, V = D.',
-        'Một hàng các hợp âm là một vòng hợp âm.',
+        'Đếm ba chữ cái C–D–E: được ba tên chữ, nên từ C đến E (hoặc E♭) đều là quãng 3. Trên đàn thật, hãy nghe C → E (4 nửa cung, quãng 3 trưởng) so với C → E♭ (3 nửa cung, quãng 3 thứ).',
+        'Để dựng một hợp âm ba từ major scale, ta lấy các nốt xen kẽ. Trong C major (C–D–E–F–G–A–B), C–E–G chồng 4 + 3 nửa cung (trưởng: C), còn D–F–A chồng 3 + 4 nửa cung (thứ: Dm, viết là ii). Chính quãng 3 quyết định chất trưởng hay thứ.',
+        'Quay lại giọng G ở bảng hợp âm và vòng G–C–D bên dưới: lấy xen kẽ trong G major cho ra G–B–D là I (G), C–E–G là IV (C), và D–F♯–A là V (D).',
+        'Người chơi đàn viết chúng bằng số La Mã: I, IV, V. Một hàng các hợp âm là một vòng hợp âm.',
       ],
     },
     play: {

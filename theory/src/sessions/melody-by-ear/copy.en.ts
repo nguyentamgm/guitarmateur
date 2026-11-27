@@ -21,17 +21,17 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'Most melodies use only seven notes around the root: the major scale.',
-        'We number them 1 to 7 from the root, and 8 is the root again, higher. These numbers are degrees.',
-        'On one string, the major scale follows one fret pattern from the root: two frets, two frets, one fret, then two, two, two, one.',
+        'An interval is the pitch distance between two notes. Twelve frets up on one string reaches the same note name one octave higher (on your own guitar, pluck open string 3 G and then fret 12 G; octave shapes across strings come later).',
+        'Most melodies use only seven notes around the root: the major scale, numbered 1 to 7 (degrees), with 8 as the octave.',
+        'Tell “one scale step” apart from “one fret apart”: a scale step moves to the next note of the scale, which may be two frets (+2) or one fret (+1) along the string (2–2–1–2–2–2–1).',
         'In G on string 3, the first five notes sit at frets 0 (G), 2 (A), 4 (B), 5 (C) and 7 (D).',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Now copy three-note phrases in G on string 3 (degrees 1 to 5, frets 0 to 7).',
-        'Hum each phrase before you tap the neck on screen. Once you find it, play the same frets on your own guitar.',
+        'Copy three-note phrases in G on string 3 using the on-screen neck (frets 0–7, degrees 1–5).',
+        'Hum each phrase before you tap the neck on screen. Once you find it, play the same frets on your own guitar—and try the full 12-fret octave (0 to 12 on string 3) on your guitar too.',
       ],
     },
     challenge: {

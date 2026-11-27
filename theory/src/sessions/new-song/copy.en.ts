@@ -18,7 +18,7 @@ export const en: SessionCopy = {
         '1. Find the root. Hum the note the song rests on at the end of a line; find it on string 6. That names the key.',
         '2. Major or minor? Play the major chord on that root, then the minor one. One of them is home.',
         '3. Count. Tap the beat and count from a strong beat: 3 or 4.',
-        '4. Find the changes, then the chords. Mark where the chord changes. Try I first, then V, then IV, then vi. Still wrong? Try a guest: ♭VII, iv or III7.',
+        '4. Find the changes, then test chords. Mark where the chord changes. Use strong-beat notes as a clue to test I first, then V, then IV, then vi—if two chords both fit a note, listen to the next note and the phrase ending to choose. Still wrong? Try a guest: ♭VII, iv or III7.',
         '5. Fit the singer. Too high or too low? Keep the numbers, move the root, or use a capo.',
       ],
     },

@@ -25,7 +25,7 @@ export const en: SessionCopy = {
         'Build a triad on degree 6 of the G major scale (E) and you get an E minor chord: Em.',
         'Because it is minor, musicians write it in lowercase Roman numerals: vi.',
         'Notice that Em (E–G–B) shares two notes with G (G–B–D). That is why vi feels like an alternate home: stable like the I chord, but sadder.',
-        'Together with I, IV, and V, vi completes the famous "four chords" behind hundreds of hit songs.',
+        'Together with I, IV, and V, vi is one of the most common minor chords in pop progressions (a major key also has minor chords on ii and iii—Am and Bm in G major).',
       ],
     },
     play: {

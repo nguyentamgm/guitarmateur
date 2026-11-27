@@ -22,7 +22,7 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'Chords usually change on beat 1 and last one or two bars.',
+        'In these loops, chords change on beat 1 and last one or two bars (some songs also change on beat 3).',
         'In 4/4, one note or strum lasting a full beat can be split into two even eighth notes: count "1 and 2 and 3 and 4 and". Your hand swings down on each number and up on each "and", like a pendulum, even when it does not touch the strings.',
         'Under the pattern D-D-D-DU sit those eight slots: D on 1, 2, 3, 4 and U only on the last "and". On the first three up-swings (-), your hand passes over without touching the strings—a dash (-) is not a rest, because the strings keep ringing.',
       ],

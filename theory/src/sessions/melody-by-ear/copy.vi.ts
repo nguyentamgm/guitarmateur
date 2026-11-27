@@ -21,17 +21,17 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Hầu hết các giai điệu chỉ dùng bảy nốt xung quanh root: đó là major scale.',
-        'Ta đánh số chúng từ 1 đến 7 tính từ root; bậc 8 là root lặp lại ở cao độ cao hơn. Các con số này là bậc.',
-        'Trên một dây đàn, major scale đi theo một chuỗi khoảng cách phím cố định từ root: hai phím, hai phím, một phím, rồi hai, hai, hai, một.',
+        'Quãng là khoảng cách cao độ giữa hai nốt. Lên 12 phím trên cùng một dây sẽ gặp lại đúng tên nốt đó cao hơn một quãng 8 (trên đàn thật của bạn, hãy gảy dây 3 buông là G rồi gảy phím 12 dây 3 cũng là G; các shape quãng 8 qua nhiều dây sẽ học sau).',
+        'Hầu hết các giai điệu chỉ dùng bảy nốt xung quanh root: đó là major scale, đánh số từ 1 đến 7 (gọi là bậc), và bậc 8 là quãng 8 lặp lại.',
+        'Phân biệt “liền bậc của scale” với “liền phím”: đi liền bậc là sang nốt kế tiếp trong scale, có thể cách hai phím (+2) hoặc một phím (+1) dọc theo dây (2–2–1–2–2–2–1).',
         'Ở giọng G trên dây 3, năm nốt đầu nằm ở phím 0 (G), 2 (A), 4 (B), 5 (C) và 7 (D).',
       ],
     },
     play: {
       title: 'Chơi đàn',
       body: [
-        'Bây giờ hãy bắt chước các câu ba nốt ở giọng G trên dây 3 (bậc 1 đến 5, từ phím 0 đến phím 7).',
-        'Hãy ngân nga câu nhạc trước khi bấm trên màn hình. Khi đã tìm ra, hãy gảy lại đúng các phím đó trên cây đàn của bạn.',
+        'Bắt chước các câu ba nốt ở giọng G trên dây 3 bằng cần đàn trên màn hình (vùng phím 0–7, bậc 1–5).',
+        'Hãy ngân nga câu nhạc trước khi bấm trên màn hình. Khi đã tìm ra, hãy gảy lại đúng các phím đó trên cây đàn của bạn—và thử thêm quãng 8 (phím 0 và phím 12 trên dây 3) trên đàn thật.',
       ],
     },
     challenge: {
