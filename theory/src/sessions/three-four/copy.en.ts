@@ -22,17 +22,17 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'How many beats a bar has is the time signature.',
-        '4/4 is four beats; 3/4 is three: STRONG weak weak.',
-        'The picture is the 4/4 click you know: count it once, then go back to the drill and count 3.',
+        'How many beats a bar has—and which note length gets one beat—is the time signature.',
+        'In 3/4 and 4/4, the top number tells how many beats are in a bar (3 vs 4), and the bottom 4 sets the quarter note as one beat. 4/4 counts 1 2 3 4; 3/4 counts 1 2 3: STRONG weak weak, landing strong again on beat 1 of the next bar.',
+        'The picture is the 4/4 click you know: count it once at the same tempo, then go back to the waltz drill and count 3.',
         'A song in 3 never fits a count of 4: the strong beat drifts.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Down on every beat, lean on beat 1.',
-        'Then down, down-up, down-up.',
+        'Down on every beat, lean on beat 1, and land strongly again on beat 1 of the next bar: STRONG–weak–weak.',
+        'Then down, down-up, down-up (count "1, 2 and, 3 and").',
         'Keep the 3-beat pulse steady through chord changes.',
       ],
     },
@@ -40,8 +40,8 @@ export const en: SessionCopy = {
       title: 'Challenge',
       body: [
         'Two songs in 3. Both begin before beat 1 (a pickup): the first slot has no chord.',
-        'Listen to the melody and find the chord that fits each slot.',
-        'Try chord I first, then V, then IV.',
+        'Count the pickup beats into the first beat 1 so you enter on time when the first chord arrives.',
+        'Listen to the melody and find the chord that fits each slot. Try chord I first, then V, then IV.',
       ],
     },
   },
@@ -57,22 +57,22 @@ export const en: SessionCopy = {
       wrong: 'That was {answer} in a bar. Listen to the other meter to compare.',
     },
     beat: {
-      intro: 'How many beats a bar has is the time signature. 4/4 is four beats; 3/4 is three: STRONG weak weak. Count the 4/4 click here, then contrast it with 3/4.',
+      intro: 'In 3/4 and 4/4, the top number is the beats per bar (3 vs 4) and the bottom 4 makes the quarter note one beat. Count the 4/4 click here at the same tempo, then contrast it with 3/4.',
     },
     waltz: {
-      intro: 'Down on every beat, lean on beat 1. Play I–I–IV–I in G at 90 BPM with three beats in a bar.',
+      intro: 'Down on every beat, lean on beat 1 (STRONG–weak–weak, landing again on 1 of the next bar). Play I–I–IV–I in G at 90 BPM with three beats in a bar.',
     },
     waltz2: {
-      intro: 'Now try down, down-up, down-up (D-DUDU). Play I–V–V–I in G.',
+      intro: 'Now count "1, 2 and, 3 and" for down, down-up, down-up (D-DUDU). Play I–V–V–I in G.',
     },
     first: {
-      intro: 'A traditional celebration song in 3. It begins before beat 1 (a pickup), so the first slot has no chord.',
+      intro: 'A traditional celebration song in 3. It begins with a pickup before beat 1—count the pickup into the first beat 1 (the first slot has no chord).',
       ask: 'Pick a chord for each slot',
       result: '{right} of {total} slots right.',
       allRight: 'All right: every chord fits!',
     },
     second: {
-      intro: 'A timeless hymn in 3. Like the first tune, it starts with a pickup before beat 1.',
+      intro: 'A timeless hymn in 3. Like the first tune, count the pickup into the first beat 1.',
       ask: 'Pick a chord for each slot',
       result: '{right} of {total} slots right.',
       allRight: 'All right: every chord fits!',

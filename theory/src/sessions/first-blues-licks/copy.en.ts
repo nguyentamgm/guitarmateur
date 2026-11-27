@@ -25,8 +25,8 @@ export const en: SessionCopy = {
     play: {
       title: 'Play',
       body: [
-        'Keep A–C–D for all three versions. Start on beat 1 and rest on beat 4. Next, start on the “and” of beat 1 and play each note on an “and”. Notice how the same three notes feel when they enter between the clicks.',
-        'For the last version, pick A on beat 1 and C on beat 2. Pick D on beat 4 and hold it through beat 1 of the next bar. Let go on beat 2 and count the rest of that bar in silence.',
+        'Keep A–C–D for all versions. Start on beat 1 and rest on beat 4. Next, start on the “and” of beat 1 and play each note on an “and”. Over the shuffle backing, each “and” has the long–short swing feel from session 21.',
+        'For the tied ending, pick A on beat 1 and C on beat 2, then pick D on beat 4 and (a) let it ring across beat 1 of the next bar before cutting it off on beat 2, counting the rest of the bar in silence. Then try (b) stopping D cleanly right at the bar line. Count the exact same “1 2 3 4” in both passes and hear the difference on beat 1 when your picking hand does not strike again.',
       ],
     },
     challenge: {
@@ -63,7 +63,7 @@ export const en: SessionCopy = {
     },
     backing: {
       intro:
-        'Start the A shuffle and try each version on guitar. Keep counting in four when you enter on an offbeat or hold D across a bar line.',
+        'Start the A shuffle and try each version on guitar. Let the “and” follow the long–short shuffle feel, and count the same way whether D rings across beat 1 or stops at the bar line.',
     },
     exchange: {
       intro:

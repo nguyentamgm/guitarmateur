@@ -30,7 +30,8 @@ export const vi: SessionCopy = {
     play: {
       title: 'Chơi',
       body: [
-        'Gảy E5 hai lần ở phách 1, G5 hai lần ở phách 2 và A5 hai lần ở phách 3. Các root trên dây 6 lần lượt là dây buông, phím 3 và phím 5. Tắt tiếng cả hai dây ở phách 4 và tiếp tục đếm. Vào bar sau đúng phách.',
+        'Đếm móc đơn thành tiếng—“1 và 2 và 3 và 4 và”—theo riff E5–G5–A5: gảy E5 hai lần ở “1 và”, G5 hai lần ở “2 và” và A5 hai lần ở “3 và” (các root trên dây 6 ở dây buông, phím 3 và phím 5).',
+        'Đến “4 và”, tắt tiếng cả hai dây và đếm hết một phách nghỉ hoàn toàn im tiếng. So tiếng ngắn có cao độ của palm mute ở phách 1–3 với cả một phách nghỉ im hẳn ở phách 4.',
       ],
     },
     challenge: {
@@ -56,7 +57,7 @@ export const vi: SessionCopy = {
     },
     riff: {
       intro:
-        'Phát riff một bar ở E. Đổi giữa Để ngân và Palm mute, chân vẫn gõ qua phách nghỉ. Chọn A hoặc G rồi phát lại để nghe cùng tiết tấu ở các phím mới.',
+        'Phát riff một bar ở E và đếm “1 và 2 và 3 và 4 và”: hai lượt gảy ở mỗi phách 1–3, im tiếng ở phách 4. Đổi giữa Để ngân và Palm mute để so tiếng ngắn do palm mute với cả một phách nghỉ.',
       grid: 'Riff power chord theo móc đơn, có dấu lặng ở phách 4',
       rest: 'Dấu lặng',
       articulation: 'Cách gảy',

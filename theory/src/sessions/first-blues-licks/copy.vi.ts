@@ -25,8 +25,8 @@ export const vi: SessionCopy = {
     play: {
       title: 'Chơi',
       body: [
-        'Giữ ba nốt A–C–D cho cả ba lượt. Lượt đầu vào phách 1 và nghỉ ở phách 4. Lượt sau vào tiếng “và” sau phách 1, rồi gảy cả ba nốt vào tiếng “và”. Nghe xem câu nhạc thay đổi thế nào khi các nốt rơi giữa hai tiếng click.',
-        'Ở lượt cuối, gảy A vào phách 1 và C vào phách 2. Gảy D vào phách 4 rồi để ngân qua phách 1 của bar kế tiếp. Ngắt nốt ở phách 2 và tiếp tục đếm đến hết bar.',
+        'Giữ ba nốt A–C–D cho mọi lượt. Lượt đầu vào phách 1 và nghỉ ở phách 4. Lượt sau vào tiếng “và” sau phách 1, rồi gảy cả ba nốt vào tiếng “và”. Trên nền shuffle, tiếng “và” đi theo cảm giác dài–ngắn đã học ở buổi 21.',
+        'Với hai cách kết thúc từ D ở phách 4: gảy A vào phách 1, C vào phách 2, D vào phách 4 rồi (a) để D ngân qua phách 1 của bar sau và ngắt ở phách 2, hoặc (b) ngắt D đúng ở vạch bar. Đếm giống hệt nhau (“1 2 3 4”) ở cả hai lượt để nghe rõ sự khác nhau ở phách 1 khi tay không gảy thêm.',
       ],
     },
     challenge: {
@@ -63,7 +63,7 @@ export const vi: SessionCopy = {
     },
     backing: {
       intro:
-        'Phát shuffle giọng A và thử cả ba cách trên đàn. Vẫn đếm bốn phách mỗi bar khi vào giữa hai phách hoặc khi giữ D qua vạch bar.',
+        'Phát shuffle giọng A và thử trên đàn. Để tiếng “và” đi theo cảm giác dài–ngắn của shuffle, và đếm cùng một cách dù D ngân qua vạch bar hay ngắt đúng ở vạch bar.',
     },
     exchange: {
       intro:

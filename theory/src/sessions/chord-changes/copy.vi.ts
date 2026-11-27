@@ -23,14 +23,14 @@ export const vi: SessionCopy = {
       title: 'Hiểu',
       body: [
         'Hợp âm thường đổi ở phách 1 và kéo dài một hoặc hai bar.',
-        'Tay quạt của bạn vung xuống ở mỗi phách và vung lên giữa các phách, như con lắc đồng hồ, ngay cả khi không chạm vào dây đàn.',
-        'Một kiểu quạt là việc chọn những lượt vung nào chạm vào dây đàn.',
+        'Trong nhịp 4/4, một nốt hoặc một lần quạt kéo dài trọn một phách có thể chia đều thành hai nốt móc đơn: đếm "1 và 2 và 3 và 4 và". Tay bạn vung xuống ở các số và vung lên ở các tiếng "và", như con lắc đồng hồ, ngay cả khi không chạm dây.',
+        'Đặt mẫu D-D-D-DU dưới tám vị trí đó: đánh xuống (D) ở 1, 2, 3, 4 và đánh lên (U) chỉ ở "và" cuối. Ở ba lượt lên đầu (-), tay vẫn đi qua nhưng không chạm dây—dấu gạch (-) không phải dấu lặng, vì dây vẫn đang ngân.',
       ],
     },
     play: {
       title: 'Chơi đàn',
       body: [
-        'Đây là một kiểu quạt kinh điển: xuống ở các phách 1, 2, 3, rồi xuống-lên ở phách 4 (D-D-D-DU).',
+        'Đếm to "1 và 2 và 3 và 4 và" theo mẫu D-D-D-DU: năm lần chạm dây mỗi bar (xuống ở 1, 2, 3, 4; lên ở "và" cuối) trong khi tay vẫn vung đủ tám lượt.',
         'Hai bar mỗi hợp âm. Giữ tay luôn chuyển động đều như con lắc đồng hồ trong lúc đổi hợp âm.',
         'Chơi I–I–IV–IV–V–V–I–I ở giọng G ở 70 BPM cùng ứng dụng.',
       ],
@@ -53,7 +53,7 @@ export const vi: SessionCopy = {
       intro: 'Thử các kiểu quạt, sau đó tự tạo kiểu quạt của riêng bạn.',
     },
     pattern: {
-      intro: 'Kiểu quạt là xuống ở 1, 2, 3, rồi xuống-lên ở 4. Hai bar mỗi hợp âm. Giữ tay luôn chuyển động khi đổi hợp âm.',
+      intro: 'Đếm "1 và 2 và 3 và 4 và" dưới mẫu D-D-D-DU: xuống ở 1, 2, 3, 4 và lên ở "và" cuối (ba lượt lên đầu không chạm dây khi dây vẫn ngân). Hai bar mỗi hợp âm.',
     },
     fast: {
       intro: 'Bây giờ hợp âm có thể kéo dài một bar hoặc hai bar. Bắt kịp mọi lần đổi hợp âm; bấm thừa sẽ bị tính điểm trừ.',
