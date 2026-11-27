@@ -74,9 +74,9 @@ export const vi: SessionCopy = {
       why: 'Nhóm tiếp theo bắt đầu ở C, nốt liền sau A trong scale.',
     },
     {
-      question: 'Hai box pentatonic kề nhau có bao nhiêu nốt chung?',
-      options: ['Sáu', 'Hai', 'Mười hai'],
-      why: 'Mỗi dây có một nốt ở cùng phím trong cả hai box. Đàn có sáu dây.',
+      question: 'Hai hình box pentatonic kề nhau dùng chung bao nhiêu vị trí dây–phím?',
+      options: ['Sáu', 'Năm', 'Mười hai'],
+      why: 'Hai box dùng chung cả năm tên nốt, còn đáp án sáu là sáu vị trí dây–phím trùng nhau—mỗi dây có một điểm chung trên hai hình.',
     },
   ],
   canDo: [

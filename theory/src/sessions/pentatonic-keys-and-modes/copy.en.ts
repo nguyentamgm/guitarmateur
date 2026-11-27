@@ -21,7 +21,7 @@ export const en: SessionCopy = {
       body: [
         'Box 1 is a fingering pattern. Put your index finger on string 6 at fret 5 (A) to play A minor pentatonic. Slide the whole shape up two frets to fret 7 (B) and play the same phrase in B minor. Every note moves up two frets.',
         'Return to the box at fret 5. The notes A, C, D, E and G belong to both A minor pentatonic and C major pentatonic. Over Am, try ending on A. Over a C major chord, try ending on C. Listen for the note where the phrase feels at rest. That is home, the root.',
-        'Now keep A as home. To play A major pentatonic, slide the whole box back from fret 5 to fret 2 (F♯). The box starts on F♯, and A is still at fret 5 on string 6. Try a phrase in the new box and finish on A.',
+        'Now keep A as home and compare A major pentatonic (A–B–C♯–E–F♯) with A minor pentatonic (A–C–D–E–G). For A minor, the box 1 anchor on string 6 sits at A (fret 5). To play A major pentatonic with that same box-1 shape, move the box-1 anchor back three frets to F♯ (fret 2) and find A inside the shape (fret 5 on string 6, fret 2 on string 3, fret 5 on string 1)—you are moving the shape anchor, not lowering the song.',
       ],
     },
     play: {

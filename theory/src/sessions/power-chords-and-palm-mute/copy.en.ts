@@ -24,7 +24,7 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'A power chord uses the root and its fifth. You can double the root an octave higher. The third decides whether a chord is major or minor. A power chord leaves that choice open, and the simple shape stays clear with distortion.',
+        'A power chord uses the root and its fifth (7 semitones up). On guitar, from A at fret 5 on string 6, find E a fifth higher on string 5 at fret 7 to build A5 (and optionally add the octave A on string 4, fret 7). Because there is no third, it is neither major nor minor and stays clear with distortion.',
       ],
     },
     play: {

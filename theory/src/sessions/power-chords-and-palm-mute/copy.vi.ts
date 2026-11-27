@@ -24,7 +24,7 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Power chord dùng root và bậc 5. Có thể thêm root cao hơn một quãng 8. Bậc 3 mới quyết định hợp âm trưởng hay thứ, nên power chord chơi được với cả hai. Shape ít nốt này vẫn nghe rõ khi dùng distortion.',
+        'Power chord dùng root và bậc 5 (cách 7 nửa cung). Trên đàn, từ A ở phím 5 dây 6, tìm E trên dây 5 phím 7 để dựng A5 (có thể thêm A quãng 8 ở phím 7 dây 4). Vì không có bậc 3, hợp âm không trưởng không thứ và vẫn nghe rõ khi dùng distortion.',
       ],
     },
     play: {

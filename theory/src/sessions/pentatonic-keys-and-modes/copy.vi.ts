@@ -21,7 +21,7 @@ export const vi: SessionCopy = {
       body: [
         'Box 1 là một hình bấm. Trên dây 6, đặt ngón trỏ ở phím 5 (A) để chơi A minor pentatonic. Trượt cả hình lên hai phím, đến phím 7 (B), bạn sẽ chơi được cùng câu đó ở B minor. Mọi nốt đều cao lên hai phím.',
         'Quay lại box ở phím 5. Năm nốt A, C, D, E, G thuộc cả A minor pentatonic và C major pentatonic. Trên nền Am, thử kết câu ở A. Trên nền C trưởng, thử kết ở C. A là root khi chơi trên Am, còn C là root khi chơi trên C trưởng. Lắng nghe cảm giác trọn câu khi kết ở root.',
-        'Giờ giữ A làm root. Để chơi A major pentatonic, lùi cả box từ phím 5 về phím 2 (F♯). Box bắt đầu ở F♯, còn A vẫn ở phím 5 trên dây 6. Thử chơi một câu trong box mới rồi kết ở A.',
+        'Giờ giữ A làm root và so A major pentatonic (A–B–C♯–E–F♯) với A minor pentatonic (A–C–D–E–G). Với shape box 1 quen thuộc trên dây 6, A minor đặt mốc ở A (phím 5); để chơi A major pentatonic theo cùng hình đó, đặt mốc lùi ba phím về F♯ (phím 2) và tìm A ngay trong hình (phím 5 dây 6, phím 2 dây 3, phím 5 dây 1)—chỉ dời mốc đặt box, không phải hạ toàn bài ba phím.',
       ],
     },
     play: {

@@ -26,8 +26,9 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'A pentatonic scale has five notes. In A minor pentatonic they are A, C, D, E and G. Try singing A–C–D, then sing your way back to A. In A minor, ending on A gives the phrase a sense of rest. We call A the root and count it as degree 1.',
-        'On one string you travel along the neck to play all five notes. You can also reach them on neighbouring strings between frets 5 and 8. That pattern is box 1 of A minor pentatonic. You see more than five dots because the same note names repeat in different octaves.',
+        '“Pentatonic” means five note names. On your guitar along string 6, play the seven-note A minor scale (A–B–C–D–E–F–G at frets 5–7–8–10–12–13–15, studied in full in session 31), then drop B (2) and F (♭6) to leave five notes: A, C, D, E and G.',
+        'Measured from A against the A major scale (1–2–3–4–5–6–7), those five notes are 1 (A), ♭3 (C, 3 semitones), 4 (D, 5 semitones), 5 (E, 7 semitones) and ♭7 (G, 10 semitones).',
+        'Instead of travelling up one string, you can play those same degrees (1–♭3–4–5–♭7) across neighbouring strings between frets 5 and 8: box 1 of A minor pentatonic. More than five dots appear because the same five note names repeat in different octaves.',
       ],
     },
     play: {
