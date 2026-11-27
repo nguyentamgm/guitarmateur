@@ -7,7 +7,7 @@ export const en: SessionCopy = {
   needs: 'A guitar in standard tuning. About 15–20 minutes.',
   recap: [
     'Two frets on the same string span a whole step.',
-    'D and E are the 4 and 5 of A minor pentatonic.',
+    'D and E carry degree labels 4 and 5 measured from root A (in the five-note list A–C–D–E–G, they are the 3rd and 4th notes).',
   ],
   parts: {
     listen: {

@@ -25,7 +25,8 @@ export const en: SessionCopy = {
     play: {
       title: 'Play',
       body: [
-        'Keep your hand in box 1 of A minor pentatonic. On beat 1 of Am, play E at fret 5 on string 2. It is the fifth of Am. On beat 1 of G, play G at fret 8 on the same string. That makes G the root of the chord you hear. Listen through the other two bars and repeat.',
+        'Keep your hand in box 1 of A minor pentatonic. Just as you switched between key root and chord root in session 8, name the chord-root degree of E (string 2, fret 5) over Am and G (string 2, fret 8) over G before checking the labels.',
+        'On beat 1 of Am, play E at fret 5 on string 2 (the fifth of Am). On beat 1 of G, play G at fret 8 on the same string (the root of G). Listen through the other two bars and repeat.',
       ],
     },
     challenge: {

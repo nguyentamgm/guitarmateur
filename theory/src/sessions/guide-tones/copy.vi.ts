@@ -59,7 +59,7 @@ export const vi: SessionCopy = {
     },
     jazz: {
       intro:
-        'Bài tập thêm ii–V–I ở giọng C. Khi tới G7 ở bar 2, tìm B ở phím 7 dây 1 và F ở phím 6 dây 2. B là bậc 3, F là bậc ♭7. Thử F ở phách 1 của G7 rồi lùi một phím về E khi C vang lên.',
+        'Bài tập thêm ii–V–I ở giọng C: backing ở đây phát Dm–G7–C–C. Khi tới G7 ở bar 2, tìm B ở phím 7 dây 1 (bậc 3) và F ở phím 6 dây 2 (♭7). Thử F ở phách 1 của G7 rồi lùi một phím về E (bậc 3 của C) khi C vang lên.',
     },
   },
   check: [

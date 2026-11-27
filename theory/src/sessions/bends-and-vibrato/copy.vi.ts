@@ -7,7 +7,7 @@ export const vi: SessionCopy = {
   needs: 'Một cây guitar lên dây chuẩn. Khoảng 15–20 phút.',
   recap: [
     'Hai phím trên cùng một dây cách nhau một cung.',
-    'D và E là bậc 4 và 5 của A minor pentatonic.',
+    'D và E mang ký hiệu bậc 4 và 5 tính theo root A (nếu đếm thứ tự trong năm nốt A–C–D–E–G thì D và E đứng thứ ba và thứ tư).',
   ],
   parts: {
     listen: {

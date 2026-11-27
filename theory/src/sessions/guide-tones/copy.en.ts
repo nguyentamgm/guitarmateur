@@ -59,7 +59,7 @@ export const en: SessionCopy = {
     },
     jazz: {
       intro:
-        'Optional ii–V–I in C. When bar 2 reaches G7, find B at fret 7 on string 1 and F at fret 6 on string 2. B is the third and F is the ♭7. Try F on beat 1 of G7, then E one fret lower when C arrives.',
+        'Optional ii–V–I in C: the backing here plays Dm–G7–C–C. When bar 2 reaches G7, find B at fret 7 on string 1 (3rd) and F at fret 6 on string 2 (♭7). Play F on beat 1 of G7, then drop one fret to E (3rd of C) when C arrives.',
     },
   },
   check: [

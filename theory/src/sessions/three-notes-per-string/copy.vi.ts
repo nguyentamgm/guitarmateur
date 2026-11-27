@@ -26,7 +26,8 @@ export const vi: SessionCopy = {
     play: {
       title: 'Chơi',
       body: [
-        'Đếm “1 trip-let, 2 trip-let”. Với câu chạy G trưởng, chơi ba nốt trên dây 6 rồi sang dây 5 vào tiếng click kế tiếp. Lặp ở tốc độ bạn giữ đều được. Sau đó tìm thế 1 của A natural minor scale và chơi A–B–C–E trong thế đó.',
+        'Lấy cùng sáu nốt trong G trưởng (G–A–B trên dây 6, C–D–E trên dây 5) và chơi ở cùng một tempo theo hai cách: trước hết bằng móc đơn đều (ba phách: “1 và 2 và 3 và”, đổi dây ở tiếng “và” sau phách 2), rồi bằng triplet (hai phách: “1 trip-let, 2 trip-let”, đổi dây đúng phách 2). Vị trí ngón bấm ba nốt mỗi dây giữ nguyên trong khi điểm chuyển dây rơi vào phách khác.',
+        'Sau đó tìm thế 1 của A natural minor scale và chơi A–B–C–E trong thế đó.',
       ],
     },
     challenge: {
@@ -51,7 +52,7 @@ export const vi: SessionCopy = {
     },
     spelling: {
       intro:
-        'Chọn F trưởng và tìm B♭. Key signature cho B một dấu giáng và mỗi chữ cái chỉ xuất hiện một lần trong scale.',
+        'Chọn F trưởng để thấy F–G–A–B♭–C–D–E. Mỗi chữ cái A–G chỉ xuất hiện một lần trong scale, nên nốt bậc 4 phải viết là B♭ thay vì A♯ dù cùng một phím đàn.',
     },
     strings: {
       intro:
