@@ -93,6 +93,17 @@ describe('Theory app', () => {
     expect(document.title).toBe('Reference: all lessons · Guitarmateur Theory');
   });
 
+  it('opens /theory/concepts#chord-tone with the same anchor in EN and VI', () => {
+    render('/theory/concepts#chord-tone');
+    expect(text()).toContain('Concepts');
+    expect(container.querySelector('#chord-tone')).not.toBeNull();
+    expect(container.querySelector('#chord-tone')?.textContent).toContain('Chord tone');
+    click(container.querySelector('button[lang="vi"]')!);
+    expect(text()).toContain('Các khái niệm');
+    expect(container.querySelector('#chord-tone')).not.toBeNull();
+    expect(container.querySelector('#chord-tone')?.textContent).toContain('Nốt của hợp âm');
+  });
+
   it('switches to Vietnamese and remembers it', () => {
     render('/theory');
     click(container.querySelector('button[lang="vi"]')!);

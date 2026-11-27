@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import glossary from '../../../docs/glossary.md?raw';
 import { avoidRules, findAvoided, type GlossaryMiss } from '@shared/i18n/glossary';
 import { UI, type Lang } from '../i18n';
-import { CONCEPT_NAMES, LESSONS } from '.';
+import { CONCEPT_GLOSSARY, CONCEPT_NAMES, LESSONS } from '.';
 import { SESSIONS } from '../sessions';
 
 const rules = avoidRules(glossary);
@@ -29,6 +29,7 @@ function misses(lang: Lang): GlossaryMiss[] {
   const all = [
     ...strings(UI[lang], 'ui'),
     ...strings(CONCEPT_NAMES[lang], 'concepts'),
+    ...CONCEPT_GLOSSARY.flatMap((e) => strings(e.copy[lang], `concept:${e.id}`)),
     ...LESSONS.flatMap((l) => strings(l.copy[lang], l.slug)),
     ...SESSIONS.flatMap((s) => strings(s.copy[lang], `session:${s.slug}`)),
   ];

@@ -84,6 +84,10 @@ export function PathPage({ missingPath }: { missingPath?: string }) {
         <Link href={hrefFor({ page: 'library' })} className="toc-review">
           {ui.pathLibraryLink}
         </Link>
+        {' · '}
+        <Link href={hrefFor({ page: 'concepts' })} className="toc-review">
+          {ui.pathConceptsLink}
+        </Link>
       </div>
     </main>
   );

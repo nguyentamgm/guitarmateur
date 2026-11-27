@@ -16,6 +16,15 @@ import { threePerString } from './three-per-string';
 
 export * from './types';
 export { CONCEPT_NAMES, conceptName } from './concepts';
+export {
+  CONCEPT_GLOSSARY,
+  CONCEPT_GROUPS,
+  conceptsInGroup,
+  findConceptEntry,
+  type ConceptEntry,
+  type ConceptEntryCopy,
+  type ConceptGroupId,
+} from './conceptsGlossary';
 export { barre } from './barre';
 export { blues } from './blues';
 export { chordTable } from './chord-table';
