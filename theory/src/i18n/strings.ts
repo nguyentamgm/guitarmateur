@@ -52,6 +52,11 @@ const en = {
   backToPath: '← The path',
   session: {
     goalLabel: 'Goal',
+    conceptsLabel: 'Concepts',
+    conceptTaughtHere: 'Taught in this session',
+    conceptReviewIn: 'Review in Session {n}',
+    conceptLearnIn: 'Learn in Session {n}',
+    conceptPracticeIn: 'Practise in Session {n}',
     needsLabel: 'You will need',
     recapLabel: 'From the last session',
     partLabel: 'Part {n}',
@@ -214,6 +219,11 @@ const vi: UiStrings = {
   backToPath: '← Lộ trình',
   session: {
     goalLabel: 'Mục tiêu',
+    conceptsLabel: 'Các khái niệm',
+    conceptTaughtHere: 'Học trong buổi này',
+    conceptReviewIn: 'Ôn ở Buổi {n}',
+    conceptLearnIn: 'Học kỹ ở Buổi {n}',
+    conceptPracticeIn: 'Luyện thêm ở Buổi {n}',
     needsLabel: 'Bạn sẽ cần',
     recapLabel: 'Từ buổi trước',
     partLabel: 'Phần {n}',

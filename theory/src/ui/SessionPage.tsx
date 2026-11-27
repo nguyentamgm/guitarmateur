@@ -1,6 +1,13 @@
 import { Fragment } from 'react';
 import { fill } from '../i18n';
-import { PARTS, sessionNeighbours, type Session } from '../sessions';
+import { findConceptEntry } from '../lessons';
+import {
+  PARTS,
+  SESSIONS,
+  SESSION_CONCEPT_LINKS,
+  sessionNeighbours,
+  type Session,
+} from '../sessions';
 import { useTheory } from './context';
 import { Link } from './Link';
 import { hrefFor } from './router';
@@ -13,6 +20,8 @@ export function SessionPage({ session }: { session: Session }) {
   const { ui, lang } = useTheory();
   const copy = session.copy[lang];
   const { prev, next } = sessionNeighbours(session.slug);
+  const conceptLinks = SESSION_CONCEPT_LINKS[session.slug] ?? [];
+  const sessionNumber = (slug: string) => SESSIONS.findIndex((s) => s.slug === slug) + 1;
 
   return (
     <SessionSettingsProvider>
@@ -27,6 +36,57 @@ export function SessionPage({ session }: { session: Session }) {
             <span className="eyebrow">{ui.session.goalLabel}</span>
             <p className="lead">{copy.goal}</p>
           </div>
+          {conceptLinks.length > 0 && (
+            <div className="prose muted">
+              <span className="eyebrow">{ui.session.conceptsLabel}</span>
+              <ul>
+                {conceptLinks.map((ref) => {
+                  const entry = findConceptEntry(ref.id);
+                  if (!entry) return null;
+                  const role = ref.role;
+                  return (
+                    <li key={ref.id}>
+                      <Link href={`${hrefFor({ page: 'concepts' })}#${ref.id}`}>
+                        {entry.copy[lang].name}
+                      </Link>
+                      {role.kind === 'taughtHere' && (
+                        <>
+                          {' — '}
+                          <span>{ui.session.conceptTaughtHere}</span>
+                          {role.practiceIn && (
+                            <>
+                              {' · '}
+                              <Link href={hrefFor({ page: 'session', slug: role.practiceIn })}>
+                                {fill(ui.session.conceptPracticeIn, {
+                                  n: sessionNumber(role.practiceIn),
+                                })}
+                              </Link>
+                            </>
+                          )}
+                        </>
+                      )}
+                      {role.kind === 'review' && (
+                        <>
+                          {' — '}
+                          <Link href={hrefFor({ page: 'session', slug: role.session })}>
+                            {fill(ui.session.conceptReviewIn, { n: sessionNumber(role.session) })}
+                          </Link>
+                        </>
+                      )}
+                      {role.kind === 'deepen' && (
+                        <>
+                          {' — '}
+                          <Link href={hrefFor({ page: 'session', slug: role.session })}>
+                            {fill(ui.session.conceptLearnIn, { n: sessionNumber(role.session) })}
+                          </Link>
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
           <div className="prose muted">
             <span className="eyebrow">{ui.session.needsLabel}</span>
             <p>{copy.needs}</p>

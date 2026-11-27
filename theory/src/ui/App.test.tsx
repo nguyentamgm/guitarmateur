@@ -104,6 +104,21 @@ describe('Theory app', () => {
     expect(container.querySelector('#chord-tone')?.textContent).toContain('Nốt của hợp âm');
   });
 
+  it('links session concepts to /theory/concepts#<id> and related sessions', () => {
+    render('/theory/s/first-song');
+    const chordToneLink = container.querySelector('a[href="/theory/concepts#chord-tone"]');
+    const reviewBeatLink = container.querySelector('a[href="/theory/s/beat-and-bar"]');
+    const practice28Link = container.querySelector('a[href="/theory/s/chord-tones-in-the-box"]');
+    expect(chordToneLink).not.toBeNull();
+    expect(reviewBeatLink?.textContent).toContain('Session 2');
+    expect(practice28Link?.textContent).toContain('Session 28');
+
+    click(chordToneLink!);
+    expect(window.location.pathname).toBe('/theory/concepts');
+    expect(window.location.hash).toBe('#chord-tone');
+    expect(container.querySelector('#chord-tone')).not.toBeNull();
+  });
+
   it('switches to Vietnamese and remembers it', () => {
     render('/theory');
     click(container.querySelector('button[lang="vi"]')!);
