@@ -24,6 +24,7 @@ export const vi: SessionCopy = {
       title: 'Hiểu',
       body: [
         'Hợp âm I là nhà, V kéo về nhà, và IV đi ra xa.',
+        'Phân biệt root của cả giọng với root từng hợp âm: trong vòng G–C–D–G, mỗi hợp âm có root riêng (G, C, D), còn G vẫn là âm chủ của cả vòng.',
         'Vì các con số miêu tả những nhiệm vụ này, các con số giống nhau sẽ áp dụng được trong mọi giọng.',
         'Học một vòng hợp âm dưới dạng số La Mã giúp bạn có thể chuyển sang bất kỳ giọng nào: các con số vẫn giữ nguyên.',
       ],
@@ -32,7 +33,7 @@ export const vi: SessionCopy = {
       title: 'Chơi đàn',
       body: [
         'Hai vòng lặp để chơi. Trong vòng đầu tiên (I–IV–I–V), bar 4 (V) kéo bạn quay trở lại bar 1.',
-        'Trong vòng thứ hai (I–V–IV–I), IV đi sau V và sức kéo nhẹ nhàng hơn.',
+        'Trong vòng thứ hai (I–V–IV–I), IV đi sau V và sức kéo nhẹ nhàng hơn. Hãy thử ngân đều nốt G xuyên suốt vòng (G–D–C–G) để nghe G vẫn là điểm nghỉ trong khi root từng hợp âm đổi.',
         'Quạt theo kiểu D-D-D-DU ở 80 BPM. Hãy đọc to từng số khi bạn chuyển hợp âm.',
       ],
     },

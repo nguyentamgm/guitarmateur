@@ -1,6 +1,7 @@
 import { SITE_SECTIONS } from '@shared/ui/siteSections';
 import { LESSONS } from '../lessons';
 import {
+  CONCEPTS_SLUG,
   LIBRARY_SLUG,
   REVIEW_SLUG,
   SESSION_PREFIX,
@@ -21,6 +22,11 @@ describe('parseRoute', () => {
   it('maps /theory/library to the library, with or without a trailing slash', () => {
     expect(parseRoute('/theory/library', isLesson, isSession)).toEqual({ page: 'library' });
     expect(parseRoute('/theory/library/', isLesson, isSession)).toEqual({ page: 'library' });
+  });
+
+  it('maps /theory/concepts to the concepts glossary, with or without a trailing slash', () => {
+    expect(parseRoute('/theory/concepts', isLesson, isSession)).toEqual({ page: 'concepts' });
+    expect(parseRoute('/theory/concepts/', isLesson, isSession)).toEqual({ page: 'concepts' });
   });
 
   it('maps /theory/review to the review page, with or without a trailing slash', () => {
@@ -80,6 +86,7 @@ describe('hrefFor', () => {
     const routes: readonly Route[] = [
       { page: 'path' },
       { page: 'library' },
+      { page: 'concepts' },
       { page: 'review' },
       { page: 'session', slug: 'major-or-minor' },
       { page: 'lesson', slug: 'pentatonic-map' },
@@ -92,8 +99,8 @@ describe('hrefFor', () => {
 });
 
 describe('reserved slugs', () => {
-  it('ensures no lesson slug is review, library or s', () => {
-    const reserved = new Set([REVIEW_SLUG, LIBRARY_SLUG, SESSION_PREFIX]);
+  it('ensures no lesson slug is review, library, concepts or s', () => {
+    const reserved = new Set([REVIEW_SLUG, LIBRARY_SLUG, CONCEPTS_SLUG, SESSION_PREFIX]);
     for (const lesson of LESSONS) {
       expect(reserved.has(lesson.slug)).toBe(false);
     }

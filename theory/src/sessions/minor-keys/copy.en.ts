@@ -22,17 +22,17 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'C major and A minor share the exact same seven notes: A, B, C, D, E, F, G. A minor is called the relative minor of C major.',
+        'C major and A minor share the exact same seven notes in their natural minor form: A, B, C, D, E, F, G. A minor is called the relative minor of C major.',
         'If C is home (I), the music sounds bright. If A is home (i), the music takes on a brooding, minor character.',
-        'Why is the V chord major instead of minor? In natural minor, chord 5 is minor (v, or Em in A minor). But a minor v lacks the sharp leading tone that pulls decisively back to i. Raising note 7 by a semitone (G to G♯) turns v into a major V (E) or dominant 7 (E7). That sharp pull creates the dramatic ending characteristic of minor keys.',
+        'When do we raise degree 7? In natural minor, chord 5 is minor (v, or Em in A minor). When we want a strong pull back to A (i) at a cadence—like in loop 1 below—we raise note 7 by one semitone (G to G♯). G♯ is the 3rd of E major and sits a semitone below A, turning v (Em) into major V (E) or dominant 7 (E7).',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Learn the three core chords of A minor: Am (i), Dm (iv), and E (V).',
-        'In the first loop (i–iv–V–i), feel the strong pull of the major V chord (E) resolving back home to Am.',
-        'In the second loop (i–VI–VII–i), the progression steps through F and G before returning to Am. Note: F has no open shape, so it is played as a barre chord at fret 1.',
+        'On your own guitar, sing G → A, then G♯ → A. Play Em → Am, then E → Am: hear how G♯ (the 3rd of E) pulls half a step into A.',
+        'Learn the three chords of loop 1 in A minor: Am (i), Dm (iv), and E (V). In i–iv–V–i, feel E pull back home to Am.',
+        'In the second loop (i–VI–VII–i, using natural minor), the progression steps through F and G before returning to Am. Note: F has no open shape, so it is played as a barre chord at fret 1.',
       ],
     },
     challenge: {

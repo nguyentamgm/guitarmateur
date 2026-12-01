@@ -33,6 +33,11 @@ import { yourFirstSolo } from './your-first-solo';
 import type { PathId, Session, StageId } from './types';
 
 export * from './types';
+export {
+  SESSION_CONCEPT_LINKS,
+  type ConceptRole,
+  type SessionConceptRef,
+} from './conceptLinks';
 export { standardBlues12 } from './blues';
 export * from './changes';
 export * from './chordSpec';

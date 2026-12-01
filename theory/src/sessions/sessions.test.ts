@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { copyShape, emptyStrings } from '../i18n/copyShape';
 import { LANGS } from '../i18n';
-import { findLesson } from '../lessons';
+import { findConceptEntry, findLesson } from '../lessons';
 import { soloWindow } from '../lessons/solo';
 import { parseNote } from '../core/music';
 import sitemap from '../../../public/sitemap.xml?raw';
@@ -12,6 +12,7 @@ import {
   BLOCK_COPY_FIELDS,
   PARTS,
   SESSIONS,
+  SESSION_CONCEPT_LINKS,
   PATH_STAGES,
   STAGES,
   findSession,
@@ -341,5 +342,30 @@ describe('session registry', () => {
         BLOCK_CHECKS[block.kind]!(block as never, session);
       });
     }
+
+    it('has valid, non-duplicate concept links in order', () => {
+      const links = SESSION_CONCEPT_LINKS[session.slug] ?? [];
+      expect(links.length).toBeGreaterThan(0);
+      expect(new Set(links.map((l) => l.id)).size).toBe(links.length);
+      const here = SESSIONS.findIndex((s) => s.slug === session.slug);
+      for (const link of links) {
+        expect(findConceptEntry(link.id), link.id).toBeDefined();
+        const { role } = link;
+        if (role.kind === 'review') {
+          const slug = role.session;
+          const target = SESSIONS.findIndex((s) => s.slug === slug);
+          expect(target, slug).toBeGreaterThanOrEqual(0);
+          expect(target, slug).toBeLessThan(here);
+        } else if (role.kind === 'deepen') {
+          const slug = role.session;
+          const target = SESSIONS.findIndex((s) => s.slug === slug);
+          expect(target, slug).toBeGreaterThan(here);
+        } else if (role.kind === 'taughtHere' && role.practiceIn) {
+          const slug = role.practiceIn;
+          const target = SESSIONS.findIndex((s) => s.slug === slug);
+          expect(target, slug).toBeGreaterThan(here);
+        }
+      }
+    });
   });
 });

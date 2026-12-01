@@ -3,7 +3,7 @@ import type { SessionCopy } from '../types';
 export const vi: SessionCopy = {
   title: 'Bài hát đầu tiên bằng tai',
   summary:
-    'Ghép hợp âm theo giai điệu: thử I, rồi V, rồi IV, dùng nốt của hợp âm ở phách mạnh để tìm hợp âm đúng.',
+    'Ghép hợp âm theo giai điệu: thử I, rồi V, rồi IV, dùng nốt ở phách mạnh như gợi ý để thử hợp âm.',
   goal: 'Sau buổi học này bạn có thể tìm hợp âm cho một giai điệu bằng tai với các hợp âm I, IV và V.',
   needs: 'Một cây đàn guitar đã lên dây chuẩn. Khoảng 15 phút.',
   recap: [
@@ -23,11 +23,10 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Khi một nốt giai điệu rơi vào phách mạnh (phách 1 hoặc 3), nó thường là nốt của hợp âm đang vang: bậc 1, 3 hoặc 5 của hợp âm đó.',
-        'Trong giọng G: hợp âm G (I) gồm các nốt G, B, D (bậc 1, 3, 5).',
-        'Hợp âm C (IV) gồm các nốt C, E, G (bậc 4, 6, 1).',
-        'Hợp âm D (V) gồm các nốt D, F#, A (bậc 5, 7, 2).',
-        'Khi tìm hợp âm cho một giai điệu, hãy thử I trước. Nếu nghe bị chọi nốt, hãy thử V (sức căng kéo về), rồi đến IV (đi xa).',
+        'Nốt giai điệu rơi vào phách mạnh (phách 1 hoặc 3) thường là nốt của hợp âm đang vang (bậc 1, 3 hoặc 5 của hợp âm đó), nên là gợi ý tốt để bạn chọn hợp âm thử.',
+        'Trước khi xem thẻ hợp âm bên dưới, hãy tự đổi hai mốc cho C (IV trong G): tên nốt C / E / G → bậc từ G: 4 / 6 / 1 → bậc từ C: 1 / 3 / 5. Vậy G là bậc mấy của hợp âm C, và D là bậc mấy trong giọng G (D / F♯ / A)?',
+        'Trong giọng G: G (I) gồm G–B–D (bậc giọng 1–3–5, bậc hợp âm 1–3–5); C (IV) gồm C–E–G (bậc giọng 4–6–1, bậc hợp âm 1–3–5); D (V) gồm D–F♯–A (bậc giọng 5–7–2, bậc hợp âm 1–3–5). Buổi 28 sẽ dùng lại hai mốc này khi solo.',
+        'Hãy ngân nốt G trên cả hai hợp âm G và C: vì G có mặt ở cả hai hợp âm nên một nốt phách mạnh chỉ là gợi ý chứ không quyết định duy nhất một đáp án. Hãy thử cả hai cách đệm rồi nghe nốt tiếp theo, câu kết và chỗ đổi hợp âm—thử I trước, rồi đến V hoặc IV.',
       ],
     },
     play: {
@@ -43,7 +42,7 @@ export const vi: SessionCopy = {
       body: [
         'Bây giờ hãy tự tìm hợp âm cho hai giai điệu bằng tai.',
         'Lắng nghe từng giai điệu, chọn hợp âm cho mỗi ô nhịp, rồi kiểm tra đáp án.',
-        'Hãy thử I trước: nếu bị chọi với giai điệu ở phách 1, hãy thử V hoặc IV.',
+        'Dùng nốt ở phách mạnh làm gợi ý để thử I trước; nếu chọi hoặc có hai hợp âm cùng chứa nốt đó, hãy thử V hoặc IV rồi nghe tiếp câu và chỗ kết để chọn.',
       ],
     },
   },
@@ -79,7 +78,7 @@ export const vi: SessionCopy = {
     {
       question: 'Khi một nốt giai điệu rơi vào phách 1, nó thường là…',
       options: ['nốt của hợp âm đang vang.', 'bậc 7 của scale.', 'một nốt ngẫu nhiên bất kỳ.'],
-      why: 'Các phách mạnh mang các nốt của hợp âm (bậc 1, 3 hoặc 5 của hợp âm bên dưới) giúp giai điệu nghe chắc chắn.',
+      why: 'Các phách mạnh thường mang nốt của hợp âm (bậc 1, 3 hoặc 5 của hợp âm bên dưới), tạo gợi ý để thử—nếu hai hợp âm cùng có nốt đó, hãy nghe tiếp câu nhạc để chọn.',
     },
     {
       question: 'Khi tìm hợp âm bằng tai, bạn nên thử hợp âm nào đầu tiên?',
@@ -88,7 +87,7 @@ export const vi: SessionCopy = {
     },
     {
       question: 'Trong giọng G, các nốt của hợp âm IV (C) là…',
-      options: ['G, B, D', 'D, F#, A', 'C, E, G'],
+      options: ['G, B, D', 'D, F♯, A', 'C, E, G'],
       why: 'Hợp âm IV xây dựng trên bậc 4 (C) là C trưởng, gồm các nốt C (bậc 1 của hợp âm), E (bậc 3), và G (bậc 5).',
     },
   ],

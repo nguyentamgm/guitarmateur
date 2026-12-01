@@ -19,7 +19,7 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'A double stop sounds two notes together. Try strings 2 and 1 at fret 5 in box 1. Play each string on its own, then sound E and A together. Keep both fingers or a small barre in place as you move the pair from fret 3 up to fret 5.',
+        'A double stop sounds two notes together—here, two strings a fourth (5 semitones) apart. Try strings 2 and 1 at fret 5 in box 1: play each string alone, then sound E and A together. Keep both fingers or a small barre in place as you move the pair from fret 3 up to fret 5.',
       ],
     },
     play: {
@@ -52,7 +52,7 @@ export const en: SessionCopy = {
     },
     shapes: {
       intro:
-        'Choose 4 and move the shape to fret 5 on string 2. The other note lands at the same fret on string 1. Move the root to string 3 to see how the G–B shift moves the upper note one fret to the right.',
+        'Choose 4 and move the shape to fret 5 on string 2 (E and A, a fourth apart at the same fret). Now move the root to string 3: compare the two open strings (G and B, a major 3rd—4 semitones) with G open on string 3 plus C at fret 1 on string 2 (a 4th—5 semitones, shifted one fret right by the G–B shift).',
     },
     pair: {
       intro:

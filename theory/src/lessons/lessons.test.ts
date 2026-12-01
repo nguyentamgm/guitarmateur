@@ -1,6 +1,14 @@
 import { copyShape, emptyStrings } from '../i18n/copyShape';
 import { LANGS } from '../i18n';
-import { CONCEPT_NAMES, LESSONS, conceptName, findLesson, lessonConcepts, lessonNeighbours } from '.';
+import {
+  CONCEPT_GLOSSARY,
+  CONCEPT_NAMES,
+  LESSONS,
+  conceptName,
+  findLesson,
+  lessonConcepts,
+  lessonNeighbours,
+} from '.';
 import sitemap from '../../../public/sitemap.xml?raw';
 
 /** Concept IDs defined as headings (`## K3.4 …`) in docs/theory-knowledge. */
@@ -75,5 +83,15 @@ describe('lesson registry', () => {
     it('has no empty string', () => {
       for (const lang of LANGS) expect(emptyStrings(lesson.copy[lang])).toEqual([]);
     });
+  });
+
+  it('has unique, URL-safe concept glossary entries in both languages', () => {
+    const ids = CONCEPT_GLOSSARY.map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const entry of CONCEPT_GLOSSARY) {
+      expect(entry.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      for (const k of entry.concepts ?? []) expect(KNOWN_IDS.has(k)).toBe(true);
+      for (const lang of LANGS) expect(emptyStrings(entry.copy[lang])).toEqual([]);
+    }
   });
 });

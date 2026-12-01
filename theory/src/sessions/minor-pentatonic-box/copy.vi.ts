@@ -26,8 +26,9 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Pentatonic là một scale gồm năm nốt. Với A minor pentatonic, đó là A, C, D, E và G. Thử hát A–C–D, rồi hát trở về A. Trong giọng A thứ, kết ở A cho ta cảm giác câu nhạc đã về đến nơi. Ta gọi A là root và lấy nó làm bậc 1.',
-        'Trên một dây, bạn phải đi dọc cần đàn để chơi hết năm nốt. Bạn cũng có thể chơi chúng trên các dây kế nhau trong khoảng phím 5–8. Cách sắp xếp đó là box 1 của A minor pentatonic. Trong box có nhiều hơn năm chấm vì cùng một tên nốt lặp lại ở những quãng 8 khác nhau.',
+        'Số 5 trong “pentatonic” là năm tên nốt. Trên đàn thật dọc dây 6, thử chơi đủ bảy nốt A–B–C–D–E–F–G (phím 5–7–8–10–12–13–15, sẽ học kỹ ở buổi 31), rồi lược bỏ B (bậc 2) và F (bậc ♭6) để còn lại năm nốt A, C, D, E và G.',
+        'Đo khoảng cách từ A với A major scale làm chuẩn (1–2–3–4–5–6–7), năm nốt đó mang ký hiệu 1 (A), ♭3 (C, 3 nửa cung), 4 (D, 5 nửa cung), 5 (E, 7 nửa cung) và ♭7 (G, 10 nửa cung).',
+        'Thay vì chạy dọc một dây, bạn có thể bấm chính năm bậc 1–♭3–4–5–♭7 đó trên các dây kế nhau trong khoảng phím 5–8: đó là box 1 của A minor pentatonic. Box có nhiều hơn năm chấm vì năm tên nốt lặp lại ở các quãng 8 khác nhau.',
       ],
     },
     play: {

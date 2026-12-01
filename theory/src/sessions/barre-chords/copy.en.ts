@@ -23,16 +23,16 @@ export const en: SessionCopy = {
       title: 'Understand',
       body: [
         'A barre chord is an open shape pushed up the neck, with your first finger acting as the capo.',
-        'The E shape takes its name from the note under the barre on string 6; the A shape from string 5.',
+        'The E shape takes its name from the note under the barre on string 6; the A shape from string 5 (string 5 open is A, so fret 1 is B♭, fret 2 is B, fret 3 is C).',
         'Two shapes, twelve frets: every major and minor chord.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Honest advice: barre chords take weeks, not minutes.',
-        'Press close to the fret, keep the thumb behind the neck, and check each string alone.',
-        'F and B♭ first; a buzzing string is normal at first.',
+        'Honest advice: barre chords take weeks, not minutes. Now is when you start fretting barre shapes yourself.',
+        'Press close to the fret, keep the thumb behind the neck, and pluck the root string alone first (string 6 for E-shape, string 5 for A-shape) before strumming the chord.',
+        'F (string 6, fret 1) and B♭ (string 5, fret 1) first; a buzzing string is normal at first.',
         'A handy picture: with I as an E-shape barre, IV is the A shape at the same fret and V is the A shape two frets higher.',
       ],
     },
@@ -62,13 +62,13 @@ export const en: SessionCopy = {
       intro: 'The E shape takes its name from the note under the barre on string 6.',
     },
     aShape: {
-      intro: 'The A shape takes its name from the note under the barre on string 5.',
+      intro: 'The A shape takes its name from the note under the barre on string 5: A is open (0), so fret 1 is B♭, fret 2 is B, and fret 3 is C.',
     },
     inF: {
-      intro: 'F, B♭ and C in F major. Press close to the fret and check each string alone.',
+      intro: 'F (string 6, fret 1), B♭ (string 5, fret 1) and C (string 5, fret 3) in F major. Pluck the root string alone first, then strum the chord.',
     },
     bm: {
-      intro: 'Bm is an Am shape barred at fret 2. Keep your thumb behind the neck.',
+      intro: 'Bm is an Am shape barred at fret 2 (B on string 5). Pluck string 5 first, then strum.',
     },
     loop: {
       intro: 'Play I–IV–V–I in F, then switch to B♭. With I as an E-shape barre, IV is the A shape at the same fret and V is two frets higher.',

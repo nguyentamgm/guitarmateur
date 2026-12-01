@@ -22,13 +22,15 @@ export const en: SessionCopy = {
     play: {
       title: 'Play',
       body: [
+        'In A blues, I7, IV7 and V7 are A7, D7 and E7. Listen to A7 at bar 1 (resting at home), E7 at bar 9 (pulling toward the turnaround), and A7 again at bar 1 of the next chorus (or bars 11–12). Even though A7 is built as a dominant 7 chord, here it acts as home.',
         'Start the backing in A and count three groups of four bars. At the end of bar 4, say “D7 next”, then play D7 on beat 1 of bar 5. Do the same for E7 at bar 9 and D7 at bar 10. One strum on beat 1 is enough. Leave the rest of the bar to count.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'Listen to the whole chorus and count along before filling the gaps. After checking your answers, return to the 12-bar diagram in Understand. Try Quick change to hear D7 in bar 2, or Turnaround to hear E7 in bar 12 leading back to A7.',
+        'Listen to the whole chorus and count along before filling the gaps (standard form: A7 bars 1–4, 7–8, 11–12; D7 bars 5–6, 10; E7 bar 9).',
+        'After checking your answers, return to the 12-bar diagram in Understand. Switch Quick change on to move D7 into bar 2, or Turnaround on to place E7 in bar 12 leading back to A7 at bar 1.',
       ],
     },
   },
@@ -48,7 +50,7 @@ export const en: SessionCopy = {
     },
     form: {
       intro:
-        'Keep the key on A and both switches off. Watch the three rows of four bars as the backing plays. A7 (I7) fills the first row, D7 (IV7) starts the second and E7 (V7) starts the third.',
+        'Keep the key on A and both switches off (standard form). A7 (I7) fills bars 1–4, 7–8 and 11–12; D7 (IV7) is in bars 5–6 and 10; E7 (V7) is in bar 9. Notice how A7 still sounds settled at the start and end even with a dominant 7 build. Quick change puts D7 in bar 2; Turnaround puts E7 in bar 12.',
     },
     open: {
       intro:

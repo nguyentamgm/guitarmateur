@@ -24,13 +24,14 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'A power chord uses the root and its fifth. You can double the root an octave higher. The third decides whether a chord is major or minor. A power chord leaves that choice open, and the simple shape stays clear with distortion.',
+        'A power chord uses the root and its fifth (7 semitones up). On guitar, from A at fret 5 on string 6, find E a fifth higher on string 5 at fret 7 to build A5 (and optionally add the octave A on string 4, fret 7). Because there is no third, it is neither major nor minor and stays clear with distortion.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Play E5 twice on beat 1, G5 twice on beat 2 and A5 twice on beat 3. The roots on string 6 are open, fret 3 and fret 5. On beat 4, stop both strings and keep counting. Start the next bar on time.',
+        'Count eighth notes aloud—“1 and 2 and 3 and 4 and”—across the E5–G5–A5 riff: pick E5 twice on “1 and”, G5 twice on “2 and”, and A5 twice on “3 and” (roots on string 6 at open, fret 3 and fret 5).',
+        'On “4 and”, stop both strings and keep counting a full beat of complete silence. Compare the short, pitched chug of palm mute on beats 1–3 with that whole silent beat on beat 4.',
       ],
     },
     challenge: {
@@ -57,7 +58,7 @@ export const en: SessionCopy = {
     },
     riff: {
       intro:
-        'Start the one-bar loop in E. Switch between Let ring and Palm mute and keep tapping through the rest. Choose A or G and restart to hear the same rhythm at the new frets.',
+        'Start the one-bar loop in E and count “1 and 2 and 3 and 4 and”: two strokes on each of beats 1–3, then silence on beat 4. Switch between Let ring and Palm mute to compare short damped chugs with a full beat of rest.',
       grid: 'Power-chord riff in eighths with a rest on beat 4',
       rest: 'Rest',
       articulation: 'Articulation',

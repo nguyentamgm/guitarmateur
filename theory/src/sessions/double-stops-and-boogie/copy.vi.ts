@@ -20,7 +20,7 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Double stop là hai nốt vang cùng lúc. Thử phím 5 trên dây 2 và dây 1 trong box 1. Gảy riêng từng dây rồi cho E và A vang cùng nhau. Giữ hai ngón hoặc chặn nhẹ hai dây khi đưa cả cặp từ phím 3 lên phím 5.',
+        'Double stop là hai nốt vang cùng lúc—trong mẫu của bài này là hai dây cách nhau quãng 4 (5 nửa cung). Thử phím 5 trên dây 2 và dây 1 trong box 1: gảy riêng từng dây rồi cho E và A vang cùng nhau. Giữ hai ngón hoặc chặn nhẹ hai dây khi đưa cả cặp từ phím 3 lên phím 5.',
       ],
     },
     play: {
@@ -49,7 +49,7 @@ export const vi: SessionCopy = {
     },
     shapes: {
       intro:
-        'Chọn 4 rồi dời shape đến phím 5 dây 2. Nốt còn lại cũng ở phím 5 trên dây 1. Dời root sang dây 3 để thấy G–B shift làm nốt cao tiến thêm một phím.',
+        'Chọn 4 rồi dời shape đến phím 5 dây 2 (E và A cách nhau quãng 4 ở cùng phím). Giờ dời root sang dây 3 để đối chiếu qua cặp G–B: hai dây buông G và B tạo quãng 3 trưởng (4 nửa cung), còn G dây 3 buông + C dây 2 phím 1 mới tạo quãng 4 (5 nửa cung, lệch phải một phím do G–B shift).',
     },
     pair: {
       intro:

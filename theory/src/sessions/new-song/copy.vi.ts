@@ -18,7 +18,7 @@ export const vi: SessionCopy = {
         '1. Tìm root. Ngân nga nốt mà bài hát dừng lại và cảm thấy yên nghỉ ở cuối câu; tìm nốt đó trên dây 6. Đó chính là tên giọng của bài.',
         '2. Giọng trưởng hay thứ? Chơi hợp âm trưởng trên root đó, rồi chơi hợp âm thứ. Một trong hai hợp âm đó là nhà.',
         '3. Đếm nhịp. Gõ nhịp theo bài hát và đếm từ một phách mạnh: 3 hoặc 4 phách.',
-        '4. Tìm chỗ chuyển, rồi tìm hợp âm. Đánh dấu những chỗ hợp âm thay đổi. Thử I trước, rồi đến V, rồi IV, rồi vi. Vẫn chưa đúng? Hãy thử hợp âm khách: ♭VII, iv hoặc III7.',
+        '4. Tìm chỗ chuyển, rồi thử hợp âm. Đánh dấu những chỗ hợp âm thay đổi. Dùng nốt ở phách mạnh như gợi ý để thử I trước, rồi V, IV, vi—nếu hai hợp âm cùng khớp một nốt, hãy nghe tiếp nốt sau và câu kết để chọn. Vẫn chưa đúng? Hãy thử hợp âm khách: ♭VII, iv hoặc III7.',
         '5. Vừa với người hát. Quá cao hoặc quá thấp? Giữ nguyên các số La Mã, đổi root, hoặc dùng capo.',
       ],
     },

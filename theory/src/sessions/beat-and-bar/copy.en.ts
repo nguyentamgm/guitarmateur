@@ -21,15 +21,15 @@ export const en: SessionCopy = {
       title: 'Understand',
       body: [
         'The pulse is the beat. Beats come in groups, usually of four: one group is a bar.',
-        'Count "1 2 3 4"; beat 1 is a little stronger. Tempo is how fast the beats go.',
+        'Count "1 2 3 4"; beat 1 is a little stronger. Tempo is how fast the beats go, measured in BPM (beats per minute): one click per beat—60 BPM is one beat per second, and 80 BPM is 80 beats per minute.',
         'Chords almost always change on beat 1.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Am is a new chord (the card shows it). Strum down once on every beat.',
-        'First two bars of Em, then two of Am. Start moving your fingers on beat 4, so they land on beat 1.',
+        'Am is a new chord (the card shows it). Notice the × on string 6 and the open dot on string 5: skip string 6 and start your strum from the open string 5.',
+        'Strum down once on every beat. First two bars of Em (all six strings), then two of Am (from string 5). Start moving your fingers on beat 4, so they land on beat 1.',
         'If you are late, lower the tempo.',
         'The small numbers i and iv above the chords are explained in a later session.',
       ],
@@ -37,7 +37,7 @@ export const en: SessionCopy = {
     challenge: {
       title: 'Challenge',
       body: [
-        'One bar each, eight bars in a row with no late change at 80.',
+        'One bar each, eight bars in a row with no late change at 80 BPM (80 beats per minute).',
         'Slower is fine; steady matters more than fast.',
       ],
     },
@@ -57,10 +57,10 @@ export const en: SessionCopy = {
       intro: 'Count out loud with the numbers: 1 2 3 4.',
     },
     shapes: {
-      intro: 'Place your fingers for Em and Am. Strum across the strings to hear each chord.',
+      intro: 'Place your fingers for Em and Am. For Em, strum all six strings; for Am, the × on string 6 means skip string 6 and start strumming from the open string 5.',
     },
     slow: {
-      intro: 'Strum down once on every beat. Two bars of Em, then two bars of Am.',
+      intro: 'Strum down once on every beat at 60 BPM (one beat per second), counting 1 2 3 4 with the clicks. Two bars of Em, then two bars of Am.',
     },
     changes: {
       intro: 'Change chord on beat 1 of every bar: Em, Am, Em, Am at 80 BPM.',

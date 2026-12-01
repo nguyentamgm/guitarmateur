@@ -22,18 +22,16 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'Add one more note to a major chord, the note a whole step below its root (called the flat 7 and written ♭7), and you get a 7th chord (its full name: dominant 7).',
-        'For example, D becomes D7.',
-        'On the V chord, this extra note is one semitone above the 3 of the I chord and leans into it: that is why V7 → I sounds so final.',
-        'Songbooks write "G7", "D7"; now you know what the 7 does.',
+        'Add one more note to a major chord—the note a whole step below its root (written ♭7)—and you get a dominant 7 chord (1, 3, 5, ♭7). The “7” names the chord’s build: for example, G7 is G–B–D plus F, while D7 is D–F♯–A plus C.',
+        'The Roman numeral V names the chord’s job in the key: G7 is V7 in the key of C (where F drops a semitone to E in C), while D7 is V7 in the key of G (where C drops a semitone to B in G).',
+        'Try G → G7 → C on your own guitar to hear F → E. Then in the G-key player below, listen to D7 → G: C (the ♭7 of D7) leans down one semitone into B (the 3 of G).',
       ],
     },
     play: {
       title: 'Play',
       body: [
         'Compare three pairs of chords, each a V and its V7: D and D7 in G, A and A7 in D, E and E7 in A. In each pair, only one finger changes.',
-        'Then strum I–IV–V7–I in G, D, and A.',
-        'Listen to how V7 pulls strongly back to I on the final chord.',
+        'Then strum I–IV–V7–I starting in G (G–C–D7–G), listening for C (♭7 of D7) falling to B (3 of G), and try D and A with the key chips.',
       ],
     },
     challenge: {
@@ -63,7 +61,7 @@ export const en: SessionCopy = {
       intro: 'Focus on the first part: see how the ♭7 of V7 leans into the 3 of I (V7 → I). The ii–V–I progression is for later.',
     },
     inG: {
-      intro: 'In the key of G: V is D and V7 is D7. Notice how only one finger changes.',
+      intro: 'In the key of G: V is D and V7 is D7. Notice how only one finger changes to add C (the ♭7 of D7).',
     },
     inD: {
       intro: 'In the key of D: V is A and V7 is A7. Lift one finger to add the ♭7 note.',
@@ -72,7 +70,7 @@ export const en: SessionCopy = {
       intro: 'In the key of A: V is E and V7 is E7. Again, only one finger changes.',
     },
     loop: {
-      intro: 'Strum I–IV–V7–I at 85 BPM. Hear how V7 drives the progression straight home to I. Try it in G, D, and A.',
+      intro: 'Strum I–IV–V7–I at 85 BPM, starting in G (D7 → G: hear C drop a semitone to B). Then try D and A with the key chips.',
     },
     with7: {
       intro: 'The tune again, with V7 on offer: use it where the tune is about to come home.',

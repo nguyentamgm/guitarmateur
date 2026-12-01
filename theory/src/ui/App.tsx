@@ -4,6 +4,7 @@ import { LANG_STORAGE_KEY, UI, linkLang, loadLang, saveLang, type Lang } from '.
 import { findLesson } from '../lessons';
 import { findSession } from '../sessions';
 import { Ctx, ProgressCtx, SessionTicksCtx, type TheoryContext } from './context';
+import { ConceptsPage } from './ConceptsPage';
 import { Header } from './Header';
 import { LessonPage } from './LessonPage';
 import { LibraryPage } from './LibraryPage';
@@ -103,9 +104,11 @@ export function App({ player: given }: { player?: Player } = {}) {
         ? `${session.copy[lang].title} · ${ui.appName}`
         : route.page === 'library'
           ? `${ui.libraryTitle} · ${ui.appName}`
-          : route.page === 'review'
-            ? `${ui.reviewTitle} · ${ui.appName}`
-            : ui.appName;
+          : route.page === 'concepts'
+            ? `${ui.conceptsTitle} · ${ui.appName}`
+            : route.page === 'review'
+              ? `${ui.reviewTitle} · ${ui.appName}`
+              : ui.appName;
   }, [lang, lesson, session, ui, route.page]);
 
   const ctx = useMemo<TheoryContext>(
@@ -136,6 +139,8 @@ export function App({ player: given }: { player?: Player } = {}) {
             <SessionPage key={session.slug} session={session} />
           ) : route.page === 'library' ? (
             <LibraryPage />
+          ) : route.page === 'concepts' ? (
+            <ConceptsPage />
           ) : route.page === 'review' ? (
             <ReviewPage />
           ) : (

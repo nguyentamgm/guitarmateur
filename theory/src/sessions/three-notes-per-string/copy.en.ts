@@ -26,7 +26,8 @@ export const en: SessionCopy = {
     play: {
       title: 'Play',
       body: [
-        'Count “1 trip-let, 2 trip-let”. In the G major run, start with three notes on string 6 and change to string 5 on the next click. Repeat at a pace you can keep even. Then find position 1 of A natural minor and move the A–B–C–E idea there.',
+        'Take the same six notes in G major (G–A–B on string 6, C–D–E on string 5) and play them at one tempo two ways: first as even eighth notes (three beats: “1 and 2 and 3 and”, changing strings on “and” of 2), then as triplets (two beats: “1 trip-let, 2 trip-let”, changing strings on beat 2). Your fretting fingers stay in the same three-notes-per-string spots while the string change lands on a different beat.',
+        'Then find position 1 of A natural minor and move the A–B–C–E idea there.',
       ],
     },
     challenge: {
@@ -52,7 +53,7 @@ export const en: SessionCopy = {
     },
     spelling: {
       intro:
-        'Choose F major and look for B♭. The key signature gives it a flat, and each letter appears once in the scale.',
+        'Choose F major to see F–G–A–B♭–C–D–E. Each letter A–G appears once in the scale, so the fourth note is spelled B♭ rather than A♯ even though both sit at the same fret.',
     },
     strings: {
       intro:

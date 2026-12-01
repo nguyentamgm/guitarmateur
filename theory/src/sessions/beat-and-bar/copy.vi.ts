@@ -21,15 +21,15 @@ export const vi: SessionCopy = {
       title: 'Hiểu',
       body: [
         'Nhịp đập đều đặn đó gọi là phách. Các phách đi theo từng nhóm, thường là bốn: một nhóm như vậy là một bar.',
-        'Hãy đếm "1 2 3 4"; phách 1 nhấn mạnh hơn một chút. Tempo là tốc độ đi của các phách.',
+        'Hãy đếm "1 2 3 4"; phách 1 nhấn mạnh hơn một chút. Tempo là tốc độ đi của các phách, tính bằng BPM (số phách mỗi phút), mỗi tiếng click là một phách: 60 BPM là một phách mỗi giây, còn 80 BPM là 80 phách mỗi phút.',
         'Hợp âm hầu như luôn đổi ở phách 1.',
       ],
     },
     play: {
       title: 'Chơi đàn',
       body: [
-        'Am là một hợp âm mới (hình hợp âm sẽ chỉ cách bấm). Quạt xuống một lần trên mỗi phách.',
-        'Hai bar đầu chơi Em, rồi hai bar tiếp theo chơi Am. Hãy bắt đầu di chuyển các ngón tay từ phách 4, để ngón chạm dây đúng phách 1.',
+        'Am là một hợp âm mới (hình hợp âm sẽ chỉ cách bấm). Để ý dấu × ở dây 6 và chấm buông ở dây 5: bỏ dây 6 và bắt đầu quạt từ dây 5 buông.',
+        'Quạt xuống một lần trên mỗi phách. Hai bar đầu chơi Em (cả sáu dây), rồi hai bar tiếp theo chơi Am (từ dây 5). Hãy bắt đầu di chuyển các ngón tay từ phách 4, để ngón chạm dây đúng phách 1.',
         'Nếu bạn bị trễ, hãy giảm tempo xuống.',
         'Các chữ số La Mã nhỏ i và iv phía trên hợp âm sẽ được giải thích trong một buổi học sau.',
       ],
@@ -37,7 +37,7 @@ export const vi: SessionCopy = {
     challenge: {
       title: 'Thử thách',
       body: [
-        'Mỗi hợp âm một bar, tám bar liên tục không bị trễ nhịp ở tempo 80.',
+        'Mỗi hợp âm một bar, tám bar liên tục không bị trễ nhịp ở 80 BPM (80 phách mỗi phút).',
         'Chậm hơn cũng được; đều nhịp quan trọng hơn nhanh.',
       ],
     },
@@ -57,13 +57,13 @@ export const vi: SessionCopy = {
       intro: 'Đếm to theo các con số: 1 2 3 4.',
     },
     shapes: {
-      intro: 'Đặt ngón tay cho Em và Am. Quạt qua các dây để nghe từng hợp âm.',
+      intro: 'Đặt ngón tay cho Em và Am. Với Em bạn quạt cả sáu dây; với Am, dấu × trên dây 6 nghĩa là bỏ dây 6 và bắt đầu quạt từ dây 5 buông.',
     },
     slow: {
-      intro: 'Quạt xuống một lần trên mỗi phách. Hai bar Em, rồi hai bar Am.',
+      intro: 'Quạt xuống một lần trên mỗi phách ở 60 BPM (mỗi giây một phách), đếm 1 2 3 4 theo từng tiếng click. Hai bar Em, rồi hai bar Am.',
     },
     changes: {
-      intro: 'Đổi hợp âm ở phách 1 của mỗi bar: Em, Am, Em, Am ở tempo 80.',
+      intro: 'Đổi hợp âm ở phách 1 của mỗi bar: Em, Am, Em, Am ở 80 BPM (80 phách mỗi phút).',
     },
   },
   check: [

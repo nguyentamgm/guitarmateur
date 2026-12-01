@@ -24,6 +24,7 @@ export const en: SessionCopy = {
       title: 'Understand',
       body: [
         'I is home, V pulls home, and IV goes away.',
+        'Tell the key’s root apart from each chord’s root: in G–C–D–G, each chord has its own root (G, C, D), while G stays the root of the whole key.',
         'Because numbers describe these jobs, the same numbers work in every key.',
         'Learn a progression as numbers and you can move it to any key: the numbers stay.',
       ],
@@ -32,7 +33,7 @@ export const en: SessionCopy = {
       title: 'Play',
       body: [
         'Here are two loops to play. In the first loop (I–IV–I–V), bar 4 (V) pulls you back to bar 1.',
-        'In the second loop (I–V–IV–I), IV comes after V and the pull is softer.',
+        'In the second loop (I–V–IV–I), IV comes after V and the pull is softer. Try humming G steadily across the loop (G–D–C–G) to hear G stay home while each chord’s root changes.',
         'Strum with the pattern D-D-D-DU at 80 BPM. Say the numbers aloud as you change chords.',
       ],
     },

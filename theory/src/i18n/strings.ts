@@ -33,12 +33,30 @@ const en = {
   pathLeadBody:
     'Start with a phrase in box 1, then learn to play through chord changes and record your first solo. Look up any of the 13 topic lessons in the reference library.',
   pathLibraryLink: 'Explore the library →',
+  pathConceptsLink: 'Concepts glossary →',
   libraryTitle: 'Reference: all lessons',
   libraryLead:
     'The 13 visual lessons for electric guitar: fretboard, rhythm, scales, chords, keys and soloing. Look up any topic whenever you need it.',
+  conceptsTitle: 'Concepts',
+  conceptsLead:
+    'Short definitions and examples for every term used across the sessions, with stable links you can jump back to anytime.',
+  conceptsExampleLabel: 'Example',
+  conceptsGroups: {
+    fretboard: 'Fretboard & notation',
+    rhythm: 'Rhythm & counting',
+    scalesIntervals: 'Scales & intervals',
+    chords: 'Chords & degrees',
+    keysHarmony: 'Keys & harmony',
+    leadTechnique: 'Lead & technique',
+  },
   backToPath: '← The path',
   session: {
     goalLabel: 'Goal',
+    conceptsLabel: 'Concepts',
+    conceptTaughtHere: 'Taught in this session',
+    conceptReviewIn: 'Review in Session {n}',
+    conceptLearnIn: 'Learn in Session {n}',
+    conceptPracticeIn: 'Practise in Session {n}',
     needsLabel: 'You will need',
     recapLabel: 'From the last session',
     partLabel: 'Part {n}',
@@ -182,12 +200,30 @@ const vi: UiStrings = {
   pathLeadBody:
     'Bắt đầu bằng một câu trong box 1, rồi tập chơi qua các lần đổi hợp âm và thu bản solo đầu tiên. Bạn có thể xem 13 bài theo chủ đề trong thư viện tra cứu.',
   pathLibraryLink: 'Khám phá thư viện →',
+  pathConceptsLink: 'Các khái niệm →',
   libraryTitle: 'Thư viện: tất cả các bài',
   libraryLead:
     '13 bài học trực quan cho guitar điện: cần đàn, nhịp điệu, scale, hợp âm, giọng và solo. Tra cứu bất kỳ chủ đề nào khi bạn cần.',
+  conceptsTitle: 'Các khái niệm',
+  conceptsLead:
+    'Định nghĩa ngắn và ví dụ cho từng thuật ngữ dùng trong các buổi học, với liên kết cố định để tra cứu bất cứ lúc nào.',
+  conceptsExampleLabel: 'Ví dụ',
+  conceptsGroups: {
+    fretboard: 'Cần đàn & ký hiệu',
+    rhythm: 'Nhịp & cách đếm',
+    scalesIntervals: 'Scale & quãng',
+    chords: 'Hợp âm & bậc',
+    keysHarmony: 'Giọng & hòa âm',
+    leadTechnique: 'Lead & kỹ thuật',
+  },
   backToPath: '← Lộ trình',
   session: {
     goalLabel: 'Mục tiêu',
+    conceptsLabel: 'Các khái niệm',
+    conceptTaughtHere: 'Học trong buổi này',
+    conceptReviewIn: 'Ôn ở Buổi {n}',
+    conceptLearnIn: 'Học kỹ ở Buổi {n}',
+    conceptPracticeIn: 'Luyện thêm ở Buổi {n}',
     needsLabel: 'Bạn sẽ cần',
     recapLabel: 'Từ buổi trước',
     partLabel: 'Phần {n}',

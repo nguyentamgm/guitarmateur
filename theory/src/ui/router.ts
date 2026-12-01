@@ -5,6 +5,7 @@ export const BASE = '/theory';
 export type Route =
   | { readonly page: 'path' }
   | { readonly page: 'library' }
+  | { readonly page: 'concepts' }
   | { readonly page: 'review' }
   | { readonly page: 'session'; readonly slug: string }
   | { readonly page: 'lesson'; readonly slug: string }
@@ -12,6 +13,9 @@ export type Route =
 
 /** The library page's path segment. */
 export const LIBRARY_SLUG = 'library';
+
+/** The concepts glossary page's path segment; no lesson may use it as a slug. */
+export const CONCEPTS_SLUG = 'concepts';
 
 /** The review page's path segment; no lesson may use it as a slug. */
 export const REVIEW_SLUG = 'review';
@@ -38,6 +42,7 @@ export function parseRoute(
   const slug = rest.replace(/^\/+|\/+$/g, '');
   if (slug === '') return { page: 'path' };
   if (slug === LIBRARY_SLUG) return { page: 'library' };
+  if (slug === CONCEPTS_SLUG) return { page: 'concepts' };
   if (slug === REVIEW_SLUG) return { page: 'review' };
   if (slug === SESSION_PREFIX) return { page: 'notFound', path: pathname };
   if (slug.startsWith(`${SESSION_PREFIX}/`)) {
@@ -53,6 +58,8 @@ export function hrefFor(route: Route): string {
       return BASE;
     case 'library':
       return `${BASE}/${LIBRARY_SLUG}`;
+    case 'concepts':
+      return `${BASE}/${CONCEPTS_SLUG}`;
     case 'review':
       return `${BASE}/${REVIEW_SLUG}`;
     case 'session':

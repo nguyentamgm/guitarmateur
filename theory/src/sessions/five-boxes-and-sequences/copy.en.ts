@@ -75,9 +75,9 @@ export const en: SessionCopy = {
       why: 'The next group starts on C, one scale note after A.',
     },
     {
-      question: 'How many notes do two neighbouring pentatonic boxes share?',
-      options: ['Six', 'Two', 'Twelve'],
-      why: 'The boxes share one fretted note on each of the six strings.',
+      question: 'How many string–fret positions do two neighbouring pentatonic box diagrams share?',
+      options: ['Six', 'Five', 'Twelve'],
+      why: 'Both boxes use the same five note names, but the diagrams share six string–fret positions—one on each of the six strings.',
     },
   ],
   canDo: [

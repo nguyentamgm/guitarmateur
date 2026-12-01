@@ -21,10 +21,10 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'Build a chord on each note of the scale and you get the chords of the key.',
-        'The three chords on degrees 1, 4 and 5 are major, and they are the ones songs use most.',
-        'Players write them as Roman numerals: I, IV, V. In the key of G: I = G, IV = C, V = D.',
-        'A row of chords is a progression.',
+        'Count the letters C–D–E: three letter names, so C to E (or E♭) is a 3rd. On your guitar, compare C → E (4 semitones, a major 3rd) with C → E♭ (3 semitones, a minor 3rd).',
+        'To build a triad from a major scale, take every other note. In C major (C–D–E–F–G–A–B), C–E–G stacks 4 + 3 semitones (major: C), while D–F–A stacks 3 + 4 semitones (minor: Dm, written ii). That 3rd decides whether the chord is major or minor.',
+        'Now return to the key of G in the family block and the G–C–D loop below: taking every other note in G major gives G–B–D for I (G), C–E–G for IV (C), and D–F♯–A for V (D).',
+        'Players write them as Roman numerals: I, IV, V. A row of chords is a progression.',
       ],
     },
     play: {

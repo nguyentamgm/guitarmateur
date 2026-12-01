@@ -25,7 +25,8 @@ export const vi: SessionCopy = {
     play: {
       title: 'Chơi',
       body: [
-        'Giữ tay trong box 1 của A minor pentatonic. Khi Am vào phách 1, chơi E ở phím 5 dây 2. E là bậc 5 của Am. Khi sang G, chơi G ở phím 8 cùng dây vào phách 1. G là root của hợp âm mới. Nghe hai bar còn lại rồi lặp lại.',
+        'Giữ tay trong box 1 của A minor pentatonic. Giống cách đổi hai mốc ở buổi 8, hãy tự nói xem E (dây 2, phím 5) là bậc mấy tính từ Am và G (dây 2, phím 8) là bậc mấy tính từ G trước khi nhìn nhãn trên hình.',
+        'Khi Am vào phách 1, chơi E ở phím 5 dây 2 (bậc 5 của Am). Khi sang G, chơi G ở phím 8 cùng dây vào phách 1 (root của G). Nghe hai bar còn lại rồi lặp lại.',
       ],
     },
     challenge: {

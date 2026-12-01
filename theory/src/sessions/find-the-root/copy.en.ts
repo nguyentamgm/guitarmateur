@@ -6,7 +6,7 @@ export const en: SessionCopy = {
   goal: 'After this session you can hear when a song has come home, hum its root, and find that note on your thickest string.',
   needs: 'A guitar in tune. About 15 minutes.',
   recap: [
-    'Major chords sound bright and minor chords sound dark.',
+    'Major chords sound bright and minor chords sound dark; E and Em share the same root (E).',
     'Music has a steady beat, and you count it 1 2 3 4.',
     'You can strum a chord once on every beat.',
   ],
@@ -21,10 +21,10 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'Every song has one note where it rests and sounds like home. That note is the root.',
-        'The set of notes and chords around that root is the song\'s key. When people say "this song is in G", G is the root.',
-        'One fret up is the next note: one semitone higher.',
-        'On the thickest string the notes go E (open), F (fret 1), G (fret 3), A (fret 5), B (fret 7), C (fret 8) and D (fret 10).',
+        'Every chord has its own root (E and Em both have root E), and every song also has one overall root where the whole progression rests and sounds like home.',
+        'The set of notes and chords around that resting root is the song\'s key. When people say "this song is in G", G is the root of the key.',
+        'One fret is one semitone; two frets make a whole step. On string 6, E–F (frets 0–1) and B–C (frets 7–8) are only one fret (one semitone) apart, with no fret between them.',
+        'Between F (fret 1) and G (fret 3) sits fret 2, which has two names: F♯ (one fret above F) or G♭ (one fret below G). The other natural notes on string 6 are A (fret 5) and D (fret 10).',
       ],
     },
     play: {

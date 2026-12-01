@@ -22,15 +22,15 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'Chords usually change on beat 1 and last one or two bars.',
-        'Your strumming hand swings down on the beat and up between beats, like a pendulum, even when it does not touch the strings.',
-        'A strumming pattern is which swings touch the strings.',
+        'In these loops, chords change on beat 1 and last one or two bars (some songs also change on beat 3).',
+        'In 4/4, one note or strum lasting a full beat can be split into two even eighth notes: count "1 and 2 and 3 and 4 and". Your hand swings down on each number and up on each "and", like a pendulum, even when it does not touch the strings.',
+        'Under the pattern D-D-D-DU sit those eight slots: D on 1, 2, 3, 4 and U only on the last "and". On the first three up-swings (-), your hand passes over without touching the strings—a dash (-) is not a rest, because the strings keep ringing.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Here is a classic pattern: down on beats 1, 2, 3, then down-up on beat 4 (D-D-D-DU).',
+        'Count "1 and 2 and 3 and 4 and" aloud over D-D-D-DU: five strums per bar (down on 1, 2, 3, 4; up on the final "and") while your hand makes all eight swings.',
         'Two bars per chord. Keep the hand moving steadily like a pendulum during the change.',
         'Play I–I–IV–IV–V–V–I–I in G at 70 BPM along with the app.',
       ],
@@ -53,7 +53,7 @@ export const en: SessionCopy = {
       intro: 'Try the patterns, then make your own.',
     },
     pattern: {
-      intro: 'The pattern is down on 1, 2, 3, then down-up on 4. Two bars per chord. Keep the hand moving during the change.',
+      intro: 'Count "1 and 2 and 3 and 4 and" under D-D-D-DU: down on 1, 2, 3, 4 and up on the last "and" (the first three up-swings miss the strings while the chord rings). Two bars per chord.',
     },
     fast: {
       intro: 'Now a chord may last one bar or two. Catch every change; an extra tap counts against you.',

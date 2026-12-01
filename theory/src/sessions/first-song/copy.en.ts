@@ -3,7 +3,7 @@ import type { SessionCopy } from '../types';
 export const en: SessionCopy = {
   title: 'Your first song by ear',
   summary:
-    'Match chords to a melody: try I, then V, then IV, using chord tones on the strong beats to find the right chord.',
+    'Match chords to a melody: try I, then V, then IV, using strong-beat notes as a clue to test the right chord.',
   goal: 'After this session you can find the chords for a melody by ear using I, IV and V.',
   needs: 'A guitar in tune. About 15 minutes.',
   recap: [
@@ -23,11 +23,10 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'When a melody note lands on a strong beat (beat 1 or 3), it is usually a chord tone: degree 1, 3, or 5 of the chord playing underneath.',
-        'In the key of G: the G chord (I) contains G, B, D (degrees 1, 3, 5).',
-        'The C chord (IV) contains C, E, G (degrees 4, 6, 1).',
-        'The D chord (V) contains D, F#, A (degrees 5, 7, 2).',
-        'When finding chords for a melody, try I first. If that clashes, try V (the tension chord), then IV (moving away).',
+        'A melody note on a strong beat (beat 1 or 3) is often a chord tone—degree 1, 3 or 5 of the chord underneath—making it a helpful clue for which chords to test.',
+        'Before looking at the cards below, work out the two ways to number C (IV in G): note names C / E / G → degrees from G: 4 / 6 / 1 → degrees from C: 1 / 3 / 5. What degree is G in the C chord, and what is D in G (D / F♯ / A)?',
+        'In G major: G (I) is G–B–D (key 1–3–5, chord 1–3–5); C (IV) is C–E–G (key 4–6–1, chord 1–3–5); D (V) is D–F♯–A (key 5–7–2, chord 1–3–5). You will reuse both reference points when soloing in session 28.',
+        'Hold or hum G over both G and C: because G is in both chords, a single note never guarantees one answer. Try both accompaniments and listen to the next note, the phrase ending and the chord change—start with I, then test V or IV.',
       ],
     },
     play: {
@@ -43,7 +42,7 @@ export const en: SessionCopy = {
       body: [
         'Now work out the chords for two melodies by ear.',
         'Listen to each tune, pick a chord for each slot, then check your answers.',
-        'Try I first: if it clashes with the melody on beat 1, try V or IV.',
+        'Use strong-beat notes as a clue to try I first; if it clashes or two chords share that note, test V or IV and listen to the next note and phrase ending.',
       ],
     },
   },
@@ -76,9 +75,9 @@ export const en: SessionCopy = {
   },
   check: [
     {
-      question: 'When a melody note lands on beat 1, it is usually…',
+      question: 'When a melody note lands on beat 1, it is often…',
       options: ['a chord tone of the chord playing.', 'the 7th degree of the scale.', 'any random note.'],
-      why: 'Strong beats carry chord tones (degrees 1, 3, or 5 of the underlying chord) so the melody sounds grounded.',
+      why: 'Strong beats often carry a chord tone (1, 3 or 5 of the underlying chord), which gives a clue—if two chords share that note, listen to the surrounding phrase to choose.',
     },
     {
       question: 'When searching for chords by ear, which chord should you try first?',
@@ -87,7 +86,7 @@ export const en: SessionCopy = {
     },
     {
       question: 'In the key of G, the notes of the IV chord (C) are…',
-      options: ['G, B, D', 'D, F#, A', 'C, E, G'],
+      options: ['G, B, D', 'D, F♯, A', 'C, E, G'],
       why: 'The IV chord built on degree 4 (C) is C major, containing C (root), E (3rd), and G (5th).',
     },
   ],
