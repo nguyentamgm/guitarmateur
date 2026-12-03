@@ -9,6 +9,7 @@ export const majorOrMinor: Session = {
   concepts: ['K0.1', 'K0.3', 'K4.1', 'K4.5'],
   earLevel: 5,
   settings: ['strumSpeed'],
+  appendix: ['open-em-e'],
   parts: {
     listen: [{ kind: 'listen', key: 'quality', drill: 'quality' }],
     understand: [

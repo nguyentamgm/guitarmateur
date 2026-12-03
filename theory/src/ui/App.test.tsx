@@ -2345,4 +2345,33 @@ describe('Theory app', () => {
     click(container.querySelector('button[lang="vi"]')!);
     expect(text()).toContain('Phụ lục arpeggio');
   });
+
+  it('navigates from session 1 appendix card to open-em-e, compares Em and E, and links back', () => {
+    const { player, plucked } = fakePlayer();
+    render('/theory/s/major-or-minor', player);
+    const link = container.querySelector(
+      '#play .session-appendix a[href="/theory/arpeggios/open-em-e?from=major-or-minor"]',
+    )!;
+    expect(link).not.toBeNull();
+    click(link);
+    expect(window.location.pathname).toBe('/theory/arpeggios/open-em-e');
+
+    // Em: string 3 open (G3 = MIDI 55)
+    click(container.querySelector('#fretboard .dot[aria-label*="fret 0, string 3"]')!);
+    expect(plucked.at(-1)).toBe(55);
+
+    // Switch to E: string 3 fret 1 (G#3 = MIDI 56)
+    const eBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('E ('),
+    )!;
+    click(eBtn);
+    click(container.querySelector('#fretboard .dot[aria-label*="fret 1, string 3"]')!);
+    expect(plucked.at(-1)).toBe(56);
+
+    // Back-to-session link returns to Session 1
+    const back = container.querySelector('a.back[href="/theory/s/major-or-minor"]')!;
+    expect(back).not.toBeNull();
+    click(back);
+    expect(window.location.pathname).toBe('/theory/s/major-or-minor');
+  });
 });

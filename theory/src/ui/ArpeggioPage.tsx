@@ -13,7 +13,7 @@ import { fill } from '../i18n';
 import { findSession } from '../sessions';
 import { useTheory } from './context';
 import { Button, ChipGroup, Tempo } from './controls';
-import { Fretboard, type FretDot } from './Fretboard';
+import { Fretboard, type DotTone, type FretDot } from './Fretboard';
 import { useNeckGeometry } from './geometry';
 import { degreeText, posKey } from './keys';
 import { Link } from './Link';
@@ -26,6 +26,14 @@ function matchesStart(degree: DegreeLabel, start: ArpeggioStart): boolean {
   if (start === '1') return degree === '1' || degree === '8';
   if (start === '3') return degree === '3' || degree === 'b3';
   return degree === '5' || degree === 'b5' || degree === '#5';
+}
+
+function degreeTone(degree: DegreeLabel): DotTone {
+  if (degree === '1' || degree === '8') return 'home';
+  if (degree === '3' || degree === 'b3') return 'plain';
+  if (degree === '5' || degree === 'b5' || degree === '#5') return 'soft';
+  if (degree === '7' || degree === 'b7' || degree === 'bb7') return 'homeMajor';
+  return 'blue';
 }
 
 function orderBar(
@@ -142,7 +150,7 @@ export function ArpeggioPage({
         fret: n.fret,
         midi: n.midi,
         label: labels === 'degrees' ? degreeText(n.degree) : n.name,
-        tone: isStart ? 'target' : n.isTonic ? 'home' : 'plain',
+        tone: isStart ? 'target' : degreeTone(n.degree),
       });
     }
     return [...byKey.values()];
@@ -245,8 +253,18 @@ export function ArpeggioPage({
             </span>
             <span>
               <i className="swatch plain" />
-              {ui.arpeggios.legendTone}
+              {ui.arpeggios.legendThird}
             </span>
+            <span>
+              <i className="swatch soft" />
+              {ui.arpeggios.legendFifth}
+            </span>
+            {pattern.formula.some((d) => d === '7' || d === 'b7' || d === 'bb7') && (
+              <span>
+                <i className="swatch homeMajor" />
+                {ui.arpeggios.legendSeventh}
+              </span>
+            )}
             {hasStartPicker && start !== '1' && (
               <span>
                 <i className="swatch homeMajor" />
