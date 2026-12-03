@@ -97,8 +97,14 @@ export function ArpeggioPage({
   const beatsPerBar = pattern.beatsPerBar ?? 4;
   const stepSec = cellSeconds(bpm, subdivision);
 
+  const barStarts = useMemo(() => [0, ...barLines], [barLines]);
+
   const clock = useClock(ordered.length, stepSec, (i, delay) => {
-    if (i % subdivision === 0) player.click((i / subdivision) % beatsPerBar === 0, delay);
+    const barStart = barStarts.reduce((best, s) => (s <= i ? s : best), 0);
+    const offset = i - barStart;
+    if (offset % subdivision === 0) {
+      player.click((offset / subdivision) % beatsPerBar === 0, delay);
+    }
     player.pluck(ordered[i]!.midi, delay, stepSec * 0.9);
   });
 
