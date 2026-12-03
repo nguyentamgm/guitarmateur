@@ -2457,4 +2457,32 @@ describe('Theory app', () => {
       vi.useRealTimers();
     }
   });
+
+  it('navigates from session 14 appendix card to top-major-triad-root and shifts the shape across the neck', () => {
+    render('/theory/s/barre-chords');
+    const link = container.querySelector(
+      '#play .session-appendix a[href="/theory/arpeggios/top-major-triad-root?from=barre-chords"]',
+    )!;
+    expect(link).not.toBeNull();
+    click(link);
+    expect(window.location.pathname).toBe('/theory/arpeggios/top-major-triad-root');
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual(['String 3: 5', 'String 2: 5', 'String 1: 3']);
+
+    const dBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('D ('),
+    )!;
+    click(dBtn);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual(['String 3: 7', 'String 2: 7', 'String 1: 5']);
+
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('C');
+    const aKeyBtn = [...container.querySelectorAll('#backing button')].find(
+      (b) => b.textContent === 'A',
+    )!;
+    click(aKeyBtn);
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('E');
+  });
 });

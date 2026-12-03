@@ -8,6 +8,7 @@ export const barreChords: Session = {
   stage: 'D',
   concepts: ['K4.6', 'K0.7'],
   settings: ['strumSpeed'],
+  appendix: ['top-major-triad-root'],
   parts: {
     listen: [{ kind: 'listen', key: 'same', drill: 'sameChord' }],
     understand: [
