@@ -2419,4 +2419,42 @@ describe('Theory app', () => {
     expect(container.querySelector('#backing .bars')?.textContent).toContain('G');
     expect(container.querySelector('#backing .bars')?.textContent).toContain('D');
   });
+
+  it('navigates from session 10 appendix card to open-pop-flow, renders 4-bar tab with bar lines, and plays accented bar starts', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, clicks } = fakePlayer();
+      render('/theory/s/the-six-chord', player);
+      const link = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/open-pop-flow?from=the-six-chord"]',
+      )!;
+      expect(link).not.toBeNull();
+      click(link);
+      expect(window.location.pathname).toBe('/theory/arpeggios/open-pop-flow');
+
+      // 4 bars (G | C | D | Em) with 3 bar lines and 16 quarter notes
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      expect(container.querySelectorAll('#pattern .tabnum')).toHaveLength(16);
+
+      // Start clock and verify beat 1 of bar 1 and bar 2 are accented (76 BPM ≈ 789ms/beat)
+      const startBtn = [...container.querySelectorAll('#pattern button')].find(
+        (b) => b.textContent === 'Start',
+      )!;
+      click(startBtn);
+      act(() => vi.advanceTimersByTime(4_200));
+      expect(clicks.slice(0, 5)).toEqual([true, false, false, false, true]);
+
+      // Switching to D (V) shows its open shape with 2 muted bass strings
+      const dBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+        b.textContent?.startsWith('D ('),
+      )!;
+      click(dBtn);
+      expect(container.querySelectorAll('#fretboard .mutex')).toHaveLength(2);
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Em');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

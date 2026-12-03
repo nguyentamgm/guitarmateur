@@ -5,12 +5,13 @@
 import { openAmC } from './open-am-c';
 import { openEmE } from './open-em-e';
 import { openGD } from './open-g-d';
+import { openPopFlow } from './open-pop-flow';
 import type { Arpeggio, ArpeggioGroupId } from './types';
 
 export * from './types';
-export { openAmC, openEmE, openGD };
+export { openAmC, openEmE, openGD, openPopFlow };
 
-export const ARPEGGIOS: readonly Arpeggio[] = [openEmE, openAmC, openGD];
+export const ARPEGGIOS: readonly Arpeggio[] = [openEmE, openAmC, openGD, openPopFlow];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>
   ARPEGGIOS.find((a) => a.slug === slug);
