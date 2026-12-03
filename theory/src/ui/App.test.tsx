@@ -2396,4 +2396,27 @@ describe('Theory app', () => {
     expect(container.querySelector('#backing .bars')?.textContent).toContain('Am');
     expect(container.querySelector('#backing .bars')?.textContent).toContain('G');
   });
+
+  it('navigates from session 5 appendix card to open-g-d and switches between 6-string G and 4-string D', () => {
+    render('/theory/s/chord-family');
+    const link = container.querySelector(
+      '#play .session-appendix a[href="/theory/arpeggios/open-g-d?from=chord-family"]',
+    )!;
+    expect(link).not.toBeNull();
+    click(link);
+    expect(window.location.pathname).toBe('/theory/arpeggios/open-g-d');
+    expect(container.querySelectorAll('#fretboard .mutex')).toHaveLength(0);
+    expect(container.querySelectorAll('#pattern .tabnum')).toHaveLength(6);
+
+    const dBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('D ('),
+    )!;
+    click(dBtn);
+    expect(container.querySelectorAll('#fretboard .mutex')).toHaveLength(2);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual(['String 4: 0', 'String 3: 2', 'String 2: 3', 'String 1: 2']);
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('G');
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('D');
+  });
 });

@@ -4,12 +4,13 @@
  */
 import { openAmC } from './open-am-c';
 import { openEmE } from './open-em-e';
+import { openGD } from './open-g-d';
 import type { Arpeggio, ArpeggioGroupId } from './types';
 
 export * from './types';
-export { openAmC, openEmE };
+export { openAmC, openEmE, openGD };
 
-export const ARPEGGIOS: readonly Arpeggio[] = [openEmE, openAmC];
+export const ARPEGGIOS: readonly Arpeggio[] = [openEmE, openAmC, openGD];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>
   ARPEGGIOS.find((a) => a.slug === slug);
