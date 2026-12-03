@@ -2374,4 +2374,26 @@ describe('Theory app', () => {
     click(back);
     expect(window.location.pathname).toBe('/theory/s/major-or-minor');
   });
+
+  it('navigates from session 11 appendix card to open-am-c, shows muted string 6 and 5-string Am/C tab', () => {
+    render('/theory/s/minor-keys');
+    const link = container.querySelector(
+      '#play .session-appendix a[href="/theory/arpeggios/open-am-c?from=minor-keys"]',
+    )!;
+    expect(link).not.toBeNull();
+    click(link);
+    expect(window.location.pathname).toBe('/theory/arpeggios/open-am-c');
+    expect(container.querySelector('#fretboard .mutex')?.textContent).toBe('×');
+    expect(container.querySelectorAll('#pattern .tabnum')).toHaveLength(5);
+
+    const cBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('C ('),
+    )!;
+    click(cBtn);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual(['String 5: 3', 'String 4: 2', 'String 3: 0', 'String 2: 1', 'String 1: 0']);
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Am');
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('G');
+  });
 });

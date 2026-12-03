@@ -8,6 +8,7 @@ export const beatAndBar: Session = {
   stage: 'A',
   concepts: ['K1.1', 'K1.3', 'K1.4', 'K4.5'],
   settings: ['strumSpeed'],
+  appendix: ['open-am-c'],
   parts: {
     listen: [{ kind: 'listen', key: 'onBeat', drill: 'onBeat' }],
     understand: [
