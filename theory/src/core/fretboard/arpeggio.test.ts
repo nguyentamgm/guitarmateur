@@ -1,0 +1,177 @@
+import { describe, expect, it } from 'vitest';
+import { chordNotes, parseNote, pc, progression, type Chord, type ChordId } from '../music';
+import {
+  arpeggioOrder,
+  arpeggioSequence,
+  chordTonesInWindow,
+  midiAt,
+  octaveArpeggio,
+  openChordArpeggio,
+  positions,
+  singleStringArpeggio,
+  topTriadArpeggio,
+  voiceLeadRuns,
+} from './index';
+
+const n = parseNote;
+const chord = (root: string, id: ChordId): Chord => ({ root: n(root), id });
+
+describe('openChordArpeggio', () => {
+  it('derives Em and E open chord arpeggios with degree ♭3 vs 3 on string 3', () => {
+    const em = openChordArpeggio(chord('E', 'minor'))!;
+    const e = openChordArpeggio(chord('E', 'major'))!;
+    expect(em.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '6/0:1',
+      '5/2:5',
+      '4/2:1',
+      '3/0:b3',
+      '2/0:5',
+      '1/0:1',
+    ]);
+    expect(e.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '6/0:1',
+      '5/2:5',
+      '4/2:1',
+      '3/1:3',
+      '2/0:5',
+      '1/0:1',
+    ]);
+    expect(openChordArpeggio(chord('F', 'major'))).toBeNull();
+  });
+});
+
+describe('topTriadArpeggio', () => {
+  it('derives root position, 1st inversion, and 2nd inversion on strings 3-2-1', () => {
+    const cRoot = topTriadArpeggio(chord('C', 'major'), 0)!;
+    const cInv1 = topTriadArpeggio(chord('C', 'major'), 1)!;
+    const cInv2 = topTriadArpeggio(chord('C', 'major'), 2)!;
+    expect(cRoot.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '3/5:1',
+      '2/5:3',
+      '1/3:5',
+    ]);
+    expect(cInv1.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '3/9:3',
+      '2/8:5',
+      '1/8:1',
+    ]);
+    expect(cInv2.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '3/0:5',
+      '2/1:1',
+      '1/0:3',
+    ]);
+
+    const amRoot = topTriadArpeggio(chord('A', 'minor'), 0)!;
+    const amInv1 = topTriadArpeggio(chord('A', 'minor'), 1)!;
+    const amInv2 = topTriadArpeggio(chord('A', 'minor'), 2)!;
+    expect(amRoot.notes.map((x) => x.degree)).toEqual(['1', 'b3', '5']);
+    expect(amInv1.notes.map((x) => x.degree)).toEqual(['b3', '5', '1']);
+    expect(amInv2.notes.map((x) => x.degree)).toEqual(['5', '1', 'b3']);
+    for (const v of [amRoot, amInv1, amInv2]) {
+      expect(v.notes[1]!.midi).toBeGreaterThan(v.notes[0]!.midi);
+      expect(v.notes[2]!.midi).toBeGreaterThan(v.notes[1]!.midi);
+    }
+  });
+});
+
+describe('singleStringArpeggio', () => {
+  it('lists all chord tones along one string in ascending fret order', () => {
+    const am = singleStringArpeggio(chord('A', 'minor'), 1, { minFret: 0, maxFret: 12 });
+    expect(am.notes.map((x) => `${x.fret}:${x.degree}`)).toEqual([
+      '0:5',
+      '5:1',
+      '8:b3',
+      '12:5',
+    ]);
+  });
+});
+
+describe('octaveArpeggio', () => {
+  it('builds 1-octave and 2-octave E-shape triads and 7th chords', () => {
+    const g1 = octaveArpeggio(chord('G', 'major'), { octaves: 1, shape: 'E' })!;
+    expect(g1.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '6/3:1',
+      '5/2:3',
+      '5/5:5',
+      '4/5:1',
+    ]);
+
+    const g2 = octaveArpeggio(chord('G', 'major'), { octaves: 2, shape: 'E' })!;
+    expect(g2.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '6/3:1',
+      '5/2:3',
+      '5/5:5',
+      '4/5:1',
+      '3/4:3',
+      '2/3:5',
+      '1/3:1',
+    ]);
+
+    const aDom7 = octaveArpeggio(chord('A', 'dom7'), { octaves: 2, shape: 'E' })!;
+    expect(aDom7.notes.map((x) => x.degree)).toEqual(['1', '3', '5', 'b7', '1', '3', '5', 'b7', '1']);
+    expect(aDom7.notes.at(-1)!.midi - aDom7.notes[0]!.midi).toBe(24);
+  });
+
+  it('keeps E-shape minor triad inside minor pentatonic box 1 frets', () => {
+    const box1 = positions({ tonic: n('A'), scale: 'minorPentatonic', notesPerString: 2 })[0]!;
+    const am = octaveArpeggio(chord('A', 'minor'), { octaves: 2, shape: 'E' })!;
+    expect(am.notes.map((x) => x.degree)).toEqual(['1', 'b3', '5', '1', 'b3', '5', '1']);
+    expect(am.minFret).toBeGreaterThanOrEqual(box1.minFret);
+    expect(am.maxFret).toBeLessThanOrEqual(box1.maxFret);
+  });
+
+  it('builds A-shape and C-shape 2-octave triads from string 5', () => {
+    const cA = octaveArpeggio(chord('C', 'major'), { octaves: 2, shape: 'A' })!;
+    expect(cA.notes[0]).toMatchObject({ string: 5, fret: 3, degree: '1' });
+    expect(cA.notes.at(-1)).toMatchObject({ string: 1, fret: 8, degree: '1' });
+    expect(cA.notes.map((x) => x.degree)).toEqual(['1', '3', '5', '1', '3', '5', '1']);
+
+    const dC = octaveArpeggio(chord('D', 'major'), { octaves: 2, shape: 'C' })!;
+    expect(dC.notes[0]).toMatchObject({ string: 5, fret: 5, degree: '1' });
+    expect(dC.notes.map((x) => x.degree)).toEqual(['1', '3', '5', '1', '3', '5', '1']);
+  });
+});
+
+describe('arpeggioOrder and arpeggioSequence', () => {
+  it('supports up, down, upDown and starting from 1, 3, or 5', () => {
+    const g2 = octaveArpeggio(chord('G', 'major'), { octaves: 2, shape: 'E' })!.notes;
+    expect(arpeggioOrder(g2, 'up', '1').map((x) => x.degree)).toEqual(['1', '3', '5', '1', '3', '5', '1']);
+    expect(arpeggioOrder(g2, 'down', '1').map((x) => x.degree)).toEqual(['1', '5', '3', '1', '5', '3', '1']);
+    expect(arpeggioOrder(g2, 'upDown', '1')).toHaveLength(13);
+    expect(arpeggioOrder(g2, 'up', '3')[0]!.degree).toBe('3');
+    expect(arpeggioOrder(g2, 'up', '5')[0]!.degree).toBe('5');
+
+    // A 3-note top triad rotates cleanly when starting on 3rd or 5th.
+    const cTop = topTriadArpeggio(chord('C', 'major'), 0)!.notes;
+    expect(arpeggioOrder(cTop, 'up', '3').map((x) => x.degree)).toEqual(['3', '5', '1']);
+    expect(arpeggioOrder(cTop, 'up', '5').map((x) => x.degree)).toEqual(['5', '1', '3']);
+
+    expect(arpeggioSequence(g2, 'threes', 'up').slice(0, 3).map((x) => x.degree)).toEqual(['1', '3', '5']);
+  });
+});
+
+describe('chordTonesInWindow and voiceLeadRuns', () => {
+  it('collects chord tones inside a 4-fret window and connects chords with minimal jumps', () => {
+    const chords = progression(n('G'), 'I-IV-V').map((d) => d.chord);
+    const pool = chordTonesInWindow(chords[0]!, 2, 5);
+    expect(pool.every((x) => x.fret >= 2 && x.fret <= 5)).toBe(true);
+    expect(pool.every((x) => chordNotes(chords[0]!).some((t) => pc(t) === pc(x.name === 'B' ? n('B') : n(x.name === 'G' ? 'G' : 'D'))))).toBe(true);
+    for (let i = 1; i < pool.length; i++) {
+      expect(pool[i]!.midi).toBeGreaterThan(pool[i - 1]!.midi);
+    }
+
+    const runs = voiceLeadRuns(chords, 2, 5, { notesPerBar: 4, initialDirection: 'up' });
+    expect(runs).toHaveLength(3);
+    expect(runs[0]![1]!.midi).toBeGreaterThan(runs[0]![0]!.midi); // bar 0 up
+    expect(runs[1]![1]!.midi).toBeLessThan(runs[1]![0]!.midi); // bar 1 down
+    expect(runs[2]![1]!.midi).toBeGreaterThan(runs[2]![0]!.midi); // bar 2 up
+    // Voice-led bar crossings stay within a few semitones.
+    expect(Math.abs(runs[0]!.at(-1)!.midi - runs[1]![0]!.midi)).toBeLessThanOrEqual(4);
+    expect(Math.abs(runs[1]!.at(-1)!.midi - runs[2]![0]!.midi)).toBeLessThanOrEqual(4);
+    // Every note in each bar belongs to its chord.
+    runs.forEach((bar, i) => {
+      const allowed = new Set(chordNotes(chords[i]!).map(pc));
+      for (const note of bar) expect(allowed.has(midiAt(note) % 12)).toBe(true);
+    });
+  });
+});

@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { ARPEGGIOS, findArpeggio } from '../arpeggios';
 import { fill } from '../i18n';
 import { findConceptEntry } from '../lessons';
 import {
@@ -21,6 +22,9 @@ export function SessionPage({ session }: { session: Session }) {
   const copy = session.copy[lang];
   const { prev, next } = sessionNeighbours(session.slug);
   const conceptLinks = SESSION_CONCEPT_LINKS[session.slug] ?? [];
+  const appendixItems = (session.appendix ?? [])
+    .map((slug) => findArpeggio(slug))
+    .filter((a): a is NonNullable<typeof a> => a !== undefined);
   const sessionNumber = (slug: string) => SESSIONS.findIndex((s) => s.slug === slug) + 1;
 
   return (
@@ -134,6 +138,29 @@ export function SessionPage({ session }: { session: Session }) {
                   </Fragment>
                 );
               })}
+              {part === 'play' && appendixItems.length > 0 && (
+                <aside className="board session-appendix">
+                  <span className="eyebrow">{ui.arpeggios.sessionCardTitle}</span>
+                  <p className="prose muted">{ui.arpeggios.sessionCardNote}</p>
+                  <ol className="lesson-list">
+                    {appendixItems.map((item) => {
+                      const num = ARPEGGIOS.indexOf(item) + 1;
+                      return (
+                        <li key={item.slug}>
+                          <Link
+                            href={`${hrefFor({ page: 'arpeggio', slug: item.slug })}?from=${session.slug}`}
+                            className="lesson-card"
+                          >
+                            <b className="num">{String(num).padStart(2, '0')}</b>
+                            <span className="lesson-title">{item.copy[lang].title}</span>
+                            <span className="lesson-summary">{item.copy[lang].summary}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </aside>
+              )}
             </section>
           );
         })}

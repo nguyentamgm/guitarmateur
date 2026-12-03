@@ -1,0 +1,21 @@
+/**
+ * Arpeggio practice appendix (/theory/arpeggios), separate from the 32 guided sessions.
+ * Add exercises in curriculum order here and list each URL in public/sitemap.xml.
+ */
+import type { Arpeggio, ArpeggioGroupId } from './types';
+
+export * from './types';
+
+export const ARPEGGIOS: readonly Arpeggio[] = [];
+
+export const findArpeggio = (slug: string): Arpeggio | undefined =>
+  ARPEGGIOS.find((a) => a.slug === slug);
+
+export const arpeggiosOf = (group: ArpeggioGroupId): Arpeggio[] =>
+  ARPEGGIOS.filter((a) => a.group === group);
+
+export function arpeggioNeighbours(slug: string): { prev?: Arpeggio; next?: Arpeggio } {
+  const i = ARPEGGIOS.findIndex((a) => a.slug === slug);
+  if (i < 0) return {};
+  return { prev: ARPEGGIOS[i - 1], next: ARPEGGIOS[i + 1] };
+}

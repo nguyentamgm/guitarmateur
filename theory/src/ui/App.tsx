@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { findArpeggio } from '../arpeggios';
 import { createPlayer, type Player } from '../core/audio';
 import { LANG_STORAGE_KEY, UI, linkLang, loadLang, saveLang, type Lang } from '../i18n';
 import { findLesson } from '../lessons';
 import { findSession } from '../sessions';
+import { ArpeggioIndexPage } from './ArpeggioIndexPage';
+import { ArpeggioPage } from './ArpeggioPage';
 import { Ctx, ProgressCtx, SessionTicksCtx, type TheoryContext } from './context';
 import { ConceptsPage } from './ConceptsPage';
 import { Header } from './Header';
@@ -28,6 +31,7 @@ import {
 
 const isLesson = (slug: string) => findLesson(slug) !== undefined;
 const isSession = (slug: string) => findSession(slug) !== undefined;
+const isArpeggio = (slug: string) => findArpeggio(slug) !== undefined;
 
 /** Once the page has rendered (next frame), scroll to the step with this id, or to the top. */
 function scrollToHash(id: string): void {
@@ -42,6 +46,7 @@ export function App({ player: given }: { player?: Player } = {}) {
   // A link's ?lang= (from a practice-app lesson link) wins for this visit, without being remembered.
   const [lang, setLangState] = useState<Lang>(() => linkLang(window.location.search) ?? loadLang());
   const [path, setPath] = useState(() => window.location.pathname);
+  const [search, setSearch] = useState(() => window.location.search);
   const [player] = useState(() => given ?? createPlayer());
   const [progress, setProgress] = useState<Progress>(() => loadProgress());
   const [sessionProgress] = useState(() => createSessionProgress());
@@ -80,7 +85,10 @@ export function App({ player: given }: { player?: Player } = {}) {
   }, []);
 
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname);
+    const onPop = () => {
+      setPath(window.location.pathname);
+      setSearch(window.location.search);
+    };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -88,12 +96,15 @@ export function App({ player: given }: { player?: Player } = {}) {
   const navigate = useCallback((href: string) => {
     window.history.pushState(null, '', href);
     setPath(window.location.pathname);
+    setSearch(window.location.search);
     scrollToHash(new URL(href, window.location.href).hash.slice(1));
   }, []);
 
-  const route = parseRoute(path, isLesson, isSession);
+  const route = parseRoute(path, isLesson, isSession, isArpeggio);
   const lesson = route.page === 'lesson' ? findLesson(route.slug) : undefined;
   const session = route.page === 'session' ? findSession(route.slug) : undefined;
+  const arpeggio = route.page === 'arpeggio' ? findArpeggio(route.slug) : undefined;
+  const fromSession = new URLSearchParams(search).get('from') ?? undefined;
   const ui = UI[lang];
 
   useEffect(() => {
@@ -102,14 +113,18 @@ export function App({ player: given }: { player?: Player } = {}) {
       ? `${lesson.copy[lang].title} · ${ui.appName}`
       : session
         ? `${session.copy[lang].title} · ${ui.appName}`
-        : route.page === 'library'
-          ? `${ui.libraryTitle} · ${ui.appName}`
-          : route.page === 'concepts'
-            ? `${ui.conceptsTitle} · ${ui.appName}`
-            : route.page === 'review'
-              ? `${ui.reviewTitle} · ${ui.appName}`
-              : ui.appName;
-  }, [lang, lesson, session, ui, route.page]);
+        : arpeggio
+          ? `${arpeggio.copy[lang].title} · ${ui.appName}`
+          : route.page === 'arpeggios'
+            ? `${ui.arpeggios.title} · ${ui.appName}`
+            : route.page === 'library'
+              ? `${ui.libraryTitle} · ${ui.appName}`
+              : route.page === 'concepts'
+                ? `${ui.conceptsTitle} · ${ui.appName}`
+                : route.page === 'review'
+                  ? `${ui.reviewTitle} · ${ui.appName}`
+                  : ui.appName;
+  }, [lang, lesson, session, arpeggio, ui, route.page]);
 
   const ctx = useMemo<TheoryContext>(
     () => ({
@@ -137,6 +152,10 @@ export function App({ player: given }: { player?: Player } = {}) {
             <LessonPage lesson={lesson} />
           ) : session ? (
             <SessionPage key={session.slug} session={session} />
+          ) : arpeggio ? (
+            <ArpeggioPage key={arpeggio.slug} arpeggio={arpeggio} fromSession={fromSession} />
+          ) : route.page === 'arpeggios' ? (
+            <ArpeggioIndexPage />
           ) : route.page === 'library' ? (
             <LibraryPage />
           ) : route.page === 'concepts' ? (
