@@ -2,13 +2,14 @@
  * Arpeggio practice appendix (/theory/arpeggios), separate from the 32 guided sessions.
  * Add exercises in curriculum order here and list each URL in public/sitemap.xml.
  */
+import { openAmC } from './open-am-c';
 import { openEmE } from './open-em-e';
 import type { Arpeggio, ArpeggioGroupId } from './types';
 
 export * from './types';
-export { openEmE };
+export { openAmC, openEmE };
 
-export const ARPEGGIOS: readonly Arpeggio[] = [openEmE];
+export const ARPEGGIOS: readonly Arpeggio[] = [openEmE, openAmC];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>
   ARPEGGIOS.find((a) => a.slug === slug);
