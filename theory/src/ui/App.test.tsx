@@ -2327,4 +2327,22 @@ describe('Theory app', () => {
     render('/theory/s/beat-and-bar');
     expect(container.querySelector('main a[href^="/ear-training"]')).toBeNull();
   });
+
+  it('links to the arpeggio appendix from PathPage without changing the shared header', () => {
+    render('/theory');
+    const headerLinks = [...container.querySelectorAll('header.topbar nav a')].map(
+      (a) => a.textContent,
+    );
+    expect(headerLinks).toEqual(['Practice', 'Ear training', 'Theory', 'Tests']);
+
+    const appendixLink = container.querySelector('a[href="/theory/arpeggios"]')!;
+    expect(appendixLink).not.toBeNull();
+    click(appendixLink);
+    expect(window.location.pathname).toBe('/theory/arpeggios');
+    expect(text()).toContain('Arpeggio appendix');
+    expect(container.querySelectorAll('#openTriads, #neckAndSevenths, #soloing')).toHaveLength(3);
+
+    click(container.querySelector('button[lang="vi"]')!);
+    expect(text()).toContain('Phụ lục arpeggio');
+  });
 });

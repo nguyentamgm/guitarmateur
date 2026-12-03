@@ -120,6 +120,7 @@ còn *parallel* là hai giọng cùng root. Lời giảng dùng *relative*.
 | I chord; dominant 7th chord | hợp âm I; hợp âm dominant 7 | | `hợp âm át` |
 | major, minor (chord quality) | trưởng, thứ | | |
 | triad | triad ("hợp âm ba" chỉ kèm giải nghĩa) | | |
+| arpeggio | arpeggio | | `hợp âm rải` |
 | barre chord; barre | hợp âm chặn; ngón chặn | | |
 | open chord | open chord / hợp âm dây buông | | |
 | sus chord | hợp âm sus | | `bậc 3 bị treo` |

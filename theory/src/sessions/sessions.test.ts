@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { copyShape, emptyStrings } from '../i18n/copyShape';
 import { LANGS } from '../i18n';
+import { findArpeggio } from '../arpeggios';
 import { findConceptEntry, findLesson } from '../lessons';
 import { soloWindow } from '../lessons/solo';
 import { parseNote } from '../core/music';
@@ -367,5 +368,15 @@ describe('session registry', () => {
         }
       }
     });
+
+    if (session.appendix) {
+      const slugs = session.appendix;
+      it('references only valid, unique arpeggios in appendix', () => {
+        expect(new Set(slugs).size).toBe(slugs.length);
+        for (const slug of slugs) {
+          expect(findArpeggio(slug), `appendix arpeggio '${slug}' not found`).toBeDefined();
+        }
+      });
+    }
   });
 });

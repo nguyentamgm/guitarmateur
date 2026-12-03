@@ -1,0 +1,448 @@
+/**
+ * Pure TypeScript arpeggio generators (no shape tables): open chord arpeggios, top-3-string
+ * triad inversions, single-string arpeggios, 1- and 2-octave E/A/C shapes, in-position chord
+ * tone pools, and voice-led loops across bar lines.
+ */
+import {
+  CHORDS,
+  chordNotes,
+  chordToneDegree,
+  degreeOf,
+  format,
+  mod,
+  pc,
+  type Chord,
+  type DegreeLabel,
+} from '../music';
+import {
+  STRINGS,
+  fretsOf,
+  homeFret,
+  midiAt,
+  pitchAtPos,
+  type FretPos,
+  type StringNumber,
+} from './neck';
+import type { NeckNote } from './notes';
+import { sequence, upAndDown, type Direction, type SequenceId } from './sequences';
+import { openVoicing, triadShape, type VoicingOptions } from './voicings';
+
+export type ArpeggioDirection = 'up' | 'down' | 'upDown';
+export type ArpeggioStart = '1' | '3' | '5';
+export type ArpeggioShape = 'E' | 'A' | 'C';
+
+export type ArpeggioNote = NeckNote;
+
+export interface ArpeggioVoicing {
+  readonly chord: Chord;
+  /** Played notes, ascending in pitch (or low string to high string). */
+  readonly notes: readonly ArpeggioNote[];
+  readonly minFret: number;
+  readonly maxFret: number;
+  readonly muted?: readonly StringNumber[];
+}
+
+export interface FretWindowOptions {
+  readonly minFret?: number;
+  readonly maxFret?: number;
+}
+
+export interface TopTriadOptions extends FretWindowOptions {
+  readonly strings?: readonly [StringNumber, StringNumber, StringNumber];
+}
+
+export interface OctaveArpeggioOptions extends FretWindowOptions {
+  readonly octaves: 1 | 2;
+  readonly shape?: ArpeggioShape;
+}
+
+export interface VoiceLeadOptions {
+  readonly notesPerBar?: number;
+  readonly initialDirection?: Direction;
+  readonly start?: ArpeggioStart;
+}
+
+/** Annotate a fretboard position with its MIDI pitch, spelled name and chord degree. */
+export function arpeggioNote(pos: FretPos, chord: Chord): ArpeggioNote {
+  const context = chordNotes(chord);
+  const pitch = pitchAtPos(pos, context);
+  const degree = chordToneDegree(chord, pitch) ?? degreeOf(chord.root, pitch);
+  return {
+    ...pos,
+    midi: midiAt(pos),
+    name: format(pitch),
+    degree,
+    isTonic: degree === '1',
+  };
+}
+
+function voicingOf(
+  chord: Chord,
+  positions: readonly FretPos[],
+  muted?: readonly StringNumber[],
+): ArpeggioVoicing {
+  const notes = positions.map((p) => arpeggioNote(p, chord));
+  const frets = notes.map((n) => n.fret);
+  return {
+    chord,
+    notes,
+    minFret: Math.min(...frets),
+    maxFret: Math.max(...frets),
+    muted,
+  };
+}
+
+/** Open chord notes ordered low string to high string, derived from `openVoicing()`. */
+export function openChordArpeggio(
+  chord: Chord,
+  opts: VoicingOptions = {},
+): ArpeggioVoicing | null {
+  const voicing = openVoicing(chord, opts);
+  if (!voicing) return null;
+  return voicingOf(chord, voicing.notes, voicing.muted);
+}
+
+/**
+ * Close-position triad on three strings (default 3–2–1) in root position (0), 1st inversion (1),
+ * or 2nd inversion (2). Derived from `triadShape()` and string-by-string pitch math.
+ */
+export function topTriadArpeggio(
+  chord: Chord,
+  inversion: 0 | 1 | 2 = 0,
+  opts: TopTriadOptions = {},
+): ArpeggioVoicing | null {
+  const formula = CHORDS[chord.id].formula;
+  if (formula.length < 3) return null;
+  const strings = opts.strings ?? ([3, 2, 1] as const);
+  const [sLow, sMid, sHigh] = strings;
+  const minFret = opts.minFret ?? 0;
+  const maxFret = opts.maxFret ?? 15;
+
+  const triad = chordNotes(chord).slice(0, 3);
+  const rotated = [...triad.slice(inversion), ...triad.slice(0, inversion)];
+  const [pLow, pMid, pHigh] = [rotated[0]!, rotated[1]!, rotated[2]!];
+
+  const isConsecutiveDown = sMid === sLow - 1 && sHigh === sLow - 2;
+  const semiMid = mod(pc(pMid) - pc(pLow), 12) || 12;
+  const rawSemiHigh = mod(pc(pHigh) - pc(pLow), 12) || 12;
+  const semiHigh = rawSemiHigh <= semiMid ? rawSemiHigh + 12 : rawSemiHigh;
+
+  const candidates = fretsOf(pLow, sLow, maxFret).filter((f) => f >= minFret);
+  for (const fLow of candidates) {
+    let positions: readonly FretPos[] | null = null;
+    if (inversion === 0 && isConsecutiveDown && formula.length === 3) {
+      positions = triadShape({ string: sLow, fret: fLow }, chord);
+    } else {
+      const fMid = fLow + semiMid - (midiAt({ string: sMid, fret: 0 }) - midiAt({ string: sLow, fret: 0 }));
+      const fHigh =
+        fLow + semiHigh - (midiAt({ string: sHigh, fret: 0 }) - midiAt({ string: sLow, fret: 0 }));
+      if (fMid >= 0 && fHigh >= 0) {
+        positions = [
+          { string: sLow, fret: fLow },
+          { string: sMid, fret: fMid },
+          { string: sHigh, fret: fHigh },
+        ];
+      }
+    }
+    if (!positions) continue;
+    if (positions.some((p) => p.fret < minFret || p.fret > maxFret)) continue;
+    const muted = STRINGS.filter((s) => s !== sLow && s !== sMid && s !== sHigh);
+    return voicingOf(chord, positions, muted);
+  }
+  return null;
+}
+
+/** All chord tones on a single string within `[minFret, maxFret]`, ordered low to high. */
+export function singleStringArpeggio(
+  chord: Chord,
+  string: StringNumber,
+  opts: FretWindowOptions = {},
+): ArpeggioVoicing {
+  const minFret = opts.minFret ?? 0;
+  const maxFret = opts.maxFret ?? 15;
+  const notes = chordNotes(chord)
+    .flatMap((n) => fretsOf(n, string, maxFret))
+    .filter((fret) => fret >= minFret)
+    .map((fret) => arpeggioNote({ string, fret }, chord))
+    .sort((a, b) => a.fret - b.fret);
+  if (notes.length === 0) return { chord, notes: [], minFret, maxFret };
+  return {
+    chord,
+    notes,
+    minFret: notes[0]!.fret,
+    maxFret: notes.at(-1)!.fret,
+  };
+}
+
+const MINOR_THIRD_CHORDS = new Set(['minor', 'm7', 'm7b5', 'dim', 'dim7', 'm9', 'm11']);
+
+/**
+ * 1-octave or 2-octave arpeggio in E shape (root on string 6), A shape (root on string 5), or
+ * C shape (root on string 5 reaching toward lower frets). Derived from `homeFret()` and pitch
+ * windows, never from shape tables.
+ */
+export function octaveArpeggio(
+  chord: Chord,
+  opts: OctaveArpeggioOptions,
+): ArpeggioVoicing | null {
+  const shape = opts.shape ?? 'E';
+  const anchorString: StringNumber = shape === 'E' ? 6 : 5;
+  let anchorFret = homeFret(chord.root, anchorString);
+
+  if (shape === 'C') {
+    const reachDown = MINOR_THIRD_CHORDS.has(chord.id) ? 4 : 3;
+    if (anchorFret < reachDown) anchorFret += 12;
+    if (opts.minFret !== undefined && anchorFret - reachDown < opts.minFret) anchorFret += 12;
+  } else if (opts.minFret !== undefined && anchorFret < opts.minFret) {
+    anchorFret += 12;
+  }
+
+  let coreMin: number;
+  let coreMax: number;
+  if (shape === 'E') {
+    coreMin = Math.max(0, anchorFret - 1);
+    coreMax = anchorFret === 0 ? 4 : anchorFret + 3;
+  } else if (shape === 'A') {
+    coreMin = anchorFret;
+    coreMax = anchorFret + 4;
+  } else {
+    const reachDown = MINOR_THIRD_CHORDS.has(chord.id) ? 4 : 3;
+    coreMin = anchorFret - reachDown;
+    coreMax = anchorFret;
+  }
+
+  const maxAllowed = opts.maxFret ?? 24;
+  if (anchorFret > maxAllowed) return null;
+
+  const allowedStrings = STRINGS.filter((s) => s <= anchorString);
+  const chordPcs = new Set(chordNotes(chord).map(pc));
+  const rootMidi = midiAt({ string: anchorString, fret: anchorFret });
+  const topMidi = rootMidi + opts.octaves * 12;
+
+  const positions: FretPos[] = [];
+  let lastString: StringNumber = anchorString;
+
+  for (let m = rootMidi; m <= topMidi; m++) {
+    if (!chordPcs.has(mod(m, 12))) continue;
+    const inCore = allowedStrings
+      .map((string): FretPos | null => {
+        const fret = m - midiAt({ string, fret: 0 });
+        return fret >= coreMin && fret <= Math.min(coreMax, maxAllowed) ? { string, fret } : null;
+      })
+      .filter((p): p is FretPos => p !== null);
+
+    let chosen: FretPos | null = null;
+    if (inCore.length > 0) {
+      chosen = inCore.sort((a, b) => {
+        const aForward = a.string <= lastString ? 0 : 1;
+        const bForward = b.string <= lastString ? 0 : 1;
+        if (aForward !== bForward) return aForward - bForward;
+        // Moving monotonically upward across strings: prefer the thickest string still <= lastString,
+        // or the next thinner string.
+        const aDist = lastString - a.string;
+        const bDist = lastString - b.string;
+        if (aDist !== bDist) return aDist - bDist;
+        return a.fret - b.fret;
+      })[0]!;
+    } else if (opts.octaves === 2 && shape !== 'E') {
+      // A and C shapes reach the 2nd-octave root on string 1 five frets above the anchor.
+      const extFret = m - midiAt({ string: 1, fret: 0 });
+      if (extFret >= coreMin && extFret <= Math.min(anchorFret + 5, maxAllowed)) {
+        chosen = { string: 1, fret: extFret };
+      }
+    }
+
+    if (!chosen) return null;
+    positions.push(chosen);
+    lastString = chosen.string;
+  }
+
+  const muted = STRINGS.filter((s) => s > anchorString);
+  return voicingOf(chord, positions, muted);
+}
+
+/**
+ * Every chord tone of `chord` inside `[minFret, maxFret]`, sorted ascending by MIDI pitch.
+ * Identical MIDI pitches (unisons across strings) are deduplicated, keeping the position nearest
+ * the middle of the window.
+ */
+export function chordTonesInWindow(
+  chord: Chord,
+  minFret: number,
+  maxFret: number,
+  opts: { readonly strings?: readonly StringNumber[] } = {},
+): ArpeggioNote[] {
+  const strings = opts.strings ?? STRINGS;
+  const center = (minFret + maxFret) / 2;
+  const chordPcs = new Set(chordNotes(chord).map(pc));
+  const byMidi = new Map<number, ArpeggioNote>();
+
+  for (const string of strings) {
+    for (let fret = minFret; fret <= maxFret; fret++) {
+      const m = midiAt({ string, fret });
+      if (!chordPcs.has(mod(m, 12))) continue;
+      const candidate = arpeggioNote({ string, fret }, chord);
+      const existing = byMidi.get(m);
+      if (
+        !existing ||
+        Math.abs(candidate.fret - center) < Math.abs(existing.fret - center)
+      ) {
+        byMidi.set(m, candidate);
+      }
+    }
+  }
+
+  return [...byMidi.values()].sort((a, b) => a.midi - b.midi);
+}
+
+function matchesStart(degree: DegreeLabel, start: ArpeggioStart): boolean {
+  if (start === '1') return degree === '1' || degree === '8';
+  if (start === '3') return degree === '3' || degree === 'b3';
+  return degree === '5' || degree === 'b5' || degree === '#5';
+}
+
+/**
+ * Order an ascending list of arpeggio notes by direction (`up`, `down`, `upDown`) and optional
+ * starting chord degree (`1`, `3`, `5`).
+ */
+export function arpeggioOrder(
+  notes: readonly ArpeggioNote[],
+  direction: ArpeggioDirection,
+  start: ArpeggioStart = '1',
+): ArpeggioNote[] {
+  if (notes.length === 0) return [];
+  let base: ArpeggioNote[];
+  if (start === '1') {
+    base = [...notes];
+  } else {
+    const idx = notes.findIndex((n) => matchesStart(n.degree, start));
+    if (idx <= 0) {
+      base = [...notes];
+    } else if (notes.length - idx >= 3) {
+      base = notes.slice(idx);
+    } else {
+      base = [...notes.slice(idx), ...notes.slice(0, idx)];
+    }
+  }
+
+  if (direction === 'up') return base;
+  if (direction === 'down') return [...base].reverse();
+  return upAndDown(base);
+}
+
+/** Apply a standard practice sequence (`straight`, `threes`, `fours`, `skip`) to arpeggio notes. */
+export function arpeggioSequence(
+  notes: readonly ArpeggioNote[],
+  id: SequenceId,
+  direction: Direction,
+): ArpeggioNote[] {
+  return sequence(notes.length, id, direction).map((i) => notes[i]!);
+}
+
+/**
+ * Build one arpeggio run per chord inside `[minFret, maxFret]`, alternating ascending and
+ * descending directions at each bar line and choosing the starting pitch closest to the previous
+ * bar's ending note (smooth voice leading around the loop).
+ */
+export function voiceLeadRuns(
+  chords: readonly Chord[],
+  minFret: number,
+  maxFret: number,
+  opts: VoiceLeadOptions = {},
+): ArpeggioNote[][] {
+  if (chords.length === 0) return [];
+  const notesPerBar = opts.notesPerBar ?? 4;
+  const initial = opts.initialDirection ?? 'up';
+  const start = opts.start ?? '1';
+
+  const candidatesPerBar: ArpeggioNote[][][] = chords.map((chord, i) => {
+    const pool = chordTonesInWindow(chord, minFret, maxFret);
+    if (pool.length === 0) return [];
+    const k = Math.min(notesPerBar, pool.length);
+    const dir: Direction = i % 2 === 0 ? initial : initial === 'up' ? 'down' : 'up';
+    const runs: ArpeggioNote[][] = [];
+    for (let s = 0; s + k <= pool.length; s++) {
+      const slice = pool.slice(s, s + k);
+      runs.push(dir === 'up' ? slice : [...slice].reverse());
+    }
+    if (i === 0 && start !== '1') {
+      const matching = runs.filter((r) => matchesStart(r[0]!.degree, start));
+      if (matching.length > 0) return matching;
+    }
+    return runs;
+  });
+
+  if (candidatesPerBar.some((c) => c.length === 0)) return [];
+
+  const n = candidatesPerBar.length;
+  const jump = (a: readonly ArpeggioNote[], b: readonly ArpeggioNote[]) =>
+    Math.abs(a.at(-1)!.midi - b[0]!.midi);
+  const spread = (runs: readonly (readonly ArpeggioNote[])[]) =>
+    runs.reduce((s, r) => s + r.reduce((t, x) => t + x.midi, 0), 0);
+
+  let bestPath: ArpeggioNote[][] = [];
+  let bestCost: readonly [number, number] = [Infinity, Infinity];
+
+  for (const first of candidatesPerBar[0]!) {
+    if (n === 1) {
+      const cost: readonly [number, number] = [0, spread([first])];
+      if (cost[1] < bestCost[1]) {
+        bestPath = [first];
+        bestCost = cost;
+      }
+      continue;
+    }
+
+    // Dynamic programming backwards from bar n-1 (closing loop to `first`) to bar 1.
+    const restCost: (readonly [number, number])[][] = Array.from({ length: n }, () => []);
+    restCost[n - 1] = candidatesPerBar[n - 1]!.map((run) => [
+      jump(run, first),
+      run.reduce((s, x) => s + x.midi, 0),
+    ]);
+
+    for (let i = n - 2; i >= 1; i--) {
+      restCost[i] = candidatesPerBar[i]!.map((run) => {
+        let min: readonly [number, number] = [Infinity, Infinity];
+        for (let k = 0; k < candidatesPerBar[i + 1]!.length; k++) {
+          const next = candidatesPerBar[i + 1]![k]!;
+          const nextCost = restCost[i + 1]![k]!;
+          const c: readonly [number, number] = [
+            jump(run, next) + nextCost[0],
+            run.reduce((s, x) => s + x.midi, 0) + nextCost[1],
+          ];
+          if (c[0] < min[0] || (c[0] === min[0] && c[1] < min[1])) min = c;
+        }
+        return min;
+      });
+    }
+
+    const path: ArpeggioNote[][] = [first];
+    let totalJump = 0;
+    for (let i = 1; i < n; i++) {
+      const prev = path[i - 1]!;
+      let bestIdx = 0;
+      let pickCost: readonly [number, number] = [Infinity, Infinity];
+      candidatesPerBar[i]!.forEach((run, k) => {
+        const nextCost = restCost[i]![k]!;
+        const c: readonly [number, number] = [jump(prev, run) + nextCost[0], nextCost[1]];
+        if (c[0] < pickCost[0] || (c[0] === pickCost[0] && c[1] < pickCost[1])) {
+          bestIdx = k;
+          pickCost = c;
+        }
+      });
+      if (i === 1) totalJump = pickCost[0];
+      path.push(candidatesPerBar[i]![bestIdx]!);
+    }
+
+    const totalCost: readonly [number, number] = [totalJump, spread(path)];
+    if (
+      totalCost[0] < bestCost[0] ||
+      (totalCost[0] === bestCost[0] && totalCost[1] < bestCost[1])
+    ) {
+      bestPath = path;
+      bestCost = totalCost;
+    }
+  }
+
+  return bestPath;
+}

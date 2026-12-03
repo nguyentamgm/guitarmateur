@@ -1,0 +1,85 @@
+import type { BackingStyle } from '../core/audio';
+import type {
+  ArpeggioDirection,
+  ArpeggioNote,
+  ArpeggioStart,
+  StringNumber,
+} from '../core/fretboard';
+import type { Chord, ChordId, DegreeLabel, Mode } from '../core/music';
+import type { Lang } from '../i18n';
+
+export type ArpeggioGroupId = 'openTriads' | 'neckAndSevenths' | 'soloing';
+export const ARPEGGIO_GROUPS: readonly ArpeggioGroupId[] = [
+  'openTriads',
+  'neckAndSevenths',
+  'soloing',
+];
+
+export interface ArpeggioKey {
+  readonly tonic: string;
+  readonly mode: Mode;
+}
+
+export type ArpeggioChordSpec = number | { readonly root: DegreeLabel; readonly id: ChordId };
+
+export interface ArpeggioPatternBar {
+  readonly chord: Chord;
+  readonly notes: readonly ArpeggioNote[];
+}
+
+export interface ArpeggioPattern {
+  readonly id: string;
+  readonly chord: Chord;
+  readonly formula: readonly DegreeLabel[];
+  readonly minFret: number;
+  readonly maxFret: number;
+  readonly box?: { readonly minFret: number; readonly maxFret: number };
+  readonly notes: readonly ArpeggioNote[];
+  /** Optional background scale notes (drawn dimmed, e.g. pentatonic box 1). */
+  readonly scaleContext?: readonly ArpeggioNote[];
+  readonly muted?: readonly StringNumber[];
+  /** Optional multi-bar sequence for chord-change or voice-leading exercises. */
+  readonly bars?: readonly ArpeggioPatternBar[];
+  readonly directions: readonly ArpeggioDirection[];
+  /** Starting degrees offered in Part 3; omit or ['1'] for root-first only. */
+  readonly starts?: readonly ArpeggioStart[];
+  readonly bpm: number;
+  /** Notes per beat: 1 = quarter notes, 2 = eighth notes (default 2). */
+  readonly subdivision?: 1 | 2;
+  readonly beatsPerBar?: 3 | 4;
+}
+
+export interface ArpeggioBacking {
+  readonly in: ArpeggioKey;
+  readonly bars: readonly ArpeggioChordSpec[];
+  readonly style: BackingStyle;
+  readonly bpm: number;
+  readonly keys?: readonly string[];
+  readonly fullChords?: boolean;
+}
+
+export interface ArpeggioCopy {
+  readonly title: string;
+  readonly summary: string;
+  /** Part 1: 2–3 short sentences explaining how the formula works. */
+  readonly howItWorks: readonly string[];
+  /** Labels for pattern variants when `patterns.length > 1`. */
+  readonly variants?: Readonly<Record<string, string>>;
+  /** Part 2 caption under the fretboard. */
+  readonly fretboardNote: string;
+  /** Part 3 caption under the tab and tempo controls. */
+  readonly patternNote: string;
+  /** Part 4 intro above the backing track. */
+  readonly backingNote: string;
+}
+
+export interface Arpeggio {
+  /** English, URL-safe: /theory/arpeggios/<slug>. */
+  readonly slug: string;
+  readonly group: ArpeggioGroupId;
+  /** Suggested sessions that link to this arpeggio (Option A). */
+  readonly sessions: readonly string[];
+  readonly patterns: readonly ArpeggioPattern[];
+  readonly backing: ArpeggioBacking;
+  readonly copy: Readonly<Record<Lang, ArpeggioCopy>>;
+}

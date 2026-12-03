@@ -1,3 +1,4 @@
+export * from './arpeggio';
 export * from './neck';
 export * from './notes';
 export * from './paths';
