@@ -206,6 +206,8 @@ const en = {
     legendStart: 'Start note',
     legendBar1End: 'Bar 1 end (1)',
     legendBar2Start: 'Bar 2 start (2)',
+    legendGuideFrom: '♭7 (steps down)',
+    legendGuideTo: '3 (1 fret lower)',
     legendScale: 'Scale note',
     direction: 'Direction',
     directions: {
@@ -223,6 +225,7 @@ const en = {
       '1': 'Root (1)',
       '3': '3rd',
       '5': '5th',
+      b7: '♭7',
     },
     feel: 'Feel',
     feels: {
@@ -441,6 +444,8 @@ const vi: UiStrings = {
     legendStart: 'Nốt xuất phát',
     legendBar1End: 'Cuối bar 1 (1)',
     legendBar2Start: 'Đầu bar 2 (2)',
+    legendGuideFrom: '♭7 (lùi xuống)',
+    legendGuideTo: 'Bậc 3 (thấp hơn 1 phím)',
     legendScale: 'Nốt của scale',
     direction: 'Hướng',
     directions: {
@@ -458,6 +463,7 @@ const vi: UiStrings = {
       '1': 'Root (1)',
       '3': 'Bậc 3',
       '5': 'Bậc 5',
+      b7: 'Bậc ♭7',
     },
     feel: 'Nhịp',
     feels: {

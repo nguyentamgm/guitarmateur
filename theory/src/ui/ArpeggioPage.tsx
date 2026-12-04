@@ -9,6 +9,7 @@ import {
   arpeggioOrder,
   matchesStart,
   upAndDown,
+  voiceLeadRuns,
   type ArpeggioDirection,
   type ArpeggioNote,
   type ArpeggioStart,
@@ -58,11 +59,24 @@ function buildTabRun(
 ): { readonly notes: ArpeggioNote[]; readonly barLines: number[] } {
   const anchorStart = (pattern.starts?.length ?? 0) > 1;
   if (pattern.bars && pattern.bars.length > 0) {
+    const runs =
+      pattern.voiceLeading && (direction !== 'up' || start !== '1')
+        ? voiceLeadRuns(
+            pattern.bars.map((b) => b.chord),
+            pattern.minFret,
+            pattern.maxFret,
+            {
+              notesPerBar: pattern.bars[0]!.notes.length,
+              initialDirection: direction === 'down' ? 'down' : 'up',
+              start,
+            },
+          )
+        : null;
     const notes: ArpeggioNote[] = [];
     const barLines: number[] = [];
     pattern.bars.forEach((bar, i) => {
       if (i > 0) barLines.push(notes.length);
-      notes.push(...orderBar(bar.notes, direction, start, anchorStart));
+      notes.push(...(runs?.[i] ?? orderBar(bar.notes, direction, start, anchorStart)));
     });
     return { notes, barLines };
   }
@@ -96,13 +110,15 @@ export function ArpeggioPage({
     () => buildTabRun(pattern, direction, start),
     [pattern, direction, start],
   );
+  const guidePairs = pattern.guidePairs;
+  const hasGuidePairs = (guidePairs?.length ?? 0) > 0;
   const voiceLeadBridge = useMemo(() => {
-    if (!pattern.voiceLeading || barLines.length === 0) return null;
+    if (!pattern.voiceLeading || hasGuidePairs || barLines.length === 0) return null;
     const idx = barLines[0]!;
     const from = ordered[idx - 1];
     const to = ordered[idx];
     return from && to ? { from, to } : null;
-  }, [pattern.voiceLeading, barLines, ordered]);
+  }, [pattern.voiceLeading, hasGuidePairs, barLines, ordered]);
 
   const subdivision = pattern.subdivision ?? 2;
   const beatsPerBar = pattern.beatsPerBar ?? 4;
@@ -158,6 +174,8 @@ export function ArpeggioPage({
     const byKey = new Map<string, FretDot>();
     const fromKey = voiceLeadBridge ? posKey(voiceLeadBridge.from) : null;
     const toKey = voiceLeadBridge ? posKey(voiceLeadBridge.to) : null;
+    const guideFromKeys = new Set(guidePairs?.map((p) => posKey(p.from)));
+    const guideToKeys = new Set(guidePairs?.map((p) => posKey(p.to)));
     for (const n of pattern.scaleContext ?? []) {
       const key = posKey(n);
       byKey.set(key, {
@@ -173,8 +191,23 @@ export function ArpeggioPage({
     for (const n of pattern.notes) {
       const key = posKey(n);
       const isStart = hasStartPicker && start !== '1' && matchesStart(n.degree, start);
-      const isFrom = key === fromKey;
-      const isTo = key === toKey;
+      const isFrom = key === fromKey || guideFromKeys.has(key);
+      const isTo = key === toKey || guideToKeys.has(key);
+      const mark = hasGuidePairs
+        ? isFrom && isTo
+          ? '♭7→3'
+          : isFrom
+            ? '♭7'
+            : isTo
+              ? '3'
+              : undefined
+        : isFrom && isTo
+          ? '1→2'
+          : isFrom
+            ? '1'
+            : isTo
+              ? '2'
+              : undefined;
       byKey.set(key, {
         key,
         string: n.string,
@@ -183,11 +216,20 @@ export function ArpeggioPage({
         label: labels === 'degrees' ? degreeText(n.degree) : n.name,
         tone: isStart || isTo ? 'target' : degreeTone(n.degree),
         halo: isFrom || isTo || undefined,
-        mark: isFrom && isTo ? '1→2' : isFrom ? '1' : isTo ? '2' : undefined,
+        mark,
       });
     }
     return [...byKey.values()];
-  }, [pattern.notes, pattern.scaleContext, labels, hasStartPicker, start, voiceLeadBridge]);
+  }, [
+    pattern.notes,
+    pattern.scaleContext,
+    labels,
+    hasStartPicker,
+    start,
+    voiceLeadBridge,
+    guidePairs,
+    hasGuidePairs,
+  ]);
 
   const active = clock.current === null ? [] : [posKey(ordered[clock.current]!)];
   const columns = ordered.map((n): TabNote[] => [
@@ -304,6 +346,18 @@ export function ArpeggioPage({
                 {ui.arpeggios.legendStart}
               </span>
             )}
+            {hasGuidePairs && (
+              <>
+                <span>
+                  <i className="swatch halo" />
+                  {ui.arpeggios.legendGuideFrom}
+                </span>
+                <span>
+                  <i className="swatch homeMajor" />
+                  {ui.arpeggios.legendGuideTo}
+                </span>
+              </>
+            )}
             {voiceLeadBridge && (
               <>
                 <span>
@@ -330,6 +384,19 @@ export function ArpeggioPage({
             active={active}
             label={fill(ui.arpeggios.fretboardLabel, { title: copy.title })}
           >
+            {guidePairs?.map(
+              (pair) =>
+                posKey(pair.from) !== posKey(pair.to) && (
+                  <line
+                    key={`${posKey(pair.from)}-${posKey(pair.to)}`}
+                    className="guideline"
+                    x1={geometry.x(pair.from.fret)}
+                    y1={geometry.y(pair.from.string)}
+                    x2={geometry.x(pair.to.fret)}
+                    y2={geometry.y(pair.to.string)}
+                  />
+                ),
+            )}
             {voiceLeadBridge && posKey(voiceLeadBridge.from) !== posKey(voiceLeadBridge.to) && (
               <line
                 className="guideline"

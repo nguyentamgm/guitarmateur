@@ -6,6 +6,7 @@ import {
   barreVoicing,
   bluesDom7Arpeggios,
   chordTonesInWindow,
+  guideTonePairs,
   inPositionArpeggios,
   midiAt,
   octaveArpeggio,
@@ -467,6 +468,48 @@ describe('chordTonesInWindow and voiceLeadRuns', () => {
     });
     expect([dFlow.minFret, dFlow.maxFret]).toEqual([9, 12]);
     expect(dFlow.notes.map((x) => x.name)).toContain('F♯');
+  });
+
+  it('derives ii–V7–I voice leading from 3rd or ♭7 and finds same-string ♭7 → 3 guide-tone pairs', () => {
+    const [ii, V, I] = progression(n('C'), 'ii-V-I').map((d) => d.chord);
+    const pos = inPositionArpeggios([I!, ii!, V!]);
+    expect([pos.minFret, pos.maxFret]).toEqual([7, 10]);
+
+    const fromThird = voiceLeadProgression([ii!, V!, I!, I!], {
+      minFret: pos.minFret,
+      maxFret: pos.maxFret,
+      notesPerBar: 4,
+      start: '3',
+    });
+    expect(fromThird.bars[0]!.notes[0]!.degree).toBe('b3');
+    // V7 ends on ♭7 (F) and resolves down 1 semitone to 3 (E) on Imaj7.
+    const vEnd = fromThird.bars[1]!.notes.at(-1)!;
+    const iStart = fromThird.bars[2]!.notes[0]!;
+    expect(vEnd.degree).toBe('b7');
+    expect(iStart.degree).toBe('3');
+    expect(vEnd.midi - iStart.midi).toBe(1);
+
+    const fromSeventh = voiceLeadProgression([ii!, V!, I!, I!], {
+      minFret: pos.minFret,
+      maxFret: pos.maxFret,
+      notesPerBar: 4,
+      start: 'b7',
+    });
+    expect(fromSeventh.bars[0]!.notes[0]!.degree).toBe('b7');
+
+    const cPairs = guideTonePairs([ii!, V!, I!, I!], pos.minFret, pos.maxFret);
+    expect(cPairs.map((p) => `${p.from.string}/${p.from.fret}:${p.from.name}->${p.to.string}/${p.to.fret}:${p.to.name}`)).toEqual([
+      '4/10:C->4/9:B',
+      '3/10:F->3/9:E',
+    ]);
+
+    const [fIi, fV, fI] = progression(n('F'), 'ii-V-I').map((d) => d.chord);
+    const fPos = inPositionArpeggios([fI!, fIi!, fV!]);
+    const fPairs = guideTonePairs([fIi!, fV!, fI!, fI!], fPos.minFret, fPos.maxFret);
+    expect(fPairs.map((p) => `${p.from.string}/${p.from.fret}:${p.from.name}->${p.to.string}/${p.to.fret}:${p.to.name}`)).toEqual([
+      '4/3:F->4/2:E',
+      '3/3:B♭->3/2:A',
+    ]);
   });
 });
 
