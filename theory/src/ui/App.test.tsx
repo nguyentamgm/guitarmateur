@@ -2686,4 +2686,80 @@ describe('Theory app', () => {
     click(cKeyBtn);
     expect(container.querySelector('#backing .bars')?.textContent).toContain('F');
   });
+
+  it('navigates from session 17 appendix card to two-octave-minor-e, shows box 1 scale context, switches variants/keys, and reverses direction', () => {
+    render('/theory/s/minor-pentatonic-box');
+    const link = container.querySelector(
+      '#play .session-appendix a[href="/theory/arpeggios/two-octave-minor-e?from=minor-pentatonic-box"]',
+    )!;
+    expect(link).not.toBeNull();
+    click(link);
+    expect(window.location.pathname).toBe('/theory/arpeggios/two-octave-minor-e');
+
+    // Am box 1: 3 root dots, 5 dimmed pentatonic context dots, no muted strings, Scale note legend
+    expect(container.querySelectorAll('#fretboard .mutex')).toHaveLength(0);
+    expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(3);
+    expect(container.querySelectorAll('#fretboard .dot.dim')).toHaveLength(5);
+    expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Scale note');
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual([
+      'String 6: 5',
+      'String 6: 8',
+      'String 5: 7',
+      'String 4: 7',
+      'String 3: 5',
+      'String 2: 5',
+      'String 1: 5',
+    ]);
+
+    // Switch to Em (fret 0) and Gm (fret 3) with note-name labels (B♭)
+    const emBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('Em '),
+    )!;
+    click(emBtn);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual([
+      'String 6: 0',
+      'String 6: 3',
+      'String 5: 2',
+      'String 4: 2',
+      'String 3: 0',
+      'String 2: 0',
+      'String 1: 0',
+    ]);
+
+    const gmBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('Gm '),
+    )!;
+    click(gmBtn);
+    const notesBtn = [...container.querySelectorAll('#fretboard button')].find(
+      (b) => b.textContent === 'Notes',
+    )!;
+    click(notesBtn);
+    expect(container.querySelector('#fretboard .dot[aria-label^="B♭, fret 6, string 6"]')).not.toBeNull();
+
+    const downBtn = [...container.querySelectorAll('#pattern button')].find(
+      (b) => b.textContent === 'Down',
+    )!;
+    click(downBtn);
+    expect(container.querySelector('#pattern .tabnum')?.getAttribute('aria-label')).toBe(
+      'String 1: 3',
+    );
+
+    // Backing i–iv–v–i in Am (Dm) shifts to Gm (Cm)
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Dm');
+    const gKeyBtn = [...container.querySelectorAll('#backing button')].find(
+      (b) => b.textContent === 'G',
+    )!;
+    click(gKeyBtn);
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Cm');
+
+    click(container.querySelector('button[lang="vi"]')!);
+    expect(container.querySelector('h1')?.textContent).toBe(
+      'Minor triad 2 quãng 8 — E shape (khớp minor pentatonic box 1)',
+    );
+    expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Nốt của scale');
+  });
 });

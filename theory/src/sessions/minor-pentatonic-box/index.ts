@@ -11,6 +11,7 @@ export const minorPentatonicBox: Session = {
   concepts: ['K0.3', 'K0.8', 'K3.2', 'K3.4'],
   earLevel: 12,
   practice: { in: key, bars: [1, 4], scale: 'minorPentatonic', boxes: [1] },
+  appendix: ['two-octave-minor-e'],
   parts: {
     listen: [{ kind: 'boxEcho', key: 'call', tonic: 'A', notes: 3 }],
     understand: [

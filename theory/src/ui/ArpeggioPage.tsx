@@ -277,6 +277,12 @@ export function ArpeggioPage({
                 {ui.arpeggios.legendStart}
               </span>
             )}
+            {(pattern.scaleContext?.length ?? 0) > 0 && (
+              <span>
+                <i className="swatch plain dim" />
+                {ui.arpeggios.legendScale}
+              </span>
+            )}
           </div>
           <Fretboard
             geometry={geometry}
