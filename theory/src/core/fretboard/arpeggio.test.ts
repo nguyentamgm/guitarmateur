@@ -112,6 +112,34 @@ describe('octaveArpeggio', () => {
     expect(aDom7.notes.map((x) => x.degree)).toEqual(['1', '3', '5', 'b7', '1', '3', '5', 'b7', '1']);
     expect(aDom7.notes.at(-1)!.midi - aDom7.notes[0]!.midi).toBe(24);
 
+    // 1-octave dominant 7 (E shape) places ♭7 two frets below the octave root on string 4.
+    const aDom7One = octaveArpeggio(chord('A', 'dom7'), { octaves: 1, shape: 'E' })!;
+    expect(aDom7One.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '6/5:1',
+      '5/4:3',
+      '5/7:5',
+      '4/5:b7',
+      '4/7:1',
+    ]);
+    expect(aDom7One.notes.at(-1)!.midi - aDom7One.notes[0]!.midi).toBe(12);
+
+    const eDom7One = octaveArpeggio(chord('E', 'dom7'), { octaves: 1, shape: 'E' })!;
+    expect(eDom7One.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '6/0:1',
+      '6/4:3',
+      '5/2:5',
+      '4/0:b7',
+      '4/2:1',
+    ]);
+    for (const root of ['A', 'E', 'G', 'D']) {
+      const v = octaveArpeggio(chord(root, 'dom7'), { octaves: 1, shape: 'E' })!;
+      const flat7 = v.notes.find((x) => x.degree === 'b7')!;
+      const octaveRoot = v.notes.at(-1)!;
+      expect(flat7.string).toBe(4);
+      expect(octaveRoot.string).toBe(4);
+      expect(octaveRoot.fret - flat7.fret).toBe(2);
+    }
+
     // Sharp spelling (C♯ in A) and full containment of the E-shape barre chord.
     const aMajor = octaveArpeggio(chord('A', 'major'), { octaves: 2, shape: 'E' })!;
     expect(aMajor.notes.map((x) => x.name)).toEqual(['A', 'C♯', 'E', 'A', 'C♯', 'E', 'A']);

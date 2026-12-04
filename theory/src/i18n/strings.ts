@@ -217,6 +217,11 @@ const en = {
       '3': '3rd',
       '5': '5th',
     },
+    feel: 'Feel',
+    feels: {
+      straight: '4/4 straight',
+      shuffle: 'Shuffle',
+    },
     tempo: 'Tempo',
     bpm: '{bpm} BPM',
     tabLabel: 'Arpeggio tab for {title}',
@@ -439,6 +444,11 @@ const vi: UiStrings = {
       '1': 'Root (1)',
       '3': 'Bậc 3',
       '5': 'Bậc 5',
+    },
+    feel: 'Nhịp',
+    feels: {
+      straight: '4/4 thẳng',
+      shuffle: 'Shuffle',
     },
     tempo: 'Tempo',
     bpm: '{bpm} BPM',

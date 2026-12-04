@@ -9,6 +9,7 @@ export const seventhChords: Session = {
   path: 'accompany',
   stage: 'C',
   concepts: ['K4.3', 'K5.5'],
+  appendix: ['dom7-one-octave'],
   settings: ['strumSpeed'],
   parts: {
     listen: [{ kind: 'listen', key: 'plain', drill: 'seventh' }],

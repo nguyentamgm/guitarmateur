@@ -11,6 +11,7 @@ export const shuffleAndTwelveBar: Session = {
   path: 'lead',
   stage: 'F',
   concepts: ['K1.5', 'K5.4', 'K4.3', 'K4.5'],
+  appendix: ['dom7-one-octave'],
   settings: ['strumSpeed'],
   parts: {
     listen: [{ kind: 'listen', key: 'feel', drill: 'straightOrShuffle' }],
