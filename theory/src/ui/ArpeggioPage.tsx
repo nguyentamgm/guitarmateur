@@ -157,10 +157,14 @@ export function ArpeggioPage({
         dim: true,
       });
     }
+    // The note the run actually opens on is a start note even when its guide role names another
+    // degree (Start on 3rd can open on F, Dm7's ♭3, which is marked ♭7 for G7 → Cmaj7).
+    const firstKey = hasGuidePairs && ordered[0] ? posKey(ordered[0]) : null;
     for (const n of pattern.notes) {
       const key = posKey(n);
       const degree = (guideFrom.get(key) ?? guideTo.get(key) ?? n).degree;
-      const isStart = hasStartPicker && start !== '1' && matchesStart(degree, start);
+      const isStart =
+        hasStartPicker && start !== '1' && (matchesStart(degree, start) || key === firstKey);
       const isFrom = key === fromKey || guideFrom.has(key);
       const isTo = key === toKey || guideTo.has(key);
       const mark = hasGuidePairs
@@ -196,6 +200,7 @@ export function ArpeggioPage({
     labels,
     hasStartPicker,
     start,
+    ordered,
     voiceLeadBridge,
     guidePairs,
     hasGuidePairs,

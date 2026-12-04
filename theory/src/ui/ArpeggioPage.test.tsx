@@ -259,6 +259,120 @@ describe('ArpeggioPage', () => {
     expect(tabLabels()[0]).toBe('String 4: 10');
   });
 
+  it('ii–V–I: every variant, Start note and direction begins on the first chord’s chosen degree, on tab, sound and neck', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    const { ctx, plucked } = makeCtx();
+    const container = render(
+      <Ctx.Provider value={ctx}>
+        <ArpeggioPage arpeggio={iiVIVoiceLeading} />
+      </Ctx.Provider>,
+    );
+    const btn = (scope: string, match: (text: string) => boolean) =>
+      [...container.querySelectorAll(`${scope} button`)].find((b) => match(b.textContent ?? ''))!;
+
+    // Chord tones spelled in C major, as the lesson shows them: pitch class of each chord's 3rd and ♭7.
+    const TONES: Record<string, { '3rd': number; '♭7': number }> = {
+      Dm7: { '3rd': 5, '♭7': 0 }, // F, C
+      G7: { '3rd': 11, '♭7': 5 }, // B, F
+    };
+    const OPEN = [0, 64, 59, 55, 50, 45, 40]; // open-string MIDI by string number
+    const midiOfTab = (label: string) => {
+      const [, s, f] = /String (\d): (\d+)/.exec(label)!;
+      return OPEN[Number(s)]! + Number(f);
+    };
+    const dots = () =>
+      [...container.querySelectorAll('#fretboard .dot')].map((el) => {
+        const aria = el.getAttribute('aria-label') ?? '';
+        const [, label, fret, string, mark] =
+          /^(.*?), fret (\d+), string (\d+)(?:, (.*))?$/.exec(aria) ?? [];
+        return {
+          label,
+          fret: Number(fret),
+          string: Number(string),
+          mark: mark ?? '',
+          lit: el.classList.contains('target'),
+        };
+      });
+
+    const variants = ['ii – V7 – I', 'ii7 → V7', 'V7 → Imaj7'];
+    const issues: string[] = [];
+    for (const variantPrefix of variants) {
+      for (const startLabel of ['3rd', '♭7'] as const) {
+        for (const dirLabel of ['Up → down', 'Down → up']) {
+          const variantBtn = btn('#fretboard', (t) => t.startsWith(variantPrefix));
+          click(variantBtn);
+          click(btn('#pattern', (t) => t === startLabel));
+          click(btn('#pattern', (t) => t === dirLabel));
+          // The first chord comes from the variant's label (e.g. "Dm7 → G7"), not the lesson code.
+          const chordName = /[A-G](?:maj7|m7|7)/.exec(variantBtn.textContent ?? '')![0];
+          const want = TONES[chordName]![startLabel];
+          const row = `${variantPrefix} · ${startLabel} · ${dirLabel} (first chord ${chordName})`;
+
+          const tab = [...container.querySelectorAll('#pattern .tabnum')].map(
+            (el) => el.getAttribute('aria-label') ?? '',
+          );
+          const tabMidi = midiOfTab(tab[0]!);
+          if (tabMidi % 12 !== want) {
+            issues.push(`${row}: tab starts on ${tab[0]} (pc ${tabMidi % 12}), want pc ${want}`);
+          }
+          const rising = midiOfTab(tab[1]!) > tabMidi;
+          if (rising !== (dirLabel === 'Up → down')) {
+            issues.push(`${row}: first bar moves ${rising ? 'up' : 'down'} (${tab[0]} → ${tab[1]})`);
+          }
+
+          const before = plucked.length;
+          click(btn('#pattern', (t) => t === 'Start'));
+          act(() => vi.advanceTimersByTime(200));
+          click(btn('#pattern', (t) => t === 'Stop'));
+          const heard = plucked[before];
+          if (heard !== tabMidi) {
+            issues.push(`${row}: first pluck ${heard ?? 'none'} ≠ tab MIDI ${tabMidi}`);
+          }
+
+          const [, s, f] = /String (\d): (\d+)/.exec(tab[0]!)!;
+          const all = dots();
+          const first = all.find((d) => d.string === Number(s) && d.fret === Number(f));
+          if (!first) {
+            issues.push(`${row}: no neck dot at ${tab[0]}`);
+          } else if (!first.lit) {
+            issues.push(
+              `${row}: Start note ${tab[0]} (label ${first.label}, mark "${first.mark}") is not lit`,
+            );
+          }
+          // Start and a guide-tone target share one amber "target" tone, so when the first note is
+          // also a guide target the page cannot show Start apart from it; only "lit" is checked.
+          // Guide endpoints keep the role of their change, whatever the Start and first chord.
+          for (const d of all) {
+            // The aria tail is "[target note] [mark]"; a ♭7 or 3 mark is the note's role there.
+            const role = d.mark.replace(/^target note ?/, '');
+            if ((role === '♭7' || role === '3') && d.label !== role) {
+              issues.push(
+                `${row}: guide dot string ${d.string} fret ${d.fret} labelled ${d.label}, role ${role}`,
+              );
+            }
+          }
+        }
+      }
+    }
+    expect(issues).toEqual([]);
+
+    // Both meanings on one dot: flow, Start on 3rd, Down → up opens on F (Dm7's ♭3), which is lit as
+    // the start note yet keeps its ♭7 label and mark as G7's outgoing guide tone.
+    click(btn('#fretboard', (t) => t.startsWith('ii – V7 – I')));
+    click(btn('#pattern', (t) => t === '3rd'));
+    click(btn('#pattern', (t) => t === 'Down → up'));
+    expect(container.querySelector('#pattern .tabnum')?.getAttribute('aria-label')).toBe(
+      'String 3: 10',
+    );
+    expect(
+      container
+        .querySelector('#fretboard .dot[aria-label*="fret 10, string 3,"]')
+        ?.getAttribute('aria-label'),
+    ).toBe('♭7, fret 10, string 3, target note ♭7');
+  });
+
   it('keeps the Shuffle swing and the beat click in step across the loop seams of an odd-length phrase', () => {
     vi.useFakeTimers({
       toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
