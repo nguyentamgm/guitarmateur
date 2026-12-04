@@ -11,7 +11,7 @@ export const guideTones: Session = {
   path: 'lead',
   stage: 'H',
   concepts: ['K7.2', 'K5.4', 'K5.5'],
-  appendix: ['maj7-and-m7-arpeggios'],
+  appendix: ['maj7-and-m7-arpeggios', 'voice-leading-up-down'],
   settings: ['strumSpeed'],
   parts: {
     listen: [{ kind: 'listen', key: 'third', drill: 'thirdOrRoot' }],

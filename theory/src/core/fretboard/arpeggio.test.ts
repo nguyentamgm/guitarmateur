@@ -13,6 +13,7 @@ import {
   pentatonicBoxContext,
   singleStringArpeggio,
   topTriadArpeggio,
+  voiceLeadProgression,
   voiceLeadRuns,
 } from './index';
 
@@ -424,6 +425,48 @@ describe('chordTonesInWindow and voiceLeadRuns', () => {
       const allowed = new Set(chordNotes(chords[i]!).map(pc));
       for (const note of bar) expect(allowed.has(midiAt(note) % 12)).toBe(true);
     });
+  });
+
+  it('derives a 4-fret voice-led I–IV–V–I progression and 2-chord pairs across keys', () => {
+    const [I, IV, V] = progression(n('G'), 'I-IV-V').map((d) => d.chord);
+    const flow = voiceLeadProgression([I!, IV!, V!, I!], { notesPerBar: 4 });
+    expect([flow.minFret, flow.maxFret]).toEqual([2, 5]);
+    expect(flow.bars).toHaveLength(4);
+    expect(flow.bars[0]!.notes.at(-1)!.midi).toBe(flow.bars[1]!.notes[0]!.midi);
+    expect(Math.abs(flow.bars[1]!.notes.at(-1)!.midi - flow.bars[2]!.notes[0]!.midi)).toBe(1);
+    expect(Math.abs(flow.bars[2]!.notes.at(-1)!.midi - flow.bars[3]!.notes[0]!.midi)).toBe(1);
+
+    const cdPair = voiceLeadProgression([IV!, V!], {
+      minFret: flow.minFret,
+      maxFret: flow.maxFret,
+      notesPerBar: 4,
+    });
+    expect(cdPair.bars).toHaveLength(2);
+    expect(cdPair.bars[0]!.notes.map((x) => `${x.string}/${x.fret}`)).toEqual([
+      '6/3',
+      '5/3',
+      '4/2',
+      '4/5',
+    ]);
+    expect(cdPair.bars[1]!.notes.map((x) => `${x.string}/${x.fret}`)).toEqual([
+      '4/4',
+      '5/5',
+      '6/5',
+      '6/2',
+    ]);
+
+    const cChords = progression(n('C'), 'I-IV-V').map((d) => d.chord);
+    const cFlow = voiceLeadProgression([cChords[0]!, cChords[1]!, cChords[2]!, cChords[0]!], {
+      notesPerBar: 4,
+    });
+    expect([cFlow.minFret, cFlow.maxFret]).toEqual([7, 10]);
+
+    const dChords = progression(n('D'), 'I-IV-V').map((d) => d.chord);
+    const dFlow = voiceLeadProgression([dChords[0]!, dChords[1]!, dChords[2]!, dChords[0]!], {
+      notesPerBar: 4,
+    });
+    expect([dFlow.minFret, dFlow.maxFret]).toEqual([9, 12]);
+    expect(dFlow.notes.map((x) => x.name)).toContain('F♯');
   });
 });
 

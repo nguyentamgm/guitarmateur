@@ -42,6 +42,8 @@ export interface ArpeggioPattern {
   readonly muted?: readonly StringNumber[];
   /** Optional multi-bar sequence for chord-change or voice-leading exercises. */
   readonly bars?: readonly ArpeggioPatternBar[];
+  /** Highlight bar-1 end and nearest bar-2 start notes on the neck and label directions as cross-bar reversals. */
+  readonly voiceLeading?: boolean;
   readonly directions: readonly ArpeggioDirection[];
   /** Starting degrees offered in Part 3; omit or ['1'] for root-first only. */
   readonly starts?: readonly ArpeggioStart[];

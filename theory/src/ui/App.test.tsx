@@ -3538,4 +3538,143 @@ describe('Theory app', () => {
       vi.useRealTimers();
     }
   });
+
+  it('navigates from session 29 appendix card to voice-leading-up-down, marks bar 1 end and bar 2 start, switches up/down reversals, and transposes I–IV–V backing', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/s/guide-tones', player);
+      const link = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/voice-leading-up-down?from=guide-tones"]',
+      )!;
+      expect(link).not.toBeNull();
+      click(link);
+      expect(window.location.pathname).toBe('/theory/arpeggios/voice-leading-up-down');
+      expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBeNull();
+      expect(container.querySelector('a.back[href="/theory/s/guide-tones"]')).not.toBeNull();
+
+      // Default 4-bar I–IV–V–I (G–C–D–G) in frets 2–5: 3 bar lines, 16 quarter notes, common-tone 1→2 mark at 4/5
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      const tabLabels = () =>
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        );
+      expect(tabLabels()).toEqual([
+        'String 6: 3',
+        'String 5: 2',
+        'String 5: 5',
+        'String 4: 5',
+        'String 4: 5',
+        'String 4: 2',
+        'String 5: 3',
+        'String 6: 3',
+        'String 6: 2',
+        'String 6: 5',
+        'String 5: 5',
+        'String 4: 4',
+        'String 4: 5',
+        'String 5: 5',
+        'String 5: 2',
+        'String 6: 3',
+      ]);
+      expect(container.querySelectorAll('#fretboard circle.halo')).toHaveLength(1);
+      expect(container.querySelectorAll('#fretboard .dot.target')).toHaveLength(1);
+      expect(container.querySelector('#fretboard text.mark')?.textContent).toBe('1→2');
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Bar 1 end (1)');
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Bar 2 start (2)');
+
+      // Switch to Down → up: bar 1 reverses down, bar 2 reverses up from 6/3
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+      click(patternBtn('Down → up'));
+      expect(tabLabels().slice(0, 8)).toEqual([
+        'String 4: 5',
+        'String 5: 5',
+        'String 5: 2',
+        'String 6: 3',
+        'String 6: 3',
+        'String 5: 3',
+        'String 4: 2',
+        'String 4: 5',
+      ]);
+      click(patternBtn('Up → down'));
+
+      // Playback start and stop
+      const beforePlay = plucks.length;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThan(beforePlay);
+      click(patternBtn('Stop'));
+      const afterStop = plucks.length;
+      act(() => vi.advanceTimersByTime(1000));
+      expect(plucks.length).toBe(afterStop);
+
+      // Two-chord C → D variant isolates 2 consecutive chords in frets 2–5 with distinct end/start marks and guideline
+      const variantBtn = (prefix: string) =>
+        [...container.querySelectorAll('#fretboard button')].find((b) =>
+          b.textContent?.startsWith(prefix),
+        )!;
+      click(variantBtn('IV → V'));
+      expect(container.querySelectorAll('#fretboard .dot')).toHaveLength(8);
+      expect(container.querySelectorAll('#fretboard circle.halo')).toHaveLength(2);
+      expect(container.querySelectorAll('#fretboard .dot.target')).toHaveLength(1);
+      expect(container.querySelectorAll('#fretboard .guideline')).toHaveLength(1);
+      expect([...container.querySelectorAll('#fretboard text.mark')].map((el) => el.textContent)).toEqual([
+        '2',
+        '1',
+      ]);
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(1);
+      expect(tabLabels()).toEqual([
+        'String 6: 3',
+        'String 5: 3',
+        'String 4: 2',
+        'String 4: 5',
+        'String 4: 4',
+        'String 5: 5',
+        'String 6: 5',
+        'String 6: 2',
+      ]);
+
+      // Two-chord D → G variant meets on shared D4 (string 2 fret 3), so 1→2 replaces the guideline
+      click(variantBtn('V → I'));
+      expect(container.querySelectorAll('#fretboard .dot')).toHaveLength(6);
+      expect(container.querySelectorAll('#fretboard circle.halo')).toHaveLength(1);
+      expect(container.querySelectorAll('#fretboard .dot.target')).toHaveLength(1);
+      expect(container.querySelectorAll('#fretboard .guideline')).toHaveLength(0);
+      expect(container.querySelector('#fretboard text.mark')?.textContent).toBe('1→2');
+      expect(tabLabels()).toEqual([
+        'String 5: 5',
+        'String 4: 4',
+        'String 3: 2',
+        'String 2: 3',
+        'String 2: 3',
+        'String 3: 4',
+        'String 4: 5',
+        'String 5: 5',
+      ]);
+
+      // Part 4 BackingTrack: I–IV–V–I across G, C, and D
+      const backingBtn = (label: string) =>
+        [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('D');
+      click(backingBtn('C'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('F');
+      click(backingBtn('D'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('A');
+
+      // Vietnamese labels
+      click(container.querySelector('button[lang="vi"]')!);
+      expect(container.querySelector('h1')?.textContent).toBe(
+        'Đảo chiều khi đổi hợp âm (voice leading lên–xuống)',
+      );
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Cuối bar 1 (1)');
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Đầu bar 2 (2)');
+      expect(container.querySelector('#pattern')?.textContent).toContain('Lên → xuống');
+      expect(container.querySelector('#pattern')?.textContent).toContain('Xuống → lên');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
