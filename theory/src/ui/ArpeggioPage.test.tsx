@@ -2,6 +2,7 @@ import { act, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Arpeggio } from '../arpeggios';
+import { dom7OneOctave } from '../arpeggios/dom7-one-octave';
 import { iiVIVoiceLeading } from '../arpeggios/ii-v-i-voice-leading';
 import { octaveArpeggio, openChordArpeggio } from '../core/fretboard';
 import { parseNote } from '../core/music';
@@ -256,5 +257,69 @@ describe('ArpeggioPage', () => {
     )!;
     click(downUp);
     expect(tabLabels()[0]).toBe('String 4: 10');
+  });
+
+  it('keeps the Shuffle swing and the beat click in step across the loop seams of an odd-length phrase', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    // Record when each sound is heard: the call time on the page clock plus the delay it asks for.
+    const heard = () => performance.now() / 1000;
+    const plucks: { at: number; length: number }[] = [];
+    const ticks: { at: number; accent: boolean }[] = [];
+    const base = makeCtx().ctx;
+    const ctx: TheoryContext = {
+      ...base,
+      player: {
+        ...base.player,
+        pluck: (_midi: number, delay = 0, length = 0) => {
+          plucks.push({ at: heard() + delay, length });
+        },
+        click: (accent = false, delay = 0) => {
+          ticks.push({ at: heard() + delay, accent });
+        },
+      },
+    };
+    const container = render(
+      <Ctx.Provider value={ctx}>
+        <ArpeggioPage arpeggio={dom7OneOctave} />
+      </Ctx.Provider>,
+    );
+    const patternBtn = (label: string) =>
+      [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+
+    // A7 one octave, Up: 1 – 3 – 5 – ♭7 – 1 is five eighth notes, so the loop is 2½ beats long.
+    const phrase = container.querySelectorAll('#pattern .tabnum').length;
+    expect(phrase % 2).toBe(1);
+    const beat = 60 / dom7OneOctave.patterns[0]!.bpm;
+
+    click(patternBtn('Shuffle'));
+    click(patternBtn('Start'));
+    act(() => vi.advanceTimersByTime(20_000));
+    click(patternBtn('Stop'));
+
+    // Three passes of the phrase cross two loop seams; the beats under them are 8 clicks.
+    const notes = plucks.slice(0, phrase * 3);
+    const clicks = ticks.slice(0, Math.ceil(notes.length / 2));
+    expect(notes).toHaveLength(phrase * 3);
+    expect(clicks).toHaveLength(Math.ceil(notes.length / 2));
+    const inBeats = (sec: number) => Number((sec / beat).toFixed(3)) + 0; // + 0 turns -0 into 0
+
+    // The click keeps one steady beat, accented every fourth beat (4/4), through every seam.
+    expect(clicks.slice(1).map((c, i) => inBeats(c.at - clicks[i]!.at))).toEqual(
+      clicks.slice(1).map(() => 1),
+    );
+    expect(clicks.map((c) => c.accent)).toEqual(clicks.map((_, i) => i % 4 === 0));
+
+    // Shuffle: the eighths go long – short (2/3 + 1/3 of a beat) without a break at a seam,
+    // each note stops before the next one, and every on-beat note sounds with its click.
+    const longShort = (i: number) => (i % 2 === 0 ? 0.667 : 0.333);
+    expect(notes.slice(1).map((n, i) => inBeats(n.at - notes[i]!.at))).toEqual(
+      notes.slice(1).map((_, i) => longShort(i)),
+    );
+    notes.slice(0, -1).forEach((n, i) => {
+      expect(n.length, `note ${i + 1} rings into note ${i + 2}`).toBeLessThan(notes[i + 1]!.at - n.at);
+    });
+    clicks.forEach((c, k) => expect(inBeats(notes[2 * k]!.at - c.at), `beat ${k + 1}`).toBe(0));
   });
 });

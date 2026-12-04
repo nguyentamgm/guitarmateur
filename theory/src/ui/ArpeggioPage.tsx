@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   arpeggioNeighbours,
   buildTabRun,
@@ -79,9 +79,16 @@ export function ArpeggioPage({
 
   const barStarts = useMemo(() => [0, ...barLines], [barLines]);
 
+  // A Shuffle phrase without bar lines and an odd number of eighths ends halfway through a beat.
+  // Counting the steps handed to the clock since Start (not the step in the phrase) carries the
+  // beat, the click and the long–short pairs on across each loop seam instead of restarting them.
+  const runsOn = swing === 1 && barLines.length === 0 && ordered.length % subdivision !== 0;
+  const scheduled = useRef(0);
+
   const clock = useClock(ordered.length, stepSec, (i, delay) => {
+    const step = scheduled.current++;
     const barStart = barStarts.reduce((best, s) => (s <= i ? s : best), 0);
-    const offset = i - barStart;
+    const offset = runsOn ? step : i - barStart;
     if (offset % subdivision === 0) {
       player.click((offset / subdivision) % beatsPerBar === 0, delay);
     }
@@ -89,6 +96,11 @@ export function ArpeggioPage({
     const len = swing ? swingLength(offset, swing) * beatSeconds(bpm) * 0.9 : stepSec * 0.9;
     player.pluck(ordered[i]!.midi, at, len);
   });
+  // Every Start is a fresh pass: the seam count begins again on the first step.
+  const toggleClock = () => {
+    if (!clock.playing) scheduled.current = 0;
+    clock.toggle();
+  };
 
   const selectVariant = (idx: number) => {
     clock.stop();
@@ -384,7 +396,7 @@ export function ArpeggioPage({
         </div>
         <div className="board">
           <div className="controls">
-            <Button onClick={clock.toggle}>
+            <Button onClick={toggleClock}>
               {clock.playing ? ui.session.stop : ui.session.start}
             </Button>
             <Tempo
