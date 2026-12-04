@@ -5,6 +5,8 @@ import type {
   ArpeggioStart,
   StringNumber,
 } from '../core/fretboard';
+
+export type ArpeggioFeel = 'straight' | 'shuffle';
 import type { Chord, ChordId, DegreeLabel, Mode } from '../core/music';
 import type { Lang } from '../i18n';
 
@@ -43,6 +45,8 @@ export interface ArpeggioPattern {
   readonly directions: readonly ArpeggioDirection[];
   /** Starting degrees offered in Part 3; omit or ['1'] for root-first only. */
   readonly starts?: readonly ArpeggioStart[];
+  /** Rhythm feels offered in Part 3 when subdivision is 2; omit for straight only. */
+  readonly feels?: readonly ArpeggioFeel[];
   readonly bpm: number;
   /** Notes per beat: 1 = quarter notes, 2 = eighth notes (default 2). */
   readonly subdivision?: 1 | 2;

@@ -1,5 +1,10 @@
 import { useMemo, useState } from 'react';
-import { arpeggioNeighbours, type Arpeggio, type ArpeggioPattern } from '../arpeggios';
+import {
+  arpeggioNeighbours,
+  type Arpeggio,
+  type ArpeggioFeel,
+  type ArpeggioPattern,
+} from '../arpeggios';
 import {
   arpeggioOrder,
   upAndDown,
@@ -8,7 +13,7 @@ import {
   type ArpeggioStart,
 } from '../core/fretboard';
 import { chordNotes, chordSymbol, format, type DegreeLabel } from '../core/music';
-import { cellSeconds } from '../core/rhythm';
+import { beatSeconds, cellSeconds, swingDelay, swingLength } from '../core/rhythm';
 import { fill } from '../i18n';
 import { findSession } from '../sessions';
 import { useTheory } from './context';
@@ -86,6 +91,7 @@ export function ArpeggioPage({
     () => pattern.directions[0] ?? 'up',
   );
   const [start, setStart] = useState<ArpeggioStart>(() => pattern.starts?.[0] ?? '1');
+  const [feel, setFeel] = useState<ArpeggioFeel>(() => pattern.feels?.[0] ?? 'straight');
   const [bpm, setBpm] = useState(() => pattern.bpm);
 
   const { notes: ordered, barLines } = useMemo(
@@ -96,6 +102,8 @@ export function ArpeggioPage({
   const subdivision = pattern.subdivision ?? 2;
   const beatsPerBar = pattern.beatsPerBar ?? 4;
   const stepSec = cellSeconds(bpm, subdivision);
+  const hasFeelPicker = (pattern.feels?.length ?? 0) > 1;
+  const swing = subdivision === 2 && feel === 'shuffle' ? 1 : 0;
 
   const barStarts = useMemo(() => [0, ...barLines], [barLines]);
 
@@ -105,7 +113,9 @@ export function ArpeggioPage({
     if (offset % subdivision === 0) {
       player.click((offset / subdivision) % beatsPerBar === 0, delay);
     }
-    player.pluck(ordered[i]!.midi, delay, stepSec * 0.9);
+    const at = swing ? delay + swingDelay(offset, swing, bpm) : delay;
+    const len = swing ? swingLength(offset, swing) * beatSeconds(bpm) * 0.9 : stepSec * 0.9;
+    player.pluck(ordered[i]!.midi, at, len);
   });
 
   const selectVariant = (idx: number) => {
@@ -116,6 +126,8 @@ export function ArpeggioPage({
     if (!target.directions.includes(direction)) setDirection(target.directions[0] ?? 'up');
     const nextStarts = target.starts ?? ['1'];
     if (!nextStarts.includes(start)) setStart(nextStarts[0] ?? '1');
+    const nextFeels = target.feels ?? ['straight'];
+    if (!nextFeels.includes(feel)) setFeel(nextFeels[0] ?? 'straight');
   };
 
   const changeDirection = (d: ArpeggioDirection) => {
@@ -126,6 +138,11 @@ export function ArpeggioPage({
   const changeStart = (s: ArpeggioStart) => {
     clock.stop();
     setStart(s);
+  };
+
+  const changeFeel = (f: ArpeggioFeel) => {
+    clock.stop();
+    setFeel(f);
   };
 
   const neckFrom = pattern.minFret > 1 ? Math.max(0, pattern.minFret - 1) : 0;
@@ -338,6 +355,17 @@ export function ArpeggioPage({
                 }))}
                 value={start}
                 onChange={changeStart}
+              />
+            )}
+            {hasFeelPicker && pattern.feels && (
+              <ChipGroup<ArpeggioFeel>
+                label={ui.arpeggios.feel}
+                items={pattern.feels.map((f) => ({
+                  value: f,
+                  text: ui.arpeggios.feels[f],
+                }))}
+                value={feel}
+                onChange={changeFeel}
               />
             )}
           </div>

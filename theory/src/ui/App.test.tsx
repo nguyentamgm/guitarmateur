@@ -2856,4 +2856,103 @@ describe('Theory app', () => {
       'Triad 2 quãng 8 — A shape và C shape (root dây 5)',
     );
   });
+
+  it('navigates from session 12 and 21 appendix cards to dom7-one-octave, compares A7 vs A triad, swings Shuffle, and switches backing keys', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/s/seventh-chords', player);
+      const link = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/dom7-one-octave?from=seventh-chords"]',
+      )!;
+      expect(link).not.toBeNull();
+      click(link);
+      expect(window.location.pathname).toBe('/theory/arpeggios/dom7-one-octave');
+      expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBeNull();
+      expect(container.querySelector('a.back[href="/theory/s/seventh-chords"]')).not.toBeNull();
+
+      // Default A7: 2 blue root dots (strings 6 & 4), 1 amber ♭7 dot, 5-note tab
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('♭7');
+      expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(2);
+      expect(container.querySelectorAll('#fretboard .dot.homeMajor')).toHaveLength(1);
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('7th / ♭7');
+      expect(
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+      ).toEqual([
+        'String 6: 5',
+        'String 5: 4',
+        'String 5: 7',
+        'String 4: 5',
+        'String 4: 7',
+      ]);
+
+      // Switch to A triad to compare directly without ♭7
+      const triadBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+        b.textContent?.startsWith('A triad'),
+      )!;
+      click(triadBtn);
+      expect(container.querySelectorAll('#fretboard .dot.homeMajor')).toHaveLength(0);
+      expect(container.querySelector('#fretboard .legend')?.textContent).not.toContain('7th / ♭7');
+      expect(
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+      ).toEqual(['String 6: 5', 'String 5: 4', 'String 5: 7', 'String 4: 7']);
+
+      // Back to A7, verify Down direction and 4/4 straight vs Shuffle eighth-note lengths
+      const a7Btn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+        b.textContent?.startsWith('A7 '),
+      )!;
+      click(a7Btn);
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+      click(patternBtn('Down'));
+      expect(container.querySelector('#pattern .tabnum')?.getAttribute('aria-label')).toBe(
+        'String 4: 7',
+      );
+      click(patternBtn('Up'));
+
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThanOrEqual(2);
+      expect(plucks[0]!.length).toBeCloseTo(plucks[1]!.length!, 4);
+      click(patternBtn('Stop'));
+
+      click(patternBtn('Shuffle'));
+      const beforeShuffle = plucks.length;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      const shufflePlucks = plucks.slice(beforeShuffle);
+      expect(shufflePlucks.length).toBeGreaterThanOrEqual(2);
+      expect(shufflePlucks[0]!.length).toBeGreaterThan(shufflePlucks[1]!.length! * 1.8);
+      click(patternBtn('Stop'));
+
+      // Backing track switches across A, E, G, D
+      const backingBtn = (label: string) =>
+        [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('A7');
+      click(backingBtn('E'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('B7');
+      click(backingBtn('G'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('C7');
+      click(backingBtn('D'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('G7');
+
+      // Vietnamese title & Session 21 appendix link
+      click(container.querySelector('button[lang="vi"]')!);
+      expect(container.querySelector('h1')?.textContent).toBe(
+        'Dominant 7 arpeggio — 1 quãng 8 (1–3–5–♭7)',
+      );
+      act(() => root.unmount());
+      root = createRoot(container);
+      render('/theory/s/shuffle-and-twelve-bar', player);
+      expect(
+        container.querySelector(
+          '#play .session-appendix a[href="/theory/arpeggios/dom7-one-octave?from=shuffle-and-twelve-bar"]',
+        ),
+      ).not.toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
