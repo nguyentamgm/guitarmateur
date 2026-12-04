@@ -2485,4 +2485,33 @@ describe('Theory app', () => {
     click(aKeyBtn);
     expect(container.querySelector('#backing .bars')?.textContent).toContain('E');
   });
+
+  it('navigates from session 11 appendix card to top-minor-triad-root and switches between fret-5 Cm and open-string Am', () => {
+    render('/theory/s/minor-keys');
+    const link = container.querySelector(
+      '#play .session-appendix a[href="/theory/arpeggios/top-minor-triad-root?from=minor-keys"]',
+    )!;
+    expect(link).not.toBeNull();
+    click(link);
+    expect(window.location.pathname).toBe('/theory/arpeggios/top-minor-triad-root');
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual(['String 3: 5', 'String 2: 4', 'String 1: 3']);
+
+    const amBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('Am ('),
+    )!;
+    click(amBtn);
+    expect(container.querySelectorAll('#fretboard .mutex')).toHaveLength(3);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual(['String 3: 2', 'String 2: 1', 'String 1: 0']);
+
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Em');
+    const dKeyBtn = [...container.querySelectorAll('#backing button')].find(
+      (b) => b.textContent === 'D',
+    )!;
+    click(dKeyBtn);
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Gm');
+  });
 });
