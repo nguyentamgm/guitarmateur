@@ -163,6 +163,32 @@ describe('octaveArpeggio', () => {
     const dC = octaveArpeggio(chord('D', 'major'), { octaves: 2, shape: 'C' })!;
     expect(dC.notes[0]).toMatchObject({ string: 5, fret: 5, degree: '1' });
     expect(dC.notes.map((x) => x.degree)).toEqual(['1', '3', '5', '1', '3', '5', '1']);
+    expect(dC.muted).toEqual([6]);
+
+    // A-shape major and minor triads contain their A-shape barre chord voicings.
+    for (const c of [chord('C', 'major'), chord('D', 'minor')]) {
+      const arp = octaveArpeggio(c, { octaves: 2, shape: 'A' })!;
+      const barre = barreVoicing(c, 'A')!;
+      for (const b of barre.notes) {
+        expect(arp.notes.some((x) => x.string === b.string && x.fret === b.fret)).toBe(true);
+      }
+      expect(arp.muted).toEqual([6]);
+      expect(arp.notes.at(-1)!.midi - arp.notes[0]!.midi).toBe(24);
+    }
+
+    // C-shape minor triads reach behind the string-5 root and climb two octaves.
+    const amC = octaveArpeggio(chord('A', 'minor'), { octaves: 2, shape: 'C' })!;
+    expect(amC.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '5/12:1',
+      '4/10:b3',
+      '3/9:5',
+      '2/10:1',
+      '1/8:b3',
+      '1/12:5',
+      '1/17:1',
+    ]);
+    expect(amC.muted).toEqual([6]);
+    expect(amC.notes.at(-1)!.midi - amC.notes[0]!.midi).toBe(24);
   });
 });
 

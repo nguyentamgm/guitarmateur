@@ -2762,4 +2762,98 @@ describe('Theory app', () => {
     );
     expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Nốt của scale');
   });
+
+  it('navigates from session 20 appendix card to two-octave-triads-a-c, compares A/C major and minor shapes, and switches mixed backing keys', () => {
+    render('/theory/s/five-boxes-and-sequences');
+    const link = container.querySelector(
+      '#play .session-appendix a[href="/theory/arpeggios/two-octave-triads-a-c?from=five-boxes-and-sequences"]',
+    )!;
+    expect(link).not.toBeNull();
+    click(link);
+    expect(window.location.pathname).toBe('/theory/arpeggios/two-octave-triads-a-c');
+    expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBeNull();
+
+    // C · A shape (fret 3): 3 blue root dots on strings 5, 3, 1 across 5-string tab
+    expect(container.querySelectorAll('#fretboard .mutex')).toHaveLength(0);
+    expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(3);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual([
+      'String 5: 3',
+      'String 5: 7',
+      'String 4: 5',
+      'String 3: 5',
+      'String 2: 5',
+      'String 1: 3',
+      'String 1: 8',
+    ]);
+
+    const variantBtn = (prefix: string) =>
+      [...container.querySelectorAll('#fretboard button')].find((b) =>
+        b.textContent?.startsWith(prefix),
+      )!;
+
+    click(variantBtn('D ·'));
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual([
+      'String 5: 5',
+      'String 4: 4',
+      'String 3: 2',
+      'String 2: 3',
+      'String 1: 2',
+      'String 1: 5',
+      'String 1: 10',
+    ]);
+
+    click(variantBtn('Dm ·'));
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual([
+      'String 5: 5',
+      'String 5: 8',
+      'String 4: 7',
+      'String 3: 7',
+      'String 2: 6',
+      'String 1: 5',
+      'String 1: 10',
+    ]);
+
+    click(variantBtn('Am ·'));
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual([
+      'String 5: 12',
+      'String 4: 10',
+      'String 3: 9',
+      'String 2: 10',
+      'String 1: 8',
+      'String 1: 12',
+      'String 1: 17',
+    ]);
+
+    const downBtn = [...container.querySelectorAll('#pattern button')].find(
+      (b) => b.textContent === 'Down',
+    )!;
+    click(downBtn);
+    expect(container.querySelector('#pattern .tabnum')?.getAttribute('aria-label')).toBe(
+      'String 1: 17',
+    );
+
+    // Backing track switches cleanly across major (C, D) and minor (Am, Dm) keys
+    const backingBtn = (label: string) =>
+      [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('F');
+    click(backingBtn('D'));
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('A');
+    click(backingBtn('Am'));
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Dm');
+    click(backingBtn('Dm'));
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Gm');
+
+    click(container.querySelector('button[lang="vi"]')!);
+    expect(container.querySelector('h1')?.textContent).toBe(
+      'Triad 2 quãng 8 — A shape và C shape (root dây 5)',
+    );
+  });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chordIn } from './chordSpec';
+import { chordIn, resolveBackingKey } from './chordSpec';
 import type { SessionKey } from './types';
 
 describe('chordIn', () => {
@@ -26,5 +26,14 @@ describe('chordIn', () => {
 
   it('resolves chord specs in A minor', () => {
     expect(chordIn(aMinor, { root: '5', id: 'major' })).toMatchObject({ symbol: 'E', roman: 'V' });
+  });
+});
+
+describe('resolveBackingKey', () => {
+  it('supports mixed major and minor key labels alongside a fallback mode', () => {
+    expect(resolveBackingKey('C', 'major')).toEqual({ tonic: 'C', mode: 'major' });
+    expect(resolveBackingKey('Am', 'major')).toEqual({ tonic: 'A', mode: 'minor' });
+    expect(resolveBackingKey('Dm', 'major')).toEqual({ tonic: 'D', mode: 'minor' });
+    expect(resolveBackingKey('A', 'minor')).toEqual({ tonic: 'A', mode: 'minor' });
   });
 });

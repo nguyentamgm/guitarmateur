@@ -6,8 +6,22 @@ import {
   romanFor,
   transpose,
   type Chord,
+  type Mode,
 } from '../core/music';
 import type { ChordSpec, SessionKey } from './types';
+
+/**
+ * Resolve a key-selector label (`'C'`, `'D'`, `'Am'`, `'Dm'`) into a `SessionKey`.
+ * A trailing `'m'` selects `'minor'`; otherwise `fallbackMode` is preserved.
+ */
+export function resolveBackingKey(label: string, fallbackMode: Mode): SessionKey {
+  const trimmed = label.trim();
+  const isMinor = trimmed.length > 1 && trimmed.endsWith('m');
+  return {
+    tonic: isMinor ? trimmed.slice(0, -1) : trimmed,
+    mode: isMinor ? 'minor' : fallbackMode,
+  };
+}
 
 export interface SpecChord {
   readonly chord: Chord;

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import sitemap from '../../../public/sitemap.xml?raw';
 import { LANGS } from '../i18n';
 import { copyShape, emptyStrings } from '../i18n/copyShape';
-import { findSession } from '../sessions';
+import { chordIn, findSession, resolveBackingKey } from '../sessions';
 import {
   ARPEGGIOS,
   ARPEGGIO_GROUPS,
@@ -55,6 +55,12 @@ describe('arpeggio registry', () => {
       expect(arp.backing.bars.length).toBeGreaterThan(0);
       expect(arp.backing.bpm).toBeGreaterThanOrEqual(40);
       expect(arp.backing.bpm).toBeLessThanOrEqual(200);
+      for (const keyLabel of [arp.backing.in.tonic, ...(arp.backing.keys ?? [])]) {
+        const key = resolveBackingKey(keyLabel, arp.backing.in.mode);
+        for (const spec of arp.backing.bars) {
+          expect(chordIn(key, spec).symbol).toBeTruthy();
+        }
+      }
 
       for (const s of arp.sessions) {
         expect(findSession(s), `suggested session '${s}' not found`).toBeDefined();
