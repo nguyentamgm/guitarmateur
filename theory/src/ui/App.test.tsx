@@ -3935,4 +3935,129 @@ describe('Theory app', () => {
       vi.useRealTimers();
     }
   });
+
+  it('navigates from session 29 appendix card to dom7-with-blues-scale, overlays I7/IV7/V7 onto minor blues box 1, plays shuffle tab, and transposes 12-bar backing across A, E, G', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/s/guide-tones', player);
+      const link = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/dom7-with-blues-scale?from=guide-tones"]',
+      )!;
+      expect(link).not.toBeNull();
+      click(link);
+      expect(window.location.pathname).toBe('/theory/arpeggios/dom7-with-blues-scale');
+      expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBeNull();
+      expect(container.querySelector('a.back[href="/theory/s/guide-tones"]')).not.toBeNull();
+      expect(container.querySelector('a[href="/theory/s/phrasing-and-motifs"]')).not.toBeNull();
+
+      // Part 1 & Part 2: A minor blues box 1 dimmed behind A7 (I7) tones including 3 and ♭7
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('A7');
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('♭7');
+      expect(container.querySelectorAll('#fretboard .dot:not(.dim)')).toHaveLength(8);
+      expect(container.querySelectorAll('#fretboard .dot.dim')).toHaveLength(7);
+      expect(container.querySelectorAll('#fretboard .dot.homeMajor')).toHaveLength(2);
+      expect(
+        [...container.querySelectorAll('#fretboard .dot.dim text')].map((el) => el.textContent),
+      ).toContain('♭5');
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('7th / ♭7');
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Scale note');
+
+      // Part 3: 4-bar 8th-note tab with Shuffle/Straight feel and Start/Stop
+      const tabLabels = () =>
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        );
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      expect(tabLabels()).toHaveLength(32);
+      expect(tabLabels().slice(0, 8)).toEqual([
+        'String 6: 5',
+        'String 6: 8',
+        'String 5: 6',
+        'String 5: 7',
+        'String 4: 5',
+        'String 4: 7',
+        'String 3: 5',
+        'String 3: 6',
+      ]);
+
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+      click(patternBtn('Down'));
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      expect(tabLabels()).toHaveLength(32);
+      expect(tabLabels()[0]).toBe('String 3: 6');
+
+      click(patternBtn('Up–down'));
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      expect(tabLabels()[8]).toBe('String 3: 5');
+      expect(tabLabels()[16]).toBe('String 2: 5');
+
+      click(patternBtn('4/4 straight'));
+      click(patternBtn('Shuffle'));
+      click(patternBtn('Up'));
+
+      const beforePlay = plucks.length;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThan(beforePlay);
+      click(patternBtn('Stop'));
+      const afterStop = plucks.length;
+      act(() => vi.advanceTimersByTime(1000));
+      expect(plucks.length).toBe(afterStop);
+
+      // Variant chips switch between I7, IV7 (D7), and V7 (E7) inside the same box
+      const variantBtn = (prefix: string) =>
+        [...container.querySelectorAll('#fretboard button')].find((b) =>
+          b.textContent?.startsWith(prefix),
+        )!;
+      click(variantBtn('IV7 ·'));
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('D7');
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(0);
+      expect(tabLabels()).toHaveLength(8);
+      expect(
+        container.querySelector('#fretboard .dot:not(.dim)[aria-label*="fret 7, string 2"]'),
+      ).not.toBeNull();
+
+      click(variantBtn('V7 ·'));
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('E7');
+      expect(tabLabels()).toHaveLength(8);
+      click(variantBtn('Notes'));
+      expect(
+        container.querySelector('#fretboard .dot:not(.dim)[aria-label^="G♯, fret 6, string 4"]'),
+      ).not.toBeNull();
+
+      // Part 4 BackingTrack: 12-bar blues shuffle across A, E, and G
+      const backingBtn = (label: string) =>
+        [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('D7');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('E7');
+      click(backingBtn('E'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('A7');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('B7');
+      click(backingBtn('G'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('C7');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('D7');
+
+      // Vietnamese title & legend
+      click(container.querySelector('button[lang="vi"]')!);
+      expect(container.querySelector('h1')?.textContent).toBe(
+        'Kết hợp dominant 7 arpeggio và minor blues scale',
+      );
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Bậc 7 / ♭7');
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Nốt của scale');
+
+      // Suggested-in link navigates to Session 30 where the same appendix card is listed
+      click(container.querySelector('a[href="/theory/s/phrasing-and-motifs"]')!);
+      expect(
+        container.querySelector(
+          '#play .session-appendix a[href="/theory/arpeggios/dom7-with-blues-scale?from=phrasing-and-motifs"]',
+        ),
+      ).not.toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

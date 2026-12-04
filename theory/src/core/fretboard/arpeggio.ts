@@ -290,7 +290,7 @@ export function octaveArpeggio(
  */
 export function pentatonicBoxContext(
   tonic: NoteName,
-  scale: 'minorPentatonic' | 'majorPentatonic' = 'minorPentatonic',
+  scale: 'minorPentatonic' | 'majorPentatonic' | 'minorBlues' | 'majorBlues' = 'minorPentatonic',
   boxIndex = 0,
 ): { readonly minFret: number; readonly maxFret: number; readonly notes: ArpeggioNote[] } {
   const box = positions({ tonic, scale, notesPerString: 2 })[boxIndex]!;
@@ -727,6 +727,18 @@ export interface MinorTriadBox1Set {
   readonly runsByDirection: Readonly<Record<ArpeggioDirection, readonly (readonly ArpeggioNote[])[]>>;
 }
 
+function noteAbove(pool: readonly ArpeggioNote[], afterMidi: number, degree: DegreeLabel): ArpeggioNote {
+  const hit = pool.find((n) => n.midi > afterMidi && n.degree === degree);
+  if (!hit) throw new Error(`Missing degree ${degree} above MIDI ${afterMidi} in box 1`);
+  return hit;
+}
+
+function noteBelow(pool: readonly ArpeggioNote[], beforeMidi: number, degree: DegreeLabel): ArpeggioNote {
+  const hit = [...pool].reverse().find((n) => n.midi < beforeMidi && n.degree === degree);
+  if (!hit) throw new Error(`Missing degree ${degree} below MIDI ${beforeMidi} in box 1`);
+  return hit;
+}
+
 /**
  * Minor triad (`1 – ♭3 – 5`) inside minor pentatonic box 1 (`positions()`), plus quarter-note
  * phrases placing chord tones on strong beats (1, 3) and pentatonic passing notes (`4`, `♭7`)
@@ -738,37 +750,27 @@ export function minorTriadInBox1(tonic: NoteName): MinorTriadBox1Set {
   const scaleNotes = box.notes;
   const chordNotesInBox = chordTonesInWindow(chord, box.minFret, box.maxFret);
 
-  const nextAbove = (afterMidi: number, degree: DegreeLabel): ArpeggioNote => {
-    const hit = scaleNotes.find((n) => n.midi > afterMidi && n.degree === degree);
-    if (!hit) throw new Error(`Missing degree ${degree} above MIDI ${afterMidi} in box 1`);
-    return hit;
-  };
-  const prevBelow = (beforeMidi: number, degree: DegreeLabel): ArpeggioNote => {
-    const hit = [...scaleNotes].reverse().find((n) => n.midi < beforeMidi && n.degree === degree);
-    if (!hit) throw new Error(`Missing degree ${degree} below MIDI ${beforeMidi} in box 1`);
-    return hit;
-  };
   const chain = (
     start: ArpeggioNote,
     degrees: readonly DegreeLabel[],
-    step: (midi: number, degree: DegreeLabel) => ArpeggioNote,
+    step: (pool: readonly ArpeggioNote[], midi: number, degree: DegreeLabel) => ArpeggioNote,
   ): ArpeggioNote[] => {
     const out = [start];
-    for (const deg of degrees) out.push(step(out.at(-1)!.midi, deg));
+    for (const deg of degrees) out.push(step(scaleNotes, out.at(-1)!.midi, deg));
     return out;
   };
 
   // Ascending: b3 -> 4 -> 5 -> b7, then resolve onto 1 -> 4 -> 5 -> b7.
-  const upBar1 = chain(scaleNotes.find((n) => n.degree === 'b3')!, ['4', '5', 'b7'], nextAbove);
-  const upBar2 = chain(nextAbove(upBar1.at(-1)!.midi, '1'), ['4', '5', 'b7'], nextAbove);
+  const upBar1 = chain(scaleNotes.find((n) => n.degree === 'b3')!, ['4', '5', 'b7'], noteAbove);
+  const upBar2 = chain(noteAbove(scaleNotes, upBar1.at(-1)!.midi, '1'), ['4', '5', 'b7'], noteAbove);
 
   // Descending: start on top root 1 -> b7 -> 5 -> 4, then b3 -> b7 -> 5 -> 4.
   const downBar1 = chain(
     [...scaleNotes].reverse().find((n) => n.degree === '1')!,
     ['b7', '5', '4'],
-    prevBelow,
+    noteBelow,
   );
-  const downBar2 = chain(prevBelow(downBar1.at(-1)!.midi, 'b3'), ['b7', '5', '4'], prevBelow);
+  const downBar2 = chain(noteBelow(scaleNotes, downBar1.at(-1)!.midi, 'b3'), ['b7', '5', '4'], noteBelow);
 
   const up = [upBar1, upBar2] as const;
   const down = [downBar1, downBar2] as const;
@@ -908,6 +910,103 @@ export function majorTriadInPentatonic(tonic: NoteName): MajorTriadPentatonicSet
         chords.map((_, i) => (i % 2 === 0 ? upPool[i]! : downPool[i]!)),
         true,
       ),
+    },
+  };
+}
+
+export interface Dom7BluesBar {
+  readonly chord: Chord;
+  readonly notes: readonly ArpeggioNote[];
+  readonly runsByDirection: Readonly<Record<ArpeggioDirection, readonly (readonly ArpeggioNote[])[]>>;
+}
+
+export interface Dom7BluesSet {
+  readonly box: { readonly minFret: number; readonly maxFret: number };
+  readonly scaleNotes: readonly ArpeggioNote[];
+  readonly bars: readonly Dom7BluesBar[];
+  readonly runsByDirection: Readonly<Record<ArpeggioDirection, readonly (readonly ArpeggioNote[])[]>>;
+}
+
+/**
+ * Dominant 7 arpeggios (`I7 – IV7 – V7`) inside minor blues box 1 (`positions()`), pairing
+ * the minor blues scale (`1 – ♭3 – 4 – ♭5 – 5 – ♭7`) with each chord's major 3rd and ♭7.
+ */
+export function dom7WithBluesScale(tonic: NoteName): Dom7BluesSet {
+  const box = pentatonicBoxContext(tonic, 'minorBlues', 0);
+  const scaleNotes = box.notes;
+  const iChord = bluesChord(tonic, 'I');
+  const ivChord = bluesChord(tonic, 'IV');
+  const vChord = bluesChord(tonic, 'V');
+
+  const iPool = chordTonesInWindow(iChord, box.minFret, box.maxFret);
+  const ivPool = chordTonesInWindow(ivChord, box.minFret, box.maxFret);
+  const vPool = chordTonesInWindow(vChord, box.minFret, box.maxFret);
+
+  const stepFrom = (
+    start: ArpeggioNote,
+    steps: readonly (readonly [readonly ArpeggioNote[], DegreeLabel])[],
+  ): ArpeggioNote[] => {
+    const out = [start];
+    for (const [pool, deg] of steps) out.push(noteAbove(pool, out.at(-1)!.midi, deg));
+    return out;
+  };
+
+  // I7: walk up through ♭5 → 5 and ♭3 → 3, ending on I7's major 3rd next to IV7's ♭7.
+  const iUp = stepFrom(iPool[0]!, [
+    [scaleNotes, 'b3'],
+    [scaleNotes, 'b5'],
+    [iPool, '5'],
+    [iPool, 'b7'],
+    [iPool, '1'],
+    [scaleNotes, 'b3'],
+    [iPool, '3'],
+  ]);
+  const iDown = [...iUp].reverse();
+
+  // IV7: 8 ascending chord tones in box 1, plus a smooth loop from ♭7 up to ♭7 and back to 1.
+  const ivUp = ivPool.slice(1);
+  const ivDown = [...ivUp].reverse();
+  const ivLoop = [...ivPool.slice(-5), ...ivPool.slice(-4, -1).reverse()];
+
+  // V7: weave blues ♭5 and ♭7 approaches into V7's 1 and 3, plus a chord-tone bridge to I7.
+  const vUp = stepFrom(vPool[0]!, [
+    [vPool, 'b7'],
+    [scaleNotes, 'b5'],
+    [vPool, '1'],
+    [scaleNotes, 'b7'],
+    [vPool, '3'],
+    [vPool, 'b7'],
+    [vPool, '1'],
+  ]);
+  const vDown = [...vUp].reverse();
+  const vLoop = [vPool[5]!, vPool[6]!, vPool[5]!, vPool[4]!, vPool[3]!, vPool[2]!, vPool[3]!, vPool[4]!];
+
+  const bars: Dom7BluesBar[] = [
+    {
+      chord: iChord,
+      notes: iPool,
+      runsByDirection: { up: [iUp], down: [iDown], upDown: [iUp, iDown] },
+    },
+    {
+      chord: ivChord,
+      notes: ivPool,
+      runsByDirection: { up: [ivUp], down: [ivDown], upDown: [ivUp, ivDown] },
+    },
+    {
+      chord: vChord,
+      notes: vPool,
+      runsByDirection: { up: [vUp], down: [vDown], upDown: [vUp, vDown] },
+    },
+  ];
+
+  return {
+    box: { minFret: box.minFret, maxFret: box.maxFret },
+    scaleNotes,
+    bars,
+    runsByDirection: {
+      up: [iUp, ivUp, vUp, iUp],
+      down: [iDown, ivDown, vDown, iDown],
+      upDown: [iUp, ivLoop, vLoop, iDown],
     },
   };
 }
