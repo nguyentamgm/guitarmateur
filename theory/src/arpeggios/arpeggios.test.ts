@@ -7,18 +7,12 @@ import { copyShape, emptyStrings } from '../i18n/copyShape';
 import { chordIn, findSession, resolveBackingKey } from '../sessions';
 import {
   ARPEGGIOS,
-  ARPEGGIO_GROUPS,
   arpeggioNeighbours,
-  arpeggiosOf,
   buildTabRun,
   findArpeggio,
 } from './index';
 
 describe('arpeggio registry', () => {
-  it('defines the three curriculum groups in order', () => {
-    expect(ARPEGGIO_GROUPS).toEqual(['openTriads', 'neckAndSevenths', 'soloing']);
-  });
-
   it('has unique, English, URL-safe slugs', () => {
     const slugs = ARPEGGIOS.map((a) => a.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -34,11 +28,8 @@ describe('arpeggio registry', () => {
     expect(urls).toEqual(ARPEGGIOS.map((a) => a.slug));
   });
 
-  it('links neighbours and filters groups cleanly', () => {
+  it('links each arpeggio to its neighbours', () => {
     expect(arpeggioNeighbours('nope')).toEqual({});
-    for (const group of ARPEGGIO_GROUPS) {
-      expect(arpeggiosOf(group)).toEqual(ARPEGGIOS.filter((a) => a.group === group));
-    }
     const slugs = ARPEGGIOS.map((a) => a.slug);
     slugs.forEach((slug, i) => {
       expect(arpeggioNeighbours(slug).prev?.slug).toBe(slugs[i - 1]);

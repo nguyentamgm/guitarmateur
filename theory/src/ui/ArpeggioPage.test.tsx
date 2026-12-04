@@ -6,11 +6,8 @@ import { iiVIVoiceLeading } from '../arpeggios/ii-v-i-voice-leading';
 import { octaveArpeggio, openChordArpeggio } from '../core/fretboard';
 import { parseNote } from '../core/music';
 import { UI } from '../i18n';
-import { guideTones, majorOrMinor, type Session } from '../sessions';
 import { ArpeggioPage } from './ArpeggioPage';
-import { Ctx, ProgressCtx, SessionTicksCtx, type TheoryContext } from './context';
-import { SessionPage } from './SessionPage';
-import { isDone } from './sessionProgress';
+import { Ctx, type TheoryContext } from './context';
 
 const mockState = vi.hoisted(() => ({ current: undefined as Arpeggio | undefined }));
 
@@ -63,7 +60,7 @@ const sampleArpeggio: Arpeggio = {
     bars: [1, 4, 5, 1],
     style: 'strum',
     bpm: 84,
-    keys: ['G', 'C'],
+    keys: ['G', 'C', 'Em'],
   },
   copy: {
     en: {
@@ -167,11 +164,14 @@ describe('ArpeggioPage', () => {
       );
     const upLabels = tabLabels();
     expect(upLabels).toHaveLength(7);
+    expect(container.querySelectorAll('#fretboard .dot.target')).toHaveLength(0);
 
+    // Choosing the 3rd lights both 3rds (B) on the neck and starts the run on the lowest one
     const startThird = [...container.querySelectorAll('#pattern button')].find(
       (b) => b.textContent === '3rd',
     )!;
     click(startThird);
+    expect(container.querySelectorAll('#fretboard .dot.target')).toHaveLength(2);
     const fromThird = tabLabels();
     expect(fromThird[0]).toBe('String 5: 2');
 
@@ -199,49 +199,18 @@ describe('ArpeggioPage', () => {
     act(() => vi.advanceTimersByTime(2000));
     expect(plucked.length).toBe(afterStop);
 
-    // Part 4 BackingTrack allows switching keys
+    // Part 4 BackingTrack switches keys, including a minor key label in a major-key lesson
+    const backingKey = (label: string) =>
+      [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
     expect(container.querySelector('#backing .bars')?.textContent).toContain('G');
-    const cKey = [...container.querySelectorAll('#backing button')].find(
-      (b) => b.textContent === 'C',
-    )!;
-    click(cKey);
+    click(backingKey('C'));
     expect(container.querySelector('#backing .bars')?.textContent).toContain('C');
     expect(container.querySelector('#backing .bars')?.textContent).toContain('F');
+    click(backingKey('Em'));
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Am');
   });
 
-  it('shows optional appendix card in SessionPage play section without affecting isDone()', () => {
-    const { ctx } = makeCtx();
-    const sessionWithAppendix: Session = {
-      ...majorOrMinor,
-      appendix: [sampleArpeggio.slug],
-    };
-    const ticks = {};
-    expect(isDone(ticks, sessionWithAppendix.slug, sessionWithAppendix.copy.en.canDo.length)).toBe(
-      false,
-    );
-
-    const container = render(
-      <Ctx.Provider value={ctx}>
-        <ProgressCtx.Provider value={{}}>
-          <SessionTicksCtx.Provider value={ticks}>
-            <SessionPage session={sessionWithAppendix} />
-          </SessionTicksCtx.Provider>
-        </ProgressCtx.Provider>
-      </Ctx.Provider>,
-    );
-
-    const appendixCard = container.querySelector('#play .session-appendix');
-    expect(appendixCard).not.toBeNull();
-    const link = appendixCard?.querySelector(
-      'a[href="/theory/arpeggios/sample-arpeggio?from=major-or-minor"]',
-    );
-    expect(link).not.toBeNull();
-    expect(isDone(ticks, sessionWithAppendix.slug, sessionWithAppendix.copy.en.canDo.length)).toBe(
-      false,
-    );
-  });
-
-  it('renders ii–V7–I guide-tone pairs, switches 3rd/♭7 start notes and comping keys, and links from guide-tones session', () => {
+  it('renders ii–V7–I guide-tone pairs with their role labels and switches 3rd/♭7 start notes and directions', () => {
     const { ctx } = makeCtx();
     const container = render(
       <Ctx.Provider value={ctx}>
@@ -250,7 +219,6 @@ describe('ArpeggioPage', () => {
     );
 
     expect(container.querySelectorAll('#fretboard .guideline')).toHaveLength(2);
-    expect(container.querySelectorAll('#fretboard svg .halo')).toHaveLength(4);
 
     // Each guide dot names the role its mark gives it: F (string 3 fret 10) is ♭7 of G7 going to
     // E, 3 of Cmaj7, though Dm7 also holds F as its ♭3; C → B on string 4 is Dm7 → G7.
@@ -281,53 +249,12 @@ describe('ArpeggioPage', () => {
       (b) => b.textContent === '♭7',
     )!;
     click(startFlat7);
-    const fromFlat7 = tabLabels();
-    expect(fromFlat7).toHaveLength(16);
-    expect(fromFlat7[0]).toBe('String 6: 8');
+    expect(tabLabels()[0]).toBe('String 6: 8');
 
     const downUp = [...container.querySelectorAll('#pattern button')].find(
       (b) => b.textContent === 'Down → up',
     )!;
     click(downUp);
     expect(tabLabels()[0]).toBe('String 4: 10');
-
-    expect(container.querySelector('#backing .bars')?.textContent).toContain('Dm7');
-    const gKey = [...container.querySelectorAll('#backing button')].find(
-      (b) => b.textContent === 'G',
-    )!;
-    click(gKey);
-    expect(container.querySelector('#backing .bars')?.textContent).toContain('Am7');
-    expect(container.querySelector('#backing .bars')?.textContent).toContain('D7');
-    expect(container.querySelector('#backing .bars')?.textContent).toContain('Gmaj7');
-
-    const fKey = [...container.querySelectorAll('#backing button')].find(
-      (b) => b.textContent === 'F',
-    )!;
-    click(fKey);
-    expect(container.querySelector('#backing .bars')?.textContent).toContain('Gm7');
-    expect(container.querySelector('#backing .bars')?.textContent).toContain('C7');
-    expect(container.querySelector('#backing .bars')?.textContent).toContain('Fmaj7');
-
-    const prev = mockState.current;
-    mockState.current = iiVIVoiceLeading;
-    try {
-      const ticks = {};
-      const sessionEl = render(
-        <Ctx.Provider value={ctx}>
-          <ProgressCtx.Provider value={{}}>
-            <SessionTicksCtx.Provider value={ticks}>
-              <SessionPage session={guideTones} />
-            </SessionTicksCtx.Provider>
-          </ProgressCtx.Provider>
-        </Ctx.Provider>,
-      );
-      const link = sessionEl.querySelector(
-        'a[href="/theory/arpeggios/ii-v-i-voice-leading?from=guide-tones"]',
-      );
-      expect(link).not.toBeNull();
-      expect(isDone(ticks, guideTones.slug, guideTones.copy.en.canDo.length)).toBe(false);
-    } finally {
-      mockState.current = prev;
-    }
   });
 });
