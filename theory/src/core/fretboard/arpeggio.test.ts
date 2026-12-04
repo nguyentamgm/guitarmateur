@@ -8,7 +8,7 @@ import {
   midiAt,
   octaveArpeggio,
   openChordArpeggio,
-  positions,
+  pentatonicBoxContext,
   singleStringArpeggio,
   topTriadArpeggio,
   voiceLeadRuns,
@@ -121,12 +121,37 @@ describe('octaveArpeggio', () => {
     }
   });
 
-  it('keeps E-shape minor triad inside minor pentatonic box 1 frets', () => {
-    const box1 = positions({ tonic: n('A'), scale: 'minorPentatonic', notesPerString: 2 })[0]!;
+  it('keeps E-shape minor triad inside minor pentatonic box 1 frets across keys', () => {
+    const amBox1 = pentatonicBoxContext(n('A'), 'minorPentatonic');
     const am = octaveArpeggio(chord('A', 'minor'), { octaves: 2, shape: 'E' })!;
     expect(am.notes.map((x) => x.degree)).toEqual(['1', 'b3', '5', '1', 'b3', '5', '1']);
-    expect(am.minFret).toBeGreaterThanOrEqual(box1.minFret);
-    expect(am.maxFret).toBeLessThanOrEqual(box1.maxFret);
+    expect(am.minFret).toBeGreaterThanOrEqual(amBox1.minFret);
+    expect(am.maxFret).toBeLessThanOrEqual(amBox1.maxFret);
+    for (const note of am.notes) {
+      expect(amBox1.notes.some((b) => b.string === note.string && b.fret === note.fret)).toBe(true);
+    }
+
+    // Open E-shape minor stays inside open box 1 (0–3) across all 6 strings.
+    const emBox1 = pentatonicBoxContext(n('E'), 'minorPentatonic');
+    const em = octaveArpeggio(chord('E', 'minor'), { octaves: 2, shape: 'E' })!;
+    expect(em.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '6/0:1',
+      '6/3:b3',
+      '5/2:5',
+      '4/2:1',
+      '3/0:b3',
+      '2/0:5',
+      '1/0:1',
+    ]);
+    expect(em.minFret).toBe(emBox1.minFret);
+    expect(em.maxFret).toBe(emBox1.maxFret);
+
+    // Flat spelling (B♭ in Gm) and full containment in Gm box 1.
+    const gmBox1 = pentatonicBoxContext(n('G'), 'minorPentatonic');
+    const gm = octaveArpeggio(chord('G', 'minor'), { octaves: 2, shape: 'E' })!;
+    expect(gm.notes.map((x) => x.name)).toEqual(['G', 'B♭', 'D', 'G', 'B♭', 'D', 'G']);
+    expect(gm.minFret).toBe(gmBox1.minFret);
+    expect(gm.maxFret).toBe(gmBox1.maxFret);
   });
 
   it('builds A-shape and C-shape 2-octave triads from string 5', () => {

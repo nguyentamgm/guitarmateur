@@ -13,6 +13,7 @@ import {
   pc,
   type Chord,
   type DegreeLabel,
+  type NoteName,
 } from '../music';
 import {
   STRINGS,
@@ -24,6 +25,7 @@ import {
   type StringNumber,
 } from './neck';
 import type { NeckNote } from './notes';
+import { positions } from './positions';
 import { sequence, upAndDown, type Direction, type SequenceId } from './sequences';
 import { openVoicing, triadShape, type VoicingOptions } from './voicings';
 
@@ -201,7 +203,8 @@ export function octaveArpeggio(
   let coreMax: number;
   if (shape === 'E') {
     coreMin = Math.max(0, anchorFret - 1);
-    coreMax = anchorFret === 0 ? 4 : anchorFret + 3;
+    coreMax =
+      anchorFret === 0 && !MINOR_THIRD_CHORDS.has(chord.id) ? 4 : anchorFret + 3;
   } else if (shape === 'A') {
     coreMin = anchorFret;
     coreMax = anchorFret + 4;
@@ -237,6 +240,9 @@ export function octaveArpeggio(
         const aForward = a.string <= lastString ? 0 : 1;
         const bForward = b.string <= lastString ? 0 : 1;
         if (aForward !== bForward) return aForward - bForward;
+        if (anchorFret === 0 && (a.fret === 0) !== (b.fret === 0)) {
+          return a.fret === 0 ? -1 : 1;
+        }
         // Moving monotonically upward across strings: prefer the thickest string still <= lastString,
         // or the next thinner string.
         const aDist = lastString - a.string;
@@ -259,6 +265,30 @@ export function octaveArpeggio(
 
   const muted = STRINGS.filter((s) => s > anchorString);
   return voicingOf(chord, positions, muted);
+}
+
+/**
+ * Pentatonic box notes as `ArpeggioNote[]` (for `scaleContext` background on the neck),
+ * derived from `positions()`.
+ */
+export function pentatonicBoxContext(
+  tonic: NoteName,
+  scale: 'minorPentatonic' | 'majorPentatonic' = 'minorPentatonic',
+  boxIndex = 0,
+): { readonly minFret: number; readonly maxFret: number; readonly notes: ArpeggioNote[] } {
+  const box = positions({ tonic, scale, notesPerString: 2 })[boxIndex]!;
+  return {
+    minFret: box.minFret,
+    maxFret: box.maxFret,
+    notes: box.notes.map((p) => ({
+      string: p.string,
+      fret: p.fret,
+      midi: midiAt(p),
+      name: format(p.pitch),
+      degree: p.degree,
+      isTonic: p.isTonic,
+    })),
+  };
 }
 
 /**
