@@ -4,6 +4,7 @@ import {
   arpeggioOrder,
   arpeggioSequence,
   barreVoicing,
+  bluesDom7Arpeggios,
   chordTonesInWindow,
   midiAt,
   octaveArpeggio,
@@ -300,5 +301,35 @@ describe('chordTonesInWindow and voiceLeadRuns', () => {
       const allowed = new Set(chordNotes(chords[i]!).map(pc));
       for (const note of bar) expect(allowed.has(midiAt(note) % 12)).toBe(true);
     });
+  });
+});
+
+describe('bluesDom7Arpeggios', () => {
+  it('places I7 (E shape) and IV7/V7 (A shape) in one neighborhood across the 12-bar form', () => {
+    const aBlues = bluesDom7Arpeggios(n('A'));
+    expect(aBlues.bars).toHaveLength(12);
+    expect(aBlues.bars.map((b) => b.degree)).toEqual([
+      'I', 'I', 'I', 'I',
+      'IV', 'IV', 'I', 'I',
+      'V', 'IV', 'I', 'I',
+    ]);
+    expect(aBlues.shapes.I.notes[0]).toMatchObject({ string: 6, fret: 5, degree: '1' });
+    expect(aBlues.shapes.IV.notes[0]).toMatchObject({ string: 5, fret: 5, degree: '1' });
+    expect(aBlues.shapes.V.notes[0]).toMatchObject({ string: 5, fret: 7, degree: '1' });
+    expect(aBlues.minFret).toBe(4);
+    expect(aBlues.maxFret).toBe(12);
+
+    for (const bar of aBlues.bars) {
+      expect(bar.notes.map((x) => x.degree)).toEqual(['1', '3', '5', 'b7', '1', '3', '5', 'b7']);
+      const allowed = new Set(chordNotes(bar.chord).map(pc));
+      for (const note of bar.notes) expect(allowed.has(midiAt(note) % 12)).toBe(true);
+    }
+
+    // Keys high on string 6 (D at fret 10) keep V7 above the anchor instead of wrapping to open string 5,
+    // and flat keys (F) spell IV7 as B♭7 with E♭/A♭ cleanly.
+    const dBlues = bluesDom7Arpeggios(n('D'));
+    expect(dBlues.shapes.V.notes[0]).toMatchObject({ string: 5, fret: 12, degree: '1' });
+    const fBlues = bluesDom7Arpeggios(n('F'));
+    expect(fBlues.shapes.IV.notes.map((x) => x.name)).toContain('A♭');
   });
 });

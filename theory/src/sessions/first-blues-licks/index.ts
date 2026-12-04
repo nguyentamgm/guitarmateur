@@ -45,6 +45,7 @@ export const firstBluesLicks: Session = {
   path: 'lead',
   stage: 'F',
   concepts: ['K1.2', 'K6.4', 'K7.4', 'K5.4'],
+  appendix: ['blues-12-bar-dom7'],
   earLevel: 14,
   parts: {
     listen: [{ kind: 'listen', key: 'ending', drill: 'callAndResponse' }],
