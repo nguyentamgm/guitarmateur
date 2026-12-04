@@ -10,7 +10,7 @@ export const chordTonesInTheBox: Session = {
   path: 'lead',
   stage: 'H',
   concepts: ['K7.1', 'K7.2', 'K7.3', 'K2.3'],
-  appendix: ['maj7-and-m7-arpeggios'],
+  appendix: ['maj7-and-m7-arpeggios', 'start-on-third-fifth'],
   settings: ['strumSpeed'],
   earLevel: 9,
   parts: {

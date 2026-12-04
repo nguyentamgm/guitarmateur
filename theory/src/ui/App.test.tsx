@@ -3312,4 +3312,121 @@ describe('Theory app', () => {
       vi.useRealTimers();
     }
   });
+
+  it('navigates from session 28 appendix card to start-on-third-fifth, highlights start degrees 1/3/5, reorders up/down/upDown, and transposes pop/rock backing', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/s/chord-tones-in-the-box', player);
+      const link = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/start-on-third-fifth?from=chord-tones-in-the-box"]',
+      )!;
+      expect(link).not.toBeNull();
+      click(link);
+      expect(window.location.pathname).toBe('/theory/arpeggios/start-on-third-fifth');
+      expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBeNull();
+      expect(
+        container.querySelector('a.back[href="/theory/s/chord-tones-in-the-box"]'),
+      ).not.toBeNull();
+
+      // Default G · E shape (frets 2-5): 3 root dots, 5 dimmed pentatonic dots, root-first tab
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('G');
+      expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(3);
+      expect(container.querySelectorAll('#fretboard .dot.target')).toHaveLength(0);
+      expect(container.querySelectorAll('#fretboard .dot.dim')).toHaveLength(5);
+      const tabLabels = () =>
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        );
+      expect(tabLabels()).toEqual([
+        'String 6: 3',
+        'String 5: 2',
+        'String 5: 5',
+        'String 4: 5',
+        'String 3: 4',
+        'String 2: 3',
+        'String 1: 3',
+      ]);
+
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+
+      // Start on 3rd: highlights 3rd dots in amber, adds Start note legend, starts tab on 3rd
+      click(patternBtn('3rd'));
+      expect(container.querySelectorAll('#fretboard .dot.target')).toHaveLength(2);
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Start note');
+      expect(tabLabels()).toEqual([
+        'String 5: 2',
+        'String 5: 5',
+        'String 4: 5',
+        'String 3: 4',
+        'String 2: 3',
+        'String 1: 3',
+      ]);
+      click(patternBtn('Down'));
+      expect(tabLabels()).toEqual([
+        'String 1: 3',
+        'String 2: 3',
+        'String 3: 4',
+        'String 4: 5',
+        'String 5: 5',
+        'String 5: 2',
+      ]);
+      click(patternBtn('Up–down'));
+      expect(tabLabels()).toHaveLength(11);
+
+      // Start on 5th: highlights 5th dots, starts tab on 5th in Up and reverses in Down
+      click(patternBtn('5th'));
+      expect(container.querySelectorAll('#fretboard .dot.target')).toHaveLength(2);
+      click(patternBtn('Up'));
+      expect(tabLabels()[0]).toBe('String 5: 5');
+      click(patternBtn('Down'));
+      expect(tabLabels().at(-1)).toBe('String 5: 5');
+
+      // Switch to Am · box 1 (frets 5-8): ♭3 formula and 3 ♭3 start dots highlighted
+      const variantBtn = (prefix: string) =>
+        [...container.querySelectorAll('#fretboard button')].find((b) =>
+          b.textContent?.startsWith(prefix),
+        )!;
+      click(variantBtn('Am ·'));
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('♭3');
+      click(patternBtn('3rd'));
+      expect(container.querySelectorAll('#fretboard .dot.target')).toHaveLength(3);
+      expect(tabLabels().at(-1)).toBe('String 6: 8');
+      click(patternBtn('Up'));
+      expect(tabLabels()[0]).toBe('String 6: 8');
+
+      // Playback start and stop
+      const beforePlay = plucks.length;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThan(beforePlay);
+      click(patternBtn('Stop'));
+      const afterStop = plucks.length;
+      act(() => vi.advanceTimersByTime(1000));
+      expect(plucks.length).toBe(afterStop);
+
+      // Part 4 BackingTrack: pop/rock progression across G, C, and Am
+      const backingBtn = (label: string) =>
+        [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Em');
+      click(backingBtn('C'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('F');
+      click(backingBtn('Am'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Dm');
+
+      // Vietnamese labels
+      click(container.querySelector('button[lang="vi"]')!);
+      expect(container.querySelector('h1')?.textContent).toBe(
+        'Đổi nốt xuất phát: bắt đầu từ bậc 3 và bậc 5',
+      );
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Nốt xuất phát');
+      expect(container.querySelector('#pattern')?.textContent).toContain('Bậc 3');
+      expect(container.querySelector('#pattern')?.textContent).toContain('Bậc 5');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
