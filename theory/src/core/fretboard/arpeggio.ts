@@ -12,6 +12,7 @@ import {
   format,
   mod,
   pc,
+  progression,
   twelveBar,
   type BluesDegree,
   type Chord,
@@ -780,6 +781,133 @@ export function minorTriadInBox1(tonic: NoteName): MinorTriadBox1Set {
       up,
       down,
       upDown: [...up, ...down],
+    },
+  };
+}
+
+export interface MajorTriadPentatonicBar {
+  readonly chord: Chord;
+  readonly notes: readonly ArpeggioNote[];
+  readonly runsByDirection: Readonly<Record<ArpeggioDirection, readonly (readonly ArpeggioNote[])[]>>;
+}
+
+export interface MajorTriadPentatonicSet {
+  readonly box: { readonly minFret: number; readonly maxFret: number };
+  readonly scaleNotes: readonly ArpeggioNote[];
+  readonly bars: readonly MajorTriadPentatonicBar[];
+  readonly runsByDirection: Readonly<Record<ArpeggioDirection, readonly (readonly ArpeggioNote[])[]>>;
+}
+
+function bridgedRunsForChord(
+  chord: Chord,
+  passingNotes: readonly ArpeggioNote[],
+  passingPcs: ReadonlySet<number>,
+  minFret: number,
+  maxFret: number,
+  dir: Direction,
+): ArpeggioNote[][] {
+  const pool = chordTonesInWindow(chord, minFret, maxFret);
+  const targets = pool.filter((n) => !passingPcs.has(mod(n.midi, 12)));
+  const strong = targets.length >= 2 ? targets : pool;
+  const runs: ArpeggioNote[][] = [];
+
+  if (dir === 'up') {
+    for (const c0 of strong) {
+      const p0 = passingNotes.find((n) => n.midi > c0.midi);
+      const c1 = p0 ? strong.find((n) => n.midi > p0.midi) : undefined;
+      const p1 = c1 ? passingNotes.find((n) => n.midi > c1.midi) : undefined;
+      if (p0 && c1 && p1) runs.push([c0, p0, c1, p1]);
+    }
+  } else {
+    const revPassing = [...passingNotes].reverse();
+    const revStrong = [...strong].reverse();
+    for (const c0 of revStrong) {
+      const p0 = revPassing.find((n) => n.midi < c0.midi);
+      const c1 = p0 ? revStrong.find((n) => n.midi < p0.midi) : undefined;
+      const p1 = c1 ? revPassing.find((n) => n.midi < c1.midi) : undefined;
+      if (p0 && c1 && p1) runs.push([c0, p0, c1, p1]);
+    }
+  }
+
+  return runs;
+}
+
+function pickSmoothBarPath(
+  candidatesPerBar: readonly (readonly (readonly ArpeggioNote[])[])[],
+  closeLoop: boolean,
+): (readonly ArpeggioNote[])[] {
+  let best: (readonly ArpeggioNote[])[] = [];
+  let bestScore: readonly [number, number] = [Infinity, Infinity];
+
+  const search = (barIdx: number, chosen: (readonly ArpeggioNote[])[], totalJump: number, maxJump: number) => {
+    if (barIdx === candidatesPerBar.length) {
+      const closing = closeLoop ? Math.abs(chosen.at(-1)!.at(-1)!.midi - chosen[0]![0]!.midi) : 0;
+      const score: readonly [number, number] = [totalJump + closing, Math.max(maxJump, closing)];
+      if (score[0] < bestScore[0] || (score[0] === bestScore[0] && score[1] < bestScore[1])) {
+        bestScore = score;
+        best = [...chosen];
+      }
+      return;
+    }
+    const prevEnd = chosen.at(-1)!.at(-1)!.midi;
+    for (const run of candidatesPerBar[barIdx]!) {
+      const jump = Math.abs(prevEnd - run[0]!.midi);
+      search(barIdx + 1, [...chosen, run], totalJump + jump, Math.max(maxJump, jump));
+    }
+  };
+
+  const first = candidatesPerBar[0]?.[0];
+  if (!first) return [];
+  search(1, [first], 0, 0);
+  return best;
+}
+
+/**
+ * Major triads of `I – V – vi – IV` inside the E-shape major pentatonic box (`positions()`,
+ * box index 1), with 4-beat phrases placing each chord's triad tones on strong beats (1, 3)
+ * and major pentatonic degrees `2` and `6` on weak beats (2, 4).
+ */
+export function majorTriadInPentatonic(tonic: NoteName): MajorTriadPentatonicSet {
+  const box = pentatonicBoxContext(tonic, 'majorPentatonic', 1);
+  const scaleNotes = box.notes;
+  const passingNotes = scaleNotes.filter((n) => n.degree === '2' || n.degree === '6');
+  const passingPcs = new Set(passingNotes.map((n) => mod(n.midi, 12)));
+  const chords = progression(tonic, 'I-V-vi-IV').map((d) => d.chord);
+
+  const upPool = chords.map((c) => bridgedRunsForChord(c, passingNotes, passingPcs, box.minFret, box.maxFret, 'up'));
+  const downPool = chords.map((c) => bridgedRunsForChord(c, passingNotes, passingPcs, box.minFret, box.maxFret, 'down'));
+
+  const bars: MajorTriadPentatonicBar[] = chords.map((chord, i) => {
+    const ups = upPool[i]!;
+    const downs = downPool[i]!;
+    const up1 = ups[0]!;
+    const up2 = ups.find((r) => r[0]!.midi > up1.at(-1)!.midi) ?? ups.at(-1)!;
+    const down1 = downs[0]!;
+    const down2 = downs.find((r) => r[0]!.midi < down1.at(-1)!.midi) ?? downs.at(-1)!;
+    const up = [up1, up2] as const;
+    const down = [down1, down2] as const;
+    return {
+      chord,
+      notes: chordTonesInWindow(chord, box.minFret, box.maxFret),
+      runsByDirection: {
+        up,
+        down,
+        upDown: [...up, ...down],
+      },
+    };
+  });
+
+  return {
+    box: { minFret: box.minFret, maxFret: box.maxFret },
+    scaleNotes,
+    bars,
+    runsByDirection: {
+      up: pickSmoothBarPath(upPool, false),
+      down: pickSmoothBarPath(downPool, false),
+      upDown: pickSmoothBarPath(
+        chords.map((_, i) => (i % 2 === 0 ? upPool[i]! : downPool[i]!)),
+        true,
+      ),
     },
   };
 }

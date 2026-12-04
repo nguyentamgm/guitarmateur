@@ -8,6 +8,7 @@ import { dom7TwoOctaves } from './dom7-two-octaves';
 import { iiVIVoiceLeading } from './ii-v-i-voice-leading';
 import { inPositionIIvV } from './in-position-i-iv-v';
 import { maj7AndM7Arpeggios } from './maj7-and-m7-arpeggios';
+import { majorTriadInPentatonic } from './major-triad-in-pentatonic';
 import { minorTriadInBox1 } from './minor-triad-in-box-1';
 import { openAmC } from './open-am-c';
 import { openEmE } from './open-em-e';
@@ -33,6 +34,7 @@ export {
   iiVIVoiceLeading,
   inPositionIIvV,
   maj7AndM7Arpeggios,
+  majorTriadInPentatonic,
   minorTriadInBox1,
   openAmC,
   openEmE,
@@ -72,6 +74,7 @@ export const ARPEGGIOS: readonly Arpeggio[] = [
   voiceLeadingUpDown,
   iiVIVoiceLeading,
   minorTriadInBox1,
+  majorTriadInPentatonic,
 ];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>
