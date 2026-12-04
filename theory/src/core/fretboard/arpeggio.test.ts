@@ -333,6 +333,23 @@ describe('arpeggioOrder and arpeggioSequence', () => {
     expect(arpeggioOrder(g2, 'upDown', '1')).toHaveLength(13);
     expect(arpeggioOrder(g2, 'up', '3')[0]!.degree).toBe('3');
     expect(arpeggioOrder(g2, 'up', '5')[0]!.degree).toBe('5');
+    expect(arpeggioOrder(g2, 'down', '3').map((x) => x.degree)).toEqual(['1', '5', '3', '1', '5', '3']);
+    expect(arpeggioOrder(g2, 'upDown', '3').map((x) => x.degree)).toEqual([
+      '3', '5', '1', '3', '5', '1', '5', '3', '1', '5', '3',
+    ]);
+
+    // Am box 1 (frets 5-8) slices cleanly from ♭3 or 5.
+    const amBox1 = pentatonicBoxContext(n('A'), 'minorPentatonic', 0);
+    const amPool = chordTonesInWindow(chord('A', 'minor'), amBox1.minFret, amBox1.maxFret);
+    expect(arpeggioOrder(amPool, 'up', '3').map((x) => x.degree)).toEqual([
+      'b3', '5', '1', 'b3', '5', '1', 'b3',
+    ]);
+    expect(arpeggioOrder(amPool, 'up', '5').map((x) => x.degree)).toEqual([
+      '5', '1', 'b3', '5', '1', 'b3',
+    ]);
+    expect(arpeggioOrder(amPool, 'down', '5').map((x) => x.degree)).toEqual([
+      'b3', '1', '5', 'b3', '1', '5',
+    ]);
 
     // A 3-note top triad rotates cleanly when starting on 3rd or 5th.
     const cTop = topTriadArpeggio(chord('C', 'major'), 0)!.notes;

@@ -7,6 +7,7 @@ import {
 } from '../arpeggios';
 import {
   arpeggioOrder,
+  matchesStart,
   upAndDown,
   type ArpeggioDirection,
   type ArpeggioNote,
@@ -26,12 +27,6 @@ import { hrefFor } from './router';
 import { BackingTrack } from './sessions/BackingTrack';
 import { Tab, type TabNote } from './Tab';
 import { useClock } from './useClock';
-
-function matchesStart(degree: DegreeLabel, start: ArpeggioStart): boolean {
-  if (start === '1') return degree === '1' || degree === '8';
-  if (start === '3') return degree === '3' || degree === 'b3';
-  return degree === '5' || degree === 'b5' || degree === '#5';
-}
 
 function degreeTone(degree: DegreeLabel): DotTone {
   if (degree === '1' || degree === '8') return 'home';
@@ -94,6 +89,7 @@ export function ArpeggioPage({
   const [feel, setFeel] = useState<ArpeggioFeel>(() => pattern.feels?.[0] ?? 'straight');
   const [bpm, setBpm] = useState(() => pattern.bpm);
 
+  const hasStartPicker = (pattern.starts?.length ?? 0) > 1;
   const { notes: ordered, barLines } = useMemo(
     () => buildTabRun(pattern, direction, start),
     [pattern, direction, start],
@@ -149,7 +145,6 @@ export function ArpeggioPage({
   const neckFrets = Math.max(neckFrom + 4, pattern.maxFret + 1);
   const geometry = useNeckGeometry(neckFrets, { from: neckFrom });
 
-  const hasStartPicker = (pattern.starts?.length ?? 0) > 1;
   const dots = useMemo(() => {
     const byKey = new Map<string, FretDot>();
     for (const n of pattern.scaleContext ?? []) {

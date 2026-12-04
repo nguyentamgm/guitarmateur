@@ -328,7 +328,8 @@ export function chordTonesInWindow(
   return [...byMidi.values()].sort((a, b) => a.midi - b.midi);
 }
 
-function matchesStart(degree: DegreeLabel, start: ArpeggioStart): boolean {
+/** Whether a chord degree matches a chosen starting-degree filter (`1`, `3`, or `5`). */
+export function matchesStart(degree: DegreeLabel, start: ArpeggioStart): boolean {
   if (start === '1') return degree === '1' || degree === '8';
   if (start === '3') return degree === '3' || degree === 'b3';
   return degree === '5' || degree === 'b5' || degree === '#5';
