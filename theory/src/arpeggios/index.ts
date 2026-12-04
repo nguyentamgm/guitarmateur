@@ -5,6 +5,7 @@
 import { blues12BarDom7 } from './blues-12-bar-dom7';
 import { dom7OneOctave } from './dom7-one-octave';
 import { dom7TwoOctaves } from './dom7-two-octaves';
+import { dom7WithBluesScale } from './dom7-with-blues-scale';
 import { iiVIVoiceLeading } from './ii-v-i-voice-leading';
 import { inPositionIIvV } from './in-position-i-iv-v';
 import { maj7AndM7Arpeggios } from './maj7-and-m7-arpeggios';
@@ -31,6 +32,7 @@ export {
   blues12BarDom7,
   dom7OneOctave,
   dom7TwoOctaves,
+  dom7WithBluesScale,
   iiVIVoiceLeading,
   inPositionIIvV,
   maj7AndM7Arpeggios,
@@ -75,6 +77,7 @@ export const ARPEGGIOS: readonly Arpeggio[] = [
   iiVIVoiceLeading,
   minorTriadInBox1,
   majorTriadInPentatonic,
+  dom7WithBluesScale,
 ];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>

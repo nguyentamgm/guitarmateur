@@ -6,6 +6,7 @@ import {
   barreVoicing,
   bluesDom7Arpeggios,
   chordTonesInWindow,
+  dom7WithBluesScale,
   guideTonePairs,
   inPositionArpeggios,
   majorTriadInPentatonic,
@@ -647,5 +648,62 @@ describe('majorTriadInPentatonic', () => {
     expect(d.box).toEqual({ minFret: 9, maxFret: 12 });
     expect(d.bars[0]!.notes.map((x) => x.name)).toContain('F♯');
     expect(d.bars[1]!.notes.map((x) => x.name)).toContain('C♯');
+  });
+});
+
+describe('dom7WithBluesScale', () => {
+  it('overlays I7–IV7–V7 dominant 7th chord tones onto minor blues box 1 and weaves ♭3→3 / ♭5→5 phrases across keys', () => {
+    const a = dom7WithBluesScale(n('A'));
+    expect(a.box).toEqual({ minFret: 5, maxFret: 8 });
+    expect(a.scaleNotes).toHaveLength(14);
+    expect(a.scaleNotes.filter((x) => x.degree === 'b5')).toHaveLength(2);
+    expect(a.bars.map((b) => `${b.chord.root.letter}:${b.chord.id}`)).toEqual([
+      'A:dom7',
+      'D:dom7',
+      'E:dom7',
+    ]);
+
+    for (const bar of a.bars) {
+      expect(new Set(bar.notes.map((x) => x.degree))).toEqual(new Set(['1', '3', '5', 'b7']));
+      for (const note of bar.notes) {
+        expect(note.fret).toBeGreaterThanOrEqual(a.box.minFret);
+        expect(note.fret).toBeLessThanOrEqual(a.box.maxFret);
+      }
+    }
+
+    // I7 ascending bar passes chromatically through ♭5 → 5 and ♭3 → 3.
+    const iUp = a.bars[0]!.runsByDirection.up[0]!;
+    expect(iUp.map((x) => x.degree)).toEqual(['1', 'b3', 'b5', '5', 'b7', '1', 'b3', '3']);
+    for (const dir of ['up', 'down'] as const) {
+      for (const barNotes of a.runsByDirection[dir]) {
+        expect(barNotes).toHaveLength(8);
+        for (let i = 1; i < barNotes.length; i++) {
+          if (dir === 'up') expect(barNotes[i]!.midi).toBeGreaterThan(barNotes[i - 1]!.midi);
+          else expect(barNotes[i]!.midi).toBeLessThan(barNotes[i - 1]!.midi);
+        }
+      }
+    }
+
+    // 4-bar upDown loop links I7 → IV7 → V7 → I7 with <= 2-semitone bar crossings.
+    const loop = a.runsByDirection.upDown;
+    expect(loop).toHaveLength(4);
+    for (let i = 0; i < loop.length; i++) {
+      expect(loop[i]).toHaveLength(8);
+      const next = loop[(i + 1) % loop.length]!;
+      expect(Math.abs(loop[i]!.at(-1)!.midi - next[0]!.midi)).toBeLessThanOrEqual(2);
+    }
+
+    // Open E (0–3), G (3–6), and flat spelling in F (1–4, B♭/E♭/A♭).
+    const e = dom7WithBluesScale(n('E'));
+    expect(e.box).toEqual({ minFret: 0, maxFret: 3 });
+    expect(e.bars[0]!.notes.find((x) => x.degree === '3')?.name).toBe('G♯');
+
+    const g = dom7WithBluesScale(n('G'));
+    expect(g.box).toEqual({ minFret: 3, maxFret: 6 });
+
+    const f = dom7WithBluesScale(n('F'));
+    expect(f.box).toEqual({ minFret: 1, maxFret: 4 });
+    expect(f.scaleNotes.map((x) => x.name)).toContain('A♭');
+    expect(f.bars[1]!.notes.map((x) => x.name)).toContain('B♭');
   });
 });
