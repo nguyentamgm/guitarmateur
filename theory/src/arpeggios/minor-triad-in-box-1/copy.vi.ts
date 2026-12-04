@@ -19,5 +19,5 @@ export const vi: ArpeggioCopy = {
   patternNote:
     'Mỗi bar 4 nốt đen nhịp 4/4: nốt của hợp âm (1, ♭3, 5) rơi vào phách mạnh (1, 3) và nốt pentatonic (4, ♭7) làm cầu nối ở phách yếu (2, 4). Đổi giữa Lên, Xuống hoặc Lên–xuống và chỉnh tempo.',
   backingNote:
-    'Solo trên rock/blues minor vamp (i – iv, mặc định Am – Dm) và đổi giọng giữa Am, Em, Gm, giữ phách mạnh bám vào khung 1 – ♭3 – 5 ngay trong box 1.',
+    'Solo trên rock/blues minor vamp (i – iv, mặc định Am Am Dm Dm) và đổi giọng giữa Am, Em, Gm. Câu đã viết rải hợp âm i, nên khớp ngay ở bar 1–2. Khi tới iv (bar 3–4), vẫn ở box 1 nhưng đặt bậc 4 và bậc 1 của box vào phách 1 và 3: đó là root và bậc 5 của iv (D và A trên Dm).',
 };

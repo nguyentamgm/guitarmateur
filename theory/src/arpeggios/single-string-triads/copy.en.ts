@@ -18,7 +18,7 @@ export const en: ArpeggioCopy = {
   fretboardNote:
     'Only the target string (1 or 2) sounds; mute the other five strings. Root (1) appears at both ends of the octave in blue.',
   patternNote:
-    'Slide cleanly up and down one string in 4/4 (1 – 3 – 5 – 1 or 1 – ♭3 – 5 – 1); switch between major and minor to hear the 3rd move by one fret.',
+    'Slide cleanly up and down one string, one note per beat (1 – 3 – 5 – 1 or 1 – ♭3 – 5 – 1); switch between major and minor to hear the 3rd move by one fret.',
   backingNote:
     'Play over I – IV – V – I (C – F – G – C by default) using only string 1 or string 2 to connect each chord’s 1 – 3 – 5 horizontally, or switch keys to G or A.',
 };

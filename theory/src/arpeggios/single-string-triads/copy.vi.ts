@@ -18,7 +18,7 @@ export const vi: ArpeggioCopy = {
   fretboardNote:
     'Chỉ gảy dây đang chọn (dây 1 hoặc dây 2); giữ năm dây còn lại im lặng. Root (1) ở cả hai đầu quãng 8 được tô xanh.',
   patternNote:
-    'Chạy mượt dọc một dây theo nhịp 4/4 (1 – 3 – 5 – 1 hoặc 1 – ♭3 – 5 – 1); đổi qua lại giữa trưởng và thứ để nghe bậc 3 dịch một phím.',
+    'Chạy mượt dọc một dây, mỗi phách một nốt (1 – 3 – 5 – 1 hoặc 1 – ♭3 – 5 – 1); đổi qua lại giữa trưởng và thứ để nghe bậc 3 dịch một phím.',
   backingNote:
     'Tập trên vòng hợp âm I – IV – V – I (mặc định C – F – G – C) chỉ dùng dây 1 hoặc dây 2 để nối 1 – 3 – 5 của từng hợp âm theo chiều ngang, hoặc đổi giọng sang G, A.',
 };

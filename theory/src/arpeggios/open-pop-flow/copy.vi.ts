@@ -19,7 +19,7 @@ export const vi: ArpeggioCopy = {
   fretboardNote:
     'Chọn từng hợp âm để xem open chord và dây bị chặn (×). Để ý root nằm trên dây 6 (G, Em), dây 5 (C) hay dây 4 (D).',
   patternNote:
-    'Bốn bar nhịp 4/4, mỗi bar một hợp âm: gảy phách 1 lần lượt ở dây 6 → 5 → 4 → 6 khi đổi hợp âm. Thử Lên, Xuống và Lên–xuống.',
+    'Bốn bar nhịp 4/4, mỗi bar một hợp âm. Với Lên hoặc Lên–xuống, phách 1 rơi vào root ở dây trầm: dây 6 → 5 → 4 → 6 khi đổi hợp âm. Với Xuống, mỗi bar mở đầu ở nốt cao nhất và chạm root ở dây trầm sau cùng.',
   backingNote:
     'Rải vòng I – IV – V – vi ở giọng G (G – C – D – Em) trên backing, hoặc đổi sang giọng C và D để nghe cùng vòng hợp âm ở giọng khác.',
 };

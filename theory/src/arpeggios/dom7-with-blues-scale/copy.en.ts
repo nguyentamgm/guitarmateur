@@ -20,5 +20,5 @@ export const en: ArpeggioCopy = {
   patternNote:
     'Eighth-note blues lines weaving ♭5 → 5 and ♭3 → 3 into I7, IV7, and V7 across the four-fret box. Switch Shuffle or 4/4 straight, pick Up, Down, or Up–down, and adjust the tempo.',
   backingNote:
-    'Solo over the 12-bar blues shuffle backing in A (or switch keys to E and G), blending minor blues box 1 with each dominant 7th chord’s 3rd and ♭7 at the changes.',
+    'Solo over the 12-bar blues shuffle in A (or switch keys to E and G). The I7 – IV7 – V7 – I7 tab is a 4-bar sketch, not the 12-bar form, so playing it straight through puts IV7’s line in bar 2 while the backing is still on I7. Instead, play the one-chord lines in the backing’s order: I7 I7 I7 I7 | IV7 IV7 I7 I7 | V7 IV7 I7 I7. That is I7 four times, IV7 twice, I7 twice, then V7, IV7, and I7 twice.',
 };

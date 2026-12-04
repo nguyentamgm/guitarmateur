@@ -20,5 +20,5 @@ export const vi: ArpeggioCopy = {
   patternNote:
     'Rải nối tiếp cả ba vị trí dọc cần đàn hoặc chọn riêng từng inversion để luyện; tập đủ Lên, Xuống và Lên–xuống.',
   backingNote:
-    'Tập trên vòng hợp âm thứ i – iv – v – i (mặc định Am – Dm – Em – Am), nối các inversion gần nhau và thử đổi giọng sang Em hoặc Dm.',
+    'Tập trên vòng hợp âm thứ i – iv – v – i (mặc định Cm – Fm – Gm – Cm), nên các shape Cm ở trên khớp ngay bar 1; tới Fm và Gm, trượt một shape về root của hợp âm đó. Shape và tab luôn vẽ ở Cm: nếu chọn A, E hoặc D (Am, Em, Dm), bạn tự dời mọi shape sang root mới.',
 };

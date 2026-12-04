@@ -16,7 +16,7 @@ export const vi: ArpeggioCopy = {
   fretboardNote:
     'Root (1) tô xanh, bậc 3 (♭3 hoặc 3) tô trắng và bậc 5 tô xám. Bấm dây 3 để so sánh G với G♯.',
   patternNote:
-    'Gảy đều từng nốt qua cả 6 dây theo nhịp 4/4 (dây 6 → dây 1). Thử đổi hướng Lên, Xuống và Lên–xuống khi đã quen tempo.',
+    'Gảy đều từng nốt qua cả 6 dây, mỗi phách một nốt (dây 6 → dây 1). Thử đổi hướng Lên, Xuống và Lên–xuống khi đã quen tempo.',
   backingNote:
     'Rải arpeggio Em và E theo phách trên vòng hợp âm này, hoặc đổi giọng để luyện tương phản thứ–trưởng tương tự với Am–A và Dm–D.',
 };

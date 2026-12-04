@@ -19,7 +19,7 @@ export const vi: ArpeggioCopy = {
   fretboardNote:
     'Root (1) tô xanh trên dây 6 và dây 4, còn bậc ♭7 tô vàng cam nằm cách root trên dây 4 đúng 2 phím (1 cung) về phía thấp; bậc 3 tô trắng và bậc 5 tô xám. Chuyển sang A triad để so sánh trực tiếp với triad 3 nốt.',
   patternNote:
-    'Chạy mẫu 1 quãng 8 (1 – 3 – 5 – ♭7 – 1) theo hướng Lên, Xuống hoặc Lên–xuống ở nhịp 4/4 thẳng hoặc Shuffle, chỉnh tempo để từng nốt vang đều.',
+    'Chạy mẫu 1 quãng 8 (1 – 3 – 5 – ♭7 – 1) theo hướng Lên, Xuống hoặc Lên–xuống bằng nốt móc đơn, hai nốt mỗi phách, thẳng hoặc Shuffle, chỉnh tempo để từng nốt vang đều.',
   backingNote:
     'Áp dụng trên vòng blues shuffle I7 – IV7 – V7 – I7 (mặc định A7 – D7 – E7 – A7) và đổi qua lại giữa các giọng A, E, G, D.',
 };

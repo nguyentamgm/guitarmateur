@@ -19,7 +19,7 @@ export const en: ArpeggioCopy = {
   fretboardNote:
     'Pick a chord to check its open shape and muted strings (×). Notice the bass root on string 6 (G, Em), string 5 (C), and string 4 (D).',
   patternNote:
-    'Four bars in 4/4, one chord per bar: aim beat 1 at string 6 → 5 → 4 → 6 as the chords change. Practise Up, Down, and Up–down.',
+    'Four bars in 4/4, one chord per bar. With Up or Up–down, beat 1 lands on the bass root: string 6 → 5 → 4 → 6 as the chords change. With Down, each bar opens on its highest note and reaches the bass root last.',
   backingNote:
     'Arpeggiate I – IV – V – vi in G (G – C – D – Em) over the backing, or switch keys to C or D.',
 };

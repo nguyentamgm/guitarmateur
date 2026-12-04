@@ -7,7 +7,7 @@ export const en: ArpeggioCopy = {
   howItWorks: [
     'Anchoring on string 5 gives you two movable ways to play a two-octave triad: the A shape reaches up above the root fret, while the C shape reaches back behind it.',
     'Starting from an A-shape barre chord (1 – 5 – 1 – 3/♭3 – 5 on strings 5–1), adding the lower 3rd or ♭3 on string 5 and the high root five frets up on string 1 completes both octaves.',
-    'The C shape starts from the same string 5 root and steps across strings 4, 3, and 2 behind the root fret before climbing to the second-octave root on string 1 (1 – 3/♭3 – 5 – 1 – 3/♭3 – 5 – 1).',
+    'The C shape starts from the same string 5 root and steps across strings 4, 3, and 2 behind the root fret before climbing to the second-octave root on string 1 (1 – 3/♭3 – 5 – 1 – 3/♭3 – 5 – 1). That top root sits five frets above the string 5 root (fret 10 for D, fret 17 for Am), outside the hand position: play the rest of the shape behind the root fret, shift your hand up for the last note, and shift back on the way down.',
   ],
   variants: {
     'c-a': 'C · A shape (fret 3)',

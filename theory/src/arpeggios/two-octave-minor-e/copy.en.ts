@@ -17,7 +17,7 @@ export const en: ArpeggioCopy = {
   fretboardNote:
     'All seven arpeggio notes sit inside minor pentatonic box 1: root (1) is blue, ♭3 is white, 5th is grey, and the remaining box 1 scale notes (4 and ♭7) appear dimmed.',
   patternNote:
-    'Pick evenly across all six strings in 4/4 time (Up, Down, and Up–down); keep the two-note stretch on string 6 and the roll across strings 3, 2, and 1 clean.',
+    'Pick evenly across all six strings, one note per beat (Up, Down, and Up–down); keep the two-note stretch on string 6 and the roll across strings 3, 2, and 1 clean.',
   backingNote:
     'Practise over the minor i – iv – v – i progression (Am – Dm – Em – Am by default) and switch keys between Am, Em, and Gm to align the E-shape arpeggio with each key’s box 1.',
 };

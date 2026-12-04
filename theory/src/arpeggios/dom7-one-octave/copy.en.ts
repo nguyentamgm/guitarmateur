@@ -19,7 +19,7 @@ export const en: ArpeggioCopy = {
   fretboardNote:
     'Root (1) is blue on strings 6 and 4, and ♭7 is amber two frets (one whole step) lower on string 4; the 3rd is white and the 5th is grey. Switch to A triad to compare the three-note shape.',
   patternNote:
-    'Run the one-octave pattern (1 – 3 – 5 – ♭7 – 1) Up, Down, or Up–down as eighth notes in 4/4 straight or Shuffle, and adjust the tempo to keep every note even.',
+    'Run the one-octave pattern (1 – 3 – 5 – ♭7 – 1) Up, Down, or Up–down as eighth notes, two per beat, straight or Shuffle, and adjust the tempo to keep every note even.',
   backingNote:
     'Apply it over the I7 – IV7 – V7 – I7 blues shuffle vamp (A7 – D7 – E7 – A7 by default) and switch keys between A, E, G, and D.',
 };

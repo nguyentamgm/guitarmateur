@@ -18,7 +18,7 @@ export const vi: ArpeggioCopy = {
   fretboardNote:
     'Root (1) tô xanh ở cả ba điểm quãng 8, bậc 3 tô trắng, bậc 5 tô xám và cả hai nốt ♭7 tô vàng cam. Chuyển giữa A7 · E shape và D7 · A shape để thấy I7 và IV7 nằm chung ngay vùng phím 5.',
   patternNote:
-    'Chạy đủ 9 nốt qua 2 quãng 8 (Lên, Xuống hoặc Lên–xuống) theo nốt móc đơn ở nhịp 4/4 thẳng hoặc Shuffle, chỉnh tempo để giữ đều khi chuyển dây và vươn ngón trên dây 1.',
+    'Chạy đủ 9 nốt qua 2 quãng 8 (Lên, Xuống hoặc Lên–xuống) theo nốt móc đơn, hai nốt mỗi phách, thẳng hoặc Shuffle, chỉnh tempo để giữ đều khi chuyển dây và vươn ngón trên dây 1.',
   backingNote:
     'Áp dụng cả hai shape 2 quãng 8 trên shuffle backing hợp âm dominant 7 (mặc định A7 – D7 – E7 – A7) và đổi qua lại giữa các giọng A, G, D.',
 };

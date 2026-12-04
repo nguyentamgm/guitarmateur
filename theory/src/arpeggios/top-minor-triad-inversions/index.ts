@@ -10,11 +10,11 @@ export const topMinorTriadInversions: Arpeggio = {
   sessions: ['barre-chords'],
   patterns: topTriadInversionPatterns({ root: parseNote('C'), id: 'minor' }, 11),
   backing: {
-    in: { tonic: 'A', mode: 'minor' },
+    in: { tonic: 'C', mode: 'minor' },
     bars: [1, 4, 5, 1],
     style: 'strum',
     bpm: 80,
-    keys: ['A', 'E', 'D'],
+    keys: ['C', 'A', 'E', 'D'],
   },
   copy: { en, vi },
 };

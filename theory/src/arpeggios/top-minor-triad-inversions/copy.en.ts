@@ -20,5 +20,5 @@ export const en: ArpeggioCopy = {
   patternNote:
     'Arpeggiate all three inversions up the neck or isolate one shape at a time; practise Up, Down, and Up–down (climb up and back down).',
   backingNote:
-    'Play over the minor i – iv – v – i progression (Am – Dm – Em – Am by default), linking nearby inversions across keys (Am, Em, Dm).',
+    'Play over the minor i – iv – v – i progression (Cm – Fm – Gm – Cm by default), so the Cm shapes above fit bar 1 as written; on Fm and Gm, slide one shape to that chord’s root. The shapes and tab always show Cm: if you pick A, E, or D (Am, Em, Dm), move every shape to the new root yourself.',
 };

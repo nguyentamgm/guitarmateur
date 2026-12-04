@@ -19,5 +19,5 @@ export const en: ArpeggioCopy = {
   patternNote:
     'Four quarter notes per bar in 4/4: chord tones (1, ♭3, 5) land on the strong beats (1 and 3) and pentatonic passing notes (4, ♭7) bridge across the weak beats (2 and 4). Switch Up, Down, or Up–down and adjust the tempo.',
   backingNote:
-    'Solo over the rock/blues minor vamp (i – iv, Am – Dm by default) and switch keys between Am, Em, and Gm while anchoring strong beats on 1 – ♭3 – 5 inside box 1.',
+    'Solo over the rock/blues minor vamp (i – iv, Am Am Dm Dm by default) and switch keys between Am, Em, and Gm. The written phrase spells the i chord, so it fits bars 1–2 as is. When iv arrives (bars 3–4), stay in box 1 but put the box’s 4 and 1 on beats 1 and 3: they are the root and 5th of iv (D and A over Dm).',
 };

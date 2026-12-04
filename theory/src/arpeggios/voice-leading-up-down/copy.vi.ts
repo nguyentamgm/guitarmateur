@@ -6,7 +6,7 @@ export const vi: ArpeggioCopy = {
     'Nối vòng I – IV – V – I gọn trong một vùng 4 phím mà không nhảy về root ở dây thấp: đi lên ở hợp âm trước rồi đổi chiều đi xuống ngay từ nốt gần nhất của hợp âm kế tiếp.',
   howItWorks: [
     'Nếu mỗi lần qua vạch bar lại nhảy về root ở dây thấp nhất, vòng hợp âm sẽ bị ngắt quãng và tay trái phải nhảy liên tục.',
-    'Thay vào đó, giữ tay trong cùng vùng 4 phím (phím 2–5 ở giọng G trưởng, chọn qua closestPath()) rồi đảo chiều tại vạch bar: đi lên ở bar 1 và quay đầu đi xuống ngay từ nốt gần nhất của bar 2.',
+    'Thay vào đó, giữ tay trong cùng vùng 4 phím (phím 2–5 ở giọng G trưởng) rồi đảo chiều tại vạch bar: đi lên ở bar 1 và quay đầu đi xuống ngay từ nốt gần nhất của bar 2.',
     'Ở vòng 4 bar I – IV – V – I, G → C giữ nguyên G (dây 4 phím 5), C → D đi xuống nửa cung (G → F♯) và D → G đi lên nửa cung (F♯ → G); riêng cặp 2 hợp âm V → I nối nhau ngay tại nốt D chung (dây 2 phím 3).',
   ],
   variants: {

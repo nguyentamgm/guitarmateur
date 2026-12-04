@@ -16,7 +16,7 @@ export const vi: ArpeggioCopy = {
   fretboardNote:
     'Dây 6 chặn không gảy (×). Root (1) tô xanh, bậc 3 (♭3 hoặc 3) tô trắng và bậc 5 tô xám — để ý nốt nào đổi vai trò thành root giữa hai hợp âm.',
   patternNote:
-    'Rải từ dây 5 xuống dây 1 theo nhịp 4/4, bỏ qua dây 6. Thử hướng Lên, Xuống và Lên–xuống ở tempo đều đặn.',
+    'Rải từ dây 5 xuống dây 1, mỗi phách một nốt, bỏ qua dây 6. Thử hướng Lên, Xuống và Lên–xuống ở tempo đều đặn.',
   backingNote:
     'Rải Am và C trên vòng hợp âm Am – C – G – Am để nghe cặp relative nối chuyển tự nhiên, hoặc đổi sang giọng E thứ (Em – G – D – Em).',
 };

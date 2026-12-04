@@ -16,7 +16,7 @@ export const en: ArpeggioCopy = {
   fretboardNote:
     'String 6 is muted (×). Root (1) is blue, the 3rd (♭3 or 3) is white, and the 5th is grey — notice how the root shifts between the two shapes.',
   patternNote:
-    'Pick from string 5 to string 1 in 4/4, skipping string 6. Practise Up, Down, and Up–down at a steady tempo.',
+    'Pick from string 5 to string 1, one note per beat, skipping string 6. Practise Up, Down, and Up–down at a steady tempo.',
   backingNote:
     'Pick Am and C over Am – C – G – Am to hear how smoothly the relative pair connects, or switch to E minor (Em – G – D – Em).',
 };

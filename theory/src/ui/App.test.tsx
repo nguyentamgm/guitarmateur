@@ -2582,7 +2582,7 @@ describe('Theory app', () => {
       [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
     ).toEqual(['String 3: 12', 'String 2: 13', 'String 1: 11']);
 
-    expect(container.querySelector('#backing .bars')?.textContent).toContain('Em');
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Gm');
     const eKeyBtn = [...container.querySelectorAll('#backing button')].find(
       (b) => b.textContent === 'E',
     )!;

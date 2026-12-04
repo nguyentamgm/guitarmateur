@@ -17,7 +17,7 @@ export const vi: ArpeggioCopy = {
   fretboardNote:
     'Cả 7 nốt của arpeggio nằm gọn trong khung minor pentatonic box 1: root (1) tô xanh, bậc ♭3 tô trắng, bậc 5 tô xám, còn các nốt scale còn lại trong box 1 (bậc 4 và ♭7) hiện mờ để đối chiếu.',
   patternNote:
-    'Rải đều qua 6 dây theo nhịp 4/4 với hướng Lên, Xuống và Lên–xuống; giữ hai nốt trên dây 6 và thế bấm thẳng hàng trên các dây 3, 2, 1 thật sạch tiếng.',
+    'Rải đều qua 6 dây, mỗi phách một nốt, với hướng Lên, Xuống và Lên–xuống; giữ hai nốt trên dây 6 và thế bấm thẳng hàng trên các dây 3, 2, 1 thật sạch tiếng.',
   backingNote:
     'Tập trên vòng hợp âm thứ i – iv – v – i (mặc định Am – Dm – Em – Am) và đổi giữa các giọng Am, Em, Gm để ghép E-shape arpeggio ngay trong box 1 của từng giọng.',
 };

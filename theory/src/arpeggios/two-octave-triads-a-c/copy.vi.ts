@@ -7,7 +7,7 @@ export const vi: ArpeggioCopy = {
   howItWorks: [
     'Đặt root trên dây 5 mở ra hai cách chạy triad 2 quãng 8 di động: A shape vươn lên phía trên phím root, còn C shape với lùi về phía sau phím root.',
     'Từ thế hợp âm chặn A shape (1 – 5 – 1 – 3/♭3 – 5 trên các dây 5–1), thêm bậc 3 hoặc ♭3 thấp ngay trên dây 5 và root cao hơn 5 phím trên dây 1 là đủ hai quãng 8.',
-    'C shape cũng xuất phát từ root dây 5 nhưng đi qua các dây 4, 3, 2 ở phía sau phím root rồi mới vươn lên root quãng 8 thứ hai trên dây 1 (1 – 3/♭3 – 5 – 1 – 3/♭3 – 5 – 1).',
+    'C shape cũng xuất phát từ root dây 5 nhưng đi qua các dây 4, 3, 2 ở phía sau phím root rồi mới vươn lên root quãng 8 thứ hai trên dây 1 (1 – 3/♭3 – 5 – 1 – 3/♭3 – 5 – 1). Root trên cùng này nằm cao hơn root dây 5 năm phím (phím 10 với D, phím 17 với Am), ngoài thế tay: bấm phần còn lại của shape phía sau phím root, chuyển thế tay lên cho nốt cuối, rồi chuyển về khi đi xuống.',
   ],
   variants: {
     'c-a': 'C · A shape (phím 3)',

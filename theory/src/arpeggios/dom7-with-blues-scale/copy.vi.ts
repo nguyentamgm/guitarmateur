@@ -20,5 +20,5 @@ export const vi: ArpeggioCopy = {
   patternNote:
     'Các bar nốt móc đơn lướt qua ♭5 → 5 và ♭3 → 3 rồi đáp vào arpeggio của I7, IV7 và V7 ngay trong box. Đổi giữa Shuffle hoặc 4/4 thẳng, chọn Lên, Xuống hoặc Lên–xuống và chỉnh tempo.',
   backingNote:
-    'Solo trên 12-bar blues shuffle backing ở giọng A (hoặc đổi sang giọng E và G), trộn minor blues box 1 với bậc 3 và bậc ♭7 của từng hợp âm dominant 7 ngay khi hợp âm chuyển.',
+    'Solo trên 12-bar blues shuffle ở giọng A (hoặc đổi sang giọng E và G). Tab I7 – IV7 – V7 – I7 chỉ là bản phác 4 bar, không phải trọn vòng 12-bar, nên chơi liền một mạch thì câu IV7 rơi vào bar 2 trong lúc backing vẫn ở I7. Thay vào đó, chơi các câu của từng hợp âm theo đúng thứ tự backing: I7 I7 I7 I7 | IV7 IV7 I7 I7 | V7 IV7 I7 I7. Tức là I7 bốn lần, IV7 hai lần, I7 hai lần, rồi V7, IV7 và I7 hai lần.',
 };

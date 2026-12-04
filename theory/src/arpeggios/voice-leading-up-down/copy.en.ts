@@ -6,7 +6,7 @@ export const en: ArpeggioCopy = {
     'Connect I – IV – V – I inside one four-fret box without resetting to the low root: climb one chord, then turn straight down from the nearest tone of the next.',
   howItWorks: [
     'Resetting to the lowest root at every bar line makes a chord progression sound choppy and forces big left-hand jumps.',
-    'Instead, stay inside one four-fret window (frets 2–5 in G major, chosen with closestPath()) and reverse direction at each bar line: climb up through bar 1, then step straight down from the nearest tone of bar 2.',
+    'Instead, stay inside one four-fret window (frets 2–5 in G major) and reverse direction at each bar line: climb up through bar 1, then step straight down from the nearest tone of bar 2.',
     'In the 4-bar I – IV – V – I loop, G → C holds G (string 4 fret 5), C → D steps down a half step (G → F♯), and D → G steps up a half step (F♯ → G); in the 2-chord V → I pair alone, both bars meet on their shared D (string 2 fret 3).',
   ],
   variants: {

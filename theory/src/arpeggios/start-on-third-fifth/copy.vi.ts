@@ -19,5 +19,5 @@ export const vi: ArpeggioCopy = {
   patternNote:
     'Chọn nút Xuất phát từ (Root (1), Bậc 3 hoặc Bậc 5) rồi ghép với Lên, Xuống hoặc Lên–xuống ở nốt móc đơn nhịp 4/4. Để ý hướng Xuống sẽ bắt đầu từ bậc đã chọn ở dây cao nhất trong thế tay.',
   backingNote:
-    'Bật vòng hợp âm pop/rock I – V – vi – IV (mặc định G – D – Em – C) và đổi giọng qua G, C, Am, thử mở đầu câu từ bậc 3 hoặc bậc 5 của từng hợp âm.',
+    'Bật vòng hợp âm pop/rock I – V – vi – IV (mặc định G – D – Em – C) và đổi giọng qua G, C. Chọn Am sẽ ra một vòng thứ khác: i – v – VI – iv (Am – Em – F – Dm). Ở giọng nào cũng thử mở đầu câu từ bậc 3 hoặc bậc 5 của từng hợp âm.',
 };

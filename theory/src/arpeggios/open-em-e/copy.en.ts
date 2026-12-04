@@ -16,7 +16,7 @@ export const en: ArpeggioCopy = {
   fretboardNote:
     'Root (1) is highlighted in blue, the 3rd (♭3 or 3) in white, and the 5th in grey. Tap string 3 to compare G against G♯.',
   patternNote:
-    'Pick cleanly across all six strings in 4/4 (string 6 to string 1). Switch between Up, Down, and Up–down as you settle into the tempo.',
+    'Pick cleanly across all six strings, one note per beat (string 6 to string 1). Switch between Up, Down, and Up–down as you settle into the tempo.',
   backingNote:
     'Pick the Em and E arpeggios over this short progression, or switch keys to practise the same minor-to-major contrast on Am–A and Dm–D.',
 };

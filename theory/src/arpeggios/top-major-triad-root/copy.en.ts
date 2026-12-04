@@ -3,9 +3,9 @@ import type { ArpeggioCopy } from '../types';
 export const en: ArpeggioCopy = {
   title: 'Major triad — root position (1–3–5) on strings 1–2–3',
   summary:
-    'Shrink the E-shape barre chord down to the top three strings to play a movable 1 – 3 – 5 major triad anywhere on the neck.',
+    'Shrink the A-shape barre chord down to the top three strings to play a movable 1 – 3 – 5 major triad anywhere on the neck.',
   howItWorks: [
-    'Take only strings 3, 2, and 1 of the E-shape barre chord: string 3 carries the root (1), string 2 carries the major 3rd (3), and string 1 carries the 5th (5).',
+    'Take only strings 3, 2, and 1 of the A-shape barre chord (C at fret 3: x-3-5-5-5-3): string 3 carries the root (1), string 2 carries the major 3rd (3), and string 1 carries the 5th (5).',
     'At fret 5 (C major: C – E – G), you fret 5 – 5 – 3 across strings 3 – 2 – 1; slide the exact same shape to fret 7 for D or fret 12 for G.',
     'Because the root sits on string 3, locating any root note on the G string lets you place this compact 3-note triad on demand over a backing track.',
   ],

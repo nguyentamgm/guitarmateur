@@ -18,7 +18,7 @@ export const en: ArpeggioCopy = {
   fretboardNote:
     'Root (1) is blue across all three octaves, 3rd is white, 5th is grey, and both ♭7 notes are amber. Switch between A7 · E shape and D7 · A shape to see how I7 and IV7 share the fret-5 position.',
   patternNote:
-    'Run all nine notes across both octaves (Up, Down, or Up–down) as eighth notes in 4/4 straight or Shuffle, and set the tempo to keep string crossings and the stretch on string 1 clean.',
+    'Run all nine notes across both octaves (Up, Down, or Up–down) as eighth notes, two per beat, straight or Shuffle, and set the tempo to keep string crossings and the stretch on string 1 clean.',
   backingNote:
     'Play either two-octave shape over the dominant 7th shuffle backing (A7 – D7 – E7 – A7 by default) and switch keys between A, G, and D.',
 };
