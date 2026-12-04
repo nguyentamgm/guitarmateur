@@ -20,6 +20,7 @@ import { topMinorTriadRoot } from './top-minor-triad-root';
 import { twoOctaveMajorE } from './two-octave-major-e';
 import { twoOctaveMinorE } from './two-octave-minor-e';
 import { twoOctaveTriadsAC } from './two-octave-triads-a-c';
+import { voiceLeadingUpDown } from './voice-leading-up-down';
 import type { Arpeggio, ArpeggioGroupId } from './types';
 
 export * from './types';
@@ -42,6 +43,7 @@ export {
   twoOctaveMajorE,
   twoOctaveMinorE,
   twoOctaveTriadsAC,
+  voiceLeadingUpDown,
 };
 
 export const ARPEGGIOS: readonly Arpeggio[] = [
@@ -63,6 +65,7 @@ export const ARPEGGIOS: readonly Arpeggio[] = [
   maj7AndM7Arpeggios,
   startOnThirdFifth,
   inPositionIIvV,
+  voiceLeadingUpDown,
 ];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>

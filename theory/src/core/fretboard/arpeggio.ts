@@ -68,6 +68,18 @@ export interface VoiceLeadOptions {
   readonly start?: ArpeggioStart;
 }
 
+export interface VoiceLedBar {
+  readonly chord: Chord;
+  readonly notes: readonly ArpeggioNote[];
+}
+
+export interface VoiceLedSet {
+  readonly minFret: number;
+  readonly maxFret: number;
+  readonly bars: readonly VoiceLedBar[];
+  readonly notes: readonly ArpeggioNote[];
+}
+
 /** Annotate a fretboard position with its MIDI pitch, spelled name and chord degree. */
 export function arpeggioNote(pos: FretPos, chord: Chord): ArpeggioNote {
   const context = chordNotes(chord);
@@ -571,6 +583,37 @@ export function voiceLeadRuns(
   }
 
   return bestPath;
+}
+
+/**
+ * Derive a voice-led multi-bar arpeggio sequence inside one 4-fret window chosen via
+ * `inPositionArpeggios()` (`closestPath()`), alternating direction across bar lines with
+ * `voiceLeadRuns()`.
+ */
+export function voiceLeadProgression(
+  chords: readonly Chord[],
+  opts: VoiceLeadOptions & InPositionOptions = {},
+): VoiceLedSet {
+  const pos = inPositionArpeggios(chords, opts);
+  if (pos.bars.length === 0) return { minFret: 0, maxFret: 0, bars: [], notes: [] };
+  const runs = voiceLeadRuns(chords, pos.minFret, pos.maxFret, opts);
+  const bars: VoiceLedBar[] = chords.map((chord, i) => ({
+    chord,
+    notes: runs[i] ?? [],
+  }));
+  const seen = new Map<string, ArpeggioNote>();
+  for (const bar of bars) {
+    for (const note of bar.notes) {
+      const key = `${note.string}/${note.fret}`;
+      if (!seen.has(key)) seen.set(key, note);
+    }
+  }
+  return {
+    minFret: pos.minFret,
+    maxFret: pos.maxFret,
+    bars,
+    notes: [...seen.values()].sort((a, b) => a.midi - b.midi),
+  };
 }
 
 export interface BluesDom7Options {
