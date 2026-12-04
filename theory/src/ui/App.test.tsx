@@ -2514,4 +2514,42 @@ describe('Theory app', () => {
     click(dKeyBtn);
     expect(container.querySelector('#backing .bars')?.textContent).toContain('Gm');
   });
+
+  it('navigates from session 14 appendix card to top-major-triad-inversions and isolates each inversion', () => {
+    render('/theory/s/barre-chords');
+    const link = container.querySelector(
+      '#play .session-appendix a[href="/theory/arpeggios/top-major-triad-inversions?from=barre-chords"]',
+    )!;
+    expect(link).not.toBeNull();
+    click(link);
+    expect(window.location.pathname).toBe('/theory/arpeggios/top-major-triad-inversions');
+
+    // 3 positions in 3 bars (2 bar lines, 9 notes) and 3 blue root dots on strings 3, 1, 2
+    expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(2);
+    expect(container.querySelectorAll('#pattern .tabnum')).toHaveLength(9);
+    expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(3);
+
+    const inv1Btn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('Inversion 1'),
+    )!;
+    click(inv1Btn);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual(['String 3: 9', 'String 2: 8', 'String 1: 8']);
+
+    const inv2Btn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('Inversion 2'),
+    )!;
+    click(inv2Btn);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual(['String 3: 12', 'String 2: 13', 'String 1: 12']);
+
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('F');
+    const gKeyBtn = [...container.querySelectorAll('#backing button')].find(
+      (b) => b.textContent === 'G',
+    )!;
+    click(gKeyBtn);
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('D');
+  });
 });

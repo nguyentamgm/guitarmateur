@@ -6,12 +6,21 @@ import { openAmC } from './open-am-c';
 import { openEmE } from './open-em-e';
 import { openGD } from './open-g-d';
 import { openPopFlow } from './open-pop-flow';
+import { topMajorTriadInversions } from './top-major-triad-inversions';
 import { topMajorTriadRoot } from './top-major-triad-root';
 import { topMinorTriadRoot } from './top-minor-triad-root';
 import type { Arpeggio, ArpeggioGroupId } from './types';
 
 export * from './types';
-export { openAmC, openEmE, openGD, openPopFlow, topMajorTriadRoot, topMinorTriadRoot };
+export {
+  openAmC,
+  openEmE,
+  openGD,
+  openPopFlow,
+  topMajorTriadInversions,
+  topMajorTriadRoot,
+  topMinorTriadRoot,
+};
 
 export const ARPEGGIOS: readonly Arpeggio[] = [
   openEmE,
@@ -20,6 +29,7 @@ export const ARPEGGIOS: readonly Arpeggio[] = [
   openPopFlow,
   topMajorTriadRoot,
   topMinorTriadRoot,
+  topMajorTriadInversions,
 ];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>
