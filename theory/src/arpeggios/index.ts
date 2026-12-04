@@ -16,6 +16,7 @@ import { openEmE } from './open-em-e';
 import { openGD } from './open-g-d';
 import { openPopFlow } from './open-pop-flow';
 import { singleStringTriads } from './single-string-triads';
+import { soloArpeggioScaleCapstone } from './solo-arpeggio-scale-capstone';
 import { startOnThirdFifth } from './start-on-third-fifth';
 import { topMajorTriadInversions } from './top-major-triad-inversions';
 import { topMajorTriadRoot } from './top-major-triad-root';
@@ -43,6 +44,7 @@ export {
   openGD,
   openPopFlow,
   singleStringTriads,
+  soloArpeggioScaleCapstone,
   startOnThirdFifth,
   topMajorTriadInversions,
   topMajorTriadRoot,
@@ -78,6 +80,7 @@ export const ARPEGGIOS: readonly Arpeggio[] = [
   minorTriadInBox1,
   majorTriadInPentatonic,
   dom7WithBluesScale,
+  soloArpeggioScaleCapstone,
 ];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>

@@ -16,6 +16,7 @@ import {
   openChordArpeggio,
   pentatonicBoxContext,
   singleStringArpeggio,
+  soloCapstone,
   topTriadArpeggio,
   voiceLeadProgression,
   voiceLeadRuns,
@@ -705,5 +706,85 @@ describe('dom7WithBluesScale', () => {
     expect(f.box).toEqual({ minFret: 1, maxFret: 4 });
     expect(f.scaleNotes.map((x) => x.name)).toContain('A♭');
     expect(f.bars[1]!.notes.map((x) => x.name)).toContain('B♭');
+  });
+});
+
+describe('soloCapstone', () => {
+  it('combines I–vi–IV–V chord tones on beats 1 and 3 with major-scale passing notes on beats 2 and 4 and voice-led 8-bar loops across keys', () => {
+    const g = soloCapstone(n('G'));
+    expect(g.box).toEqual({ minFret: 2, maxFret: 5 });
+    expect(g.scaleNotes).toHaveLength(17);
+    expect(g.bars.map((b) => `${b.chord.root.letter}:${b.chord.id}`)).toEqual([
+      'G:major',
+      'E:minor',
+      'C:major',
+      'D:major',
+    ]);
+
+    for (const bar of g.bars) {
+      for (const note of bar.notes) {
+        expect(note.fret).toBeGreaterThanOrEqual(g.box.minFret);
+        expect(note.fret).toBeLessThanOrEqual(g.box.maxFret);
+      }
+      expect(new Set(bar.notes.map((x) => x.degree))).toEqual(
+        new Set(bar.chord.id === 'minor' ? ['1', 'b3', '5'] : ['1', '3', '5']),
+      );
+    }
+
+    const scalePcs = new Set(g.scaleNotes.map((x) => midiAt(x) % 12));
+    for (const dir of ['up', 'down', 'upDown'] as const) {
+      const runs = g.runsByDirection[dir];
+      expect(runs).toHaveLength(8);
+      runs.forEach((barNotes, i) => {
+        expect(barNotes).toHaveLength(4);
+        const chord = g.bars[i % 4]!.chord;
+        const chordPcs = new Set(chordNotes(chord).map(pc));
+        // Beats 1 and 3 are chord tones; beats 2 and 4 are non-chord major-scale passing notes.
+        expect(chordPcs.has(midiAt(barNotes[0]!) % 12)).toBe(true);
+        expect(scalePcs.has(midiAt(barNotes[1]!) % 12)).toBe(true);
+        expect(chordPcs.has(midiAt(barNotes[1]!) % 12)).toBe(false);
+        expect(chordPcs.has(midiAt(barNotes[2]!) % 12)).toBe(true);
+        expect(scalePcs.has(midiAt(barNotes[3]!) % 12)).toBe(true);
+        expect(chordPcs.has(midiAt(barNotes[3]!) % 12)).toBe(false);
+      });
+    }
+
+    for (const barNotes of g.runsByDirection.up) {
+      for (let i = 1; i < barNotes.length; i++) {
+        expect(barNotes[i]!.midi).toBeGreaterThan(barNotes[i - 1]!.midi);
+      }
+    }
+    for (const barNotes of g.runsByDirection.down) {
+      for (let i = 1; i < barNotes.length; i++) {
+        expect(barNotes[i]!.midi).toBeLessThan(barNotes[i - 1]!.midi);
+      }
+    }
+
+    // upDown climbs bars 1–4 and descends bars 5–8 with smooth voice-led bar crossings.
+    const arch = g.runsByDirection.upDown;
+    arch.slice(0, 4).forEach((barNotes) => {
+      for (let i = 1; i < barNotes.length; i++) expect(barNotes[i]!.midi).toBeGreaterThan(barNotes[i - 1]!.midi);
+    });
+    arch.slice(4).forEach((barNotes) => {
+      for (let i = 1; i < barNotes.length; i++) expect(barNotes[i]!.midi).toBeLessThan(barNotes[i - 1]!.midi);
+    });
+    for (let i = 0; i < arch.length; i++) {
+      const next = arch[(i + 1) % arch.length]!;
+      expect(Math.abs(arch[i]!.at(-1)!.midi - next[0]!.midi)).toBeLessThanOrEqual(3);
+    }
+
+    // Transposition & key spelling: A (sharps, frets 4–7), C (frets 7–10), B♭ (flats, frets 5–8).
+    const a = soloCapstone(n('A'));
+    expect(a.box).toEqual({ minFret: 4, maxFret: 7 });
+    expect(a.bars[1]!.chord).toEqual({ root: { letter: 'F', alter: 1 }, id: 'minor' });
+    expect(a.bars[3]!.notes.map((x) => x.name)).toContain('G♯');
+
+    const c = soloCapstone(n('C'));
+    expect(c.box).toEqual({ minFret: 7, maxFret: 10 });
+
+    const bb = soloCapstone(n('Bb'));
+    expect(bb.box).toEqual({ minFret: 5, maxFret: 8 });
+    expect(bb.scaleNotes.map((x) => x.name)).toContain('E♭');
+    expect(bb.bars[2]!.notes.map((x) => x.name)).toContain('E♭');
   });
 });
