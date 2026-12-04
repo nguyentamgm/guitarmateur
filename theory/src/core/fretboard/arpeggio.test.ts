@@ -258,6 +258,71 @@ describe('octaveArpeggio', () => {
     const c7A = octaveArpeggio(chord('C', 'dom7'), { octaves: 2, shape: 'A' })!;
     expect(c7A.notes.map((x) => x.name)).toEqual(['C', 'E', 'G', 'B♭', 'C', 'E', 'G', 'B♭', 'C']);
   });
+
+  it('builds 2-octave maj7 and m7 arpeggios in E and A shapes and aligns Am7 with minor pentatonic box 1', () => {
+    const cmaj7E = octaveArpeggio(chord('C', 'maj7'), { octaves: 2, shape: 'E' })!;
+    expect(cmaj7E.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '6/8:1',
+      '5/7:3',
+      '5/10:5',
+      '4/9:7',
+      '4/10:1',
+      '3/9:3',
+      '2/8:5',
+      '1/7:7',
+      '1/8:1',
+    ]);
+    expect(cmaj7E.notes.map((x) => x.name)).toEqual(['C', 'E', 'G', 'B', 'C', 'E', 'G', 'B', 'C']);
+
+    const cm7E = octaveArpeggio(chord('C', 'm7'), { octaves: 2, shape: 'E' })!;
+    expect(cm7E.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '6/8:1',
+      '6/11:b3',
+      '5/10:5',
+      '4/8:b7',
+      '4/10:1',
+      '3/8:b3',
+      '2/8:5',
+      '2/11:b7',
+      '1/8:1',
+    ]);
+    expect(cm7E.notes.map((x) => x.name)).toEqual(['C', 'E♭', 'G', 'B♭', 'C', 'E♭', 'G', 'B♭', 'C']);
+
+    const am7E = octaveArpeggio(chord('A', 'm7'), { octaves: 2, shape: 'E' })!;
+    const amBox1 = pentatonicBoxContext(n('A'), 'minorPentatonic');
+    expect(am7E.notes.map((x) => x.degree)).toEqual(['1', 'b3', '5', 'b7', '1', 'b3', '5', 'b7', '1']);
+    for (const note of am7E.notes) {
+      expect(amBox1.notes.some((b) => b.string === note.string && b.fret === note.fret)).toBe(true);
+    }
+
+    const cmaj7A = octaveArpeggio(chord('C', 'maj7'), { octaves: 2, shape: 'A' })!;
+    expect(cmaj7A.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '5/3:1',
+      '5/7:3',
+      '4/5:5',
+      '3/4:7',
+      '3/5:1',
+      '2/5:3',
+      '1/3:5',
+      '1/7:7',
+      '1/8:1',
+    ]);
+    expect(cmaj7A.muted).toEqual([6]);
+
+    const dm7A = octaveArpeggio(chord('D', 'm7'), { octaves: 2, shape: 'A' })!;
+    expect(dm7A.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '5/5:1',
+      '5/8:b3',
+      '4/7:5',
+      '3/5:b7',
+      '3/7:1',
+      '2/6:b3',
+      '1/5:5',
+      '1/8:b7',
+      '1/10:1',
+    ]);
+    expect(dm7A.muted).toEqual([6]);
+  });
 });
 
 describe('arpeggioOrder and arpeggioSequence', () => {

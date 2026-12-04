@@ -3186,4 +3186,130 @@ describe('Theory app', () => {
       vi.useRealTimers();
     }
   });
+
+  it('navigates from session 28 and 29 appendix cards to maj7-and-m7-arpeggios, compares maj7 vs m7, runs up/down/upDown, and transposes ii7-V7-Imaj7 backing', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/s/chord-tones-in-the-box', player);
+      const link28 = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/maj7-and-m7-arpeggios?from=chord-tones-in-the-box"]',
+      )!;
+      expect(link28).not.toBeNull();
+      click(link28);
+      expect(window.location.pathname).toBe('/theory/arpeggios/maj7-and-m7-arpeggios');
+      expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBeNull();
+      expect(
+        container.querySelector('a.back[href="/theory/s/chord-tones-in-the-box"]'),
+      ).not.toBeNull();
+
+      // Default Cmaj7 · E shape (fret 8): 3 and 7 labels, 3 blue root dots, 2 amber 7th dots, 9-note tab
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('Cmaj7');
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('7');
+      expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(3);
+      expect(container.querySelectorAll('#fretboard .dot.homeMajor')).toHaveLength(2);
+      const dotTexts = () =>
+        [...container.querySelectorAll('#fretboard .dot:not(.dim) text')].map(
+          (el) => el.textContent,
+        );
+      expect(dotTexts()).toContain('3');
+      expect(dotTexts()).toContain('7');
+      const tabLabels = () =>
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        );
+      expect(tabLabels()).toEqual([
+        'String 6: 8',
+        'String 5: 7',
+        'String 5: 10',
+        'String 4: 9',
+        'String 4: 10',
+        'String 3: 9',
+        'String 2: 8',
+        'String 1: 7',
+        'String 1: 8',
+      ]);
+
+      const variantBtn = (prefix: string) =>
+        [...container.querySelectorAll('#fretboard button')].find((b) =>
+          b.textContent?.startsWith(prefix),
+        )!;
+
+      // Switch to Cm7 · E shape (fret 8): 3 and 7 drop to ♭3 and ♭7
+      click(variantBtn('Cm7 ·'));
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('♭7');
+      expect(dotTexts()).toContain('♭3');
+      expect(dotTexts()).toContain('♭7');
+      expect(tabLabels()).toEqual([
+        'String 6: 8',
+        'String 6: 11',
+        'String 5: 10',
+        'String 4: 8',
+        'String 4: 10',
+        'String 3: 8',
+        'String 2: 8',
+        'String 2: 11',
+        'String 1: 8',
+      ]);
+
+      // Switch to Am7 · E shape (box 1): includes dimmed pentatonic context dots
+      click(variantBtn('Am7 ·'));
+      expect(container.querySelectorAll('#fretboard .dot.dim').length).toBeGreaterThan(0);
+      expect(tabLabels()[0]).toBe('String 6: 5');
+
+      // Switch to A-shape Cmaj7 and Dm7
+      click(variantBtn('Cmaj7 · A'));
+      expect(tabLabels()[0]).toBe('String 5: 3');
+      click(variantBtn('Dm7 ·'));
+      expect(tabLabels()[0]).toBe('String 5: 5');
+
+      // Direction Up / Down / Up–down and playback start/stop
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+      click(patternBtn('Down'));
+      expect(tabLabels()[0]).toBe('String 1: 10');
+      click(patternBtn('Up–down'));
+      expect(tabLabels()).toHaveLength(17);
+      click(patternBtn('Up'));
+
+      const beforePlay = plucks.length;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThan(beforePlay);
+      click(patternBtn('Stop'));
+      const afterStop = plucks.length;
+      act(() => vi.advanceTimersByTime(1000));
+      expect(plucks.length).toBe(afterStop);
+
+      // Part 4 BackingTrack: ii7–V7–Imaj7 in C, G, and F
+      const backingBtn = (label: string) =>
+        [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Dm7');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Cmaj7');
+      click(backingBtn('G'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Am7');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Gmaj7');
+      click(backingBtn('F'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Gm7');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Fmaj7');
+
+      // Vietnamese title & Session 29 appendix link
+      click(container.querySelector('button[lang="vi"]')!);
+      expect(container.querySelector('h1')?.textContent).toBe(
+        'Major 7 và minor 7 arpeggio (1–3–5–7 và 1–♭3–5–♭7)',
+      );
+      act(() => root.unmount());
+      root = createRoot(container);
+      render('/theory/s/guide-tones', player);
+      expect(
+        container.querySelector(
+          '#play .session-appendix a[href="/theory/arpeggios/maj7-and-m7-arpeggios?from=guide-tones"]',
+        ),
+      ).not.toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
