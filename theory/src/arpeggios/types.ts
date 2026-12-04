@@ -43,6 +43,10 @@ export interface ArpeggioPattern {
   readonly muted?: readonly StringNumber[];
   /** Optional multi-bar sequence for chord-change or voice-leading exercises. */
   readonly bars?: readonly ArpeggioPatternBar[];
+  /** Optional pre-directed multi-bar runs per direction (e.g. arpeggio + passing-note phrases). */
+  readonly runsByDirection?: Readonly<
+    Partial<Record<ArpeggioDirection, readonly (readonly ArpeggioNote[])[]>>
+  >;
   /** Highlight bar-1 end and nearest bar-2 start notes on the neck and label directions as cross-bar reversals. */
   readonly voiceLeading?: boolean;
   /** Optional `♭7 → 3` guide-tone resolutions highlighted on the fretboard with halos and connecting lines. */

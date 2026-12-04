@@ -3677,4 +3677,121 @@ describe('Theory app', () => {
       vi.useRealTimers();
     }
   });
+
+  it('navigates from session 28 appendix card to minor-triad-in-box-1, highlights 1–♭3–5 against dimmed 4/♭7, plays beat-aligned tab, and transposes i–iv vamp', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/s/chord-tones-in-the-box', player);
+      const link = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/minor-triad-in-box-1?from=chord-tones-in-the-box"]',
+      )!;
+      expect(link).not.toBeNull();
+      click(link);
+      expect(window.location.pathname).toBe('/theory/arpeggios/minor-triad-in-box-1');
+      expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBeNull();
+      expect(
+        container.querySelector('a.back[href="/theory/s/chord-tones-in-the-box"]'),
+      ).not.toBeNull();
+
+      // Part 1 & Part 2: Am box 1 (frets 5–8) highlights 8 triad tones (1, ♭3, 5) and dims 4 passing notes (4, ♭7)
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('Am');
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('♭3');
+      expect(
+        [...container.querySelectorAll('#fretboard .dot:not(.dim) text')].map(
+          (el) => el.textContent,
+        ),
+      ).toEqual(['1', '♭3', '5', '1', '♭3', '5', '1', '♭3']);
+      expect(
+        [...container.querySelectorAll('#fretboard .dot.dim text')].map((el) => el.textContent),
+      ).toEqual(['4', '♭7', '4', '♭7']);
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Scale note');
+
+      // Part 3: 2-bar Up phrase (chord tones on beats 1 & 3, passing notes on beats 2 & 4)
+      const tabLabels = () =>
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        );
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(1);
+      expect(tabLabels()).toEqual([
+        'String 6: 8',
+        'String 5: 5',
+        'String 5: 7',
+        'String 4: 5',
+        'String 4: 7',
+        'String 3: 7',
+        'String 2: 5',
+        'String 2: 8',
+      ]);
+
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+      click(patternBtn('Down'));
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(1);
+      expect(tabLabels()).toEqual([
+        'String 1: 5',
+        'String 2: 8',
+        'String 2: 5',
+        'String 3: 7',
+        'String 3: 5',
+        'String 4: 5',
+        'String 5: 7',
+        'String 5: 5',
+      ]);
+      click(patternBtn('Up–down'));
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      expect(tabLabels()).toHaveLength(16);
+      click(patternBtn('Up'));
+
+      const beforePlay = plucks.length;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThan(beforePlay);
+      click(patternBtn('Stop'));
+      const afterStop = plucks.length;
+      act(() => vi.advanceTimersByTime(1000));
+      expect(plucks.length).toBe(afterStop);
+
+      // Variant chips switch to open Em (frets 0–3) and Gm (frets 3–6, B♭ spelling)
+      const variantBtn = (prefix: string) =>
+        [...container.querySelectorAll('#fretboard button')].find((b) =>
+          b.textContent?.startsWith(prefix),
+        )!;
+      click(variantBtn('Em ·'));
+      expect(tabLabels().slice(0, 4)).toEqual([
+        'String 6: 3',
+        'String 5: 0',
+        'String 5: 2',
+        'String 4: 0',
+      ]);
+      click(variantBtn('Gm ·'));
+      click(variantBtn('Notes'));
+      expect(
+        container.querySelector('#fretboard .dot[aria-label^="B♭,"]'),
+      ).not.toBeNull();
+
+      // Part 4 BackingTrack: i – iv minor vamp across Am, Em, and Gm
+      const backingBtn = (label: string) =>
+        [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Am');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Dm');
+      click(backingBtn('Em'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Em');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Am');
+      click(backingBtn('Gm'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Gm');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Cm');
+
+      // Vietnamese title & legend
+      click(container.querySelector('button[lang="vi"]')!);
+      expect(container.querySelector('h1')?.textContent).toBe(
+        'Minor triad bên trong minor pentatonic box 1',
+      );
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Nốt của scale');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

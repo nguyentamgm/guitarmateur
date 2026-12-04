@@ -9,6 +9,7 @@ import {
   guideTonePairs,
   inPositionArpeggios,
   midiAt,
+  minorTriadInBox1,
   octaveArpeggio,
   openChordArpeggio,
   pentatonicBoxContext,
@@ -540,5 +541,48 @@ describe('bluesDom7Arpeggios', () => {
     expect(dBlues.shapes.V.notes[0]).toMatchObject({ string: 5, fret: 12, degree: '1' });
     const fBlues = bluesDom7Arpeggios(n('F'));
     expect(fBlues.shapes.IV.notes.map((x) => x.name)).toContain('A♭');
+  });
+});
+
+describe('minorTriadInBox1', () => {
+  it('separates minor triad frame (1, ♭3, 5) from passing notes (4, ♭7) and builds beat-aligned phrases across keys', () => {
+    const am = minorTriadInBox1(n('A'));
+    expect(am.box).toEqual({ minFret: 5, maxFret: 8 });
+    expect(am.scaleNotes).toHaveLength(12);
+    expect(am.chordNotes).toHaveLength(8);
+    expect(new Set(am.chordNotes.map((x) => x.degree))).toEqual(new Set(['1', 'b3', '5']));
+
+    const triadDegrees = new Set(['1', 'b3', '5']);
+    const passingDegrees = new Set(['4', 'b7']);
+    const upFlat = am.runsByDirection.up.flat();
+    const downFlat = am.runsByDirection.down.flat();
+    expect(am.runsByDirection.up).toHaveLength(2);
+    expect(am.runsByDirection.down).toHaveLength(2);
+    expect(am.runsByDirection.upDown).toHaveLength(4);
+    expect(upFlat.map((x) => x.degree)).toEqual(['b3', '4', '5', 'b7', '1', '4', '5', 'b7']);
+    expect(downFlat.map((x) => x.degree)).toEqual(['1', 'b7', '5', '4', 'b3', 'b7', '5', '4']);
+    for (let i = 1; i < upFlat.length; i++) expect(upFlat[i]!.midi).toBeGreaterThan(upFlat[i - 1]!.midi);
+    for (let i = 1; i < downFlat.length; i++) expect(downFlat[i]!.midi).toBeLessThan(downFlat[i - 1]!.midi);
+    for (const bar of am.runsByDirection.upDown) {
+      expect(bar).toHaveLength(4);
+      expect(triadDegrees.has(bar[0]!.degree)).toBe(true);
+      expect(passingDegrees.has(bar[1]!.degree)).toBe(true);
+      expect(triadDegrees.has(bar[2]!.degree)).toBe(true);
+      expect(passingDegrees.has(bar[3]!.degree)).toBe(true);
+    }
+
+    // Open E minor box 1 (frets 0–3) and flat spelling in G minor (frets 3–6, B♭).
+    const em = minorTriadInBox1(n('E'));
+    expect(em.box).toEqual({ minFret: 0, maxFret: 3 });
+    expect(em.runsByDirection.up[0]!.map((x) => `${x.string}/${x.fret}`)).toEqual([
+      '6/3',
+      '5/0',
+      '5/2',
+      '4/0',
+    ]);
+
+    const gm = minorTriadInBox1(n('G'));
+    expect(gm.box).toEqual({ minFret: 3, maxFret: 6 });
+    expect(gm.chordNotes.map((x) => x.name)).toContain('B♭');
   });
 });
