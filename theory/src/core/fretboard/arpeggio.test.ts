@@ -3,6 +3,7 @@ import { chordNotes, parseNote, pc, progression, type Chord, type ChordId } from
 import {
   arpeggioOrder,
   arpeggioSequence,
+  barreVoicing,
   chordTonesInWindow,
   midiAt,
   octaveArpeggio,
@@ -110,6 +111,14 @@ describe('octaveArpeggio', () => {
     const aDom7 = octaveArpeggio(chord('A', 'dom7'), { octaves: 2, shape: 'E' })!;
     expect(aDom7.notes.map((x) => x.degree)).toEqual(['1', '3', '5', 'b7', '1', '3', '5', 'b7', '1']);
     expect(aDom7.notes.at(-1)!.midi - aDom7.notes[0]!.midi).toBe(24);
+
+    // Sharp spelling (C♯ in A) and full containment of the E-shape barre chord.
+    const aMajor = octaveArpeggio(chord('A', 'major'), { octaves: 2, shape: 'E' })!;
+    expect(aMajor.notes.map((x) => x.name)).toEqual(['A', 'C♯', 'E', 'A', 'C♯', 'E', 'A']);
+    const aBarre = barreVoicing(chord('A', 'major'), 'E')!;
+    for (const b of aBarre.notes) {
+      expect(aMajor.notes.some((x) => x.string === b.string && x.fret === b.fret)).toBe(true);
+    }
   });
 
   it('keeps E-shape minor triad inside minor pentatonic box 1 frets', () => {

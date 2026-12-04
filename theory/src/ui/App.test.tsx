@@ -2628,4 +2628,62 @@ describe('Theory app', () => {
     click(aKeyBtn);
     expect(container.querySelector('#backing .bars')?.textContent).toContain('D');
   });
+
+  it('navigates from session 19 appendix card to two-octave-major-e, shifts E shape, and reverses direction', () => {
+    render('/theory/s/octave-shapes');
+    const link = container.querySelector(
+      '#play .session-appendix a[href="/theory/arpeggios/two-octave-major-e?from=octave-shapes"]',
+    )!;
+    expect(link).not.toBeNull();
+    click(link);
+    expect(window.location.pathname).toBe('/theory/arpeggios/two-octave-major-e');
+
+    // G major E shape across all 6 strings: 3 root dots (strings 6, 4, 1) and no muted strings
+    expect(container.querySelectorAll('#fretboard .mutex')).toHaveLength(0);
+    expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(3);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual([
+      'String 6: 3',
+      'String 5: 2',
+      'String 5: 5',
+      'String 4: 5',
+      'String 3: 4',
+      'String 2: 3',
+      'String 1: 3',
+    ]);
+
+    // Shift E shape to A (fret 5) and C (fret 8), then reverse direction
+    const aBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('A '),
+    )!;
+    click(aBtn);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual([
+      'String 6: 5',
+      'String 5: 4',
+      'String 5: 7',
+      'String 4: 7',
+      'String 3: 6',
+      'String 2: 5',
+      'String 1: 5',
+    ]);
+
+    const downBtn = [...container.querySelectorAll('#pattern button')].find(
+      (b) => b.textContent === 'Down',
+    )!;
+    click(downBtn);
+    expect(container.querySelector('#pattern .tabnum')?.getAttribute('aria-label')).toBe(
+      'String 1: 5',
+    );
+
+    // Backing I–IV–V–I in G (D) shifts to C (F)
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('D');
+    const cKeyBtn = [...container.querySelectorAll('#backing button')].find(
+      (b) => b.textContent === 'C',
+    )!;
+    click(cKeyBtn);
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('F');
+  });
 });
