@@ -179,7 +179,8 @@ describe('ArpeggioPage', () => {
       (b) => b.textContent === 'Down',
     )!;
     click(downBtn);
-    expect(tabLabels()).toEqual([...fromThird].reverse());
+    // Down from the 3rd starts on the highest 3rd (B3), not on the top root.
+    expect(tabLabels()[0]).toBe('String 3: 4');
 
     // Start plays notes with the clock, Stop stops playback
     const beforePlay = plucked.length;
@@ -250,6 +251,23 @@ describe('ArpeggioPage', () => {
 
     expect(container.querySelectorAll('#fretboard .guideline')).toHaveLength(2);
     expect(container.querySelectorAll('#fretboard svg .halo')).toHaveLength(4);
+
+    // Each guide dot names the role its mark gives it: F (string 3 fret 10) is ♭7 of G7 going to
+    // E, 3 of Cmaj7, though Dm7 also holds F as its ♭3; C → B on string 4 is Dm7 → G7.
+    const dotAt = (string: number, fret: number) =>
+      [...container.querySelectorAll('#fretboard .dot')]
+        .map((el) => el.getAttribute('aria-label') ?? '')
+        .find((name) => name.includes(`, fret ${fret}, string ${string},`));
+    expect(dotAt(3, 10)).toBe('♭7, fret 10, string 3, ♭7');
+    expect(dotAt(3, 9)).toBe('3, fret 9, string 3, target note 3');
+    expect(dotAt(4, 10)).toBe('♭7, fret 10, string 4, ♭7');
+    expect(dotAt(4, 9)).toBe('3, fret 9, string 4, target note 3');
+    const fretboardBtn = (label: string) =>
+      [...container.querySelectorAll('#fretboard button')].find((b) => b.textContent === label)!;
+    click(fretboardBtn('Notes'));
+    expect(dotAt(3, 10)).toBe('F, fret 10, string 3, ♭7');
+    expect(dotAt(3, 9)).toBe('E, fret 9, string 3, target note 3');
+    click(fretboardBtn('Degrees'));
 
     const tabLabels = () =>
       [...container.querySelectorAll('#pattern .tabnum')].map((el) =>

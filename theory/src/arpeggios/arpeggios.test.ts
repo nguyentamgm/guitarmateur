@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import sitemap from '../../../public/sitemap.xml?raw';
+import { matchesStart } from '../core/fretboard';
+import { chordNotes, mod, pc } from '../core/music';
 import { LANGS } from '../i18n';
 import { copyShape, emptyStrings } from '../i18n/copyShape';
 import { chordIn, findSession, resolveBackingKey } from '../sessions';
@@ -8,6 +10,7 @@ import {
   ARPEGGIO_GROUPS,
   arpeggioNeighbours,
   arpeggiosOf,
+  buildTabRun,
   findArpeggio,
 } from './index';
 
@@ -74,6 +77,33 @@ describe('arpeggio registry', () => {
           for (const p of arp.patterns) {
             expect(arp.copy[lang].variants?.[p.id], `missing variant '${p.id}'`).toBeTruthy();
           }
+        }
+      }
+    }
+  });
+
+  it('plays a fitted progression in whole bars of its chord tones inside the box, from the chosen start', () => {
+    const fitted = ARPEGGIOS.flatMap((a) => a.patterns).filter((p) => p.fitBars && p.bars);
+    expect(fitted.length).toBeGreaterThan(0);
+    for (const p of fitted) {
+      const cells = (p.beatsPerBar ?? 4) * (p.subdivision ?? 2);
+      for (const direction of p.directions) {
+        for (const start of p.starts ?? ['1' as const]) {
+          const { notes, barLines } = buildTabRun(p, direction, start);
+          expect(barLines).toHaveLength(p.bars!.length - 1);
+          const edges = [0, ...barLines, notes.length];
+          p.bars!.forEach((bar, i) => {
+            const label = `${p.id} ${direction} from ${start}, bar ${i + 1}`;
+            const played = notes.slice(edges[i], edges[i + 1]);
+            expect(played, label).toHaveLength(cells);
+            expect(matchesStart(played[0]!.degree, start), label).toBe(true);
+            const tones = new Set(chordNotes(bar.chord).map(pc));
+            for (const n of played) {
+              expect(tones.has(mod(n.midi, 12)), label).toBe(true);
+              expect(n.fret, label).toBeGreaterThanOrEqual(p.minFret);
+              expect(n.fret, label).toBeLessThanOrEqual(p.maxFret);
+            }
+          });
         }
       }
     }

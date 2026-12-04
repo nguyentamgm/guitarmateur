@@ -18,7 +18,7 @@ export const en: ArpeggioCopy = {
   fretboardNote:
     'Every variant stays inside the same fixed four-fret box (frets 2–5). Switch between I, IV, and V to see their 1 – 3 – 5 notes stack in place; pick 3rd or 5th below to highlight those start notes in amber.',
   patternNote:
-    'Four bars in 4/4 (I – IV – V – I) without moving your hand out of frets 2–5. Combine Up, Down, or Up–down with Start on (Root (1), 3rd, or 5th).',
+    'Four bars in 4/4 (I – IV – V – I), eight eighth notes per chord, without moving your hand out of frets 2–5. Combine Up, Down, or Up–down with Start on (Root (1), 3rd, or 5th); when a chord runs out of notes in the box, the line turns around to fill its bar.',
   backingNote:
     'Loop I – IV – V – I over the backing and switch keys between G, C, and A while keeping your hand inside one four-fret box.',
 };

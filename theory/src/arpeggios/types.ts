@@ -43,6 +43,8 @@ export interface ArpeggioPattern {
   readonly muted?: readonly StringNumber[];
   /** Optional multi-bar sequence for chord-change or voice-leading exercises. */
   readonly bars?: readonly ArpeggioPatternBar[];
+  /** Play every bar of `bars` in exactly `beatsPerBar × subdivision` notes, whatever the direction and start. */
+  readonly fitBars?: boolean;
   /** Optional pre-directed multi-bar runs per direction (e.g. arpeggio + passing-note phrases). */
   readonly runsByDirection?: Readonly<
     Partial<Record<ArpeggioDirection, readonly (readonly ArpeggioNote[])[]>>

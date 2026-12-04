@@ -340,7 +340,11 @@ describe('arpeggioOrder and arpeggioSequence', () => {
     expect(arpeggioOrder(g2, 'upDown', '1')).toHaveLength(13);
     expect(arpeggioOrder(g2, 'up', '3')[0]!.degree).toBe('3');
     expect(arpeggioOrder(g2, 'up', '5')[0]!.degree).toBe('5');
-    expect(arpeggioOrder(g2, 'down', '3').map((x) => x.degree)).toEqual(['1', '5', '3', '1', '5', '3']);
+    // Down with a start begins on the highest note of that degree, then descends.
+    const g2Down3 = arpeggioOrder(g2, 'down', '3');
+    expect(g2Down3.map((x) => x.degree)).toEqual(['3', '1', '5', '3', '1']);
+    expect(g2Down3[0]!.midi).toBe(59); // B3 (string 3 fret 4), not the top root G4
+    expect(g2Down3.every((x, i) => i === 0 || x.midi < g2Down3[i - 1]!.midi)).toBe(true);
     expect(arpeggioOrder(g2, 'upDown', '3').map((x) => x.degree)).toEqual([
       '3', '5', '1', '3', '5', '1', '5', '3', '1', '5', '3',
     ]);
@@ -354,9 +358,9 @@ describe('arpeggioOrder and arpeggioSequence', () => {
     expect(arpeggioOrder(amPool, 'up', '5').map((x) => x.degree)).toEqual([
       '5', '1', 'b3', '5', '1', 'b3',
     ]);
-    expect(arpeggioOrder(amPool, 'down', '5').map((x) => x.degree)).toEqual([
-      'b3', '1', '5', 'b3', '1', '5',
-    ]);
+    const amDown5 = arpeggioOrder(amPool, 'down', '5');
+    expect(amDown5.map((x) => x.degree)).toEqual(['5', 'b3', '1', '5', 'b3', '1']);
+    expect(amDown5[0]!.midi).toBe(64); // E4 (string 2 fret 5), the highest 5th in box 1
 
     // A 3-note top triad rotates cleanly when starting on 3rd or 5th.
     const cTop = topTriadArpeggio(chord('C', 'major'), 0)!.notes;

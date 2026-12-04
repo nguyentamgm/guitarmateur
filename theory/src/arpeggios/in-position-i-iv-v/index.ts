@@ -38,6 +38,7 @@ export const inPositionIIvV: Arpeggio = {
       box,
       notes: inPos.notes,
       bars: inPos.bars.map((b) => ({ chord: b.chord, notes: b.notes })),
+      fitBars: true,
       directions: ['up', 'down', 'upDown'],
       starts: ['1', '3', '5'],
       bpm: 76,

@@ -17,7 +17,7 @@ export const vi: ArpeggioCopy = {
   fretboardNote:
     'Toàn bộ nốt của hợp âm trong thế tay sáng trên nền box pentatonic mờ. Root (1) tô xanh, bậc 3 hoặc ♭3 tô trắng, bậc 5 tô xám; khi chọn xuất phát từ bậc 3 hoặc bậc 5 ở dưới, các nốt đó chuyển màu vàng cam.',
   patternNote:
-    'Chọn nút Xuất phát từ (Root (1), Bậc 3 hoặc Bậc 5) rồi ghép với Lên, Xuống hoặc Lên–xuống ở nốt móc đơn nhịp 4/4. Để ý hướng Xuống sẽ bắt đầu từ bậc đã chọn ở dây cao nhất trong thế tay.',
+    'Chọn nút Xuất phát từ (Root (1), Bậc 3 hoặc Bậc 5) rồi ghép với Lên, Xuống hoặc Lên–xuống, chơi đều bằng nốt móc đơn. Hướng Lên bắt đầu từ nốt thấp nhất của bậc đã chọn trong thế tay; hướng Xuống bắt đầu từ nốt cao nhất của bậc đó rồi đi xuống dần.',
   backingNote:
     'Bật vòng hợp âm pop/rock I – V – vi – IV (mặc định G – D – Em – C) và đổi giọng qua G, C. Chọn Am sẽ ra một vòng thứ khác: i – v – VI – iv (Am – Em – F – Dm). Ở giọng nào cũng thử mở đầu câu từ bậc 3 hoặc bậc 5 của từng hợp âm.',
 };

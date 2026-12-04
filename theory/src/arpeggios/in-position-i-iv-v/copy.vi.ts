@@ -18,7 +18,7 @@ export const vi: ArpeggioCopy = {
   fretboardNote:
     'Cả bốn mẫu đều nằm gọn trong cùng khung 4 phím cố định (phím 2–5). Bấm qua lại giữa I, IV và V để thấy 1 – 3 – 5 xếp chồng tại chỗ; chọn Bậc 3 hoặc Bậc 5 ở dưới để tô vàng cam các nốt xuất phát.',
   patternNote:
-    'Bốn bar nhịp 4/4 (I – IV – V – I) giữ nguyên vị trí tay trái trong phím 2–5. Ghép Lên, Xuống hoặc Lên–xuống với Xuất phát từ (Root (1), Bậc 3 hoặc Bậc 5).',
+    'Bốn bar nhịp 4/4 (I – IV – V – I), mỗi hợp âm tám nốt móc đơn, giữ nguyên vị trí tay trái trong phím 2–5. Ghép Lên, Xuống hoặc Lên–xuống với Xuất phát từ (Root (1), Bậc 3 hoặc Bậc 5); khi hợp âm hết nốt trong vùng phím, câu đàn quay đầu để lấp đủ bar.',
   backingNote:
     'Bật vòng hợp âm I – IV – V – I trên backing và đổi giọng qua G, C, A trong khi giữ bàn tay trái cố định trong một vùng 4 phím.',
 };

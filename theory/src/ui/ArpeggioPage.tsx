@@ -1,15 +1,12 @@
 import { useMemo, useState } from 'react';
 import {
   arpeggioNeighbours,
+  buildTabRun,
   type Arpeggio,
   type ArpeggioFeel,
-  type ArpeggioPattern,
 } from '../arpeggios';
 import {
-  arpeggioOrder,
   matchesStart,
-  upAndDown,
-  voiceLeadRuns,
   type ArpeggioDirection,
   type ArpeggioNote,
   type ArpeggioStart,
@@ -35,62 +32,6 @@ function degreeTone(degree: DegreeLabel): DotTone {
   if (degree === '5' || degree === 'b5' || degree === '#5') return 'soft';
   if (degree === '7' || degree === 'b7' || degree === 'bb7') return 'homeMajor';
   return 'blue';
-}
-
-function orderBar(
-  notes: readonly ArpeggioNote[],
-  direction: ArpeggioDirection,
-  start: ArpeggioStart,
-  anchorStart: boolean,
-): ArpeggioNote[] {
-  const preDirected = notes.length >= 2 && notes[1]!.midi < notes[0]!.midi;
-  if (preDirected) {
-    if (direction === 'up') return [...notes];
-    if (direction === 'down') return [...notes].reverse();
-    return upAndDown(notes);
-  }
-  return arpeggioOrder(notes, direction, start, { anchorStart });
-}
-
-function buildTabRun(
-  pattern: ArpeggioPattern,
-  direction: ArpeggioDirection,
-  start: ArpeggioStart,
-): { readonly notes: ArpeggioNote[]; readonly barLines: number[] } {
-  const customBars = pattern.runsByDirection?.[direction];
-  if (customBars && customBars.length > 0) {
-    const notes: ArpeggioNote[] = [];
-    const barLines: number[] = [];
-    customBars.forEach((barNotes, i) => {
-      if (i > 0) barLines.push(notes.length);
-      notes.push(...barNotes);
-    });
-    return { notes, barLines };
-  }
-  const anchorStart = (pattern.starts?.length ?? 0) > 1;
-  if (pattern.bars && pattern.bars.length > 0) {
-    const runs =
-      pattern.voiceLeading && (direction !== 'up' || start !== '1')
-        ? voiceLeadRuns(
-            pattern.bars.map((b) => b.chord),
-            pattern.minFret,
-            pattern.maxFret,
-            {
-              notesPerBar: pattern.bars[0]!.notes.length,
-              initialDirection: direction === 'down' ? 'down' : 'up',
-              start,
-            },
-          )
-        : null;
-    const notes: ArpeggioNote[] = [];
-    const barLines: number[] = [];
-    pattern.bars.forEach((bar, i) => {
-      if (i > 0) barLines.push(notes.length);
-      notes.push(...(runs?.[i] ?? orderBar(bar.notes, direction, start, anchorStart)));
-    });
-    return { notes, barLines };
-  }
-  return { notes: arpeggioOrder(pattern.notes, direction, start, { anchorStart }), barLines: [] };
 }
 
 export function ArpeggioPage({
@@ -184,8 +125,14 @@ export function ArpeggioPage({
     const byKey = new Map<string, FretDot>();
     const fromKey = voiceLeadBridge ? posKey(voiceLeadBridge.from) : null;
     const toKey = voiceLeadBridge ? posKey(voiceLeadBridge.to) : null;
-    const guideFromKeys = new Set(guidePairs?.map((p) => posKey(p.from)));
-    const guideToKeys = new Set(guidePairs?.map((p) => posKey(p.to)));
+    // A guide-tone note is labelled with its role in the change it marks (F is ♭7 of G7 there,
+    // not ♭3 of the Dm7 that also holds it), so its degree agrees with its ♭7 / 3 mark.
+    const guideFrom = new Map<string, ArpeggioNote>(
+      guidePairs?.map((p) => [posKey(p.from), p.from] as const),
+    );
+    const guideTo = new Map<string, ArpeggioNote>(
+      guidePairs?.map((p) => [posKey(p.to), p.to] as const),
+    );
     for (const n of pattern.scaleContext ?? []) {
       const key = posKey(n);
       byKey.set(key, {
@@ -200,9 +147,10 @@ export function ArpeggioPage({
     }
     for (const n of pattern.notes) {
       const key = posKey(n);
-      const isStart = hasStartPicker && start !== '1' && matchesStart(n.degree, start);
-      const isFrom = key === fromKey || guideFromKeys.has(key);
-      const isTo = key === toKey || guideToKeys.has(key);
+      const degree = (guideFrom.get(key) ?? guideTo.get(key) ?? n).degree;
+      const isStart = hasStartPicker && start !== '1' && matchesStart(degree, start);
+      const isFrom = key === fromKey || guideFrom.has(key);
+      const isTo = key === toKey || guideTo.has(key);
       const mark = hasGuidePairs
         ? isFrom && isTo
           ? '♭7→3'
@@ -223,8 +171,8 @@ export function ArpeggioPage({
         string: n.string,
         fret: n.fret,
         midi: n.midi,
-        label: labels === 'degrees' ? degreeText(n.degree) : n.name,
-        tone: isStart || isTo ? 'target' : degreeTone(n.degree),
+        label: labels === 'degrees' ? degreeText(degree) : n.name,
+        tone: isStart || isTo ? 'target' : degreeTone(degree),
         halo: isFrom || isTo || undefined,
         mark,
       });

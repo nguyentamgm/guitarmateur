@@ -3367,23 +3367,22 @@ describe('Theory app', () => {
       ]);
       click(patternBtn('Down'));
       expect(tabLabels()).toEqual([
-        'String 1: 3',
-        'String 2: 3',
         'String 3: 4',
         'String 4: 5',
         'String 5: 5',
         'String 5: 2',
+        'String 6: 3',
       ]);
       click(patternBtn('Up–down'));
       expect(tabLabels()).toHaveLength(11);
 
-      // Start on 5th: highlights 5th dots, starts tab on 5th in Up and reverses in Down
+      // Start on 5th: highlights 5th dots, starts Up on the lowest 5th and Down on the highest
       click(patternBtn('5th'));
       expect(container.querySelectorAll('#fretboard .dot.target')).toHaveLength(2);
       click(patternBtn('Up'));
       expect(tabLabels()[0]).toBe('String 5: 5');
       click(patternBtn('Down'));
-      expect(tabLabels().at(-1)).toBe('String 5: 5');
+      expect(tabLabels()[0]).toBe('String 2: 3');
 
       // Switch to Am · box 1 (frets 5-8): ♭3 formula and 3 ♭3 start dots highlighted
       const variantBtn = (prefix: string) =>
@@ -3394,7 +3393,7 @@ describe('Theory app', () => {
       expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('♭3');
       click(patternBtn('3rd'));
       expect(container.querySelectorAll('#fretboard .dot.target')).toHaveLength(3);
-      expect(tabLabels().at(-1)).toBe('String 6: 8');
+      expect(tabLabels()[0]).toBe('String 1: 8');
       click(patternBtn('Up'));
       expect(tabLabels()[0]).toBe('String 6: 8');
 
@@ -3448,15 +3447,16 @@ describe('Theory app', () => {
         container.querySelector('a.back[href="/theory/s/chord-tones-in-the-box"]'),
       ).not.toBeNull();
 
-      // Default 4-bar I–IV–V–I inside frets 2–5: 3 bar lines, 26 notes, 17 unique neck dots
+      // Default 4-bar I–IV–V–I inside frets 2–5: 3 bar lines, 4 × 8 eighth notes, 17 unique neck dots
       expect(container.querySelectorAll('#fretboard .dot')).toHaveLength(17);
       expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
       const tabLabels = () =>
         [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
           el.getAttribute('aria-label'),
         );
-      expect(tabLabels()).toHaveLength(26);
-      expect([tabLabels()[0], tabLabels()[7], tabLabels()[13], tabLabels()[19]]).toEqual([
+      const barStarts = () => [0, 8, 16, 24].map((i) => tabLabels()[i]);
+      expect(tabLabels()).toHaveLength(32);
+      expect(barStarts()).toEqual([
         'String 6: 3',
         'String 5: 3',
         'String 5: 5',
@@ -3468,8 +3468,8 @@ describe('Theory app', () => {
 
       // Start on 3rd and 5th across all 4 bars, plus Down and Up–down
       click(patternBtn('3rd'));
-      expect(tabLabels()).toHaveLength(25);
-      expect([tabLabels()[0], tabLabels()[6], tabLabels()[11], tabLabels()[19]]).toEqual([
+      expect(tabLabels()).toHaveLength(32);
+      expect(barStarts()).toEqual([
         'String 5: 2',
         'String 4: 2',
         'String 6: 2',
@@ -3477,8 +3477,8 @@ describe('Theory app', () => {
       ]);
 
       click(patternBtn('5th'));
-      expect(tabLabels()).toHaveLength(24);
-      expect([tabLabels()[0], tabLabels()[5], tabLabels()[12], tabLabels()[19]]).toEqual([
+      expect(tabLabels()).toHaveLength(32);
+      expect(barStarts()).toEqual([
         'String 5: 5',
         'String 6: 3',
         'String 6: 5',
@@ -3489,7 +3489,7 @@ describe('Theory app', () => {
       click(patternBtn('Down'));
       expect(tabLabels()[0]).toBe('String 1: 3');
       click(patternBtn('Up–down'));
-      expect(tabLabels()).toHaveLength(48);
+      expect(tabLabels()).toHaveLength(32);
       click(patternBtn('Up'));
 
       // Playback start and stop

@@ -17,7 +17,7 @@ export const en: ArpeggioCopy = {
   fretboardNote:
     'All chord tones in the position are lit against the dimmed pentatonic box. Root (1) is blue, 3rd or ♭3 is white, and 5th is grey; when you pick 3rd or 5th below, those start notes turn amber.',
   patternNote:
-    'Pick Start on (Root (1), 3rd, or 5th) and combine it with Up, Down, or Up–down in 4/4 eighth notes. Notice how Down starts from the highest chosen degree in the position.',
+    'Pick Start on (Root (1), 3rd, or 5th) and combine it with Up, Down, or Up–down in steady eighth notes. Up starts on the lowest note of the chosen degree in the position; Down starts on the highest one and walks down from there.',
   backingNote:
     'Loop the I – V – vi – IV pop/rock progression (G – D – Em – C by default) and switch keys between G and C. Am gives a different, minor loop: i – v – VI – iv (Am – Em – F – Dm). In every key, start each phrase on the 3rd or 5th of the new chord.',
 };

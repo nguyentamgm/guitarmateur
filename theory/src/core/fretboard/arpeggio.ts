@@ -352,8 +352,20 @@ export function matchesStart(degree: DegreeLabel, start: ArpeggioStart): boolean
 }
 
 /**
+ * Begin a run (already in playing order) on its first note of the `start` degree, dropping the
+ * notes before it; with fewer than 3 notes left, they wrap to the end instead. No match keeps it.
+ */
+function runFromStart(run: readonly ArpeggioNote[], start: ArpeggioStart): ArpeggioNote[] {
+  const idx = run.findIndex((n) => matchesStart(n.degree, start));
+  if (idx <= 0) return [...run];
+  if (run.length - idx >= 3) return run.slice(idx);
+  return [...run.slice(idx), ...run.slice(0, idx)];
+}
+
+/**
  * Order an ascending list of arpeggio notes by direction (`up`, `down`, `upDown`) and optional
- * starting chord degree (`1`, `3`, `5`).
+ * starting chord degree (`1`, `3`, `5`, `b7`). With a start (any start but `1`, or `anchorStart`),
+ * Up and Up–down begin on the lowest note of that degree, Down on the highest one, then descend.
  */
 export function arpeggioOrder(
   notes: readonly ArpeggioNote[],
@@ -362,23 +374,13 @@ export function arpeggioOrder(
   opts: { readonly anchorStart?: boolean } = {},
 ): ArpeggioNote[] {
   if (notes.length === 0) return [];
-  let base: ArpeggioNote[];
-  if (start === '1' && !opts.anchorStart) {
-    base = [...notes];
-  } else {
-    const idx = notes.findIndex((n) => matchesStart(n.degree, start));
-    if (idx <= 0) {
-      base = [...notes];
-    } else if (notes.length - idx >= 3) {
-      base = notes.slice(idx);
-    } else {
-      base = [...notes.slice(idx), ...notes.slice(0, idx)];
-    }
+  const anchored = start !== '1' || opts.anchorStart === true;
+  if (direction === 'down') {
+    if (!anchored) return [...notes].reverse();
+    return runFromStart([...notes].sort((a, b) => b.midi - a.midi), start);
   }
-
-  if (direction === 'up') return base;
-  if (direction === 'down') return [...base].reverse();
-  return upAndDown(base);
+  const base = anchored ? runFromStart(notes, start) : [...notes];
+  return direction === 'up' ? base : upAndDown(base);
 }
 
 export interface InPositionOptions {
@@ -469,6 +471,16 @@ export function inPositionArpeggios(
     minFret: Math.min(...bars.map((b) => b.minFret)),
     maxFret: Math.max(...bars.map((b) => b.maxFret)),
   };
+}
+
+/**
+ * Fill exactly `cells` steps from a run in playing order: a longer run is cut, a shorter one turns
+ * around at its last note and walks back (and on again), without repeating the turning note.
+ */
+export function fitRun(run: readonly ArpeggioNote[], cells: number): ArpeggioNote[] {
+  if (run.length === 0 || cells <= 0) return [];
+  const cycle = run.length === 1 ? [...run] : [...run, ...run.slice(1, -1).reverse()];
+  return Array.from({ length: cells }, (_, i) => cycle[i % cycle.length]!);
 }
 
 /** Apply a standard practice sequence (`straight`, `threes`, `fours`, `skip`) to arpeggio notes. */

@@ -29,6 +29,7 @@ import { voiceLeadingUpDown } from './voice-leading-up-down';
 import type { Arpeggio, ArpeggioGroupId } from './types';
 
 export * from './types';
+export { buildTabRun, type TabRun } from './tabRun';
 export {
   blues12BarDom7,
   dom7OneOctave,
