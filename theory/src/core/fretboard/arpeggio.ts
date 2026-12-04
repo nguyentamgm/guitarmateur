@@ -5,12 +5,15 @@
  */
 import {
   CHORDS,
+  bluesChord,
   chordNotes,
   chordToneDegree,
   degreeOf,
   format,
   mod,
   pc,
+  twelveBar,
+  type BluesDegree,
   type Chord,
   type DegreeLabel,
   type NoteName,
@@ -475,4 +478,64 @@ export function voiceLeadRuns(
   }
 
   return bestPath;
+}
+
+export interface BluesDom7Options {
+  readonly octaves?: 1 | 2;
+  readonly notesPerBar?: number;
+  readonly quickChange?: boolean;
+  readonly turnaround?: boolean;
+}
+
+export interface BluesDom7Bar {
+  readonly degree: BluesDegree;
+  readonly shape: Exclude<ArpeggioShape, 'C'>;
+  readonly chord: Chord;
+  readonly notes: readonly ArpeggioNote[];
+}
+
+export interface BluesDom7Set {
+  readonly shapes: Readonly<Record<BluesDegree, ArpeggioVoicing>>;
+  readonly bars: readonly BluesDom7Bar[];
+  readonly minFret: number;
+  readonly maxFret: number;
+}
+
+/**
+ * Derive a 12-bar blues of dominant 7th arpeggios in one neck neighborhood: E shape for I7
+ * (string 6 root) and A shape for IV7 and V7 (string 5 root), keeping all three shapes together.
+ */
+export function bluesDom7Arpeggios(
+  tonic: NoteName,
+  opts: BluesDom7Options = {},
+): BluesDom7Set {
+  const octaves = opts.octaves ?? 2;
+  const notesPerBar = opts.notesPerBar ?? 8;
+  const anchorMin = homeFret(tonic, 6);
+
+  const shapes: Record<BluesDegree, ArpeggioVoicing> = {
+    I: octaveArpeggio(bluesChord(tonic, 'I'), { octaves, shape: 'E' })!,
+    IV: octaveArpeggio(bluesChord(tonic, 'IV'), { octaves, shape: 'A', minFret: anchorMin })!,
+    V: octaveArpeggio(bluesChord(tonic, 'V'), { octaves, shape: 'A', minFret: anchorMin })!,
+  };
+
+  const bars: BluesDom7Bar[] = twelveBar({
+    quickChange: opts.quickChange,
+    turnaround: opts.turnaround,
+  }).map((degree) => {
+    const voicing = shapes[degree];
+    return {
+      degree,
+      shape: degree === 'I' ? 'E' : 'A',
+      chord: voicing.chord,
+      notes: voicing.notes.slice(0, notesPerBar),
+    };
+  });
+
+  return {
+    shapes,
+    bars,
+    minFret: Math.min(shapes.I.minFret, shapes.IV.minFret, shapes.V.minFret),
+    maxFret: Math.max(shapes.I.maxFret, shapes.IV.maxFret, shapes.V.maxFret),
+  };
 }

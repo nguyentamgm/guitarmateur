@@ -2,6 +2,7 @@
  * Arpeggio practice appendix (/theory/arpeggios), separate from the 32 guided sessions.
  * Add exercises in curriculum order here and list each URL in public/sitemap.xml.
  */
+import { blues12BarDom7 } from './blues-12-bar-dom7';
 import { dom7OneOctave } from './dom7-one-octave';
 import { dom7TwoOctaves } from './dom7-two-octaves';
 import { openAmC } from './open-am-c';
@@ -20,6 +21,7 @@ import type { Arpeggio, ArpeggioGroupId } from './types';
 
 export * from './types';
 export {
+  blues12BarDom7,
   dom7OneOctave,
   dom7TwoOctaves,
   openAmC,
@@ -51,6 +53,7 @@ export const ARPEGGIOS: readonly Arpeggio[] = [
   twoOctaveTriadsAC,
   dom7OneOctave,
   dom7TwoOctaves,
+  blues12BarDom7,
 ];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>

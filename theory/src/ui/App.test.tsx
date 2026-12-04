@@ -3098,4 +3098,92 @@ describe('Theory app', () => {
       vi.useRealTimers();
     }
   });
+
+  it('navigates from session 21 and 25 appendix cards to blues-12-bar-dom7, switches I7/IV7/V7 shapes, plays 12-bar shuffle tab, and transposes backing', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/s/shuffle-and-twelve-bar', player);
+      const link21 = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/blues-12-bar-dom7?from=shuffle-and-twelve-bar"]',
+      )!;
+      expect(link21).not.toBeNull();
+      click(link21);
+      expect(window.location.pathname).toBe('/theory/arpeggios/blues-12-bar-dom7');
+      expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBeNull();
+
+      // Default 12-bar blues variant: 12 bars (11 bar lines), 96 eighth notes switching I7 -> IV7 -> V7
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(11);
+      const tabLabels = () =>
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        );
+      const labels = tabLabels();
+      expect(labels).toHaveLength(96);
+      expect(labels[0]).toBe('String 6: 5'); // Bar 1: A7 (I7, E shape)
+      expect(labels[32]).toBe('String 5: 5'); // Bar 5: D7 (IV7, A shape)
+      expect(labels[64]).toBe('String 5: 7'); // Bar 9: E7 (V7, A shape)
+
+      // Shuffle is the default feel on load
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThanOrEqual(2);
+      expect(plucks[0]!.length).toBeGreaterThan(plucks[1]!.length! * 1.8);
+      click(patternBtn('Stop'));
+
+      // Switch through the 3 individual shapes in the same neck region
+      const variantBtn = (prefix: string) =>
+        [...container.querySelectorAll('#fretboard button')].find((b) =>
+          b.textContent?.startsWith(prefix),
+        )!;
+      click(variantBtn('A7 ·'));
+      expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(3);
+      expect(container.querySelectorAll('#fretboard .dot.homeMajor')).toHaveLength(2);
+      expect(tabLabels()[0]).toBe('String 6: 5');
+
+      click(variantBtn('D7 ·'));
+      expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(3);
+      expect(container.querySelectorAll('#fretboard .dot.homeMajor')).toHaveLength(2);
+      expect(tabLabels()[0]).toBe('String 5: 5');
+
+      click(variantBtn('E7 ·'));
+      expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(3);
+      expect(container.querySelectorAll('#fretboard .dot.homeMajor')).toHaveLength(2);
+      expect(tabLabels()[0]).toBe('String 5: 7');
+
+      click(patternBtn('Down'));
+      expect(tabLabels()[0]).toBe('String 1: 12');
+      click(patternBtn('Up–down'));
+      expect(tabLabels()).toHaveLength(17);
+
+      // Backing track switches across A, E, G
+      const backingBtn = (label: string) =>
+        [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('E7');
+      click(backingBtn('E'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('B7');
+      click(backingBtn('G'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('C7');
+
+      // Vietnamese copy & Session 25 appendix link
+      click(container.querySelector('button[lang="vi"]')!);
+      expect(container.querySelector('h1')?.textContent).toBe(
+        '12-bar blues với I7 – IV7 – V7 arpeggio',
+      );
+      act(() => root.unmount());
+      root = createRoot(container);
+      render('/theory/s/first-blues-licks', player);
+      expect(
+        container.querySelector(
+          '#play .session-appendix a[href="/theory/arpeggios/blues-12-bar-dom7?from=first-blues-licks"]',
+        ),
+      ).not.toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
