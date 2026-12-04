@@ -7,6 +7,7 @@ export const fiveBoxesAndSequences: Session = {
   path: 'lead',
   stage: 'E',
   concepts: ['K3.4', 'K3.5', 'K3.6', 'K1.1'],
+  appendix: ['two-octave-triads-a-c'],
   parts: {
     listen: [{ kind: 'listen', key: 'phrase', drill: 'sequenceKind' }],
     understand: [
