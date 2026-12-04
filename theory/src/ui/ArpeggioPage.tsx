@@ -57,6 +57,16 @@ function buildTabRun(
   direction: ArpeggioDirection,
   start: ArpeggioStart,
 ): { readonly notes: ArpeggioNote[]; readonly barLines: number[] } {
+  const customBars = pattern.runsByDirection?.[direction];
+  if (customBars && customBars.length > 0) {
+    const notes: ArpeggioNote[] = [];
+    const barLines: number[] = [];
+    customBars.forEach((barNotes, i) => {
+      if (i > 0) barLines.push(notes.length);
+      notes.push(...barNotes);
+    });
+    return { notes, barLines };
+  }
   const anchorStart = (pattern.starts?.length ?? 0) > 1;
   if (pattern.bars && pattern.bars.length > 0) {
     const runs =

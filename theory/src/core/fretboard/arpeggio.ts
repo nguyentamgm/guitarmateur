@@ -718,3 +718,68 @@ export function bluesDom7Arpeggios(
     maxFret: Math.max(shapes.I.maxFret, shapes.IV.maxFret, shapes.V.maxFret),
   };
 }
+
+export interface MinorTriadBox1Set {
+  readonly box: { readonly minFret: number; readonly maxFret: number };
+  readonly scaleNotes: readonly ArpeggioNote[];
+  readonly chordNotes: readonly ArpeggioNote[];
+  readonly runsByDirection: Readonly<Record<ArpeggioDirection, readonly (readonly ArpeggioNote[])[]>>;
+}
+
+/**
+ * Minor triad (`1 – ♭3 – 5`) inside minor pentatonic box 1 (`positions()`), plus quarter-note
+ * phrases placing chord tones on strong beats (1, 3) and pentatonic passing notes (`4`, `♭7`)
+ * on weak beats (2, 4).
+ */
+export function minorTriadInBox1(tonic: NoteName): MinorTriadBox1Set {
+  const box = pentatonicBoxContext(tonic, 'minorPentatonic', 0);
+  const chord: Chord = { root: tonic, id: 'minor' };
+  const scaleNotes = box.notes;
+  const chordNotesInBox = chordTonesInWindow(chord, box.minFret, box.maxFret);
+
+  const nextAbove = (afterMidi: number, degree: DegreeLabel): ArpeggioNote => {
+    const hit = scaleNotes.find((n) => n.midi > afterMidi && n.degree === degree);
+    if (!hit) throw new Error(`Missing degree ${degree} above MIDI ${afterMidi} in box 1`);
+    return hit;
+  };
+  const prevBelow = (beforeMidi: number, degree: DegreeLabel): ArpeggioNote => {
+    const hit = [...scaleNotes].reverse().find((n) => n.midi < beforeMidi && n.degree === degree);
+    if (!hit) throw new Error(`Missing degree ${degree} below MIDI ${beforeMidi} in box 1`);
+    return hit;
+  };
+  const chain = (
+    start: ArpeggioNote,
+    degrees: readonly DegreeLabel[],
+    step: (midi: number, degree: DegreeLabel) => ArpeggioNote,
+  ): ArpeggioNote[] => {
+    const out = [start];
+    for (const deg of degrees) out.push(step(out.at(-1)!.midi, deg));
+    return out;
+  };
+
+  // Ascending: b3 -> 4 -> 5 -> b7, then resolve onto 1 -> 4 -> 5 -> b7.
+  const upBar1 = chain(scaleNotes.find((n) => n.degree === 'b3')!, ['4', '5', 'b7'], nextAbove);
+  const upBar2 = chain(nextAbove(upBar1.at(-1)!.midi, '1'), ['4', '5', 'b7'], nextAbove);
+
+  // Descending: start on top root 1 -> b7 -> 5 -> 4, then b3 -> b7 -> 5 -> 4.
+  const downBar1 = chain(
+    [...scaleNotes].reverse().find((n) => n.degree === '1')!,
+    ['b7', '5', '4'],
+    prevBelow,
+  );
+  const downBar2 = chain(prevBelow(downBar1.at(-1)!.midi, 'b3'), ['b7', '5', '4'], prevBelow);
+
+  const up = [upBar1, upBar2] as const;
+  const down = [downBar1, downBar2] as const;
+
+  return {
+    box: { minFret: box.minFret, maxFret: box.maxFret },
+    scaleNotes,
+    chordNotes: chordNotesInBox,
+    runsByDirection: {
+      up,
+      down,
+      upDown: [...up, ...down],
+    },
+  };
+}
