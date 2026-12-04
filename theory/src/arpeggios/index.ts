@@ -5,6 +5,7 @@
 import { blues12BarDom7 } from './blues-12-bar-dom7';
 import { dom7OneOctave } from './dom7-one-octave';
 import { dom7TwoOctaves } from './dom7-two-octaves';
+import { maj7AndM7Arpeggios } from './maj7-and-m7-arpeggios';
 import { openAmC } from './open-am-c';
 import { openEmE } from './open-em-e';
 import { openGD } from './open-g-d';
@@ -24,6 +25,7 @@ export {
   blues12BarDom7,
   dom7OneOctave,
   dom7TwoOctaves,
+  maj7AndM7Arpeggios,
   openAmC,
   openEmE,
   openGD,
@@ -54,6 +56,7 @@ export const ARPEGGIOS: readonly Arpeggio[] = [
   dom7OneOctave,
   dom7TwoOctaves,
   blues12BarDom7,
+  maj7AndM7Arpeggios,
 ];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>
