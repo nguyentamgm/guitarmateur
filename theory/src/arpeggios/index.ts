@@ -11,6 +11,7 @@ import { topMajorTriadInversions } from './top-major-triad-inversions';
 import { topMajorTriadRoot } from './top-major-triad-root';
 import { topMinorTriadInversions } from './top-minor-triad-inversions';
 import { topMinorTriadRoot } from './top-minor-triad-root';
+import { twoOctaveMajorE } from './two-octave-major-e';
 import type { Arpeggio, ArpeggioGroupId } from './types';
 
 export * from './types';
@@ -24,6 +25,7 @@ export {
   topMajorTriadRoot,
   topMinorTriadInversions,
   topMinorTriadRoot,
+  twoOctaveMajorE,
 };
 
 export const ARPEGGIOS: readonly Arpeggio[] = [
@@ -36,6 +38,7 @@ export const ARPEGGIOS: readonly Arpeggio[] = [
   topMajorTriadInversions,
   topMinorTriadInversions,
   singleStringTriads,
+  twoOctaveMajorE,
 ];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>
