@@ -8,6 +8,7 @@ import {
   chordTonesInWindow,
   guideTonePairs,
   inPositionArpeggios,
+  majorTriadInPentatonic,
   midiAt,
   minorTriadInBox1,
   octaveArpeggio,
@@ -584,5 +585,67 @@ describe('minorTriadInBox1', () => {
     const gm = minorTriadInBox1(n('G'));
     expect(gm.box).toEqual({ minFret: 3, maxFret: 6 });
     expect(gm.chordNotes.map((x) => x.name)).toContain('B♭');
+  });
+});
+
+describe('majorTriadInPentatonic', () => {
+  it('places I–V–vi–IV triads inside the E-shape major pentatonic box with 2/6 passing bridges across keys', () => {
+    const g = majorTriadInPentatonic(n('G'));
+    expect(g.box).toEqual({ minFret: 2, maxFret: 5 });
+    expect(g.scaleNotes).toHaveLength(12);
+    expect(g.bars).toHaveLength(4);
+    expect(g.bars.map((b) => `${b.chord.root.letter}:${b.chord.id}`)).toEqual([
+      'G:major',
+      'D:major',
+      'E:minor',
+      'C:major',
+    ]);
+
+    for (const bar of g.bars) {
+      for (const note of bar.notes) {
+        expect(note.fret).toBeGreaterThanOrEqual(2);
+        expect(note.fret).toBeLessThanOrEqual(5);
+      }
+      expect(new Set(bar.notes.map((x) => x.degree))).toEqual(
+        new Set(bar.chord.id === 'minor' ? ['1', 'b3', '5'] : ['1', '3', '5']),
+      );
+    }
+
+    const passing = new Set(['2', '6']);
+    for (const dir of ['up', 'down', 'upDown'] as const) {
+      const runs = g.runsByDirection[dir];
+      expect(runs).toHaveLength(4);
+      runs.forEach((barNotes, i) => {
+        expect(barNotes).toHaveLength(4);
+        const allowed = new Set(chordNotes(g.bars[i]!.chord).map(pc));
+        expect(allowed.has(midiAt(barNotes[0]!) % 12)).toBe(true);
+        expect(passing.has(barNotes[1]!.degree)).toBe(true);
+        expect(allowed.has(midiAt(barNotes[2]!) % 12)).toBe(true);
+        expect(passing.has(barNotes[3]!.degree)).toBe(true);
+      });
+    }
+
+    for (const barNotes of g.runsByDirection.up) {
+      for (let i = 1; i < barNotes.length; i++) {
+        expect(barNotes[i]!.midi).toBeGreaterThan(barNotes[i - 1]!.midi);
+      }
+    }
+    for (const barNotes of g.runsByDirection.down) {
+      for (let i = 1; i < barNotes.length; i++) {
+        expect(barNotes[i]!.midi).toBeLessThan(barNotes[i - 1]!.midi);
+      }
+    }
+    const loop = g.runsByDirection.upDown;
+    for (let i = 0; i < loop.length; i++) {
+      const next = loop[(i + 1) % loop.length]!;
+      expect(Math.abs(loop[i]!.at(-1)!.midi - next[0]!.midi)).toBeLessThanOrEqual(3);
+    }
+
+    const c = majorTriadInPentatonic(n('C'));
+    expect(c.box).toEqual({ minFret: 7, maxFret: 10 });
+    const d = majorTriadInPentatonic(n('D'));
+    expect(d.box).toEqual({ minFret: 9, maxFret: 12 });
+    expect(d.bars[0]!.notes.map((x) => x.name)).toContain('F♯');
+    expect(d.bars[1]!.notes.map((x) => x.name)).toContain('C♯');
   });
 });

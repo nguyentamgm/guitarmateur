@@ -3794,4 +3794,145 @@ describe('Theory app', () => {
       vi.useRealTimers();
     }
   });
+
+  it('navigates from session 30 appendix card to major-triad-in-pentatonic, lights I/V/vi/IV triads in the major pentatonic box, plays 4-bar tab, and transposes pop backing across G, C, D', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/s/phrasing-and-motifs', player);
+      const link = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/major-triad-in-pentatonic?from=phrasing-and-motifs"]',
+      )!;
+      expect(link).not.toBeNull();
+      click(link);
+      expect(window.location.pathname).toBe('/theory/arpeggios/major-triad-in-pentatonic');
+      expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBeNull();
+      expect(
+        container.querySelector('a.back[href="/theory/s/phrasing-and-motifs"]'),
+      ).not.toBeNull();
+
+      // Part 1 & Part 2: G major pentatonic box (frets 2–5) lights 7 triad dots (1, 3, 5) and dims 5 passing dots (2, 6)
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('G');
+      expect(
+        [...container.querySelectorAll('#fretboard .dot:not(.dim) text')].map(
+          (el) => el.textContent,
+        ),
+      ).toEqual(['1', '3', '5', '1', '3', '5', '1']);
+      expect(
+        [...container.querySelectorAll('#fretboard .dot.dim text')].map((el) => el.textContent),
+      ).toEqual(['2', '6', '2', '6', '2']);
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Scale note');
+
+      // Part 3: 4-bar I–V–vi–IV tab (3 bar lines, 16 quarter notes)
+      const tabLabels = () =>
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        );
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      expect(tabLabels()).toEqual([
+        'String 6: 3',
+        'String 6: 5',
+        'String 5: 2',
+        'String 4: 2',
+        'String 5: 5',
+        'String 4: 2',
+        'String 4: 4',
+        'String 3: 2',
+        'String 4: 5',
+        'String 3: 2',
+        'String 3: 4',
+        'String 2: 5',
+        'String 3: 5',
+        'String 2: 5',
+        'String 1: 3',
+        'String 1: 5',
+      ]);
+
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+      click(patternBtn('Down'));
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      expect(tabLabels()).toHaveLength(16);
+      expect(tabLabels()[0]).toBe('String 1: 3');
+
+      click(patternBtn('Up–down'));
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      expect(tabLabels()).toEqual([
+        'String 6: 3',
+        'String 6: 5',
+        'String 5: 2',
+        'String 4: 2',
+        'String 4: 4',
+        'String 4: 2',
+        'String 5: 5',
+        'String 6: 5',
+        'String 5: 2',
+        'String 4: 2',
+        'String 4: 5',
+        'String 3: 2',
+        'String 4: 5',
+        'String 4: 2',
+        'String 5: 3',
+        'String 6: 5',
+      ]);
+      click(patternBtn('Up'));
+
+      const beforePlay = plucks.length;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThan(beforePlay);
+      click(patternBtn('Stop'));
+      const afterStop = plucks.length;
+      act(() => vi.advanceTimersByTime(1000));
+      expect(plucks.length).toBe(afterStop);
+
+      // Variant chips highlight each chord's triad inside the same pentatonic box
+      const variantBtn = (prefix: string) =>
+        [...container.querySelectorAll('#fretboard button')].find((b) =>
+          b.textContent?.startsWith(prefix),
+        )!;
+      click(variantBtn('V ·'));
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('D');
+      expect(tabLabels()).toEqual([
+        'String 6: 2',
+        'String 6: 5',
+        'String 5: 5',
+        'String 4: 2',
+        'String 4: 4',
+        'String 3: 2',
+        'String 2: 3',
+        'String 2: 5',
+      ]);
+      click(variantBtn('vi ·'));
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('♭3');
+      click(variantBtn('IV ·'));
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('C');
+      click(variantBtn('Notes'));
+      expect(
+        container.querySelector('#fretboard .dot[aria-label^="C,"]'),
+      ).not.toBeNull();
+
+      // Part 4 BackingTrack: pop I – V – vi – IV across G, C, and D
+      const backingBtn = (label: string) =>
+        [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Em');
+      click(backingBtn('C'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Am');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('F');
+      click(backingBtn('D'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Bm');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('A');
+
+      // Vietnamese title & legend
+      click(container.querySelector('button[lang="vi"]')!);
+      expect(container.querySelector('h1')?.textContent).toBe(
+        'Major triad trong major pentatonic trên vòng I – V – vi – IV',
+      );
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Nốt của scale');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
