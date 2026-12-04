@@ -4060,4 +4060,106 @@ describe('Theory app', () => {
       vi.useRealTimers();
     }
   });
+
+  it('navigates from session 32 appendix card to solo-arpeggio-scale-capstone, lights I/vi/IV/V over G major scale, plays 8-bar voice-led tab, and transposes I–vi–IV–V backing across G, A, C', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/s/your-first-solo', player);
+      const link = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/solo-arpeggio-scale-capstone?from=your-first-solo"]',
+      )!;
+      expect(link).not.toBeNull();
+      click(link);
+      expect(window.location.pathname).toBe('/theory/arpeggios/solo-arpeggio-scale-capstone');
+      expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBeNull();
+      expect(container.querySelector('a.back[href="/theory/s/your-first-solo"]')).not.toBeNull();
+
+      // Part 1 & Part 2: G major scale (17 notes in frets 2–5) with I (G) triad lit (7 chord dots, 10 dimmed scale dots)
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('G');
+      expect(container.querySelectorAll('#fretboard .dot:not(.dim)')).toHaveLength(7);
+      expect(container.querySelectorAll('#fretboard .dot.dim')).toHaveLength(10);
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Scale note');
+
+      // Part 3: 8-bar I–vi–IV–V–I–vi–IV–V tab (7 bar lines, 32 quarter notes)
+      const tabLabels = () =>
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        );
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(7);
+      expect(tabLabels()).toHaveLength(32);
+      expect(tabLabels().slice(0, 4)).toEqual([
+        'String 6: 3',
+        'String 6: 5',
+        'String 5: 2',
+        'String 5: 3',
+      ]);
+
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+      click(patternBtn('Down'));
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(7);
+      expect(tabLabels()).toHaveLength(32);
+      expect(tabLabels()[0]).toBe('String 1: 3');
+
+      click(patternBtn('Up–down'));
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(7);
+      expect(tabLabels()).toHaveLength(32);
+      expect(tabLabels()[0]).toBe('String 6: 3');
+      expect(tabLabels()[16]).toBe('String 1: 3');
+
+      click(patternBtn('Up'));
+      const beforePlay = plucks.length;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThan(beforePlay);
+      click(patternBtn('Stop'));
+      const afterStop = plucks.length;
+      act(() => vi.advanceTimersByTime(1000));
+      expect(plucks.length).toBe(afterStop);
+
+      // Variant chips switch I, vi (Em), IV (C), V (D) inside the same 4-fret position
+      const variantBtn = (prefix: string) =>
+        [...container.querySelectorAll('#fretboard button')].find((b) =>
+          b.textContent?.startsWith(prefix),
+        )!;
+      click(variantBtn('vi ·'));
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('Em');
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('♭3');
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(1);
+      expect(tabLabels()).toHaveLength(8);
+
+      click(variantBtn('IV ·'));
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('C');
+      click(variantBtn('V ·'));
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('D');
+      click(variantBtn('Notes'));
+      expect(
+        container.querySelector('#fretboard .dot:not(.dim)[aria-label^="F♯, fret 4, string 4"]'),
+      ).not.toBeNull();
+
+      // Part 4 BackingTrack: I – vi – IV – V across G, A, and C
+      const backingBtn = (label: string) =>
+        [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Em');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('D');
+      click(backingBtn('A'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('F♯m');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('E');
+      click(backingBtn('C'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('Am');
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('F');
+
+      // Vietnamese title & legend
+      click(container.querySelector('button[lang="vi"]')!);
+      expect(container.querySelector('h1')?.textContent).toBe(
+        'Solo đổi hợp âm: arpeggio làm khung, scale làm cầu nối',
+      );
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('Nốt của scale');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

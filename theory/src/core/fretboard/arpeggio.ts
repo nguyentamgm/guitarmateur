@@ -9,6 +9,7 @@ import {
   chordNotes,
   chordToneDegree,
   degreeOf,
+  diatonicChords,
   format,
   mod,
   pc,
@@ -28,7 +29,7 @@ import {
   type FretPos,
   type StringNumber,
 } from './neck';
-import type { NeckNote } from './notes';
+import { scaleNeck, type NeckNote } from './notes';
 import { closestPath } from './paths';
 import { positions } from './positions';
 import { sequence, upAndDown, type Direction, type SequenceId } from './sequences';
@@ -1007,6 +1008,160 @@ export function dom7WithBluesScale(tonic: NoteName): Dom7BluesSet {
       up: [iUp, ivUp, vUp, iUp],
       down: [iDown, ivDown, vDown, iDown],
       upDown: [iUp, ivLoop, vLoop, iDown],
+    },
+  };
+}
+
+export interface SoloCapstoneBar {
+  readonly chord: Chord;
+  readonly notes: readonly ArpeggioNote[];
+  readonly runsByDirection: Readonly<Record<ArpeggioDirection, readonly (readonly ArpeggioNote[])[]>>;
+}
+
+export interface SoloCapstoneSet {
+  readonly box: { readonly minFret: number; readonly maxFret: number };
+  readonly scaleNotes: readonly ArpeggioNote[];
+  readonly bars: readonly SoloCapstoneBar[];
+  readonly runsByDirection: Readonly<Record<ArpeggioDirection, readonly (readonly ArpeggioNote[])[]>>;
+}
+
+function smoothBarPathDP(
+  candidatesPerBar: readonly (readonly (readonly ArpeggioNote[])[])[],
+  closeLoop: boolean,
+): (readonly ArpeggioNote[])[] {
+  const n = candidatesPerBar.length;
+  const first = candidatesPerBar[0]?.[0];
+  if (n === 0 || !first) return [];
+  if (n === 1) return [first];
+
+  const jump = (a: readonly ArpeggioNote[], b: readonly ArpeggioNote[]) =>
+    Math.abs(a.at(-1)!.midi - b[0]!.midi);
+
+  // Backwards DP from bar n-1 to bar 1 minimizing [totalJump, maxJump].
+  const cost: (readonly [number, number])[][] = Array.from({ length: n }, () => []);
+  const choice: number[][] = Array.from({ length: n }, () => []);
+
+  cost[n - 1] = candidatesPerBar[n - 1]!.map((run) => {
+    const closing = closeLoop ? jump(run, first) : 0;
+    return [closing, closing];
+  });
+
+  for (let i = n - 2; i >= 1; i--) {
+    const nextRuns = candidatesPerBar[i + 1]!;
+    const nextCosts = cost[i + 1]!;
+    cost[i] = candidatesPerBar[i]!.map((run) => {
+      let bestCost: readonly [number, number] = [Infinity, Infinity];
+      let bestIdx = 0;
+      for (let k = 0; k < nextRuns.length; k++) {
+        const edge = jump(run, nextRuns[k]!);
+        const [restTotal, restMax] = nextCosts[k]!;
+        const candidate: readonly [number, number] = [edge + restTotal, Math.max(edge, restMax)];
+        if (
+          candidate[0] < bestCost[0] ||
+          (candidate[0] === bestCost[0] && candidate[1] < bestCost[1])
+        ) {
+          bestCost = candidate;
+          bestIdx = k;
+        }
+      }
+      choice[i]!.push(bestIdx);
+      return bestCost;
+    });
+  }
+
+  let bestBar1Idx = 0;
+  let bestStartCost: readonly [number, number] = [Infinity, Infinity];
+  candidatesPerBar[1]!.forEach((run, k) => {
+    const edge = jump(first, run);
+    const [restTotal, restMax] = cost[1]![k]!;
+    const candidate: readonly [number, number] = [edge + restTotal, Math.max(edge, restMax)];
+    if (
+      candidate[0] < bestStartCost[0] ||
+      (candidate[0] === bestStartCost[0] && candidate[1] < bestStartCost[1])
+    ) {
+      bestStartCost = candidate;
+      bestBar1Idx = k;
+    }
+  });
+
+  const path: (readonly ArpeggioNote[])[] = [first];
+  let idx = bestBar1Idx;
+  for (let i = 1; i < n; i++) {
+    path.push(candidatesPerBar[i]![idx]!);
+    if (i < n - 1) idx = choice[i]![idx]!;
+  }
+  return path;
+}
+
+/**
+ * Capstone `I – vi – IV – V` solo generator inside the E-shape major position (`positions()`,
+ * `majorPentatonic` box index 1): overlays each chord's triad tones on strong beats (1, 3) with
+ * major-scale non-chord passing notes on weak beats (2, 4), voice-led across an 8-bar loop.
+ */
+export function soloCapstone(tonic: NoteName): SoloCapstoneSet {
+  const box = pentatonicBoxContext(tonic, 'majorPentatonic', 1);
+  const center = (box.minFret + box.maxFret) / 2;
+  const byMidi = new Map<number, ArpeggioNote>();
+  for (const n of scaleNeck(tonic, 'major', box.maxFret)) {
+    if (n.fret < box.minFret || n.fret > box.maxFret) continue;
+    const prev = byMidi.get(n.midi);
+    if (!prev || Math.abs(n.fret - center) < Math.abs(prev.fret - center)) {
+      byMidi.set(n.midi, n);
+    }
+  }
+  const scaleNotes = [...byMidi.values()].sort((a, b) => a.midi - b.midi);
+
+  const diatonic = diatonicChords({ tonic, mode: 'major' });
+  const chords = [
+    diatonic[0]!.chord, // I
+    diatonic[5]!.chord, // vi
+    diatonic[3]!.chord, // IV
+    diatonic[4]!.chord, // V
+  ];
+
+  const runsForChord = (chord: Chord, dir: Direction): ArpeggioNote[][] => {
+    const chordPcs = new Set(chordNotes(chord).map(pc));
+    const passingNotes = scaleNotes.filter((n) => !chordPcs.has(mod(n.midi, 12)));
+    const passingPcs = new Set(passingNotes.map((n) => mod(n.midi, 12)));
+    return bridgedRunsForChord(chord, passingNotes, passingPcs, box.minFret, box.maxFret, dir);
+  };
+
+  const upPool = chords.map((c) => runsForChord(c, 'up'));
+  const downPool = chords.map((c) => runsForChord(c, 'down'));
+
+  const bars: SoloCapstoneBar[] = chords.map((chord, i) => {
+    const ups = upPool[i]!;
+    const downs = downPool[i]!;
+    const up1 = ups[0]!;
+    const up2 = ups.find((r) => r[0]!.midi > up1.at(-1)!.midi) ?? ups.at(-1)!;
+    const down1 = downs[0]!;
+    const down2 = downs.find((r) => r[0]!.midi < down1.at(-1)!.midi) ?? downs.at(-1)!;
+    const up = [up1, up2] as const;
+    const down = [down1, down2] as const;
+    return {
+      chord,
+      notes: chordTonesInWindow(chord, box.minFret, box.maxFret),
+      runsByDirection: {
+        up,
+        down,
+        upDown: [...up, ...down],
+      },
+    };
+  });
+
+  // Two choruses of I – vi – IV – V (8 bars); `upDown` climbs across chorus 1 and descends across chorus 2.
+  const eightUp = [...upPool, ...upPool];
+  const eightDown = [...downPool, ...downPool];
+  const eightArch = [...upPool, ...downPool];
+
+  return {
+    box: { minFret: box.minFret, maxFret: box.maxFret },
+    scaleNotes,
+    bars,
+    runsByDirection: {
+      up: smoothBarPathDP(eightUp, false),
+      down: smoothBarPathDP(eightDown, false),
+      upDown: smoothBarPathDP(eightArch, true),
     },
   };
 }
