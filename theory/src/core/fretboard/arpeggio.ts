@@ -34,7 +34,7 @@ import { sequence, upAndDown, type Direction, type SequenceId } from './sequence
 import { openVoicing, triadShape, type VoicingOptions } from './voicings';
 
 export type ArpeggioDirection = 'up' | 'down' | 'upDown';
-export type ArpeggioStart = '1' | '3' | '5';
+export type ArpeggioStart = '1' | '3' | '5' | 'b7';
 export type ArpeggioShape = 'E' | 'A' | 'C';
 
 export type ArpeggioNote = NeckNote;
@@ -341,11 +341,12 @@ export function chordTonesInWindow(
   return [...byMidi.values()].sort((a, b) => a.midi - b.midi);
 }
 
-/** Whether a chord degree matches a chosen starting-degree filter (`1`, `3`, or `5`). */
+/** Whether a chord degree matches a chosen starting-degree filter (`1`, `3`, `5`, or `b7`). */
 export function matchesStart(degree: DegreeLabel, start: ArpeggioStart): boolean {
   if (start === '1') return degree === '1' || degree === '8';
   if (start === '3') return degree === '3' || degree === 'b3';
-  return degree === '5' || degree === 'b5' || degree === '#5';
+  if (start === '5') return degree === '5' || degree === 'b5' || degree === '#5';
+  return degree === 'b7' || degree === '7' || degree === 'bb7';
 }
 
 /**
@@ -614,6 +615,48 @@ export function voiceLeadProgression(
     bars,
     notes: [...seen.values()].sort((a, b) => a.midi - b.midi),
   };
+}
+
+export interface GuideTonePair {
+  readonly from: ArpeggioNote;
+  readonly to: ArpeggioNote;
+}
+
+/**
+ * Find same-string half-step `♭7 → 3` guide-tone resolutions across consecutive chords inside
+ * `[minFret, maxFret]`, preferring inner strings (4 and 3) closest to the center of the window.
+ */
+export function guideTonePairs(
+  chords: readonly Chord[],
+  minFret: number,
+  maxFret: number,
+): GuideTonePair[] {
+  const center = (minFret + maxFret) / 2;
+  const pairs: GuideTonePair[] = [];
+  for (let i = 0; i < chords.length - 1; i++) {
+    const fromNotes = chordTonesInWindow(chords[i]!, minFret, maxFret).filter(
+      (n) => n.degree === 'b7',
+    );
+    const toNotes = chordTonesInWindow(chords[i + 1]!, minFret, maxFret).filter(
+      (n) => n.degree === '3' || n.degree === 'b3',
+    );
+    const candidates: GuideTonePair[] = [];
+    for (const from of fromNotes) {
+      const to = toNotes.find((n) => n.string === from.string && n.midi === from.midi - 1);
+      if (to) candidates.push({ from, to });
+    }
+    if (candidates.length === 0) continue;
+    candidates.sort((a, b) => {
+      const aInner = Math.abs(a.from.string - 3.5);
+      const bInner = Math.abs(b.from.string - 3.5);
+      if (aInner !== bInner) return aInner - bInner;
+      const aDist = Math.abs((a.from.fret + a.to.fret) / 2 - center);
+      const bDist = Math.abs((b.from.fret + b.to.fret) / 2 - center);
+      return aDist - bDist || b.from.string - a.from.string;
+    });
+    pairs.push(candidates[0]!);
+  }
+  return pairs;
 }
 
 export interface BluesDom7Options {

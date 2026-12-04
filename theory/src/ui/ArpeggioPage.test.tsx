@@ -2,10 +2,11 @@ import { act, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Arpeggio } from '../arpeggios';
+import { iiVIVoiceLeading } from '../arpeggios/ii-v-i-voice-leading';
 import { octaveArpeggio, openChordArpeggio } from '../core/fretboard';
 import { parseNote } from '../core/music';
 import { UI } from '../i18n';
-import { majorOrMinor, type Session } from '../sessions';
+import { guideTones, majorOrMinor, type Session } from '../sessions';
 import { ArpeggioPage } from './ArpeggioPage';
 import { Ctx, ProgressCtx, SessionTicksCtx, type TheoryContext } from './context';
 import { SessionPage } from './SessionPage';
@@ -237,5 +238,78 @@ describe('ArpeggioPage', () => {
     expect(isDone(ticks, sessionWithAppendix.slug, sessionWithAppendix.copy.en.canDo.length)).toBe(
       false,
     );
+  });
+
+  it('renders ii–V7–I guide-tone pairs, switches 3rd/♭7 start notes and comping keys, and links from guide-tones session', () => {
+    const { ctx } = makeCtx();
+    const container = render(
+      <Ctx.Provider value={ctx}>
+        <ArpeggioPage arpeggio={iiVIVoiceLeading} fromSession="guide-tones" />
+      </Ctx.Provider>,
+    );
+
+    expect(container.querySelectorAll('#fretboard .guideline')).toHaveLength(2);
+    expect(container.querySelectorAll('#fretboard svg .halo')).toHaveLength(4);
+
+    const tabLabels = () =>
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+        el.getAttribute('aria-label'),
+      );
+    const fromThird = tabLabels();
+    expect(fromThird).toHaveLength(16);
+    expect(fromThird[0]).toBe('String 5: 8');
+
+    const startFlat7 = [...container.querySelectorAll('#pattern button')].find(
+      (b) => b.textContent === '♭7',
+    )!;
+    click(startFlat7);
+    const fromFlat7 = tabLabels();
+    expect(fromFlat7).toHaveLength(16);
+    expect(fromFlat7[0]).toBe('String 6: 8');
+
+    const downUp = [...container.querySelectorAll('#pattern button')].find(
+      (b) => b.textContent === 'Down → up',
+    )!;
+    click(downUp);
+    expect(tabLabels()[0]).toBe('String 4: 10');
+
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Dm7');
+    const gKey = [...container.querySelectorAll('#backing button')].find(
+      (b) => b.textContent === 'G',
+    )!;
+    click(gKey);
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Am7');
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('D7');
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Gmaj7');
+
+    const fKey = [...container.querySelectorAll('#backing button')].find(
+      (b) => b.textContent === 'F',
+    )!;
+    click(fKey);
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Gm7');
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('C7');
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('Fmaj7');
+
+    const prev = mockState.current;
+    mockState.current = iiVIVoiceLeading;
+    try {
+      const ticks = {};
+      const sessionEl = render(
+        <Ctx.Provider value={ctx}>
+          <ProgressCtx.Provider value={{}}>
+            <SessionTicksCtx.Provider value={ticks}>
+              <SessionPage session={guideTones} />
+            </SessionTicksCtx.Provider>
+          </ProgressCtx.Provider>
+        </Ctx.Provider>,
+      );
+      const link = sessionEl.querySelector(
+        'a[href="/theory/arpeggios/ii-v-i-voice-leading?from=guide-tones"]',
+      );
+      expect(link).not.toBeNull();
+      expect(isDone(ticks, guideTones.slug, guideTones.copy.en.canDo.length)).toBe(false);
+    } finally {
+      mockState.current = prev;
+    }
   });
 });

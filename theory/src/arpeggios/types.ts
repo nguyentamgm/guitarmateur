@@ -3,6 +3,7 @@ import type {
   ArpeggioDirection,
   ArpeggioNote,
   ArpeggioStart,
+  GuideTonePair,
   StringNumber,
 } from '../core/fretboard';
 
@@ -44,6 +45,8 @@ export interface ArpeggioPattern {
   readonly bars?: readonly ArpeggioPatternBar[];
   /** Highlight bar-1 end and nearest bar-2 start notes on the neck and label directions as cross-bar reversals. */
   readonly voiceLeading?: boolean;
+  /** Optional `♭7 → 3` guide-tone resolutions highlighted on the fretboard with halos and connecting lines. */
+  readonly guidePairs?: readonly GuideTonePair[];
   readonly directions: readonly ArpeggioDirection[];
   /** Starting degrees offered in Part 3; omit or ['1'] for root-first only. */
   readonly starts?: readonly ArpeggioStart[];
