@@ -9,7 +9,7 @@ export const chordFamily: Session = {
   concepts: ['K5.2', 'K5.3', 'K4.5'],
   earLevel: 6,
   settings: ['strumSpeed'],
-  appendix: ['open-g-d'],
+  appendix: ['open-g-d', 'top-major-triad-root'],
   parts: {
     listen: [{ kind: 'listen', key: 'count', drill: 'chordCount' }],
     understand: [{ kind: 'lesson', key: 'family', lesson: 'keys', step: 'family' }],
