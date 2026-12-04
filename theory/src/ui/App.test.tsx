@@ -3429,4 +3429,113 @@ describe('Theory app', () => {
       vi.useRealTimers();
     }
   });
+
+  it('navigates from session 28 appendix card to in-position-i-iv-v, overlays I/IV/V in frets 2–5, switches start degrees and directions, and transposes I–IV–V backing', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/s/chord-tones-in-the-box', player);
+      const link = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/in-position-i-iv-v?from=chord-tones-in-the-box"]',
+      )!;
+      expect(link).not.toBeNull();
+      click(link);
+      expect(window.location.pathname).toBe('/theory/arpeggios/in-position-i-iv-v');
+      expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBeNull();
+      expect(
+        container.querySelector('a.back[href="/theory/s/chord-tones-in-the-box"]'),
+      ).not.toBeNull();
+
+      // Default 4-bar I–IV–V–I inside frets 2–5: 3 bar lines, 26 notes, 17 unique neck dots
+      expect(container.querySelectorAll('#fretboard .dot')).toHaveLength(17);
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      const tabLabels = () =>
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        );
+      expect(tabLabels()).toHaveLength(26);
+      expect([tabLabels()[0], tabLabels()[7], tabLabels()[13], tabLabels()[19]]).toEqual([
+        'String 6: 3',
+        'String 5: 3',
+        'String 5: 5',
+        'String 6: 3',
+      ]);
+
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+
+      // Start on 3rd and 5th across all 4 bars, plus Down and Up–down
+      click(patternBtn('3rd'));
+      expect(tabLabels()).toHaveLength(25);
+      expect([tabLabels()[0], tabLabels()[6], tabLabels()[11], tabLabels()[19]]).toEqual([
+        'String 5: 2',
+        'String 4: 2',
+        'String 6: 2',
+        'String 5: 2',
+      ]);
+
+      click(patternBtn('5th'));
+      expect(tabLabels()).toHaveLength(24);
+      expect([tabLabels()[0], tabLabels()[5], tabLabels()[12], tabLabels()[19]]).toEqual([
+        'String 5: 5',
+        'String 6: 3',
+        'String 6: 5',
+        'String 5: 5',
+      ]);
+
+      click(patternBtn('Root (1)'));
+      click(patternBtn('Down'));
+      expect(tabLabels()[0]).toBe('String 1: 3');
+      click(patternBtn('Up–down'));
+      expect(tabLabels()).toHaveLength(48);
+      click(patternBtn('Up'));
+
+      // Playback start and stop
+      const beforePlay = plucks.length;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThan(beforePlay);
+      click(patternBtn('Stop'));
+      const afterStop = plucks.length;
+      act(() => vi.advanceTimersByTime(1000));
+      expect(plucks.length).toBe(afterStop);
+
+      // Variant chips isolate I (G), IV (C), V (D) inside the same 4-fret window
+      const variantBtn = (prefix: string) =>
+        [...container.querySelectorAll('#fretboard button')].find((b) =>
+          b.textContent?.startsWith(prefix),
+        )!;
+      click(variantBtn('IV ·'));
+      expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(2);
+      expect(tabLabels()[0]).toBe('String 5: 3');
+
+      click(variantBtn('V ·'));
+      expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(2);
+      expect(tabLabels()[0]).toBe('String 5: 5');
+      click(variantBtn('Notes'));
+      expect(container.querySelector('#fretboard .dot[aria-label^="F♯, fret 4, string 4"]')).not.toBeNull();
+
+      // Part 4 BackingTrack: I–IV–V–I across G, C, and A
+      const backingBtn = (label: string) =>
+        [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('D');
+      click(backingBtn('C'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('F');
+      click(backingBtn('A'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('E');
+
+      // Vietnamese labels
+      click(container.querySelector('button[lang="vi"]')!);
+      expect(container.querySelector('h1')?.textContent).toBe(
+        'Đổi hợp âm tại chỗ trên vòng I – IV – V trong vùng 4 phím',
+      );
+      expect(container.querySelector('#pattern')?.textContent).toContain('Xuất phát từ');
+      expect(container.querySelector('#pattern')?.textContent).toContain('Bậc 3');
+      expect(container.querySelector('#pattern')?.textContent).toContain('Bậc 5');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

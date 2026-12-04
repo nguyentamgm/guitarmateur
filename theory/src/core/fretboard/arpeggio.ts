@@ -28,6 +28,7 @@ import {
   type StringNumber,
 } from './neck';
 import type { NeckNote } from './notes';
+import { closestPath } from './paths';
 import { positions } from './positions';
 import { sequence, upAndDown, type Direction, type SequenceId } from './sequences';
 import { openVoicing, triadShape, type VoicingOptions } from './voicings';
@@ -343,10 +344,11 @@ export function arpeggioOrder(
   notes: readonly ArpeggioNote[],
   direction: ArpeggioDirection,
   start: ArpeggioStart = '1',
+  opts: { readonly anchorStart?: boolean } = {},
 ): ArpeggioNote[] {
   if (notes.length === 0) return [];
   let base: ArpeggioNote[];
-  if (start === '1') {
+  if (start === '1' && !opts.anchorStart) {
     base = [...notes];
   } else {
     const idx = notes.findIndex((n) => matchesStart(n.degree, start));
@@ -362,6 +364,96 @@ export function arpeggioOrder(
   if (direction === 'up') return base;
   if (direction === 'down') return [...base].reverse();
   return upAndDown(base);
+}
+
+export interface InPositionOptions {
+  readonly minFret?: number;
+  readonly maxFret?: number;
+  readonly windowSize?: number;
+}
+
+export interface InPositionBar {
+  readonly chord: Chord;
+  readonly minFret: number;
+  readonly maxFret: number;
+  readonly notes: readonly ArpeggioNote[];
+}
+
+export interface InPositionSet {
+  readonly bars: readonly InPositionBar[];
+  readonly notes: readonly ArpeggioNote[];
+  readonly minFret: number;
+  readonly maxFret: number;
+}
+
+function hasAllChordTones(chord: Chord, notes: readonly ArpeggioNote[]): boolean {
+  const present = new Set(notes.map((n) => mod(n.midi, 12)));
+  return chordNotes(chord).every((p) => present.has(pc(p)));
+}
+
+/**
+ * Find chord tones for a progression inside one fixed 4-fret window using `closestPath()` to
+ * minimize hand travel across bar lines. Anchors bar 0 near its E-shape root on string 6 unless
+ * `minFret` is given.
+ */
+export function inPositionArpeggios(
+  chords: readonly Chord[],
+  opts: InPositionOptions = {},
+): InPositionSet {
+  if (chords.length === 0) return { bars: [], notes: [], minFret: 0, maxFret: 0 };
+  const span = Math.max(1, (opts.windowSize ?? 4) - 1);
+
+  let bars: InPositionBar[];
+  if (opts.minFret !== undefined) {
+    const minFret = opts.minFret;
+    const maxFret = opts.maxFret ?? minFret + span;
+    bars = chords.map((chord) => ({
+      chord,
+      minFret,
+      maxFret,
+      notes: chordTonesInWindow(chord, minFret, maxFret),
+    }));
+  } else {
+    const anchor = homeFret(chords[0]!.root, 6);
+    const preferredMin = anchor === 0 ? 11 : anchor - 1;
+    const candidatesFor = (chord: Chord): InPositionBar[] => {
+      const out: InPositionBar[] = [];
+      for (let f = 0; f <= 12; f++) {
+        const notes = chordTonesInWindow(chord, f, f + span);
+        if (hasAllChordTones(chord, notes)) {
+          out.push({ chord, minFret: f, maxFret: f + span, notes });
+        }
+      }
+      return out.length > 0
+        ? out
+        : [{ chord, minFret: preferredMin, maxFret: preferredMin + span, notes: chordTonesInWindow(chord, preferredMin, preferredMin + span) }];
+    };
+
+    const choices = chords.map((chord, i) => {
+      const all = candidatesFor(chord);
+      if (i === 0) {
+        const anchored = all.filter((w) => w.minFret === preferredMin);
+        if (anchored.length > 0) return anchored;
+      }
+      return all;
+    });
+    bars = closestPath(choices, (w) => w.minFret);
+  }
+
+  const combined = new Map<string, ArpeggioNote>();
+  for (const bar of bars) {
+    for (const note of bar.notes) {
+      const key = `${note.string}/${note.fret}`;
+      if (!combined.has(key)) combined.set(key, note);
+    }
+  }
+
+  return {
+    bars,
+    notes: [...combined.values()].sort((a, b) => a.midi - b.midi),
+    minFret: Math.min(...bars.map((b) => b.minFret)),
+    maxFret: Math.max(...bars.map((b) => b.maxFret)),
+  };
 }
 
 /** Apply a standard practice sequence (`straight`, `threes`, `fours`, `skip`) to arpeggio notes. */
