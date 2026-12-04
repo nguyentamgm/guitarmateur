@@ -2955,4 +2955,147 @@ describe('Theory app', () => {
       vi.useRealTimers();
     }
   });
+
+  it('navigates from session 21 appendix card to dom7-two-octaves, switches E and A shapes, runs up/down/upDown with shuffle, and switches backing keys', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/s/shuffle-and-twelve-bar', player);
+      const link = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/dom7-two-octaves?from=shuffle-and-twelve-bar"]',
+      )!;
+      expect(link).not.toBeNull();
+      click(link);
+      expect(window.location.pathname).toBe('/theory/arpeggios/dom7-two-octaves');
+      expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBeNull();
+      expect(
+        container.querySelector('a.back[href="/theory/s/shuffle-and-twelve-bar"]'),
+      ).not.toBeNull();
+
+      // Default A7 · E shape (fret 5): 3 blue root dots, 2 amber ♭7 dots, 9-note tab
+      expect(container.querySelector('#how-it-works .formula')?.textContent).toContain('♭7');
+      expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(3);
+      expect(container.querySelectorAll('#fretboard .dot.homeMajor')).toHaveLength(2);
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('7th / ♭7');
+      expect(
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        ),
+      ).toEqual([
+        'String 6: 5',
+        'String 5: 4',
+        'String 5: 7',
+        'String 4: 5',
+        'String 4: 7',
+        'String 3: 6',
+        'String 2: 5',
+        'String 2: 8',
+        'String 1: 5',
+      ]);
+
+      const variantBtn = (prefix: string) =>
+        [...container.querySelectorAll('#fretboard button')].find((b) =>
+          b.textContent?.startsWith(prefix),
+        )!;
+
+      // Switch to D7 · A shape (fret 5)
+      click(variantBtn('D7 ·'));
+      expect(container.querySelectorAll('#fretboard .dot.home')).toHaveLength(3);
+      expect(container.querySelectorAll('#fretboard .dot.homeMajor')).toHaveLength(2);
+      expect(
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        ),
+      ).toEqual([
+        'String 5: 5',
+        'String 5: 9',
+        'String 4: 7',
+        'String 3: 5',
+        'String 3: 7',
+        'String 2: 7',
+        'String 1: 5',
+        'String 1: 8',
+        'String 1: 10',
+      ]);
+
+      // Switch to G7 · E shape (fret 3) and A7 · A shape (fret 12)
+      click(variantBtn('G7 ·'));
+      expect(
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        ),
+      ).toEqual([
+        'String 6: 3',
+        'String 5: 2',
+        'String 5: 5',
+        'String 4: 3',
+        'String 4: 5',
+        'String 3: 4',
+        'String 2: 3',
+        'String 2: 6',
+        'String 1: 3',
+      ]);
+
+      click(variantBtn('A7 · A shape'));
+      expect(
+        [...container.querySelectorAll('#pattern .tabnum')].map((el) =>
+          el.getAttribute('aria-label'),
+        ),
+      ).toEqual([
+        'String 5: 12',
+        'String 5: 16',
+        'String 4: 14',
+        'String 3: 12',
+        'String 3: 14',
+        'String 2: 14',
+        'String 1: 12',
+        'String 1: 15',
+        'String 1: 17',
+      ]);
+
+      // Direction Up / Down / Up–down and straight vs Shuffle playback
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+      click(patternBtn('Down'));
+      expect(container.querySelector('#pattern .tabnum')?.getAttribute('aria-label')).toBe(
+        'String 1: 17',
+      );
+      click(patternBtn('Up–down'));
+      expect(container.querySelectorAll('#pattern .tabnum')).toHaveLength(17);
+      click(patternBtn('Up'));
+
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThanOrEqual(2);
+      expect(plucks[0]!.length).toBeCloseTo(plucks[1]!.length!, 4);
+      click(patternBtn('Stop'));
+
+      click(patternBtn('Shuffle'));
+      const beforeShuffle = plucks.length;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      const shufflePlucks = plucks.slice(beforeShuffle);
+      expect(shufflePlucks.length).toBeGreaterThanOrEqual(2);
+      expect(shufflePlucks[0]!.length).toBeGreaterThan(shufflePlucks[1]!.length! * 1.8);
+      click(patternBtn('Stop'));
+
+      // Backing track switches across A, G, D
+      const backingBtn = (label: string) =>
+        [...container.querySelectorAll('#backing button')].find((b) => b.textContent === label)!;
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('A7');
+      click(backingBtn('G'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('C7');
+      click(backingBtn('D'));
+      expect(container.querySelector('#backing .bars')?.textContent).toContain('G7');
+
+      click(container.querySelector('button[lang="vi"]')!);
+      expect(container.querySelector('h1')?.textContent).toBe(
+        'Dominant 7 arpeggio — 2 quãng 8 (E shape và A shape)',
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

@@ -3,6 +3,7 @@
  * Add exercises in curriculum order here and list each URL in public/sitemap.xml.
  */
 import { dom7OneOctave } from './dom7-one-octave';
+import { dom7TwoOctaves } from './dom7-two-octaves';
 import { openAmC } from './open-am-c';
 import { openEmE } from './open-em-e';
 import { openGD } from './open-g-d';
@@ -20,6 +21,7 @@ import type { Arpeggio, ArpeggioGroupId } from './types';
 export * from './types';
 export {
   dom7OneOctave,
+  dom7TwoOctaves,
   openAmC,
   openEmE,
   openGD,
@@ -48,6 +50,7 @@ export const ARPEGGIOS: readonly Arpeggio[] = [
   twoOctaveMinorE,
   twoOctaveTriadsAC,
   dom7OneOctave,
+  dom7TwoOctaves,
 ];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>

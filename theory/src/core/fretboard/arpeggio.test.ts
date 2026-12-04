@@ -218,6 +218,45 @@ describe('octaveArpeggio', () => {
     expect(amC.muted).toEqual([6]);
     expect(amC.notes.at(-1)!.midi - amC.notes[0]!.midi).toBe(24);
   });
+
+  it('builds 2-octave dom7 arpeggios in E shape and A shape with correct spelling', () => {
+    const a7E = octaveArpeggio(chord('A', 'dom7'), { octaves: 2, shape: 'E' })!;
+    expect(a7E.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '6/5:1',
+      '5/4:3',
+      '5/7:5',
+      '4/5:b7',
+      '4/7:1',
+      '3/6:3',
+      '2/5:5',
+      '2/8:b7',
+      '1/5:1',
+    ]);
+    expect(a7E.muted).toEqual([]);
+
+    const d7A = octaveArpeggio(chord('D', 'dom7'), { octaves: 2, shape: 'A' })!;
+    expect(d7A.notes.map((x) => `${x.string}/${x.fret}:${x.degree}`)).toEqual([
+      '5/5:1',
+      '5/9:3',
+      '4/7:5',
+      '3/5:b7',
+      '3/7:1',
+      '2/7:3',
+      '1/5:5',
+      '1/8:b7',
+      '1/10:1',
+    ]);
+    expect(d7A.muted).toEqual([6]);
+    expect(d7A.notes.at(-1)!.midi - d7A.notes[0]!.midi).toBe(24);
+
+    // High-neck A shape (fret 12) and flat spelling (B♭ in C7).
+    const a7A = octaveArpeggio(chord('A', 'dom7'), { octaves: 2, shape: 'A', minFret: 12 })!;
+    expect(a7A.notes[0]).toMatchObject({ string: 5, fret: 12, degree: '1' });
+    expect(a7A.notes.at(-1)).toMatchObject({ string: 1, fret: 17, degree: '1' });
+
+    const c7A = octaveArpeggio(chord('C', 'dom7'), { octaves: 2, shape: 'A' })!;
+    expect(c7A.notes.map((x) => x.name)).toEqual(['C', 'E', 'G', 'B♭', 'C', 'E', 'G', 'B♭', 'C']);
+  });
 });
 
 describe('arpeggioOrder and arpeggioSequence', () => {
