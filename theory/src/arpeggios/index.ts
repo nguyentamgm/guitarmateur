@@ -8,6 +8,7 @@ import { openGD } from './open-g-d';
 import { openPopFlow } from './open-pop-flow';
 import { topMajorTriadInversions } from './top-major-triad-inversions';
 import { topMajorTriadRoot } from './top-major-triad-root';
+import { topMinorTriadInversions } from './top-minor-triad-inversions';
 import { topMinorTriadRoot } from './top-minor-triad-root';
 import type { Arpeggio, ArpeggioGroupId } from './types';
 
@@ -19,6 +20,7 @@ export {
   openPopFlow,
   topMajorTriadInversions,
   topMajorTriadRoot,
+  topMinorTriadInversions,
   topMinorTriadRoot,
 };
 
@@ -30,6 +32,7 @@ export const ARPEGGIOS: readonly Arpeggio[] = [
   topMajorTriadRoot,
   topMinorTriadRoot,
   topMajorTriadInversions,
+  topMinorTriadInversions,
 ];
 
 export const findArpeggio = (slug: string): Arpeggio | undefined =>
