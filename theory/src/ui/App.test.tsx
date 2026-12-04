@@ -2589,4 +2589,43 @@ describe('Theory app', () => {
     click(eKeyBtn);
     expect(container.querySelector('#backing .bars')?.textContent).toContain('Bm');
   });
+
+  it('navigates from session 19 appendix card to single-string-triads and switches strings and major/minor', () => {
+    render('/theory/s/octave-shapes');
+    const link = container.querySelector(
+      '#play .session-appendix a[href="/theory/arpeggios/single-string-triads?from=octave-shapes"]',
+    )!;
+    expect(link).not.toBeNull();
+    click(link);
+    expect(window.location.pathname).toBe('/theory/arpeggios/single-string-triads');
+
+    // E on string 1: 5 muted strings, 4 notes (0 - 4 - 7 - 12)
+    expect(container.querySelectorAll('#fretboard .mutex')).toHaveLength(5);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual(['String 1: 0', 'String 1: 4', 'String 1: 7', 'String 1: 12']);
+
+    const emBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('Em '),
+    )!;
+    click(emBtn);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual(['String 1: 0', 'String 1: 3', 'String 1: 7', 'String 1: 12']);
+
+    const cmBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('Cm '),
+    )!;
+    click(cmBtn);
+    expect(
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label')),
+    ).toEqual(['String 2: 1', 'String 2: 4', 'String 2: 8', 'String 2: 13']);
+
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('F');
+    const aKeyBtn = [...container.querySelectorAll('#backing button')].find(
+      (b) => b.textContent === 'A',
+    )!;
+    click(aKeyBtn);
+    expect(container.querySelector('#backing .bars')?.textContent).toContain('D');
+  });
 });
