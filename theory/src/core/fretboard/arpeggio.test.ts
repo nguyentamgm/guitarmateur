@@ -6,6 +6,7 @@ import {
   barreVoicing,
   bluesDom7Arpeggios,
   chordTonesInWindow,
+  inPositionArpeggios,
   midiAt,
   octaveArpeggio,
   openChordArpeggio,
@@ -356,7 +357,47 @@ describe('arpeggioOrder and arpeggioSequence', () => {
     expect(arpeggioOrder(cTop, 'up', '3').map((x) => x.degree)).toEqual(['3', '5', '1']);
     expect(arpeggioOrder(cTop, 'up', '5').map((x) => x.degree)).toEqual(['5', '1', '3']);
 
+    // With anchorStart, start='1' slices from the first root even when 3rd/5th sits lower in the window.
+    const cInGWindow = chordTonesInWindow(chord('C', 'major'), 2, 5);
+    expect(arpeggioOrder(cInGWindow, 'up', '1', { anchorStart: true }).map((x) => x.degree)).toEqual([
+      '1', '3', '5', '1', '3', '5',
+    ]);
+
     expect(arpeggioSequence(g2, 'threes', 'up').slice(0, 3).map((x) => x.degree)).toEqual(['1', '3', '5']);
+  });
+});
+
+describe('inPositionArpeggios', () => {
+  it('keeps I – IV – V – I inside one 4-fret window across keys with correct spelling', () => {
+    const gChords = progression(n('G'), 'I-IV-V').map((d) => d.chord);
+    const gSet = inPositionArpeggios([gChords[0]!, gChords[1]!, gChords[2]!, gChords[0]!]);
+    expect(gSet.minFret).toBe(2);
+    expect(gSet.maxFret).toBe(5);
+    expect(gSet.bars).toHaveLength(4);
+    for (const bar of gSet.bars) {
+      expect(bar.minFret).toBe(2);
+      expect(bar.maxFret).toBe(5);
+      expect(new Set(bar.notes.map((x) => x.degree))).toEqual(new Set(['1', '3', '5']));
+      for (const note of bar.notes) {
+        expect(note.fret).toBeGreaterThanOrEqual(2);
+        expect(note.fret).toBeLessThanOrEqual(5);
+      }
+    }
+
+    const aChords = progression(n('A'), 'I-IV-V').map((d) => d.chord);
+    const aSet = inPositionArpeggios([aChords[0]!, aChords[1]!, aChords[2]!, aChords[0]!]);
+    expect([aSet.minFret, aSet.maxFret]).toEqual([4, 7]);
+    expect(aSet.notes.map((x) => x.name)).toContain('C♯');
+    expect(aSet.notes.map((x) => x.name)).toContain('G♯');
+
+    const cChords = progression(n('C'), 'I-IV-V').map((d) => d.chord);
+    const cSet = inPositionArpeggios([cChords[0]!, cChords[1]!, cChords[2]!, cChords[0]!]);
+    expect([cSet.minFret, cSet.maxFret]).toEqual([7, 10]);
+
+    const fChords = progression(n('F'), 'I-IV-V').map((d) => d.chord);
+    const fSet = inPositionArpeggios([fChords[0]!, fChords[1]!, fChords[2]!, fChords[0]!]);
+    expect([fSet.minFret, fSet.maxFret]).toEqual([0, 3]);
+    expect(fSet.notes.map((x) => x.name)).toContain('B♭');
   });
 });
 

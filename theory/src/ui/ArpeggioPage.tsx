@@ -40,6 +40,7 @@ function orderBar(
   notes: readonly ArpeggioNote[],
   direction: ArpeggioDirection,
   start: ArpeggioStart,
+  anchorStart: boolean,
 ): ArpeggioNote[] {
   const preDirected = notes.length >= 2 && notes[1]!.midi < notes[0]!.midi;
   if (preDirected) {
@@ -47,7 +48,7 @@ function orderBar(
     if (direction === 'down') return [...notes].reverse();
     return upAndDown(notes);
   }
-  return arpeggioOrder(notes, direction, start);
+  return arpeggioOrder(notes, direction, start, { anchorStart });
 }
 
 function buildTabRun(
@@ -55,16 +56,17 @@ function buildTabRun(
   direction: ArpeggioDirection,
   start: ArpeggioStart,
 ): { readonly notes: ArpeggioNote[]; readonly barLines: number[] } {
+  const anchorStart = (pattern.starts?.length ?? 0) > 1;
   if (pattern.bars && pattern.bars.length > 0) {
     const notes: ArpeggioNote[] = [];
     const barLines: number[] = [];
     pattern.bars.forEach((bar, i) => {
       if (i > 0) barLines.push(notes.length);
-      notes.push(...orderBar(bar.notes, direction, start));
+      notes.push(...orderBar(bar.notes, direction, start, anchorStart));
     });
     return { notes, barLines };
   }
-  return { notes: arpeggioOrder(pattern.notes, direction, start), barLines: [] };
+  return { notes: arpeggioOrder(pattern.notes, direction, start, { anchorStart }), barLines: [] };
 }
 
 export function ArpeggioPage({
