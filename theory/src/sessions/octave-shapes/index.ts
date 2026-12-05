@@ -7,6 +7,7 @@ export const octaveShapes: Session = {
   path: 'lead',
   stage: 'E',
   concepts: ['K0.4', 'K0.5', 'K0.6', 'K0.7'],
+  appendix: ['single-string-triads', 'two-octave-major-e'],
   parts: {
     listen: [{ kind: 'listen', key: 'pair', drill: 'octaveOrFifth' }],
     understand: [

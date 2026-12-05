@@ -277,6 +277,13 @@ body {
   background: var(--dot);
   border: 1px solid var(--line);
 }
+.swatch.dim {
+  opacity: 0.4;
+}
+.swatch.halo {
+  border: 1.5px dashed var(--accent);
+  background: transparent;
+}
 
 /* Fretboard SVG */
 

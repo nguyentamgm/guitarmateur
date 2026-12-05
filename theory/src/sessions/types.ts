@@ -304,6 +304,8 @@ export interface Session {
   readonly practice?: SessionPractice;
   /** Optional interactive controls displayed in the session's sticky settings bar. */
   readonly settings?: readonly SessionSettingId[];
+  /** Optional related arpeggio appendix slugs (Option A: shown as optional practice, never affects isDone()). */
+  readonly appendix?: readonly string[];
 }
 
 export type SessionSettingId = 'strumSpeed';

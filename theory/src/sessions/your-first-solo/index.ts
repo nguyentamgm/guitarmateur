@@ -8,6 +8,7 @@ export const yourFirstSolo: Session = {
   path: 'lead',
   stage: 'H',
   concepts: ['K7.1', 'K7.2', 'K7.4', 'K7.6'],
+  appendix: ['solo-arpeggio-scale-capstone'],
   settings: ['strumSpeed'],
   practice: {
     in: { tonic: 'A', mode: 'major' },

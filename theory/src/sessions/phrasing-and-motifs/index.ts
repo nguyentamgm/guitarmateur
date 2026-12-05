@@ -25,6 +25,7 @@ export const phrasingAndMotifs: Session = {
   path: 'lead',
   stage: 'H',
   concepts: ['K7.4', 'K7.5', 'K1.2'],
+  appendix: ['major-triad-in-pentatonic', 'dom7-with-blues-scale'],
   parts: {
     listen: [{ kind: 'listen', key: 'idea', drill: 'motifOrNoodling' }],
     understand: [{ kind: 'lesson', key: 'phrase', lesson: 'solo', step: 'phrase' }],

@@ -34,6 +34,10 @@ const en = {
     'Start with a phrase in box 1, then learn to play through chord changes and record your first solo. Look up any of the 13 topic lessons in the reference library.',
   pathLibraryLink: 'Explore the library →',
   pathConceptsLink: 'Concepts glossary →',
+  pathArpeggiosTitle: 'Appendix · Arpeggios',
+  pathArpeggiosBody:
+    'Optional finger-control and chord-tone drills, separate from the 32 sessions. Practise open voicings, triads, 7th shapes, and smooth voice leading.',
+  pathArpeggiosLink: 'Arpeggio appendix →',
   libraryTitle: 'Reference: all lessons',
   libraryLead:
     'The 13 visual lessons for electric guitar: fretboard, rhythm, scales, chords, keys and soloing. Look up any topic whenever you need it.',
@@ -168,6 +172,78 @@ const en = {
   lessonPractice: 'Practise licks from this lesson in Practice →',
   /** The last lesson's next step, under the eyebrow 'Review'. */
   lastLessonNext: 'Which quiz to do next →',
+  arpeggios: {
+    title: 'Arpeggio appendix',
+    lead: 'Optional finger-control and chord-tone exercises, separate from the 32 sessions. Pick any group below to hear how chord tones sit across the neck.',
+    backToIndex: '← All arpeggios',
+    backToSession: '← Back to session: {title}',
+    groups: {
+      openTriads: {
+        title: 'Group 1 · Foundations & open chords',
+        description: 'Pick open chords note by note, then shrink triads onto the top three strings.',
+      },
+      neckAndSevenths: {
+        title: 'Group 2 · Across the neck & 7th chords',
+        description: 'Break out of one box along single strings, two-octave shapes, and 7th chords.',
+      },
+      soloing: {
+        title: 'Group 3 · Soloing & chord changes',
+        description: 'Start on the 3rd or 5th, voice-lead inside four frets, and link arpeggios with scales.',
+      },
+    },
+    howItWorksTitle: '1. How it works',
+    fretboardTitle: '2. Fretboard map',
+    patternTitle: '3. Rhythm pattern',
+    backingTitle: '4. Apply on backing',
+    variant: 'Shape',
+    labels: 'Labels',
+    degrees: 'Degrees',
+    notes: 'Notes',
+    legendRoot: 'Root (1)',
+    legendThird: '3rd / ♭3',
+    legendFifth: '5th',
+    legendSeventh: '7th / ♭7',
+    legendStart: 'Start note',
+    legendBar1End: 'Bar 1 end (1)',
+    legendBar2Start: 'Bar 2 start (2)',
+    legendGuideFrom: '♭7 (steps down)',
+    legendGuideTo: '3 (1 fret lower)',
+    legendScale: 'Scale note',
+    direction: 'Direction',
+    directions: {
+      up: 'Up',
+      down: 'Down',
+      upDown: 'Up–down',
+    },
+    voiceLeadDirections: {
+      up: 'Up → down',
+      down: 'Down → up',
+      upDown: 'Up–down',
+    },
+    startNote: 'Start on',
+    starts: {
+      '1': 'Root (1)',
+      '3': '3rd',
+      '5': '5th',
+      b7: '♭7',
+    },
+    feel: 'Feel',
+    feels: {
+      straight: '4/4 straight',
+      shuffle: 'Shuffle',
+    },
+    tempo: 'Tempo',
+    bpm: '{bpm} BPM',
+    tabLabel: 'Arpeggio tab for {title}',
+    fretboardLabel: 'Fretboard for {title}',
+    backingLabel: 'Backing progression for {title}',
+    prevArpeggio: '← Previous arpeggio',
+    nextArpeggio: 'Next arpeggio →',
+    suggestedIn: 'Suggested in',
+    sessionCardTitle: 'Optional practice · Arpeggio appendix',
+    sessionCardNote:
+      'Want extra finger control? Try the matching arpeggio (optional — does not count toward finishing this session).',
+  },
 };
 
 export type UiStrings = typeof en;
@@ -201,6 +277,10 @@ const vi: UiStrings = {
     'Bắt đầu bằng một câu trong box 1, rồi tập chơi qua các lần đổi hợp âm và thu bản solo đầu tiên. Bạn có thể xem 13 bài theo chủ đề trong thư viện tra cứu.',
   pathLibraryLink: 'Khám phá thư viện →',
   pathConceptsLink: 'Các khái niệm →',
+  pathArpeggiosTitle: 'Phụ lục · Arpeggio',
+  pathArpeggiosBody:
+    'Các bài tập rải nốt của hợp âm và điều khiển ngón tùy chọn, tách biệt khỏi 32 buổi học. Luyện open chord, triad, hợp âm 7 và nối chuyển hợp âm mượt.',
+  pathArpeggiosLink: 'Phụ lục arpeggio →',
   libraryTitle: 'Thư viện: tất cả các bài',
   libraryLead:
     '13 bài học trực quan cho guitar điện: cần đàn, nhịp điệu, scale, hợp âm, giọng và solo. Tra cứu bất kỳ chủ đề nào khi bạn cần.',
@@ -328,6 +408,80 @@ const vi: UiStrings = {
   nextLesson: 'Bài tiếp theo →',
   lessonPractice: 'Tập lick của bài này trong app Luyện tập →',
   lastLessonNext: 'Nên làm bài đố nào tiếp →',
+  arpeggios: {
+    title: 'Phụ lục arpeggio',
+    lead: 'Các bài tập luyện ngón và làm rõ nốt của hợp âm, tách biệt hoàn toàn khỏi 32 buổi học. Chọn một nhóm bên dưới để nghe từng bậc nằm trên cần đàn.',
+    backToIndex: '← Tất cả bài arpeggio',
+    backToSession: '← Quay lại buổi học: {title}',
+    groups: {
+      openTriads: {
+        title: 'Nhóm 1 · Nền tảng & open chord',
+        description: 'Gảy từng nốt trên open chord quen thuộc, rồi thu gọn triad lên 3 dây đầu.',
+      },
+      neckAndSevenths: {
+        title: 'Nhóm 2 · Chạy dọc cần đàn & hợp âm 7',
+        description:
+          'Thoát khỏi một box cố định bằng cách chạy trên 1 dây, shape 2 quãng 8 và hợp âm 7.',
+      },
+      soloing: {
+        title: 'Nhóm 3 · Ứng dụng solo & chuyển hợp âm',
+        description:
+          'Xuất phát từ bậc 3 hoặc bậc 5, nối hợp âm tại chỗ trong vùng 4 phím và kết hợp arpeggio với scale.',
+      },
+    },
+    howItWorksTitle: '1. Cách hoạt động',
+    fretboardTitle: '2. Bản đồ trên cần đàn',
+    patternTitle: '3. Mẫu tập theo nhịp',
+    backingTitle: '4. Áp dụng trên backing',
+    variant: 'Mẫu',
+    labels: 'Nhãn',
+    degrees: 'Bậc',
+    notes: 'Nốt',
+    legendRoot: 'Root (1)',
+    legendThird: 'Bậc 3 / ♭3',
+    legendFifth: 'Bậc 5',
+    legendSeventh: 'Bậc 7 / ♭7',
+    legendStart: 'Nốt xuất phát',
+    legendBar1End: 'Cuối bar 1 (1)',
+    legendBar2Start: 'Đầu bar 2 (2)',
+    legendGuideFrom: '♭7 (lùi xuống)',
+    legendGuideTo: 'Bậc 3 (thấp hơn 1 phím)',
+    legendScale: 'Nốt của scale',
+    direction: 'Hướng',
+    directions: {
+      up: 'Lên',
+      down: 'Xuống',
+      upDown: 'Lên–xuống',
+    },
+    voiceLeadDirections: {
+      up: 'Lên → xuống',
+      down: 'Xuống → lên',
+      upDown: 'Lên–xuống',
+    },
+    startNote: 'Xuất phát từ',
+    starts: {
+      '1': 'Root (1)',
+      '3': 'Bậc 3',
+      '5': 'Bậc 5',
+      b7: 'Bậc ♭7',
+    },
+    feel: 'Nhịp',
+    feels: {
+      straight: '4/4 thẳng',
+      shuffle: 'Shuffle',
+    },
+    tempo: 'Tempo',
+    bpm: '{bpm} BPM',
+    tabLabel: 'Tab arpeggio cho {title}',
+    fretboardLabel: 'Cần đàn cho {title}',
+    backingLabel: 'Vòng hợp âm cho {title}',
+    prevArpeggio: '← Bài arpeggio trước',
+    nextArpeggio: 'Bài arpeggio tiếp →',
+    suggestedIn: 'Gợi ý trong',
+    sessionCardTitle: 'Luyện tay tùy chọn · Phụ lục arpeggio',
+    sessionCardNote:
+      'Muốn đổi gió và luyện ngón thêm? Thử bài arpeggio liên quan (không bắt buộc, không ảnh hưởng tiến độ buổi học).',
+  },
 };
 
 export const UI: Readonly<Record<Lang, UiStrings>> = { en, vi };

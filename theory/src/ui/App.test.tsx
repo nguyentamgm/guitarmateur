@@ -2327,4 +2327,236 @@ describe('Theory app', () => {
     render('/theory/s/beat-and-bar');
     expect(container.querySelector('main a[href^="/ear-training"]')).toBeNull();
   });
+
+  it('links to the arpeggio appendix from PathPage without changing the shared header', () => {
+    render('/theory');
+    const headerLinks = [...container.querySelectorAll('header.topbar nav a')].map(
+      (a) => a.textContent,
+    );
+    expect(headerLinks).toEqual(['Practice', 'Ear training', 'Theory', 'Tests']);
+
+    const appendixLink = container.querySelector('a[href="/theory/arpeggios"]')!;
+    expect(appendixLink).not.toBeNull();
+    click(appendixLink);
+    expect(window.location.pathname).toBe('/theory/arpeggios');
+    expect(text()).toContain('Arpeggio appendix');
+    expect(container.querySelectorAll('#openTriads, #neckAndSevenths, #soloing')).toHaveLength(3);
+
+    click(container.querySelector('button[lang="vi"]')!);
+    expect(text()).toContain('Phụ lục arpeggio');
+  });
+
+  it('navigates from session 1 appendix card to open-em-e, compares Em and E, and links back without touching session ticks', () => {
+    const { player, plucked } = fakePlayer();
+    render('/theory/s/major-or-minor', player);
+    const done = () => container.querySelector('section#done')!;
+    done().querySelectorAll('input[type="checkbox"]').forEach(click);
+    expect(done().textContent).toContain('Session complete.');
+    const savedTicks = localStorage.getItem(SESSIONS_STORAGE_KEY);
+    expect(savedTicks).not.toBeNull();
+
+    const link = container.querySelector(
+      '#play .session-appendix a[href="/theory/arpeggios/open-em-e?from=major-or-minor"]',
+    )!;
+    expect(link).not.toBeNull();
+    click(link);
+    expect(window.location.pathname).toBe('/theory/arpeggios/open-em-e');
+
+    // Em: string 3 open (G3 = MIDI 55)
+    click(container.querySelector('#fretboard .dot[aria-label*="fret 0, string 3"]')!);
+    expect(plucked.at(-1)).toBe(55);
+
+    // Switch to E: string 3 fret 1 (G#3 = MIDI 56)
+    const eBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+      b.textContent?.startsWith('E ('),
+    )!;
+    click(eBtn);
+    click(container.querySelector('#fretboard .dot[aria-label*="fret 1, string 3"]')!);
+    expect(plucked.at(-1)).toBe(56);
+
+    // Back-to-session link returns to Session 1
+    const back = container.querySelector('a.back[href="/theory/s/major-or-minor"]')!;
+    expect(back).not.toBeNull();
+    click(back);
+    expect(window.location.pathname).toBe('/theory/s/major-or-minor');
+
+    // The optional appendix never changes the session's ticks or its done state
+    expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBe(savedTicks);
+    expect(done().textContent).toContain('Session complete.');
+  });
+
+  it('navigates from session 10 appendix card to open-pop-flow, renders 4-bar tab with bar lines, and plays accented bar starts', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, clicks } = fakePlayer();
+      render('/theory/s/the-six-chord', player);
+      const link = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/open-pop-flow?from=the-six-chord"]',
+      )!;
+      expect(link).not.toBeNull();
+      click(link);
+      expect(window.location.pathname).toBe('/theory/arpeggios/open-pop-flow');
+
+      // 4 bars (G | C | D | Em) with 3 bar lines and 16 quarter notes
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      expect(container.querySelectorAll('#pattern .tabnum')).toHaveLength(16);
+
+      // Start clock and verify beat 1 of bar 1 and bar 2 are accented (76 BPM ≈ 789ms/beat)
+      const startBtn = [...container.querySelectorAll('#pattern button')].find(
+        (b) => b.textContent === 'Start',
+      )!;
+      click(startBtn);
+      act(() => vi.advanceTimersByTime(4_200));
+      expect(clicks.slice(0, 5)).toEqual([true, false, false, false, true]);
+
+      // Switching to D (V) shows its open shape with 2 muted bass strings
+      const dBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+        b.textContent?.startsWith('D ('),
+      )!;
+      click(dBtn);
+      expect(container.querySelectorAll('#fretboard .mutex')).toHaveLength(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('dom7-one-octave: the A triad drops the ♭7 highlight, and Shuffle swings the eighth notes that play even when straight', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/arpeggios/dom7-one-octave', player);
+
+      // A7 lights its ♭7; the A triad variant drops it from the neck and the legend
+      expect(container.querySelectorAll('#fretboard .dot.homeMajor')).toHaveLength(1);
+      expect(container.querySelector('#fretboard .legend')?.textContent).toContain('7th / ♭7');
+      const triadBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+        b.textContent?.startsWith('A triad'),
+      )!;
+      click(triadBtn);
+      expect(container.querySelectorAll('#fretboard .dot.homeMajor')).toHaveLength(0);
+      expect(container.querySelector('#fretboard .legend')?.textContent).not.toContain('7th / ♭7');
+
+      // Back to A7: straight vs Shuffle eighth-note lengths
+      const a7Btn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+        b.textContent?.startsWith('A7 '),
+      )!;
+      click(a7Btn);
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThanOrEqual(2);
+      expect(plucks[0]!.length).toBeCloseTo(plucks[1]!.length!, 4);
+      click(patternBtn('Stop'));
+
+      click(patternBtn('Shuffle'));
+      const beforeShuffle = plucks.length;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      const shufflePlucks = plucks.slice(beforeShuffle);
+      expect(shufflePlucks.length).toBeGreaterThanOrEqual(2);
+      expect(shufflePlucks[0]!.length).toBeGreaterThan(shufflePlucks[1]!.length! * 1.8);
+      click(patternBtn('Stop'));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('blues-12-bar-dom7: the 12-bar tab fills 12 bars of eighth notes and loads with a Shuffle feel', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucks } = fakePlayer();
+      render('/theory/arpeggios/blues-12-bar-dom7', player);
+
+      // 12 bars (11 bar lines) of 8 eighth notes
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(11);
+      expect(container.querySelectorAll('#pattern .tabnum')).toHaveLength(96);
+
+      // Shuffle is the default feel on load
+      const patternBtn = (label: string) =>
+        [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(500));
+      expect(plucks.length).toBeGreaterThanOrEqual(2);
+      expect(plucks[0]!.length).toBeGreaterThan(plucks[1]!.length! * 1.8);
+      click(patternBtn('Stop'));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('voice-leading-up-down: marks where bar 1 hands over to bar 2 and switches between Up → down and Down → up', () => {
+    render('/theory/arpeggios/voice-leading-up-down');
+    const tabLabels = () =>
+      [...container.querySelectorAll('#pattern .tabnum')].map((el) => el.getAttribute('aria-label'));
+
+    // G → C share G at string 4 fret 5, so one dot carries the 1→2 mark
+    expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+    expect(container.querySelector('#fretboard text.mark')?.textContent).toBe('1→2');
+    expect(tabLabels()[0]).toBe('String 6: 3');
+
+    // Down → up starts bar 1 from the top (Down→up per bar: logic in arpeggio.test.ts)
+    const patternBtn = (label: string) =>
+      [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+    click(patternBtn('Down → up'));
+    expect(tabLabels()[0]).toBe('String 4: 5');
+    click(patternBtn('Up → down'));
+
+    // Two-chord C → D variant: no shared note, so a guideline joins bar 1's end (1) to bar 2's start (2)
+    const variantBtn = (prefix: string) =>
+      [...container.querySelectorAll('#fretboard button')].find((b) =>
+        b.textContent?.startsWith(prefix),
+      )!;
+    click(variantBtn('IV → V'));
+    expect(container.querySelectorAll('#fretboard .guideline')).toHaveLength(1);
+    expect([...container.querySelectorAll('#fretboard text.mark')].map((el) => el.textContent)).toEqual([
+      '2',
+      '1',
+    ]);
+    expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(1);
+
+    // Two-chord D → G variant meets on shared D4 (string 2 fret 3), so 1→2 replaces the guideline
+    click(variantBtn('V → I'));
+    expect(container.querySelectorAll('#fretboard .guideline')).toHaveLength(0);
+    expect(container.querySelector('#fretboard text.mark')?.textContent).toBe('1→2');
+  });
+
+  it('minor-triad-in-box-1: lights 1–♭3–5 against dimmed 4/♭7 and lays the phrase out in bars per direction', () => {
+    render('/theory/arpeggios/minor-triad-in-box-1');
+
+    // Am box 1 (frets 5–8): triad tones lit, passing notes dimmed
+    expect(
+      [...container.querySelectorAll('#fretboard .dot:not(.dim) text')].map((el) => el.textContent),
+    ).toEqual(['1', '♭3', '5', '1', '♭3', '5', '1', '♭3']);
+    expect(
+      [...container.querySelectorAll('#fretboard .dot.dim text')].map((el) => el.textContent),
+    ).toEqual(['4', '♭7', '4', '♭7']);
+
+    // Up is a 2-bar phrase; Up–down is 4 bars of 4 notes
+    const patternBtn = (label: string) =>
+      [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+    expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(1);
+    click(patternBtn('Up–down'));
+    expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+    expect(container.querySelectorAll('#pattern .tabnum')).toHaveLength(16);
+  });
+
+  it('dom7-with-blues-scale: a "suggested in" link opens the other session that lists the same appendix card', () => {
+    render('/theory/arpeggios/dom7-with-blues-scale?from=guide-tones');
+    expect(container.querySelector('a.back[href="/theory/s/guide-tones"]')).not.toBeNull();
+    click(container.querySelector('a[href="/theory/s/phrasing-and-motifs"]')!);
+    expect(window.location.pathname).toBe('/theory/s/phrasing-and-motifs');
+    expect(
+      container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/dom7-with-blues-scale?from=phrasing-and-motifs"]',
+      ),
+    ).not.toBeNull();
+  });
 });

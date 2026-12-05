@@ -1,6 +1,7 @@
 import { SITE_SECTIONS } from '@shared/ui/siteSections';
 import { LESSONS } from '../lessons';
 import {
+  ARPEGGIOS_SLUG,
   CONCEPTS_SLUG,
   LIBRARY_SLUG,
   REVIEW_SLUG,
@@ -12,6 +13,7 @@ import {
 
 const isLesson = (slug: string) => slug === 'pentatonic-map';
 const isSession = (slug: string) => slug === 'major-or-minor';
+const isArpeggio = (slug: string) => slug === 'open-em-e';
 
 describe('parseRoute', () => {
   it('maps /theory and /theory/ to the path', () => {
@@ -57,6 +59,23 @@ describe('parseRoute', () => {
     });
   });
 
+  it('maps /theory/arpeggios and /theory/arpeggios/<slug> to the appendix', () => {
+    expect(parseRoute('/theory/arpeggios', isLesson, isSession, isArpeggio)).toEqual({
+      page: 'arpeggios',
+    });
+    expect(parseRoute('/theory/arpeggios/', isLesson, isSession, isArpeggio)).toEqual({
+      page: 'arpeggios',
+    });
+    expect(parseRoute('/theory/arpeggios/open-em-e', isLesson, isSession, isArpeggio)).toEqual({
+      page: 'arpeggio',
+      slug: 'open-em-e',
+    });
+    expect(parseRoute('/theory/arpeggios/nope', isLesson, isSession, isArpeggio)).toEqual({
+      page: 'notFound',
+      path: '/theory/arpeggios/nope',
+    });
+  });
+
   it('maps a known slug to its lesson, with or without a trailing slash', () => {
     expect(parseRoute('/theory/pentatonic-map', isLesson, isSession)).toEqual({
       page: 'lesson',
@@ -88,19 +107,27 @@ describe('hrefFor', () => {
       { page: 'library' },
       { page: 'concepts' },
       { page: 'review' },
+      { page: 'arpeggios' },
+      { page: 'arpeggio', slug: 'open-em-e' },
       { page: 'session', slug: 'major-or-minor' },
       { page: 'lesson', slug: 'pentatonic-map' },
       { page: 'notFound', path: '/theory/nope' },
     ];
     for (const route of routes) {
-      expect(parseRoute(hrefFor(route), isLesson, isSession)).toEqual(route);
+      expect(parseRoute(hrefFor(route), isLesson, isSession, isArpeggio)).toEqual(route);
     }
   });
 });
 
 describe('reserved slugs', () => {
-  it('ensures no lesson slug is review, library, concepts or s', () => {
-    const reserved = new Set([REVIEW_SLUG, LIBRARY_SLUG, CONCEPTS_SLUG, SESSION_PREFIX]);
+  it('ensures no lesson slug is review, library, concepts, arpeggios or s', () => {
+    const reserved = new Set([
+      REVIEW_SLUG,
+      LIBRARY_SLUG,
+      CONCEPTS_SLUG,
+      ARPEGGIOS_SLUG,
+      SESSION_PREFIX,
+    ]);
     for (const lesson of LESSONS) {
       expect(reserved.has(lesson.slug)).toBe(false);
     }

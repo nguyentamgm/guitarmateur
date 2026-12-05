@@ -3,7 +3,7 @@ import { EIGHTHS_PER_BAR, STYLE_SWINGS, chordMidis } from '../../core/audio';
 import { parseNote } from '../../core/music';
 import { lickNotes, lickNotesFrom, lickPlan, planGlide } from '../../lessons/blues';
 import { guideTonePositions, soloWindow, toneIn } from '../../lessons/solo';
-import { chordIn, type Block } from '../../sessions';
+import { chordIn, resolveBackingKey, type Block } from '../../sessions';
 import { chordShape, shapeMidis } from '../../sessions/voicing';
 import { BarGrid } from '../BarGrid';
 import { useTheory } from '../context';
@@ -25,14 +25,25 @@ export function BackingTrack({
   label: string;
 }) {
   const { player, ui } = useTheory();
-  const [tonic, setTonic] = useState(block.in.tonic);
+  const initialKey =
+    block.keys &&
+    !block.keys.includes(block.in.tonic) &&
+    block.in.mode === 'minor' &&
+    block.keys.includes(`${block.in.tonic}m`)
+      ? `${block.in.tonic}m`
+      : block.in.tonic;
+  const [selectedKey, setSelectedKey] = useState(initialKey);
+  const activeKey = useMemo(
+    () => resolveBackingKey(selectedKey, block.in.mode),
+    [selectedKey, block.in.mode],
+  );
   const [bpm, setBpm] = useState(block.bpm);
   const speed = useSessionStrumSpeed();
   const strums = block.style === 'strum' || block.style === 'comp';
   const swing = STYLE_SWINGS[block.style] ? 1 : 0;
   const box = useMemo(
-    () => block.scale && soloWindow(parseNote(tonic), block.scale, block.notesPerString),
-    [block.scale, block.notesPerString, tonic],
+    () => block.scale && soloWindow(parseNote(activeKey.tonic), block.scale, block.notesPerString),
+    [block.scale, block.notesPerString, activeKey],
   );
   const callPlans = useMemo(() => {
     if (!block.call) return null;
@@ -40,20 +51,20 @@ export function BackingTrack({
       block.notesPerString === 3 && box
         ? lickNotesFrom(box.notes, block.call)
         : lickNotes(
-            parseNote(tonic),
+            parseNote(activeKey.tonic),
             block.call,
             1,
             block.scale === 'minorBlues' ? block.scale : undefined,
           );
     return new Map(lickPlan(notes).map((plan) => [plan.cell, plan]));
-  }, [block.call, block.notesPerString, block.scale, box, tonic]);
+  }, [block.call, block.notesPerString, block.scale, box, activeKey]);
   useEffect(() => {
     if (block.call) return () => player.cancel();
   }, [block.call, player]);
   const bars = useMemo(
     () =>
       block.bars.map((spec) => {
-        const { roman, symbol, chord } = chordIn({ tonic, mode: block.in.mode }, spec);
+        const { roman, symbol, chord } = chordIn(activeKey, spec);
         const midis = strums
           ? shapeMidis(chordShape(chord))
           : block.fullChords
@@ -66,7 +77,7 @@ export function BackingTrack({
           midis,
         };
       }),
-    [block, tonic, strums],
+    [block, activeKey, strums],
   );
   const backing = useBacking(
     bars,
@@ -115,10 +126,10 @@ export function BackingTrack({
           <ChipGroup
             label={ui.session.key}
             items={block.keys.map((k) => ({ value: k, text: k }))}
-            value={tonic}
+            value={selectedKey}
             onChange={(key) => {
               backing.stop();
-              setTonic(key);
+              setSelectedKey(key);
             }}
           />
         )}
