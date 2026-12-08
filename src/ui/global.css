@@ -2,13 +2,25 @@
    comes from shared/ui/*.css, imported first in main.tsx; Practice's accent is lime via
    `data-app="practice"` on <html>. */
 
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 a {
   text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.practice-hero {
+  margin-bottom: 34px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.practice-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 input[type='range'] {
@@ -17,10 +29,6 @@ input[type='range'] {
 /* A thin box above phone width; below it the shared 40px slider box (controls.css) applies. */
 @media (min-width: 561px) {
   input[type='range'] { height: 4px; }
-}
-
-::selection {
-  background: color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 /* The playback bar's gaps; at phone width they tighten so it stays short while it sticks. */

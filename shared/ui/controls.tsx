@@ -4,7 +4,12 @@
  */
 import { useId, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 
-const ARROW_STEP: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+const ARROW_STEP: Record<string, number> = {
+  ArrowRight: 1,
+  ArrowDown: 1,
+  ArrowLeft: -1,
+  ArrowUp: -1,
+};
 
 /**
  * Arrow keys move to the next / previous radio of the group (wrapping) and check it, as native
@@ -41,7 +46,13 @@ export function RadioGroup({
   children: ReactNode;
 }) {
   return (
-    <div className={className} style={style} role="radiogroup" aria-label={label} onKeyDown={(e) => radioKeys(e, manual)}>
+    <div
+      className={className}
+      style={style}
+      role="radiogroup"
+      aria-label={label}
+      onKeyDown={(e) => radioKeys(e, manual)}
+    >
       {children}
     </div>
   );
@@ -73,7 +84,9 @@ export function Chip({
   disabled?: boolean;
   className?: string;
 }) {
-  const state = radio ? { role: 'radio', 'aria-checked': pressed, tabIndex: pressed || tabStop ? 0 : -1 } : { 'aria-pressed': pressed };
+  const state = radio
+    ? { role: 'radio', 'aria-checked': pressed, tabIndex: pressed || tabStop ? 0 : -1 }
+    : { 'aria-pressed': pressed };
   const base = words ? 'chip text' : 'chip';
   return (
     <button
@@ -109,7 +122,13 @@ export function ChipGroup<T extends string | number>({
     <RadioGroup className="group" label={label} manual={manual}>
       <span aria-hidden="true">{label}</span>
       {items.map((it, i) => (
-        <Chip key={it.value} radio pressed={it.value === value} tabStop={none && i === 0} onClick={() => onChange(it.value)}>
+        <Chip
+          key={it.value}
+          radio
+          pressed={it.value === value}
+          tabStop={none && i === 0}
+          onClick={() => onChange(it.value)}
+        >
           {it.text}
         </Chip>
       ))}
@@ -118,7 +137,19 @@ export function ChipGroup<T extends string | number>({
 }
 
 /** Two chips, off and on. */
-export function OnOff({ label, on, off, value, onChange }: { label: string; on: string; off: string; value: boolean; onChange(v: boolean): void }) {
+export function OnOff({
+  label,
+  on,
+  off,
+  value,
+  onChange,
+}: {
+  label: string;
+  on: string;
+  off: string;
+  value: boolean;
+  onChange(v: boolean): void;
+}) {
   return (
     <ChipGroup<'on' | 'off'>
       label={label}
@@ -209,7 +240,12 @@ export function Button({
 }) {
   const base = ghost ? 'btn ghost' : 'btn';
   return (
-    <button type="button" className={className ? `${base} ${className}` : base} disabled={disabled} onClick={onClick}>
+    <button
+      type="button"
+      className={className ? `${base} ${className}` : base}
+      disabled={disabled}
+      onClick={onClick}
+    >
       {children}
     </button>
   );
@@ -285,5 +321,36 @@ export function Slider({
       <output>{text}</output>
       {children}
     </label>
+  );
+}
+
+/** A labelled completion bar (`role="progressbar"`): caller supplies the translated label. */
+export function ProgressMeter({
+  label,
+  value,
+  max,
+}: {
+  label: string;
+  value: number;
+  max: number;
+}) {
+  const pct = max > 0 ? Math.round((value / max) * 100) : 0;
+  return (
+    <div className="progress-meter">
+      <div className="progress-head">
+        <span className="progress-label">{label}</span>
+        <span className="progress-count">{`${pct}%`}</span>
+      </div>
+      <div
+        className="progress-track"
+        role="progressbar"
+        aria-valuenow={value}
+        aria-valuemin={0}
+        aria-valuemax={max}
+        aria-label={label}
+      >
+        <div className="progress-fill" style={{ width: `${pct}%` }} />
+      </div>
+    </div>
   );
 }

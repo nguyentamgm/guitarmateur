@@ -128,20 +128,20 @@ export function App() {
         onLanguage={(language) => dispatch({ type: 'setLanguage', language })}
       />
       {/* Same 1000px column as the site header (and Theory's pages). */}
-      <main style={{ display: 'block', maxWidth: 1032, margin: '0 auto', padding: '30px 16px 70px' }}>
-        <div style={{ marginBottom: 34 }}>
-          <div style={{ fontSize: 14, color: theme.muted, fontWeight: 600 }}>{t('app.kicker')}</div>
-          <h1 style={{ fontSize: 'clamp(1.8rem, 4.2vw, 2.5rem)', margin: '6px 0 8px' }}>
+      <main style={{ display: 'block', maxWidth: 1032, margin: '0 auto', padding: '32px 16px 72px' }}>
+        <div className="practice-hero">
+          <div className="eyebrow">{t('app.kicker')}</div>
+          <h1 style={{ fontSize: 'clamp(1.9rem, 4.4vw, 2.75rem)', margin: '8px 0 10px' }}>
             {t('nav.practice')}
           </h1>
-          <p style={{ margin: 0, color: theme.muted, fontSize: 16, maxWidth: 620, lineHeight: 1.5 }}>
+          <p style={{ margin: 0, color: theme.muted, fontSize: 16, maxWidth: 640, lineHeight: 1.55 }}>
             {t('app.subtitle')}
           </p>
-          <p style={{ margin: '10px 0 0', color: theme.subtle, fontSize: 14 }}>
+          <p style={{ margin: '8px 0 0', color: theme.subtle, fontSize: 14 }}>
             {t('app.playAlongNote')}
           </p>
           {/* This page's own actions, in the page rather than the site header. */}
-          <div role="group" aria-label={t('common.actions')} style={{ marginTop: 16, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <div role="group" aria-label={t('common.actions')} className="practice-actions">
             <button onClick={handleShare} type="button" className="btn ghost">
               {copied ? t('common.shareCopied') : t('common.share')}
             </button>

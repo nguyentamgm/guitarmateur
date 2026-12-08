@@ -3,11 +3,11 @@
    default, Practice sets `data-app="practice"` on <html> for lime. Fonts: each page's index.html
    loads Bricolage Grotesque, Be Vietnam Pro (covers Vietnamese) and JetBrains Mono. */
 :root {
-  --bg: #e9edf0; --surface: #f6f8f9; --ink: #121a21; --muted: #54606b; --line: #c9d1d8;
-  --accent: #2958d3; --accent-ink: #ffffff; --amber: #e0951a; --amber-ink: #1e1407;
+  --bg: #f4f1ea; --surface: #fcfbf8; --ink: #1b1916; --muted: #5d574e; --line: #ddd6ca;
+  --accent: #2553c7; --accent-ink: #ffffff; --amber: #df8f16; --amber-ink: #1e1407;
   /* Text on light --bg / --surface needs 4.5:1; --amber stays bright for fills and --wood. */
-  --amber-text: #965600;
-  /* Text on the page needs 4.5:1 (the accent above); on the dark wood the old, lighter blue keeps 3:1. */
+  --amber-text: #8f5000;
+  /* Text on the page needs 4.5:1 (the accent above); on the dark wood the lighter blue keeps 3:1. */
   --neck-accent: #2f64f0; --neck-accent-ink: #ffffff;
   --wood: #2b211b; --wood-edge: #1c1511; --fret: #aeb4ba; --nut: #e7e1d3; --string: #cfc8b8;
   --inlay: #4a3b30; --dot: #ece6d9; --dot-ink: #1a1511; --fretnum: #6b7680;
@@ -15,30 +15,42 @@
   --f-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   /* Radius: chips, buttons, panels, boards. */
-  --r-chip: 7px; --r-btn: 8px; --r-panel: 12px; --r-board: 14px;
+  --r-chip: 7px; --r-btn: 9px; --r-panel: 12px; --r-board: 15px;
   /* Spacing steps. */
   --s-1: 4px; --s-2: 6px; --s-3: 10px; --s-4: 14px; --s-5: 18px; --s-6: 24px;
   /* Type scale: labels and chips, small text, body. */
   --t-label: 0.78rem; --t-chip: 0.82rem; --t-small: 0.88rem; --t-body: 16px;
-  /* Elevation. */
-  --shadow-float: 0 4px 14px rgba(0, 0, 0, 0.08);
+  /* Elevation & ambient backdrop. */
+  --shadow-card: 0 1px 2px rgba(27, 25, 22, 0.05), 0 4px 12px rgba(27, 25, 22, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(27, 25, 22, 0.08), 0 10px 24px rgba(27, 25, 22, 0.06);
+  --shadow-float: 0 6px 20px rgba(27, 25, 22, 0.1);
+  --bg-glow-1: color-mix(in srgb, var(--accent) 5.5%, transparent);
+  --bg-glow-2: color-mix(in srgb, var(--amber) 5.5%, transparent);
+  --bg-glow-3: color-mix(in srgb, var(--wood) 4%, transparent);
+  --bg-grain-opacity: 0.04;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0e1317; --surface: #151c22; --ink: #e5eaee; --muted: #94a1ac; --line: #26313a;
-    --accent: #5a8bff; --accent-ink: #06102a; --amber: #f1b13c; --amber-ink: #1e1407;
+    --bg: #121110; --surface: #1b1917; --ink: #efece6; --muted: #a19b90; --line: #2e2a25;
+    --accent: #6694ff; --accent-ink: #07112b; --amber: #f1b13c; --amber-ink: #1e1407;
     --amber-text: #f1b13c;
-    --neck-accent: #5a8bff; --neck-accent-ink: #06102a;
+    --neck-accent: #6694ff; --neck-accent-ink: #07112b;
     --wood: #251c17; --wood-edge: #3a2e26; --fret: #8e959c; --nut: #cfc8b8; --string: #b8b1a2;
     --inlay: #3e3229; --dot: #e3dccd; --dot-ink: #17120e; --fretnum: #7d8994;
-    --shadow-float: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 4px 14px rgba(0, 0, 0, 0.22);
+    --shadow-card-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 12px 28px rgba(0, 0, 0, 0.28);
+    --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.42);
+    --bg-glow-1: color-mix(in srgb, var(--accent) 7.5%, transparent);
+    --bg-glow-2: color-mix(in srgb, var(--amber) 5%, transparent);
+    --bg-glow-3: color-mix(in srgb, var(--wood) 16%, transparent);
+    --bg-grain-opacity: 0.055;
     color-scheme: dark;
   }
 }
 /* Practice's accent (after the dark block, so it wins in both schemes). The light page's lime is
    dark for contrast on the light background; on the dark wood the neck uses a brighter one. */
-:root[data-app='practice'] { --accent: #446d0d; --accent-ink: #ffffff; --neck-accent: #b5e04a; --neck-accent-ink: #18210a; }
+:root[data-app='practice'] { --accent: #3f690b; --accent-ink: #ffffff; --neck-accent: #b5e04a; --neck-accent-ink: #18210a; }
 @media (prefers-color-scheme: dark) {
-  :root[data-app='practice']:not([data-theme='light']) { --accent: #c3f04b; --accent-ink: #0c0e0d; --neck-accent: #c3f04b; --neck-accent-ink: #0c0e0d; }
+  :root[data-app='practice']:not([data-theme='light']) { --accent: #c3f04b; --accent-ink: #0e1209; --neck-accent: #c3f04b; --neck-accent-ink: #0e1209; }
 }

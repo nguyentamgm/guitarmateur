@@ -17,6 +17,7 @@ const en = {
   pathStart: 'Start here →',
   pathContinue: 'Continue: {title} →',
   pathAllDone: 'You have completed every session.',
+  pathProgress: '{done} of {total} sessions complete',
   pathStage: {
     A: 'Ears and hands',
     B: 'Three chords, many songs',
@@ -260,6 +261,7 @@ const vi: UiStrings = {
   pathStart: 'Bắt đầu ở đây →',
   pathContinue: 'Học tiếp: {title} →',
   pathAllDone: 'Bạn đã hoàn thành tất cả các buổi học.',
+  pathProgress: 'Đã xong {done} / {total} buổi học',
   pathStage: {
     A: 'Tai và tay',
     B: 'Ba hợp âm, nhiều bài hát',

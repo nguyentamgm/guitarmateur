@@ -31,23 +31,23 @@ For inline styles in Practice (`src/ui/`), read CSS variables via [`src/ui/theme
 
 | Token | Light | Dark | Role |
 | --- | --- | --- | --- |
-| `--bg` | `#e9edf0` | `#0e1317` | Page background & recessed controls |
-| `--surface` | `#f6f8f9` | `#151c22` | Cards (`.board`), floating panels |
-| `--ink` | `#121a21` | `#e5eaee` | Primary text |
-| `--muted` | `#54606b` | `#94a1ac` | Secondary text, uppercase labels |
-| `--line` | `#c9d1d8` | `#26313a` | Hairline borders, dividers |
+| `--bg` | `#f4f1ea` | `#121110` | Warm studio paper / deep charcoal page background & recessed controls |
+| `--surface` | `#fcfbf8` | `#1b1917` | Cards (`.board`), floating panels |
+| `--ink` | `#1b1916` | `#efece6` | Primary text |
+| `--muted` | `#5d574e` | `#a19b90` | Secondary text, uppercase labels |
+| `--line` | `#ddd6ca` | `#2e2a25` | Hairline borders, dividers |
 
 ### Accents & semantic contrast pairs
 
 | Token | Light (Theory / Practice) | Dark (Theory / Practice) | Role & contrast rule |
 | --- | --- | --- | --- |
-| `--accent` | `#2958d3` / `#446d0d` | `#5a8bff` / `#c3f04b` | Primary action, links, active bar, right/done indicator (≥ 4.5:1 on `--bg`/`--surface`) |
-| `--accent-ink` | `#ffffff` / `#ffffff` | `#06102a` / `#0c0e0d` | Text on `--accent` fill |
-| `--neck-accent` | `#2f64f0` / `#b5e04a` | `#5a8bff` / `#c3f04b` | Active dots/frames on dark `--wood` |
-| `--neck-accent-ink` | `#ffffff` / `#18210a` | `#06102a` / `#0c0e0d` | Text on `--neck-accent` dot fill |
-| `--amber` | `#e0951a` | `#f1b13c` | Warning/miss fills, borders, SVG strokes, and text on dark `--wood` (pair fills with `--amber-ink`) |
+| `--accent` | `#2553c7` / `#3f690b` | `#6694ff` / `#c3f04b` | Primary action, links, active bar, right/done indicator (≥ 4.5:1 on `--bg`/`--surface`) |
+| `--accent-ink` | `#ffffff` / `#ffffff` | `#07112b` / `#0e1209` | Text on `--accent` fill |
+| `--neck-accent` | `#2f64f0` / `#b5e04a` | `#6694ff` / `#c3f04b` | Active dots/frames on dark `--wood` |
+| `--neck-accent-ink` | `#ffffff` / `#18210a` | `#07112b` / `#0e1209` | Text on `--neck-accent` dot fill |
+| `--amber` | `#df8f16` | `#f1b13c` | Warning/miss fills, borders, SVG strokes, and text on dark `--wood` (pair fills with `--amber-ink`) |
 | `--amber-ink` | `#1e1407` | `#1e1407` | Text on `--amber` fill |
-| `--amber-text` | `#965600` | `#f1b13c` | Amber foreground text/glyphs on light `--bg` / `--surface` (4.92:1 on `--bg`, 5.43:1 on `--surface`) |
+| `--amber-text` | `#8f5000` | `#f1b13c` | Amber foreground text/glyphs on light `--bg` / `--surface` (≥ 4.5:1 on `--bg`/`--surface`) |
 
 > **Warning/miss color rule**: Ear training and Theory never use red for wrong answers — use `--amber` for fills/borders and `--amber-text` for foreground text on `--bg`/`--surface`.
 
@@ -62,8 +62,9 @@ For inline styles in Practice (`src/ui/`), read CSS variables via [`src/ui/theme
 | **Fonts** | `--f-display`, `--f-body`, `--f-mono` | Display for headings/brand; body for prose/text chips; mono for BPM, frets, tab, Roman numerals, uppercase labels |
 | **Type scale** | `--t-label` (`0.78rem`), `--t-chip` (`0.82rem`), `--t-small` (`0.88rem`), `--t-body` (`16px`) | Headings `h1`–`h3` scaled in `base.css` |
 | **Spacing** | `--s-1` (`4px`), `--s-2` (`6px`), `--s-3` (`10px`), `--s-4` (`14px`), `--s-5` (`18px`), `--s-6` (`24px`) | Use for gaps and padding |
-| **Radii** | `--r-chip` (`7px`), `--r-btn` (`8px`), `--r-panel` (`12px`), `--r-board` (`14px`) | Match component hierarchy |
-| **Elevation** | `--shadow-float` | Floating overlays (e.g. sticky bars) |
+| **Radii** | `--r-chip` (`7px`), `--r-btn` (`9px`), `--r-panel` (`12px`), `--r-board` (`15px`) | Match component hierarchy |
+| **Elevation** | `--shadow-card`, `--shadow-card-hover`, `--shadow-float` | Soft card depth, interactive hover lift, floating overlays (e.g. sticky bars) |
+| **Backdrop** | `--bg-glow-1`, `--bg-glow-2`, `--bg-glow-3`, `--bg-grain-opacity` | Subtle tonal ambient gradient, organic distortion contours, and fine grain behind content (`base.css`) |
 
 ## 4. Shared UI inventory (`shared/ui/`)
 
