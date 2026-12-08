@@ -1,4 +1,4 @@
-import { Fragment, type MouseEvent } from 'react';
+import { Fragment, useEffect, type MouseEvent } from 'react';
 import { RadioGroup } from './controls';
 import { GlobeIcon } from './GlobeIcon';
 import { SITE_SECTIONS, type SiteSection } from './siteSections';
@@ -37,6 +37,17 @@ export function SiteHeader<L extends string>({
   onLanguage(language: L): void;
   onNavigate?(e: MouseEvent<HTMLAnchorElement>, href: string): void;
 }) {
+  // Randomize the ambient backdrop's starting phase once per visit so the shape is unique each load.
+  useEffect(() => {
+    const root = document.documentElement.style;
+    if (root.getPropertyValue('--bg-d1')) return;
+    const rand = (max: number) => `-${(Math.random() * max).toFixed(2)}s`;
+    root.setProperty('--bg-d1', rand(23));
+    root.setProperty('--bg-d2', rand(31));
+    root.setProperty('--bg-d3', rand(41));
+    root.setProperty('--bg-d4', rand(37));
+  }, []);
+
   return (
     <header className="topbar">
       {/* The homepage is the practice app. */}

@@ -84,6 +84,7 @@ const en = {
     'Sound could not start in this browser, so the levels cannot play. On an iPhone, turn off the silent switch, then try again.',
   /** The level map. */
   mapTitle: 'Your levels',
+  mapProgress: '{done} of {total} levels complete',
   continue: 'Continue',
   /** The visible label first (WCAG 2.5.3), then where it goes. */
   continueLabel: 'Continue: level {n}, {name}',
@@ -464,6 +465,7 @@ const vi: UiStrings = {
   levelsNoAudio:
     'Trình duyệt này không phát được âm thanh, nên chưa luyện được. Trên iPhone, hãy tắt công tắc im lặng rồi thử lại.',
   mapTitle: 'Các cấp của bạn',
+  mapProgress: 'Đã xong {done} / {total} cấp',
   continue: 'Tiếp tục',
   continueLabel: 'Tiếp tục: cấp {n}, {name}',
   moreSoon: 'Các cấp tiếp theo đang được làm.',

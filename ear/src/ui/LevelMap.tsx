@@ -4,6 +4,7 @@
  * as coming soon. Under each stage not done yet, "I already know this: test me" (#264) starts that
  * stage's test; a level it skipped says so.
  */
+import { ProgressMeter } from '@shared/ui/controls';
 import { LEVELS, type Level, type Stage } from '../core/levels';
 import { currentLevel, isUnlocked, levelProgress, skipped, type Progress } from '../core/progress';
 import { ROUND_QUESTIONS } from '../core/round';
@@ -30,6 +31,9 @@ export function LevelMap({
   onTest(stage: Stage): void;
 }) {
   const current = LEVELS.find((l) => l.id === currentLevel(progress))!;
+  const playableLevels = LEVELS.filter(playable);
+  const doneCount = playableLevels.filter((l) => levelProgress(progress, l.id).done).length;
+  const totalCount = playableLevels.length;
   const cardState = (level: Level): CardState => {
     if (!isUnlocked(progress, level.id)) return 'locked';
     if (!playable(level)) return 'soon';
@@ -63,69 +67,87 @@ export function LevelMap({
           <p className="lv-muted">{ui.moreSoon}</p>
         )}
       </div>
-      {STAGES.map((stage) => (
-        <section key={stage} className="lv-stage" aria-labelledby={`lv-stage-${stage}`}>
-          <h3 id={`lv-stage-${stage}`}>
-            {fill(ui.stageTitle, { n: stage, name: ui.stages[stage] })}
-          </h3>
-          <ul className="lv-cards">
-            {LEVELS.filter((l) => l.stage === stage).map((level) => {
-              const state = cardState(level);
-              const text = levelText(ui, level);
-              const open = state === 'ready' || state === 'done';
-              const inside = (
-                <>
-                  <span className="lv-card-num">{fill(ui.levelNumber, { n: level.id })}</span>
-                  <span className="lv-card-name">{text.name}</span>
-                  <span className="lv-card-learn">{text.learn}</span>
-                  <span className="lv-card-state">
-                    <span aria-hidden="true">
-                      {{ locked: '🔒', ready: '▶', done: '✓', soon: '·' }[state]}{' '}
+      {totalCount > 0 && (
+        <div className="board lv-progress-card">
+          <ProgressMeter
+            label={fill(ui.mapProgress, { done: doneCount, total: totalCount })}
+            value={doneCount}
+            max={totalCount}
+          />
+        </div>
+      )}
+      {STAGES.map((stage) => {
+        const inStage = LEVELS.filter((l) => l.stage === stage);
+        const stageDone = inStage.filter((l) => levelProgress(progress, l.id).done).length;
+        return (
+          <section key={stage} className="lv-stage" aria-labelledby={`lv-stage-${stage}`}>
+            <div className="lv-stage-head">
+              <h3 id={`lv-stage-${stage}`}>
+                {fill(ui.stageTitle, { n: stage, name: ui.stages[stage] })}
+              </h3>
+              <span className="lv-stage-count">
+                {stageDone}/{inStage.length}
+              </span>
+            </div>
+            <ul className="lv-cards">
+              {inStage.map((level) => {
+                const state = cardState(level);
+                const text = levelText(ui, level);
+                const open = state === 'ready' || state === 'done';
+                const inside = (
+                  <>
+                    <span className="lv-card-num">{fill(ui.levelNumber, { n: level.id })}</span>
+                    <span className="lv-card-name">{text.name}</span>
+                    <span className="lv-card-learn">{text.learn}</span>
+                    <span className="lv-card-state">
+                      <span aria-hidden="true">
+                        {{ locked: '🔒', ready: '▶', done: '✓', soon: '·' }[state]}{' '}
+                      </span>
+                      {state === 'done' && skipped(progress, level.id)
+                        ? ui.levelSkipped
+                        : fill(ui.levelState[state], {
+                            best: levelProgress(progress, level.id).best,
+                            total: ROUND_QUESTIONS,
+                          })}
                     </span>
-                    {state === 'done' && skipped(progress, level.id)
-                      ? ui.levelSkipped
-                      : fill(ui.levelState[state], {
-                          best: levelProgress(progress, level.id).best,
-                          total: ROUND_QUESTIONS,
-                        })}
-                  </span>
-                </>
-              );
-              return (
-                <li key={level.id} className={`lv-card ${state}`} data-level={level.id}>
-                  {open ? (
-                    <button type="button" className="lv-open" onClick={() => onOpen(level)}>
-                      {inside}
-                    </button>
-                  ) : (
-                    <div className="lv-open">{inside}</div>
-                  )}
-                  {open && (
-                    <button
-                      type="button"
-                      className="lv-how"
-                      aria-label={fill(ui.howItWorksLabel, { n: level.id, name: text.name })}
-                      onClick={() => onHow(level)}
-                    >
-                      {ui.howItWorks}
-                    </button>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-          {testable(stage) && (
-            <button
-              type="button"
-              className="lv-test"
-              aria-label={fill(ui.testMeLabel, { n: stage, name: ui.stages[stage] })}
-              onClick={() => onTest(stage)}
-            >
-              {ui.testMe}
-            </button>
-          )}
-        </section>
-      ))}
+                  </>
+                );
+                return (
+                  <li key={level.id} className={`lv-card ${state}`} data-level={level.id}>
+                    {open ? (
+                      <button type="button" className="lv-open" onClick={() => onOpen(level)}>
+                        {inside}
+                      </button>
+                    ) : (
+                      <div className="lv-open">{inside}</div>
+                    )}
+                    {open && (
+                      <button
+                        type="button"
+                        className="lv-how"
+                        aria-label={fill(ui.howItWorksLabel, { n: level.id, name: text.name })}
+                        onClick={() => onHow(level)}
+                      >
+                        {ui.howItWorks}
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            {testable(stage) && (
+              <button
+                type="button"
+                className="lv-test"
+                aria-label={fill(ui.testMeLabel, { n: stage, name: ui.stages[stage] })}
+                onClick={() => onTest(stage)}
+              >
+                {ui.testMe}
+              </button>
+            )}
+          </section>
+        );
+      })}
     </section>
   );
 }

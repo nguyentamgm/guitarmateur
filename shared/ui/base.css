@@ -2,15 +2,91 @@
    columns) stays with each app. */
 * { box-sizing: border-box; }
 body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
   margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body);
   font-size: var(--t-body); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+/* Animatable coordinates so each ambient wash morphs on its own coprime rhythm. */
+@property --bg-x1 { syntax: '<percentage>'; inherits: true; initial-value: 18%; }
+@property --bg-y1 { syntax: '<percentage>'; inherits: true; initial-value: 8%; }
+@property --bg-x2 { syntax: '<percentage>'; inherits: true; initial-value: 84%; }
+@property --bg-y2 { syntax: '<percentage>'; inherits: true; initial-value: 16%; }
+@property --bg-x3 { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+@property --bg-y3 { syntax: '<percentage>'; inherits: true; initial-value: 96%; }
+
+/* Subtle ambient gradient + organic distortion layer behind page content, slowly morphing. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -12%;
+  z-index: -2;
+  pointer-events: none;
+  will-change: transform;
+  background-image:
+    radial-gradient(ellipse 68% 46% at var(--bg-x1) var(--bg-y1), var(--bg-glow-1), transparent 72%),
+    radial-gradient(ellipse 60% 42% at var(--bg-x2) var(--bg-y2), var(--bg-glow-2), transparent 70%),
+    radial-gradient(ellipse 78% 44% at var(--bg-x3) var(--bg-y3), var(--bg-glow-3), transparent 74%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' preserveAspectRatio='none'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.018' numOctaves='2' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='56'/%3E%3C/filter%3E%3Cg filter='url(%23w)' fill='none' stroke='%23888888' stroke-opacity='0.1' stroke-width='1.5'%3E%3Cellipse cx='180' cy='140' rx='310' ry='145'%3E%3Canimate attributeName='cx' values='150;260;130;150' dur='29s' repeatCount='indefinite'/%3E%3Canimate attributeName='ry' values='135;190;120;135' dur='23s' repeatCount='indefinite'/%3E%3C/ellipse%3E%3Cellipse cx='640' cy='180' rx='280' ry='155'%3E%3Canimate attributeName='cy' values='150;250;120;150' dur='37s' repeatCount='indefinite'/%3E%3Canimate attributeName='rx' values='260;340;230;260' dur='31s' repeatCount='indefinite'/%3E%3C/ellipse%3E%3Cellipse cx='420' cy='460' rx='360' ry='165'%3E%3Canimate attributeName='cx' values='440;320;480;440' dur='43s' repeatCount='indefinite'/%3E%3Canimate attributeName='ry' values='150;210;140;150' dur='35s' repeatCount='indefinite'/%3E%3C/ellipse%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: cover;
+  animation:
+    backdrop-blob-1 23s ease-in-out var(--bg-d1, 0s) infinite alternate,
+    backdrop-blob-2 31s ease-in-out var(--bg-d2, -7s) infinite alternate,
+    backdrop-blob-3 41s ease-in-out var(--bg-d3, -15s) infinite alternate,
+    backdrop-drift 37s ease-in-out var(--bg-d4, -11s) infinite alternate;
+}
+@keyframes backdrop-blob-1 {
+  0% { --bg-x1: 14%; --bg-y1: 6%; }
+  50% { --bg-x1: 32%; --bg-y1: 22%; }
+  100% { --bg-x1: 10%; --bg-y1: 30%; }
+}
+@keyframes backdrop-blob-2 {
+  0% { --bg-x2: 86%; --bg-y2: 12%; }
+  50% { --bg-x2: 68%; --bg-y2: 28%; }
+  100% { --bg-x2: 90%; --bg-y2: 42%; }
+}
+@keyframes backdrop-blob-3 {
+  0% { --bg-x3: 48%; --bg-y3: 96%; }
+  50% { --bg-x3: 30%; --bg-y3: 82%; }
+  100% { --bg-x3: 66%; --bg-y3: 92%; }
+}
+@keyframes backdrop-drift {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(2.2%, -1.6%, 0) scale(1.04) rotate(1.3deg);
+  }
+  67% {
+    transform: translate3d(-1.8%, 2%, 0) scale(1.02) rotate(-1deg);
+  }
+  100% {
+    transform: translate3d(1.4%, 1%, 0) scale(1.05) rotate(0.7deg);
+  }
+}
+/* Fine analog paper/studio grain over the backdrop (sits behind cards). */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--bg-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+::selection { background: color-mix(in srgb, var(--accent) 20%, transparent); }
 h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.12; margin: 0; }
-h1 { font-size: clamp(2.1rem, 5.4vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
-h2 { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 5.4vw, 3.6rem); font-weight: 800; letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.015em; }
 h3 { font-size: 1.05rem; font-weight: 700; }
 p { margin: 0; }
-a { color: var(--accent); }
+a { color: var(--accent); transition: color 0.15s ease, opacity 0.15s ease; }
 .eyebrow { font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .muted { color: var(--muted); }
 .small { font-size: var(--t-small); }
@@ -19,5 +95,11 @@ button { font: inherit; cursor: pointer; }
 /* Read by screen readers, not drawn: e.g. the playback status. */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  body::before {
+    background-image:
+      radial-gradient(ellipse 68% 46% at 18% 8%, var(--bg-glow-1), transparent 72%),
+      radial-gradient(ellipse 60% 42% at 84% 16%, var(--bg-glow-2), transparent 70%),
+      radial-gradient(ellipse 78% 44% at 50% 96%, var(--bg-glow-3), transparent 74%);
+  }
 }

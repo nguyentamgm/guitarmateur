@@ -20,12 +20,21 @@ export function StepHead({ language, step }: { language: LocaleId; step: Practic
           flexWrap: 'wrap',
           alignItems: 'baseline',
           justifyContent: 'space-between',
-          gap: '4px 16px',
-          marginBottom: 6,
+          gap: '6px 16px',
+          marginBottom: 8,
           fontFamily: font.sans,
         }}
       >
-        <div style={{ fontSize: 14, color: theme.muted, fontWeight: 600 }}>
+        <div
+          style={{
+            fontFamily: font.mono,
+            fontSize: 12.5,
+            color: theme.accent,
+            fontWeight: 700,
+            letterSpacing: '0.07em',
+            textTransform: 'uppercase',
+          }}
+        >
           {t(`${step}.stepKicker`)}
         </div>
         {/* Another app: plain links that load it. */}

@@ -15,12 +15,14 @@ body {
   padding: 30px 16px 70px;
 }
 .ear-head {
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 .ear-kicker {
-  font-size: 14px;
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--muted);
-  font-weight: 600;
 }
 .ear-head h1 {
   font-size: clamp(1.8rem, 4.2vw, 2.5rem);
@@ -252,9 +254,28 @@ body {
   display: grid;
   gap: 12px;
 }
+.lv-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: baseline;
+  justify-content: space-between;
+}
 .lv-stage h3 {
   margin: 0;
   font-size: 1.2rem;
+}
+.lv-stage-count {
+  font-family: var(--f-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.lv-progress-card .progress-head {
+  font-size: 18px;
+}
+.lv-progress-card .progress-count {
+  font-size: 18px;
 }
 .lv-cards {
   list-style: none;
@@ -270,7 +291,21 @@ body {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-board);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.18s ease,
+    transform 0.15s ease;
+}
+.lv-card.ready:hover,
+.lv-card.done:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+.lv-card.done {
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
 }
 .lv-open {
   display: grid;
@@ -282,12 +317,13 @@ body {
   color: var(--ink);
   font: inherit;
   text-align: left;
+  transition: background-color 0.15s ease;
 }
 button.lv-open {
   cursor: pointer;
 }
 button.lv-open:hover {
-  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 .lv-card-num {
   color: var(--muted);
@@ -304,12 +340,20 @@ button.lv-open:hover {
 .lv-card.done .lv-card-state {
   color: var(--accent);
 }
+.lv-card.locked,
+.lv-card.soon {
+  box-shadow: none;
+  background: color-mix(in srgb, var(--surface) 60%, var(--bg));
+}
 .lv-card.locked .lv-open,
 .lv-card.soon .lv-open {
   color: var(--muted);
 }
 .lv-card.ready {
   border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    var(--shadow-card);
 }
 .lv-how {
   min-height: 44px;
@@ -405,9 +449,20 @@ button.lv-open:hover {
   font-size: 1.2rem;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.12s ease,
+    box-shadow 0.15s ease;
 }
 .lv-answer:hover {
   background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+}
+.lv-answer:active:not([aria-disabled='true']) {
+  transform: translateY(1px);
 }
 .lv-answer[aria-disabled='true'] {
   cursor: default;

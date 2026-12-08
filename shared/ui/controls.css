@@ -13,43 +13,56 @@
   gap: 10px 16px;
   align-items: center;
   justify-content: space-between;
-  padding-block: 16px;
+  padding-block: 14px;
   border-bottom: 1px solid var(--line);
 }
 .brand {
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: 1.05rem;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
   color: var(--ink);
   text-decoration: none;
+}
+.brand:hover {
+  color: var(--accent);
 }
 .topbar-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 10px 14px;
   align-items: center;
 }
 .navlink {
   font-size: var(--t-small);
   font-weight: 600;
+  color: var(--muted);
   text-decoration: none;
+  padding: 5px 10px;
+  border-radius: var(--r-chip);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.navlink:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
 }
 .topnav {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
+  gap: 4px 6px;
   align-items: center;
 }
 .navsep {
   align-self: stretch;
   width: 1px;
-  margin: 4px 0;
+  margin: 6px 4px;
   background: var(--line);
 }
 .navlink[aria-current='page'] {
-  color: var(--ink);
-  text-decoration: underline 2px var(--accent);
-  text-underline-offset: 6px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
 }
 
 /* Card: a surface holding a scene or a set of controls; `.controls` is a row of them. */
@@ -59,7 +72,8 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-board);
-  padding: var(--s-4);
+  padding: var(--s-5);
+  box-shadow: var(--shadow-card);
   min-width: 0;
 }
 .controls {
@@ -97,9 +111,15 @@
   border: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.12s ease;
 }
 .chip:hover:not(:disabled):not([aria-disabled='true']) {
   border-color: var(--muted);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
 .chip:active:not(:disabled):not([aria-disabled='true']) {
   transform: translateY(1px);
@@ -118,20 +138,40 @@
 
 /* Button; `.ghost` is the outlined one. */
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   font-size: var(--t-small);
   font-weight: 600;
-  padding: 7px 14px;
+  padding: 8px 16px;
   border-radius: var(--r-btn);
   border: 1px solid var(--accent);
   background: var(--accent);
   color: var(--accent-ink);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.12s ease,
+    filter 0.15s ease;
 }
 .btn.ghost {
   background: transparent;
   color: var(--accent);
+  box-shadow: none;
 }
 .btn:hover:not(:disabled):not([aria-disabled='true']) {
-  filter: brightness(1.07);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+}
+.btn.ghost:hover:not(:disabled):not([aria-disabled='true']) {
+  filter: none;
+  transform: none;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 .btn:active:not(:disabled):not([aria-disabled='true']) {
   transform: translateY(1px);
@@ -175,6 +215,8 @@
   display: grid;
   gap: 10px;
   margin: 0;
+  padding-left: var(--s-4);
+  border-left: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line));
 }
 .takeaways div {
   display: grid;
@@ -217,12 +259,17 @@
   border-radius: 7px;
   padding: 5px 9px;
   font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.12s ease;
 }
 .finder button b {
   color: var(--accent);
 }
 .finder button:hover:not(:disabled):not([aria-disabled='true']) {
   border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 .finder button:active:not(:disabled):not([aria-disabled='true']) {
   transform: translateY(1px);
@@ -359,6 +406,43 @@
 .toggle--on .toggle__thumb {
   transform: translateX(14px);
   background: var(--accent-ink);
+}
+
+/* Progress meter: shared completion bar used on Theory's path and Ear training's level map. */
+.progress-meter {
+  display: grid;
+  gap: 8px;
+}
+.progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: var(--t-small);
+}
+.progress-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+.progress-count {
+  font-family: var(--f-mono);
+  font-size: var(--t-chip);
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--line) 75%, var(--bg));
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.35s ease;
 }
 
 /* Phone width: every control is at least 40px to tap. `.hit` is for an app's own small icon or
