@@ -27,7 +27,7 @@ function minorEPattern(id: string, root: string): ArpeggioPattern {
 
 export const twoOctaveMinorE: Arpeggio = {
   slug: 'two-octave-minor-e',
-  group: 'neckAndSevenths',
+  group: 'triads',
   sessions: ['minor-pentatonic-box'],
   patterns: [
     minorEPattern('am', 'A'),

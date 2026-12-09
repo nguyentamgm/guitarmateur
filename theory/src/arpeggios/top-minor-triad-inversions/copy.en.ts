@@ -1,24 +1,25 @@
 import type { ArpeggioCopy } from '../types';
 
 export const en: ArpeggioCopy = {
-  title: 'Minor triad — inversion 1 and inversion 2 on strings 1–2–3',
+  title: 'Minor triad — root position and inversions on strings 1–2–3',
   summary:
-    'Lower the 3rd by one fret across all three top-three-string triad inversions to climb the neck with 1 – ♭3 – 5.',
+    'Lower the 3rd by one semitone across all three top-string triad shapes (Am, Em, and Dm grips), then connect i – iv – v – i inside frets 3–6.',
   howItWorks: [
-    'Just like major triads, lowering the 3rd by one semitone in every inversion turns 1 – 3 – 5 into minor: root position (1 – ♭3 – 5), inversion 1 (♭3 – 5 – 1), and inversion 2 (5 – 1 – ♭3).',
-    'In C minor (C – E♭ – G), the three shapes on strings 3 – 2 – 1 sit at 5 – 4 – 3 (root on string 3), 8 – 8 – 8 (root on string 1), and 12 – 13 – 11 (root on string 2).',
-    'Notice the flat barre across fret 8 in inversion 1—one finger covers all three strings while your ear hears ♭3 on the bottom.',
+    'Lowering the 3rd by one semitone in every major grip turns 1 – 3 – 5 into the three minor triad shapes on strings 3 – 2 – 1: root position (1 – ♭3 – 5, staircase from the Am shape, root on string 3), inversion 1 (♭3 – 5 – 1, flat one-finger barre from the Em shape, root on string 1), and inversion 2 (5 – 1 – ♭3, the open Dm shape moved up the neck, root on string 2).',
+    'In C minor (C – E♭ – G), the three shapes climb strings 3 – 2 – 1 at 5 – 4 – 3 (frets 3–5), 8 – 8 – 8 (fret 8), and 12 – 13 – 11 (frets 11–13).',
+    'On a minor i – iv – v – i progression (Cm – Fm – Gm – Cm), combining all three shapes keeps your hand inside frets 3–6: Cm root (5 – 4 – 3) → Fm inversion 2 (5 – 6 – 4, sharing C on string 3) → Gm inversion 1 (flat barre 3 – 3 – 3) → Cm root (5 – 4 – 3).',
   ],
   variants: {
-    all: 'Cm · all 3',
-    root: 'Root (1–♭3–5)',
-    inv1: 'Inversion 1 (♭3–5–1)',
-    inv2: 'Inversion 2 (5–1–♭3)',
+    all: 'Cm · 3 shapes up the neck',
+    changes: 'i–iv–v–i · Cm–Fm–Gm–Cm (frets 3–6)',
+    root: 'Root (1–♭3–5 · Am shape)',
+    inv1: 'Inversion 1 (♭3–5–1 · Em shape)',
+    inv2: 'Inversion 2 (5–1–♭3 · Dm shape)',
   },
   fretboardNote:
-    'Root (1) is blue and moves from string 3 (fret 5) to string 1 (fret 8) and string 2 (fret 13), with ♭3 in white and the 5th in grey. Keep strings 6, 5, and 4 muted.',
+    'Strings 6, 5, and 4 stay muted (×). Switch between the 3-position Cm climb (frames 1, 2, 3) and the compact i–iv–v–i box in frets 3–6—press Start on i–iv–v–i to watch each chord’s triad light up bar by bar.',
   patternNote:
-    'Arpeggiate all three inversions up the neck or isolate one shape at a time; practise Up, Down, and Up–down (climb up and back down).',
+    'Eight eighth notes per 4/4 bar in Straight or Shuffle feel: Up and Down drill 3+3+2 cross-picking across strings 3–2–1, while Up–down plays two 4-note waves per bar. Isolate each shape first—especially the flat barre at fret 8—before running the 4-bar climb and the i–iv–v–i changes.',
   backingNote:
-    'Play over the minor i – iv – v – i progression (Cm – Fm – Gm – Cm by default), so the Cm shapes above fit bar 1 as written; on Fm and Gm, slide one shape to that chord’s root. The shapes and tab always show Cm: if you pick A, E, or D (Am, Em, Dm), move every shape to the new root yourself.',
+    'Play the i–iv–v–i (Cm – Fm – Gm – Cm) pattern directly over the default C minor backing in frets 3–6. When you switch the backing to A, E, or D (Am, Em, Dm), move the same three-shape cluster to the new key (for example, in Am around frets 2–5: Am root at 2–1–0, Dm inv 2 at 2–3–1, Em inv 1 at 0–0–0 or inv 2 at 4–5–3).',
 };

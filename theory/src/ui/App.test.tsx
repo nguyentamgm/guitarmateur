@@ -2298,66 +2298,103 @@ describe('Theory app', () => {
     expect(window.location.pathname).toBe('/theory/arpeggios');
     expect(container.querySelector('header nav a[aria-current="page"]')!.textContent).toBe('Arpeggios');
     expect(text()).toContain('Arpeggios');
-    expect(container.querySelectorAll('#openTriads, #neckAndSevenths, #soloing')).toHaveLength(3);
+    expect(container.querySelectorAll('#triads, #sevenths, #soloing')).toHaveLength(3);
 
     click(container.querySelector('button[lang="vi"]')!);
     expect(container.querySelector('header nav a[aria-current="page"]')!.textContent).toBe('Arpeggio');
   });
 
-  it('navigates from session 1 appendix card to open-em-e, compares Em and E, and links back without touching session ticks', () => {
-    const { player, plucked } = fakePlayer();
-    render('/theory/s/major-or-minor', player);
-    const done = () => container.querySelector('section#done')!;
-    done().querySelectorAll('input[type="checkbox"]').forEach(click);
-    expect(done().textContent).toContain('Session complete.');
-    const savedTicks = localStorage.getItem(SESSIONS_STORAGE_KEY);
-    expect(savedTicks).not.toBeNull();
+  it('navigates from a session arpeggio card to top-major-triad-inversions, checks inversions and in-position I–IV–V–I, and links back without touching session ticks', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucked } = fakePlayer();
+      render('/theory/s/barre-chords', player);
+      const done = () => container.querySelector('section#done')!;
+      done().querySelectorAll('input[type="checkbox"]').forEach(click);
+      expect(done().textContent).toContain('Session complete.');
+      const savedTicks = localStorage.getItem(SESSIONS_STORAGE_KEY);
+      expect(savedTicks).not.toBeNull();
 
-    const link = container.querySelector(
-      '#play .session-appendix a[href="/theory/arpeggios/open-em-e?from=major-or-minor"]',
-    )!;
-    expect(link).not.toBeNull();
-    click(link);
-    expect(window.location.pathname).toBe('/theory/arpeggios/open-em-e');
+      const link = container.querySelector(
+        '#play .session-appendix a[href="/theory/arpeggios/top-major-triad-inversions?from=barre-chords"]',
+      )!;
+      expect(link).not.toBeNull();
+      click(link);
+      expect(window.location.pathname).toBe('/theory/arpeggios/top-major-triad-inversions');
 
-    // Em: string 3 open (G3 = MIDI 55)
-    click(container.querySelector('#fretboard .dot[aria-label*="fret 0, string 3"]')!);
-    expect(plucked.at(-1)).toBe(55);
+      // 3-shape climb: 3 position frames, 3 muted bass strings (×), 4 bars of 8 eighth notes
+      expect(container.querySelectorAll('#fretboard .boxghost')).toHaveLength(3);
+      expect(container.querySelectorAll('#fretboard .mutex')).toHaveLength(3);
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      expect(container.querySelectorAll('#pattern .tabnum')).toHaveLength(32);
 
-    // Switch to E: string 3 fret 1 (G#3 = MIDI 56)
-    const eBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
-      b.textContent?.startsWith('E ('),
-    )!;
-    click(eBtn);
-    click(container.querySelector('#fretboard .dot[aria-label*="fret 1, string 3"]')!);
-    expect(plucked.at(-1)).toBe(56);
+      // C root position: string 3 fret 5 (C4 = MIDI 60)
+      click(container.querySelector('#fretboard .dot[aria-label*="fret 5, string 3"]')!);
+      expect(plucked.at(-1)).toBe(60);
 
-    // Back-to-session link returns to Session 1
-    const back = container.querySelector('a.back[href="/theory/s/major-or-minor"]')!;
-    expect(back).not.toBeNull();
-    click(back);
-    expect(window.location.pathname).toBe('/theory/s/major-or-minor');
+      // Switch to Inversion 1 (3–5–1): formula spells E · G · C in inversion order, string 3 fret 9 = E4 (64)
+      const inv1Btn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+        b.textContent?.startsWith('Inversion 1'),
+      )!;
+      click(inv1Btn);
+      expect(
+        [...container.querySelectorAll('#how-it-works .formula span')].map((s) => s.textContent),
+      ).toEqual(['C', '3', '5', '1', 'E · G · C']);
+      click(container.querySelector('#fretboard .dot[aria-label*="fret 9, string 3"]')!);
+      expect(plucked.at(-1)).toBe(64);
 
-    // The optional appendix never changes the session's ticks or its done state
-    expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBe(savedTicks);
-    expect(done().textContent).toContain('Session complete.');
+      // Switch to I–IV–V–I changes: 32 eighth notes in frets 3–6, and bar 2 (F) lights F4 (string 2 fret 6) as root
+      const changesBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
+        b.textContent?.startsWith('I–IV–V–I'),
+      )!;
+      click(changesBtn);
+      expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
+      expect(container.querySelectorAll('#pattern .tabnum')).toHaveLength(32);
+      const startBtn = [...container.querySelectorAll('#pattern button')].find(
+        (b) => b.textContent === 'Start',
+      )!;
+      click(startBtn);
+      // Advance into bar 2 (8 eighth notes at 76 BPM ≈ 3.16s → advance 3.6s into F major)
+      act(() => vi.advanceTimersByTime(3_600));
+      const fRootDot = container.querySelector('#fretboard .dot[aria-label*="fret 6, string 2"]');
+      expect(fRootDot?.classList.contains('home')).toBe(true);
+      expect(container.querySelectorAll('#fretboard .dot.dim').length).toBeGreaterThan(0);
+      const stopBtn = [...container.querySelectorAll('#pattern button')].find(
+        (b) => b.textContent === 'Stop',
+      )!;
+      click(stopBtn);
+
+      // Back-to-session link returns to the session
+      const back = container.querySelector('a.back[href="/theory/s/barre-chords"]')!;
+      expect(back).not.toBeNull();
+      click(back);
+      expect(window.location.pathname).toBe('/theory/s/barre-chords');
+
+      // The optional arpeggio card never changes the session's ticks or its done state
+      expect(localStorage.getItem(SESSIONS_STORAGE_KEY)).toBe(savedTicks);
+      expect(done().textContent).toContain('Session complete.');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
-  it('navigates from session 10 appendix card to open-pop-flow, renders 4-bar tab with bar lines, and plays accented bar starts', () => {
+  it('navigates from guide-tones arpeggio card to voice-leading-up-down, renders 4-bar tab with bar lines, and plays accented bar starts', () => {
     vi.useFakeTimers({
       toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
     });
     try {
       const { player, clicks } = fakePlayer();
-      render('/theory/s/the-six-chord', player);
+      render('/theory/s/guide-tones', player);
       const link = container.querySelector(
-        '#play .session-appendix a[href="/theory/arpeggios/open-pop-flow?from=the-six-chord"]',
+        '#play .session-appendix a[href="/theory/arpeggios/voice-leading-up-down?from=guide-tones"]',
       )!;
       expect(link).not.toBeNull();
       click(link);
-      expect(window.location.pathname).toBe('/theory/arpeggios/open-pop-flow');
+      expect(window.location.pathname).toBe('/theory/arpeggios/voice-leading-up-down');
 
-      // 4 bars (G | C | D | Em) with 3 bar lines and 16 quarter notes
+      // 4 bars (G | C | D | G) with 3 bar lines and 16 quarter notes
       expect(container.querySelectorAll('#pattern .tabbar')).toHaveLength(3);
       expect(container.querySelectorAll('#pattern .tabnum')).toHaveLength(16);
 
@@ -2368,13 +2405,6 @@ describe('Theory app', () => {
       click(startBtn);
       act(() => vi.advanceTimersByTime(4_200));
       expect(clicks.slice(0, 5)).toEqual([true, false, false, false, true]);
-
-      // Switching to D (V) shows its open shape with 2 muted bass strings
-      const dBtn = [...container.querySelectorAll('#fretboard button')].find((b) =>
-        b.textContent?.startsWith('D ('),
-      )!;
-      click(dBtn);
-      expect(container.querySelectorAll('#fretboard .mutex')).toHaveLength(2);
     } finally {
       vi.useRealTimers();
     }

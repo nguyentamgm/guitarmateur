@@ -8,7 +8,6 @@ export const minorKeys: Session = {
   stage: 'C',
   concepts: ['K5.6', 'K2.8', 'K5.1'],
   settings: ['strumSpeed'],
-  appendix: ['open-am-c', 'top-minor-triad-root'],
   parts: {
     listen: [{ kind: 'listen', key: 'mode', drill: 'keyMode' }],
     understand: [{ kind: 'lesson', key: 'relative', lesson: 'keys', step: 'relative' }],

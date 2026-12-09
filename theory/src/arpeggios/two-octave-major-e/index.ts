@@ -24,7 +24,7 @@ function majorEPattern(id: string, root: string): ArpeggioPattern {
 
 export const twoOctaveMajorE: Arpeggio = {
   slug: 'two-octave-major-e',
-  group: 'neckAndSevenths',
+  group: 'triads',
   sessions: ['octave-shapes'],
   patterns: [
     majorEPattern('g', 'G'),

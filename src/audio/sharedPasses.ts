@@ -106,6 +106,7 @@ export function toSeqEvents(events: readonly AudioEvent[], following: readonly A
         midi: e.midi,
         lengthSec: e.durationSec,
         ...(e.muted && { muted: true }),
+        ...(e.velocity !== undefined && { velocity: e.velocity }),
         channel: 'backing',
       };
       continue;

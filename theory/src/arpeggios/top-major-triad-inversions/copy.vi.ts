@@ -1,24 +1,25 @@
 import type { ArpeggioCopy } from '../types';
 
 export const vi: ArpeggioCopy = {
-  title: 'Major triad — inversion 1 và inversion 2 trên 3 dây 1–2–3',
+  title: 'Major triad — thế root và 2 inversion trên 3 dây 1–2–3',
   summary:
-    'Chơi cùng ba nốt 1 – 3 – 5 của major triad qua ba vị trí dọc 3 dây 3 – 2 – 1, theo dấu nốt root dịch chuyển qua từng dây.',
+    'Nắm trọn 3 shape major triad (A, E và D shape) dọc 3 dây 3 – 2 – 1, rồi nối mượt vòng I – IV – V – I gọn trong 4 phím mà không cần nhảy xa trên cần đàn.',
   howItWorks: [
-    'Mọi major triad đều chỉ gồm ba bậc 1 – 3 – 5. Đặt bậc 1 ở dây 3 là thế root (1 – 3 – 5), đặt bậc 3 ở dây 3 là inversion 1 (3 – 5 – 1) và đặt bậc 5 ở dây 3 là inversion 2 (5 – 1 – 3).',
-    'Với C trưởng (C – E – G), ba shape nối liền dọc cần đàn trên dây 3 – 2 – 1: thế root ở 5 – 5 – 3 (root trên dây 3), inversion 1 ở 9 – 8 – 8 (root trên dây 1) và inversion 2 ở 12 – 13 – 12 (root trên dây 2).',
-    'Nắm cả ba vị trí giúp bạn nối các hợp âm ngay sát nhau thay vì phải nhảy xa mỗi khi đổi hợp âm.',
+    'Mọi major triad đều chỉ gồm ba bậc 1 – 3 – 5, cắt gọn từ ba thế CAGED quen thuộc trên dây 3 – 2 – 1: thế root (1 – 3 – 5, phần cao của A shape, root ở dây 3), inversion 1 (3 – 5 – 1, phần cao của E shape với ngón trỏ chặn 2 dây 1–2, root ở dây 1) và inversion 2 (5 – 1 – 3, chính là tam giác D shape từ open chord D dời lên, root ở dây 2).',
+    'Trên cùng một hợp âm C trưởng (C – E – G), ba shape xếp nối tiếp dọc cần đàn: 5 – 5 – 3 (phím 3–5), 9 – 8 – 8 (phím 8–9) và 12 – 13 – 12 (phím 12–13).',
+    'Sức mạnh thật sự nằm ở lúc đổi hợp âm: trên vòng C – F – G – C (I – IV – V – I), thay vì kéo một shape nhảy từ phím 5 lên phím 10 và 12, bạn giữ tay gọn trong phím 3–6 bằng cách nối C thế root (5 – 5 – 3) → F inversion 2 (5 – 6 – 5, giữ nguyên nốt C chung ở dây 3) → G inversion 1 (4 – 3 – 3).',
   ],
   variants: {
-    all: 'C · cả 3 thế',
-    root: 'Thế root (1–3–5)',
-    inv1: 'Inversion 1 (3–5–1)',
-    inv2: 'Inversion 2 (5–1–3)',
+    all: 'C · 3 thế dọc cần đàn',
+    changes: 'I–IV–V–I · C–F–G–C (phím 3–6)',
+    root: 'Thế root (1–3–5 · A shape)',
+    inv1: 'Inversion 1 (3–5–1 · E shape)',
+    inv2: 'Inversion 2 (5–1–3 · D shape)',
   },
   fretboardNote:
-    'Root (1) tô xanh dịch từ dây 3 (phím 5) lên dây 1 (phím 8) rồi sang dây 2 (phím 13). Giữ 3 dây 6, 5, 4 im lặng.',
+    'Ba dây trầm 6, 5, 4 luôn chặn im lặng (×). So sánh bản đồ leo 3 khung dọc hợp âm C (khung 1, 2, 3) với box I–IV–V–I gọn trong phím 3–6 — bấm Bắt đầu ở mẫu I–IV–V–I để thấy root (xanh) đổi dây qua từng bar: dây 3 (C) → dây 2 (F) → dây 1 (G).',
   patternNote:
-    'Rải nối tiếp cả ba vị trí dọc cần đàn hoặc chọn riêng từng inversion để luyện; tập đủ Lên, Xuống và Lên–xuống.',
+    'Mỗi bar nhịp 4/4 gồm 8 nốt móc đơn (chọn 4/4 thẳng hoặc Shuffle): hướng Lên (3–2–1–3–2–1–3–2) và Xuống (1–2–3–1–2–3–1–2) luyện tay phải gảy cross-picking nhóm 3+3+2 lệch phách rất bắt tai, còn Lên–xuống (3–2–1–2 × 2) chạy sóng đều theo phách. Lặp từng shape riêng để tăng tempo trước khi ghép bài leo 4 bar và vòng I–IV–V–I.',
   backingNote:
-    'Tập trên vòng hợp âm I – IV – V – I (mặc định C – F – G – C), nối các inversion gần nhau quanh vùng phím 3–8 (hoặc đổi giọng sang G, D).',
+    'Đánh thẳng mẫu I–IV–V–I (C – F – G – C) trong phím 3–6 đè lên backing giọng C mặc định, hoặc lướt dọc 3 thế ở bar 1 và bar 4. Khi đã vững, đổi backing sang giọng G, D hoặc A và tìm cụm 3 inversion nằm sát nhau ngay một vùng phím (ví dụ giọng G quanh phím 3–5: G inv 1 ở 4–3–3, C thế root ở 5–5–3, D inv 2 ở 2–3–2 hoặc thế root ở 7–7–5).',
 };

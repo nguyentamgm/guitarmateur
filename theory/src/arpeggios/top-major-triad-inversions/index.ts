@@ -6,7 +6,7 @@ import { vi } from './copy.vi';
 
 export const topMajorTriadInversions: Arpeggio = {
   slug: 'top-major-triad-inversions',
-  group: 'openTriads',
+  group: 'triads',
   sessions: ['barre-chords'],
   patterns: topTriadInversionPatterns({ root: parseNote('C'), id: 'major' }, 12),
   backing: {
@@ -14,7 +14,7 @@ export const topMajorTriadInversions: Arpeggio = {
     bars: [1, 4, 5, 1],
     style: 'strum',
     bpm: 80,
-    keys: ['C', 'G', 'D'],
+    keys: ['C', 'G', 'D', 'A'],
   },
   copy: { en, vi },
 };

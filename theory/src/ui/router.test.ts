@@ -12,7 +12,7 @@ import {
 
 const isLesson = (slug: string) => slug === 'pentatonic-map';
 const isSession = (slug: string) => slug === 'major-or-minor';
-const isArpeggio = (slug: string) => slug === 'open-em-e';
+const isArpeggio = (slug: string) => slug === 'top-major-triad-inversions';
 
 describe('parseRoute', () => {
   it('maps /theory and /theory/ to the path', () => {
@@ -60,9 +60,11 @@ describe('parseRoute', () => {
     expect(parseRoute('/theory/arpeggios/', isLesson, isSession, isArpeggio)).toEqual({
       page: 'arpeggios',
     });
-    expect(parseRoute('/theory/arpeggios/open-em-e', isLesson, isSession, isArpeggio)).toEqual({
+    expect(
+      parseRoute('/theory/arpeggios/top-major-triad-inversions', isLesson, isSession, isArpeggio),
+    ).toEqual({
       page: 'arpeggio',
-      slug: 'open-em-e',
+      slug: 'top-major-triad-inversions',
     });
     expect(parseRoute('/theory/arpeggios/nope', isLesson, isSession, isArpeggio)).toEqual({
       page: 'notFound',
@@ -101,7 +103,7 @@ describe('hrefFor', () => {
       { page: 'library' },
       { page: 'concepts' },
       { page: 'arpeggios' },
-      { page: 'arpeggio', slug: 'open-em-e' },
+      { page: 'arpeggio', slug: 'top-major-triad-inversions' },
       { page: 'session', slug: 'major-or-minor' },
       { page: 'lesson', slug: 'pentatonic-map' },
       { page: 'notFound', path: '/theory/nope' },

@@ -1,5 +1,12 @@
 import { useMemo } from 'react';
-import { EIGHTHS_PER_BAR, STYLE_SWINGS, backingAt, type BackingStyle, type Player } from '../core/audio';
+import {
+  EIGHTHS_PER_BAR,
+  STYLE_SWINGS,
+  backingAt,
+  strumNoteEighths,
+  type BackingStyle,
+  type Player,
+} from '../core/audio';
 import type { Chord } from '../core/music';
 import { beatSeconds, strumDelays, swingDelay, swingOnset } from '../core/rhythm';
 import { useClock, type Clock } from './useClock';
@@ -48,15 +55,34 @@ export function useBacking(
     const at = delay + swingDelay(eighth, swing, bpm);
     const seconds = (n: number) => (swingOnset(eighth + n, swing) - swingOnset(eighth, swing)) * beatSeconds(bpm);
     const { chord, midis } = bars[bar]!;
+    const fullCount = midis?.length ?? 4;
+    const chordScale =
+      style === 'strum' || style === 'comp' ? 1 / Math.sqrt(Math.max(1, fullCount / 2)) : 1;
     for (const hit of backingAt(chord, style, eighth, midis)) {
+      const hitVel = (hit.velocity ?? 1) * chordScale;
       const length = seconds(hit.eighths) * RING;
-      if (hit.muted) for (const m of hit.midis) player.mute(m, at);
-      else if (hit.stroke || (style === 'comp' && strumSpread !== undefined && hit.midis.length > 1)) {
-        for (const s of strumDelays(hit.midis, hit.stroke ?? 'down', strumSpread)) {
-          player.pluck(s.item, at + s.delay, length);
-        }
+      if (hit.muted) {
+        for (const m of hit.midis) player.mute(m, at, hitVel, 'backing');
+      } else if (
+        hit.stroke ||
+        (style === 'comp' && strumSpread !== undefined && hit.midis.length > 1)
+      ) {
+        const strokes = strumDelays(hit.midis, hit.stroke ?? 'down', strumSpread);
+        strokes.forEach((s, idx) => {
+          const taper = hit.stroke === 'down' && idx > 0 ? 0.82 : 1;
+          let noteLen: number;
+          if (style === 'strum') {
+            const ringE = strumNoteEighths(chord, eighth, s.item, midis);
+            const gap = eighth + ringE >= EIGHTHS_PER_BAR ? 0.025 : 0.01;
+            noteLen = Math.max(0.05, seconds(ringE) - s.delay - gap);
+          } else {
+            noteLen = Math.max(0.05, length - s.delay);
+          }
+          player.pluck(s.item, at + s.delay, noteLen, undefined, hitVel * taper, 'backing');
+        });
+      } else {
+        for (const m of hit.midis) player.pluck(m, at, length, undefined, hitVel, 'backing');
       }
-      else for (const m of hit.midis) player.pluck(m, at, length);
     }
     onEighth?.({ step, bar, eighth, delay, at, seconds });
   }, loop);

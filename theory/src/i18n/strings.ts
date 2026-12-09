@@ -156,13 +156,15 @@ const en = {
     backToIndex: '← All arpeggios',
     backToSession: '← Back to session: {title}',
     groups: {
-      openTriads: {
-        title: 'Group 1 · Foundations & open chords',
-        description: 'Pick open chords note by note, then shrink triads onto the top three strings.',
+      triads: {
+        title: 'Group 1 · Triads across the neck',
+        description:
+          'Three-string triad inversions on strings 1–2–3 and full two-octave triad shapes across the neck.',
       },
-      neckAndSevenths: {
-        title: 'Group 2 · Across the neck & 7th chords',
-        description: 'Break out of one box along single strings, two-octave shapes, and 7th chords.',
+      sevenths: {
+        title: 'Group 2 · 7th chords & 12-bar blues',
+        description:
+          'Dominant 7th shapes across one and two octaves, 12-bar blues changes, and major 7 / minor 7 arpeggios.',
       },
       soloing: {
         title: 'Group 3 · Soloing & chord changes',
@@ -371,14 +373,15 @@ const vi: UiStrings = {
     backToIndex: '← Tất cả bài arpeggio',
     backToSession: '← Quay lại buổi học: {title}',
     groups: {
-      openTriads: {
-        title: 'Nhóm 1 · Nền tảng & open chord',
-        description: 'Gảy từng nốt trên open chord quen thuộc, rồi thu gọn triad lên 3 dây đầu.',
-      },
-      neckAndSevenths: {
-        title: 'Nhóm 2 · Chạy dọc cần đàn & hợp âm 7',
+      triads: {
+        title: 'Nhóm 1 · Triad trên cần đàn',
         description:
-          'Thoát khỏi một box cố định bằng cách chạy trên 1 dây, shape 2 quãng 8 và hợp âm 7.',
+          'Ba thế inversion trên 3 dây đầu và các shape triad 2 quãng 8 phủ dọc cần đàn.',
+      },
+      sevenths: {
+        title: 'Nhóm 2 · Hợp âm 7 & 12-bar blues',
+        description:
+          'Dominant 7 qua 1 và 2 quãng 8, nối vòng 12-bar blues và hợp âm major 7 / minor 7.',
       },
       soloing: {
         title: 'Nhóm 3 · Ứng dụng solo & chuyển hợp âm',

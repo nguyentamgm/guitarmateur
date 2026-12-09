@@ -109,6 +109,23 @@ export function chordShape(chord: Chord): Shape {
 /** The notes' midi, low to high (string 6 → 1). */
 export const shapeMidis = (s: Shape): number[] => s.notes.map((n) => n.midi);
 
+/**
+ * MIDI voicing (low to high) for a strummed or comped rhythm backing track: uses `chordShape()`,
+ * except when an open shape puts a muddy low 3rd right above a low-E bass root (e.g. open G `43, 47`),
+ * where the lowest barre voicing gives a clean open 5th (`43, 50`) in the bass and a full upper triad.
+ */
+export function backingMidis(chord: Chord): number[] {
+  const midis = shapeMidis(chordShape(chord));
+  if (midis.length >= 2 && midis[0]! < 46 && midis[1]! - midis[0]! <= 4) {
+    const options = barreOptions(chord).filter((v) => v.fret >= 1);
+    if (options.length > 0) {
+      const best = options.reduce((min, o) => (o.fret < min.fret ? o : min));
+      return best.notes.map((p) => midiAt(p));
+    }
+  }
+  return midis;
+}
+
 /** A chord's selected degrees in the first octave of frets on the top three strings. */
 export function upperVoicing(
   chord: Chord,

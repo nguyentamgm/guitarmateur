@@ -11,6 +11,13 @@ export const STRUM_SPREADS: Readonly<Record<StrumSpeed, number>> = {
   fast: 0.018,
 };
 
+/** Tighter pick-sweep spread for continuous eighth-note backing tracks, so strokes never collide. */
+export const BACKING_STRUM_SPREADS: Readonly<Record<StrumSpeed, number>> = {
+  slow: 0.022,
+  medium: 0.013,
+  fast: 0.008,
+};
+
 export const STRUM_SPEED_STORAGE_KEY = 'theory.strumSpeed';
 
 export function loadStrumSpeed(storage: KeyValue | null = browserStorage()): StrumSpeed {
