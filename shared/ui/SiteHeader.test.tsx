@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SiteHeader } from './SiteHeader';
 import type { SiteSection } from './siteSections';
 
-const LABELS = { practice: 'Practice', ear: 'Ear training', lessons: 'Theory' };
+const LABELS = { practice: 'Practice', ear: 'Ear training', lessons: 'Theory', arpeggios: 'Arpeggios' };
 const LANGUAGES = [
   { id: 'en', tag: 'en', name: 'English' },
   { id: 'vi', tag: 'vi', name: 'Tiếng Việt' },
@@ -64,6 +64,7 @@ describe('SiteHeader', () => {
       ['Ear training', '/ear-training'],
       '|',
       ['Theory', '/theory'],
+      ['Arpeggios', '/theory/arpeggios'],
     ]);
   });
 
@@ -71,6 +72,7 @@ describe('SiteHeader', () => {
     ['practice', '/'],
     ['ear', '/ear-training'],
     ['lessons', '/theory'],
+    ['arpeggios', '/theory/arpeggios'],
   ] as const)('marks %s as the current page', (current, href) => {
     const { container } = render({ current });
     const marked = container.querySelectorAll('[aria-current="page"]');

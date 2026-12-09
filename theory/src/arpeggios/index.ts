@@ -1,5 +1,5 @@
 /**
- * Arpeggio practice appendix (/theory/arpeggios), separate from the 32 guided sessions.
+ * Arpeggio practice (/theory/arpeggios), separate from the 32 guided sessions.
  * Add exercises in curriculum order here and list each URL in public/sitemap.xml.
  */
 import { blues12BarDom7 } from './blues-12-bar-dom7';

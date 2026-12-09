@@ -30,7 +30,7 @@ theory/
 
 Theory is a second Vite page: `theory/index.html` builds to `dist/theory/index.html`. Routes are
 `/theory` (the path), `/theory/library` (reference: all lessons), `/theory/s/<slug>` (a session),
-`/theory/<slug>` (a lesson); `vercel.json` (production, rewrite destination `/theory`:
+`/theory/<slug>` (a lesson), and `/theory/arpeggios` (arpeggio practice, a main-menu section next to Theory); `vercel.json` (production, rewrite destination `/theory`:
 with `cleanUrls`, a destination ending in `.html` is not served) and the `theory-routes`
 plugin in `vite.config.ts` (dev, preview) serve the Theory page for every `/theory/*` path. The
 site-wide service worker (`public/sw.js`) falls back to the cached `/theory` shell offline.

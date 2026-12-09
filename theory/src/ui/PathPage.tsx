@@ -150,15 +150,6 @@ export function PathPage({ missingPath }: { missingPath?: string }) {
             {ui.pathConceptsLink}
           </Link>
         </div>
-        <aside className="board">
-          <h2>{ui.pathArpeggiosTitle}</h2>
-          <p className="prose muted">{ui.pathArpeggiosBody}</p>
-          <div>
-            <Link href={hrefFor({ page: 'arpeggios' })} className="toc-review">
-              {ui.pathArpeggiosLink}
-            </Link>
-          </div>
-        </aside>
       </div>
     </main>
   );

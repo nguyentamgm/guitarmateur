@@ -21,7 +21,7 @@ export function SiteHeader({
       <SharedSiteHeader
         brand={t('nav.brand')}
         navLabel={t('nav.label')}
-        labels={{ lessons: t('nav.lessons'), practice: t('nav.practice'), ear: t('nav.ear') }}
+        labels={{ lessons: t('nav.lessons'), arpeggios: t('nav.arpeggios'), practice: t('nav.practice'), ear: t('nav.ear') }}
         current="practice"
         languageLabel={t('common.language')}
         languages={LANGUAGES}
