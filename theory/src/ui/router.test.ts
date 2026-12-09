@@ -4,7 +4,6 @@ import {
   ARPEGGIOS_SLUG,
   CONCEPTS_SLUG,
   LIBRARY_SLUG,
-  REVIEW_SLUG,
   SESSION_PREFIX,
   hrefFor,
   parseRoute,
@@ -29,11 +28,6 @@ describe('parseRoute', () => {
   it('maps /theory/concepts to the concepts glossary, with or without a trailing slash', () => {
     expect(parseRoute('/theory/concepts', isLesson, isSession)).toEqual({ page: 'concepts' });
     expect(parseRoute('/theory/concepts/', isLesson, isSession)).toEqual({ page: 'concepts' });
-  });
-
-  it('maps /theory/review to the review page, with or without a trailing slash', () => {
-    expect(parseRoute('/theory/review', isLesson, isSession)).toEqual({ page: 'review' });
-    expect(parseRoute('/theory/review/', isLesson, isSession)).toEqual({ page: 'review' });
   });
 
   it('maps /theory/s/<slug> to a session when known, with or without a trailing slash', () => {
@@ -106,7 +100,6 @@ describe('hrefFor', () => {
       { page: 'path' },
       { page: 'library' },
       { page: 'concepts' },
-      { page: 'review' },
       { page: 'arpeggios' },
       { page: 'arpeggio', slug: 'open-em-e' },
       { page: 'session', slug: 'major-or-minor' },
@@ -120,9 +113,8 @@ describe('hrefFor', () => {
 });
 
 describe('reserved slugs', () => {
-  it('ensures no lesson slug is review, library, concepts, arpeggios or s', () => {
+  it('ensures no lesson slug is library, concepts, arpeggios or s', () => {
     const reserved = new Set([
-      REVIEW_SLUG,
       LIBRARY_SLUG,
       CONCEPTS_SLUG,
       ARPEGGIOS_SLUG,
@@ -135,9 +127,8 @@ describe('reserved slugs', () => {
 });
 
 describe('the site header', () => {
-  it('links Lessons and Review to the routes Theory serves them at', () => {
+  it('links Lessons to the routes Theory serves them at', () => {
     const href = (id: string) => SITE_SECTIONS.find((s) => s.id === id)?.href;
     expect(href('lessons')).toBe(hrefFor({ page: 'path' }));
-    expect(href('review')).toBe(hrefFor({ page: 'review' }));
   });
 });

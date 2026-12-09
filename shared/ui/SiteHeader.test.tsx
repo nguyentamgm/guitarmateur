@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SiteHeader } from './SiteHeader';
 import type { SiteSection } from './siteSections';
 
-const LABELS = { practice: 'Practice', ear: 'Ear training', lessons: 'Theory', review: 'Tests' };
+const LABELS = { practice: 'Practice', ear: 'Ear training', lessons: 'Theory' };
 const LANGUAGES = [
   { id: 'en', tag: 'en', name: 'English' },
   { id: 'vi', tag: 'vi', name: 'Tiếng Việt' },
@@ -64,7 +64,6 @@ describe('SiteHeader', () => {
       ['Ear training', '/ear-training'],
       '|',
       ['Theory', '/theory'],
-      ['Tests', '/theory/review'],
     ]);
   });
 
@@ -72,7 +71,6 @@ describe('SiteHeader', () => {
     ['practice', '/'],
     ['ear', '/ear-training'],
     ['lessons', '/theory'],
-    ['review', '/theory/review'],
   ] as const)('marks %s as the current page', (current, href) => {
     const { container } = render({ current });
     const marked = container.querySelectorAll('[aria-current="page"]');
@@ -98,7 +96,7 @@ describe('SiteHeader', () => {
   it('hands each section click to onNavigate with its href', () => {
     const onNavigate = vi.fn((e: MouseEvent<HTMLAnchorElement>) => e.preventDefault());
     const { container } = render({ onNavigate });
-    act(() => container.querySelector<HTMLAnchorElement>('a[href="/theory/review"]')!.click());
-    expect(onNavigate).toHaveBeenCalledWith(expect.anything(), '/theory/review');
+    act(() => container.querySelector<HTMLAnchorElement>('a[href="/theory"]')!.click());
+    expect(onNavigate).toHaveBeenCalledWith(expect.anything(), '/theory');
   });
 });

@@ -30,7 +30,7 @@ theory/
 
 Theory is a second Vite page: `theory/index.html` builds to `dist/theory/index.html`. Routes are
 `/theory` (the path), `/theory/library` (reference: all lessons), `/theory/s/<slug>` (a session),
-`/theory/<slug>` (a lesson), and `/theory/review` (tests); `vercel.json` (production, rewrite destination `/theory`:
+`/theory/<slug>` (a lesson); `vercel.json` (production, rewrite destination `/theory`:
 with `cleanUrls`, a destination ending in `.html` is not served) and the `theory-routes`
 plugin in `vite.config.ts` (dev, preview) serve the Theory page for every `/theory/*` path. The
 site-wide service worker (`public/sw.js`) falls back to the cached `/theory` shell offline.
@@ -124,10 +124,10 @@ ui → sessions → lessons → core/fretboard → core/music
   practice app's `guitarmateur-state.language`. Both apps detect the browser's language the same way.
 - Slugs and code are English. Copy is written in English first, then Vietnamese.
 
-## Progress and review
+## Progress
 
 - Quiz scores are stored under `theory.progress` (never the practice app's key) by `ui/progress.ts`:
-  one record per quiz in `QUIZZES` (lesson slug + step), pure `recordAnswer()` / `nextReview()`,
+  one record per quiz in `QUIZZES` (lesson slug + step), pure `recordAnswer()`,
   and a storage boundary that never throws and drops broken records.
 - A quiz scene keeps its score with `useQuizScore(id)` (`ui/useQuizScore.ts`): `settle(right)`
   counts one question once, in the score shown for this visit and in stored progress together.
@@ -157,8 +157,6 @@ ui → sessions → lessons → core/fretboard → core/music
   when a recording pass ends (and emptied by Clear), and a link `/theory/solo?take=<encodeTake()>#record`.
   Opening a link never saves over your own take, and `?take=` is dropped from the address once read. `decodeTake()` rejects any code that is not a
   take of a known backing, key, tempo and box. A page opened with a `#step` scrolls to it.
-- `/theory/review` (`ui/ReviewPage.tsx`) lists every quiz, the one to do next first: never tried,
-  then under 80% right in the last 20 answers, then not practised for 7 days.
 - Each library card with a quiz shows its status from the same progress (`lessonStatus()`): not
   started (no answer), in progress, done (at least `DONE_AFTER` = 10 recent answers, 80% right).
 - Session progress lives in `theory.sessions` (`ui/sessionProgress.ts`): `{ v: 1, ticks: { [slug]: number[] } }`,
@@ -194,7 +192,7 @@ ui → sessions → lessons → core/fretboard → core/music
   redefine them in a scene file.
 - Lessons are listed in curriculum order in `LESSONS`; the library page numbers them from it, and
   each lesson ends with links to the lessons before and after it (`lessonNeighbours()`; the last one
-  links to `/theory/review`).
+  links back to `/theory/library`).
 
 - Each lesson lists the concept IDs it teaches (`K3.4`…); the page shows them by name from
   `lessons/concepts.ts` (en + vi), and a test fails when a knowledge-base ID has no name. If

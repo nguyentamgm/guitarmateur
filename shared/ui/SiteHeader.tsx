@@ -11,7 +11,7 @@ export interface SiteLanguage<L extends string> {
 }
 
 /**
- * The site header, the same on every page: brand · Practice · Ear training | Theory · Tests ·
+ * The site header, the same on every page: brand · Practice · Ear training | Theory ·
  * language. The text comes from the page (no copy lives in shared/). Links are plain `<a href>`s;
  * a page that navigates its own sections client-side (Theory) handles the click in `onNavigate`.
  */
