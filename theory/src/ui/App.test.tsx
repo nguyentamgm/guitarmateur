@@ -157,6 +157,7 @@ describe('Theory app', () => {
       'Luyện tập',
       'Luyện tai',
       'Lý thuyết',
+      'Arpeggio',
     ]);
   });
 
@@ -2286,22 +2287,21 @@ describe('Theory app', () => {
     expect(container.querySelector('main a[href^="/ear-training"]')).toBeNull();
   });
 
-  it('links to the arpeggio appendix from PathPage without changing the shared header', () => {
+  it('opens Arpeggios from the shared header and keeps it highlighted on its pages', () => {
     render('/theory');
     const headerLinks = [...container.querySelectorAll('header.topbar nav a')].map(
       (a) => a.textContent,
     );
-    expect(headerLinks).toEqual(['Practice', 'Ear training', 'Theory']);
+    expect(headerLinks).toEqual(['Practice', 'Ear training', 'Theory', 'Arpeggios']);
 
-    const appendixLink = container.querySelector('a[href="/theory/arpeggios"]')!;
-    expect(appendixLink).not.toBeNull();
-    click(appendixLink);
+    click(container.querySelector('header nav a[href="/theory/arpeggios"]')!);
     expect(window.location.pathname).toBe('/theory/arpeggios');
-    expect(text()).toContain('Arpeggio appendix');
+    expect(container.querySelector('header nav a[aria-current="page"]')!.textContent).toBe('Arpeggios');
+    expect(text()).toContain('Arpeggios');
     expect(container.querySelectorAll('#openTriads, #neckAndSevenths, #soloing')).toHaveLength(3);
 
     click(container.querySelector('button[lang="vi"]')!);
-    expect(text()).toContain('Phụ lục arpeggio');
+    expect(container.querySelector('header nav a[aria-current="page"]')!.textContent).toBe('Arpeggio');
   });
 
   it('navigates from session 1 appendix card to open-em-e, compares Em and E, and links back without touching session ticks', () => {

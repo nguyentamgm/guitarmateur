@@ -35,10 +35,6 @@ const en = {
     'Start with a phrase in box 1, then learn to play through chord changes and record your first solo. Look up any of the 13 topic lessons in the reference library.',
   pathLibraryLink: 'Explore the library →',
   pathConceptsLink: 'Concepts glossary →',
-  pathArpeggiosTitle: 'Appendix · Arpeggios',
-  pathArpeggiosBody:
-    'Optional finger-control and chord-tone drills, separate from the 32 sessions. Practise open voicings, triads, 7th shapes, and smooth voice leading.',
-  pathArpeggiosLink: 'Arpeggio appendix →',
   libraryTitle: 'Reference: all lessons',
   libraryLead:
     'The 13 visual lessons for electric guitar: fretboard, rhythm, scales, chords, keys and soloing. Look up any topic whenever you need it.',
@@ -133,6 +129,7 @@ const en = {
   lessonFooter: 'Sound is synthesized in your browser. Nothing is tracked or uploaded.',
   navLabel: 'Sections',
   navLessons: 'Theory',
+  navArpeggios: 'Arpeggios',
   navPractice: 'Practice',
   navEar: 'Ear training',
   tempoBest: 'Best: {bpm} BPM',
@@ -154,8 +151,8 @@ const en = {
   nextLesson: 'Next lesson →',
   lessonPractice: 'Practise licks from this lesson in Practice →',
   arpeggios: {
-    title: 'Arpeggio appendix',
-    lead: 'Optional finger-control and chord-tone exercises, separate from the 32 sessions. Pick any group below to hear how chord tones sit across the neck.',
+    title: 'Arpeggios',
+    lead: 'Finger-control and chord-tone exercises, separate from the 32 sessions. Pick any group below to hear how chord tones sit across the neck.',
     backToIndex: '← All arpeggios',
     backToSession: '← Back to session: {title}',
     groups: {
@@ -221,7 +218,7 @@ const en = {
     prevArpeggio: '← Previous arpeggio',
     nextArpeggio: 'Next arpeggio →',
     suggestedIn: 'Suggested in',
-    sessionCardTitle: 'Optional practice · Arpeggio appendix',
+    sessionCardTitle: 'Optional practice · Arpeggios',
     sessionCardNote:
       'Want extra finger control? Try the matching arpeggio (optional — does not count toward finishing this session).',
   },
@@ -259,10 +256,6 @@ const vi: UiStrings = {
     'Bắt đầu bằng một câu trong box 1, rồi tập chơi qua các lần đổi hợp âm và thu bản solo đầu tiên. Bạn có thể xem 13 bài theo chủ đề trong thư viện tra cứu.',
   pathLibraryLink: 'Khám phá thư viện →',
   pathConceptsLink: 'Các khái niệm →',
-  pathArpeggiosTitle: 'Phụ lục · Arpeggio',
-  pathArpeggiosBody:
-    'Các bài tập rải nốt của hợp âm và điều khiển ngón tùy chọn, tách biệt khỏi 32 buổi học. Luyện open chord, triad, hợp âm 7 và nối chuyển hợp âm mượt.',
-  pathArpeggiosLink: 'Phụ lục arpeggio →',
   libraryTitle: 'Thư viện: tất cả các bài',
   libraryLead:
     '13 bài học trực quan cho guitar điện: cần đàn, nhịp điệu, scale, hợp âm, giọng và solo. Tra cứu bất kỳ chủ đề nào khi bạn cần.',
@@ -356,6 +349,7 @@ const vi: UiStrings = {
   lessonFooter: 'Âm thanh được tổng hợp ngay trong trình duyệt. Không theo dõi, không tải gì lên.',
   navLabel: 'Các mục',
   navLessons: 'Lý thuyết',
+  navArpeggios: 'Arpeggio',
   navPractice: 'Luyện tập',
   navEar: 'Luyện tai',
   tempoBest: 'Tốt nhất: {bpm} BPM',
@@ -372,7 +366,7 @@ const vi: UiStrings = {
   nextLesson: 'Bài tiếp theo →',
   lessonPractice: 'Tập lick của bài này trong app Luyện tập →',
   arpeggios: {
-    title: 'Phụ lục arpeggio',
+    title: 'Arpeggio',
     lead: 'Các bài tập luyện ngón và làm rõ nốt của hợp âm, tách biệt hoàn toàn khỏi 32 buổi học. Chọn một nhóm bên dưới để nghe từng bậc nằm trên cần đàn.',
     backToIndex: '← Tất cả bài arpeggio',
     backToSession: '← Quay lại buổi học: {title}',
@@ -441,7 +435,7 @@ const vi: UiStrings = {
     prevArpeggio: '← Bài arpeggio trước',
     nextArpeggio: 'Bài arpeggio tiếp →',
     suggestedIn: 'Gợi ý trong',
-    sessionCardTitle: 'Luyện tay tùy chọn · Phụ lục arpeggio',
+    sessionCardTitle: 'Luyện tay tùy chọn · Arpeggio',
     sessionCardNote:
       'Muốn đổi gió và luyện ngón thêm? Thử bài arpeggio liên quan (không bắt buộc, không ảnh hưởng tiến độ buổi học).',
   },

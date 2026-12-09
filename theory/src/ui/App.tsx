@@ -143,7 +143,7 @@ export function App({ player: given }: { player?: Player } = {}) {
     <Ctx.Provider value={ctx}>
       <ProgressCtx.Provider value={progress}>
         <SessionTicksCtx.Provider value={ticks}>
-          <Header section="lessons" />
+          <Header section={route.page === 'arpeggios' || route.page === 'arpeggio' ? 'arpeggios' : 'lessons'} />
           <PlayStatus />
           {lesson ? (
             <LessonPage lesson={lesson} />

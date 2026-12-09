@@ -7,10 +7,10 @@ import { isPlainClick } from './plainClick';
 import { BASE } from './router';
 
 /** Which section of the site a page belongs to: highlighted in the header. */
-export type Section = Extract<SiteSection, 'lessons'>;
+export type Section = Extract<SiteSection, 'lessons' | 'arpeggios'>;
 
 /**
- * The site header (shared/ui/SiteHeader.tsx) with Theory's text. Lessons and Review are Theory's
+ * The site header (shared/ui/SiteHeader.tsx) with Theory's text. Lessons and Arpeggios are Theory's
  * own pages, navigated client-side; Practice and Ear training are other pages, loaded by the link.
  */
 export function Header({ section }: { section: Section }) {
@@ -25,7 +25,7 @@ export function Header({ section }: { section: Section }) {
     <SiteHeader
       brand={ui.brand}
       navLabel={ui.navLabel}
-      labels={{ lessons: ui.navLessons, practice: ui.navPractice, ear: ui.navEar }}
+      labels={{ lessons: ui.navLessons, arpeggios: ui.navArpeggios, practice: ui.navPractice, ear: ui.navEar }}
       current={section}
       languageLabel={ui.langLabel}
       languages={LANGS.map((l) => ({ id: l, tag: l, name: ui.langName[l] }))}
