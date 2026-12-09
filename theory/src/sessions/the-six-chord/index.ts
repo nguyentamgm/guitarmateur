@@ -8,7 +8,6 @@ export const theSixChord: Session = {
   stage: 'C',
   concepts: ['K5.2', 'K5.3'],
   settings: ['strumSpeed'],
-  appendix: ['open-pop-flow'],
   parts: {
     listen: [{ kind: 'listen', key: 'minor', drill: 'minorBar' }],
     understand: [{ kind: 'lesson', key: 'family', lesson: 'keys', step: 'family' }],

@@ -37,6 +37,8 @@ export interface BackingHit {
   readonly stroke?: 'down' | 'up';
   /** Palm-muted chug (K6.5). */
   readonly muted?: boolean;
+  /** Relative stroke strength (0..1, default 1): accents beat 1 and softens off-beat upstrokes. */
+  readonly velocity?: number;
 }
 
 /** Strum strokes of one bar, by eighth: D . D U . U D U */
@@ -58,7 +60,12 @@ export function backingAt(chord: Chord, style: BackingStyle, eighth: number, voi
       if (!stroke) return [];
       let next = e + 1;
       while (next < EIGHTHS_PER_BAR && !STRUM[next]) next++;
-      return [{ midis: voicing ?? chordMidis(chord), eighths: next - e, stroke }];
+      const full = voicing ?? chordMidis(chord);
+      // Downstrokes sweep the full chord (accented on beat 1, medium on beats 2 & 4); off-beat
+      // upstrokes brush only the top three treble strings so the bass stays anchored on the beat.
+      const midis = stroke === 'up' && full.length > 3 ? full.slice(-3) : full;
+      const velocity = stroke === 'up' ? 0.56 : e === 0 ? 1 : 0.78;
+      return [{ midis, eighths: next - e, stroke, velocity }];
     }
     case 'rock':
       return [{ midis: voicing ?? [bass, bass + 7, bass + 12], eighths: 1, muted: true }];
@@ -69,4 +76,25 @@ export function backingAt(chord: Chord, style: BackingStyle, eighth: number, voi
       return hits;
     }
   }
+}
+
+/**
+ * How many eighths a strummed string `midiNote` struck at `eighth` (0–7) rings inside the bar:
+ * until that same pitch is struck again later in the bar, or until the bar ends (chord change).
+ * Bass strings skipped by treble-only upstrokes therefore keep ringing across the bar like a real
+ * held chord instead of cutting out on every off-beat brush.
+ */
+export function strumNoteEighths(
+  chord: Chord,
+  eighth: number,
+  midiNote: number,
+  voicing?: readonly number[],
+): number {
+  const e = mod(eighth, EIGHTHS_PER_BAR);
+  for (let next = e + 1; next < EIGHTHS_PER_BAR; next++) {
+    if (backingAt(chord, 'strum', next, voicing).some((h) => h.midis.includes(midiNote))) {
+      return next - e;
+    }
+  }
+  return EIGHTHS_PER_BAR - e;
 }

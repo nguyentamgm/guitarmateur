@@ -35,7 +35,7 @@ function seventhPattern(
 
 export const maj7AndM7Arpeggios: Arpeggio = {
   slug: 'maj7-and-m7-arpeggios',
-  group: 'neckAndSevenths',
+  group: 'sevenths',
   sessions: ['chord-tones-in-the-box', 'guide-tones'],
   patterns: [
     seventhPattern('cmaj7-e', 'C', 'maj7', 'E'),

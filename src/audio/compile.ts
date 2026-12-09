@@ -1,4 +1,4 @@
-import { EIGHTHS_PER_BAR, backingAt, type BackingStyle } from '@shared/core/audio';
+import { EIGHTHS_PER_BAR, backingAt, strumNoteEighths, type BackingStyle } from '@shared/core/audio';
 import type { Chord as SharedChord, ChordId } from '@shared/core/music';
 import { strumDelays, swingOnset } from '@shared/core/rhythm';
 import { midi, type Chord, type QualityId } from '../music';
@@ -60,6 +60,7 @@ export type AudioEvent =
       midi: number;
       durationSec: number;
       muted?: boolean;
+      velocity?: number;
     };
 
 export interface CompileOptions {
@@ -220,19 +221,39 @@ export function compileProgression(licks: Lick[], opts: CompileOptions): Compile
           for (let eighth = 0; eighth < EIGHTHS_PER_BAR; eighth++) {
             const onsetBeats = swingOnset(eighth, swing);
             const atSec = (barStartBeat + onsetBeats) * secPerBeat;
+            const chordScale = style === 'strum' || style === 'comp' ? 0.65 : 1;
             for (const hit of backingAt(sharedChord, style, eighth)) {
+              const hitVel = (hit.velocity ?? 1) * chordScale;
               const durationSec = (swingOnset(eighth + hit.eighths, swing) - onsetBeats) * secPerBeat * BACKING_RING;
               if (hit.muted) {
                 for (const m of hit.midis) {
-                  events.push({ timeSec: atSec, kind: 'backing', midi: m, durationSec, muted: true });
+                  events.push({ timeSec: atSec, kind: 'backing', midi: m, durationSec, muted: true, velocity: hitVel });
                 }
               } else if (hit.stroke) {
-                for (const s of strumDelays(hit.midis, hit.stroke)) {
-                  events.push({ timeSec: atSec + s.delay, kind: 'backing', midi: s.item, durationSec });
-                }
+                const strokes = strumDelays(hit.midis, hit.stroke);
+                strokes.forEach((s, idx) => {
+                  const ringE =
+                    style === 'strum' ? strumNoteEighths(sharedChord, eighth, s.item) : hit.eighths;
+                  const rawDur = (swingOnset(eighth + ringE, swing) - onsetBeats) * secPerBeat;
+                  const gap =
+                    style === 'strum'
+                      ? eighth + ringE >= EIGHTHS_PER_BAR
+                        ? 0.025
+                        : 0.01
+                      : rawDur * (1 - BACKING_RING);
+                  const noteDur = Math.max(0.05, rawDur - s.delay - gap);
+                  const taper = hit.stroke === 'down' && idx > 0 ? 0.82 : 1;
+                  events.push({
+                    timeSec: atSec + s.delay,
+                    kind: 'backing',
+                    midi: s.item,
+                    durationSec: noteDur,
+                    velocity: hitVel * taper,
+                  });
+                });
               } else {
                 for (const m of hit.midis) {
-                  events.push({ timeSec: atSec, kind: 'backing', midi: m, durationSec });
+                  events.push({ timeSec: atSec, kind: 'backing', midi: m, durationSec, velocity: hitVel });
                 }
               }
             }

@@ -6,7 +6,7 @@ import { vi } from './copy.vi';
 
 export const topMinorTriadInversions: Arpeggio = {
   slug: 'top-minor-triad-inversions',
-  group: 'openTriads',
+  group: 'triads',
   sessions: ['barre-chords'],
   patterns: topTriadInversionPatterns({ root: parseNote('C'), id: 'minor' }, 11),
   backing: {

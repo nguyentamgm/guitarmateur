@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseNote } from '../music';
-import { BACKING_STYLES, EIGHTHS_PER_BAR, backingAt, bassMidi, chordMidis } from './backing';
+import { BACKING_STYLES, EIGHTHS_PER_BAR, backingAt, bassMidi, chordMidis, strumNoteEighths } from './backing';
 
 const n = parseNote;
 const a7 = { root: n('A'), id: 'dom7' } as const;
@@ -28,11 +28,19 @@ describe('backing patterns (K5.4, K7.1)', () => {
     expect(strokes.flatMap((h) => h.map((x) => x.eighths)).reduce((a, b) => a + b, 0)).toBe(EIGHTHS_PER_BAR);
   });
 
-  it('strums and comps the voicing it is given, low to high', () => {
+  it('strums and comps the voicing it is given, low to high, brushing only treble strings on upstrokes', () => {
     // G major, E shape at fret 3: G D G B D G.
     const shape = [43, 50, 55, 59, 62, 67];
     const g = { root: n('G'), id: 'major' } as const;
     expect(backingAt(g, 'strum', 0, shape)[0]!.midis).toEqual(shape);
+    // Upstroke (& of 2) brushes only the top 3 treble strings and softer than beat 1, while the
+    // low bass strings struck on beat 2 (eighth 2) keep ringing through beat 3 until beat 4 (eighth 6).
+    expect(backingAt(g, 'strum', 3, shape)[0]!.midis).toEqual([59, 62, 67]);
+    expect(backingAt(g, 'strum', 3, shape)[0]!.velocity!).toBeLessThan(
+      backingAt(g, 'strum', 0, shape)[0]!.velocity!,
+    );
+    expect(strumNoteEighths(g, 2, 43, shape)).toBe(4);
+    expect(strumNoteEighths(g, 2, 67, shape)).toBe(1);
     expect(backingAt(g, 'comp', 0, shape)[1]!.midis).toEqual(shape.slice(1));
     expect(backingAt(g, 'strum', 0)[0]!.midis).toEqual(chordMidis(g));
   });

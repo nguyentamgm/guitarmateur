@@ -11,17 +11,10 @@ import { inPositionIIvV } from './in-position-i-iv-v';
 import { maj7AndM7Arpeggios } from './maj7-and-m7-arpeggios';
 import { majorTriadInPentatonic } from './major-triad-in-pentatonic';
 import { minorTriadInBox1 } from './minor-triad-in-box-1';
-import { openAmC } from './open-am-c';
-import { openEmE } from './open-em-e';
-import { openGD } from './open-g-d';
-import { openPopFlow } from './open-pop-flow';
-import { singleStringTriads } from './single-string-triads';
 import { soloArpeggioScaleCapstone } from './solo-arpeggio-scale-capstone';
 import { startOnThirdFifth } from './start-on-third-fifth';
 import { topMajorTriadInversions } from './top-major-triad-inversions';
-import { topMajorTriadRoot } from './top-major-triad-root';
 import { topMinorTriadInversions } from './top-minor-triad-inversions';
-import { topMinorTriadRoot } from './top-minor-triad-root';
 import { twoOctaveMajorE } from './two-octave-major-e';
 import { twoOctaveMinorE } from './two-octave-minor-e';
 import { twoOctaveTriadsAC } from './two-octave-triads-a-c';
@@ -40,17 +33,10 @@ export {
   maj7AndM7Arpeggios,
   majorTriadInPentatonic,
   minorTriadInBox1,
-  openAmC,
-  openEmE,
-  openGD,
-  openPopFlow,
-  singleStringTriads,
   soloArpeggioScaleCapstone,
   startOnThirdFifth,
   topMajorTriadInversions,
-  topMajorTriadRoot,
   topMinorTriadInversions,
-  topMinorTriadRoot,
   twoOctaveMajorE,
   twoOctaveMinorE,
   twoOctaveTriadsAC,
@@ -58,15 +44,8 @@ export {
 };
 
 export const ARPEGGIOS: readonly Arpeggio[] = [
-  openEmE,
-  openAmC,
-  openGD,
-  openPopFlow,
-  topMajorTriadRoot,
-  topMinorTriadRoot,
   topMajorTriadInversions,
   topMinorTriadInversions,
-  singleStringTriads,
   twoOctaveMajorE,
   twoOctaveMinorE,
   twoOctaveTriadsAC,

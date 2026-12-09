@@ -11,7 +11,7 @@ import {
   type ArpeggioNote,
   type ArpeggioStart,
 } from '../core/fretboard';
-import { chordNotes, chordSymbol, format, type DegreeLabel } from '../core/music';
+import { CHORDS, chordNotes, chordSymbol, format, type DegreeLabel } from '../core/music';
 import { beatSeconds, cellSeconds, swingDelay, swingLength } from '../core/rhythm';
 import { fill } from '../i18n';
 import { findSession } from '../sessions';
@@ -21,6 +21,7 @@ import { Fretboard, type DotTone, type FretDot } from './Fretboard';
 import { useNeckGeometry } from './geometry';
 import { degreeText, posKey } from './keys';
 import { Link } from './Link';
+import { PositionFrame } from './PositionFrame';
 import { hrefFor } from './router';
 import { BackingTrack } from './sessions/BackingTrack';
 import { Tab, type TabNote } from './Tab';
@@ -96,6 +97,25 @@ export function ArpeggioPage({
     const len = swing ? swingLength(offset, swing) * beatSeconds(bpm) * 0.9 : stepSec * 0.9;
     player.pluck(ordered[i]!.midi, at, len);
   });
+
+  const hasMultiChordBars = useMemo(
+    () =>
+      Boolean(
+        pattern.bars &&
+          pattern.bars.length > 1 &&
+          !hasGuidePairs &&
+          !pattern.voiceLeading &&
+          pattern.bars.some((b) => chordSymbol(b.chord) !== chordSymbol(pattern.chord)),
+      ),
+    [pattern.bars, pattern.chord, pattern.voiceLeading, hasGuidePairs],
+  );
+  const currentStep = clock.current;
+  const activeBar = useMemo(() => {
+    if (!hasMultiChordBars || currentStep === null || !pattern.bars) return undefined;
+    if (pattern.bars.length !== barStarts.length) return undefined;
+    const barIdx = barStarts.reduce((best, s, idx) => (s <= currentStep ? idx : best), 0);
+    return pattern.bars[barIdx];
+  }, [hasMultiChordBars, currentStep, pattern.bars, barStarts]);
   // Every Start is a fresh pass: the seam count begins again on the first step.
   const toggleClock = () => {
     if (!clock.playing) scheduled.current = 0;
@@ -160,9 +180,15 @@ export function ArpeggioPage({
     // The note the run actually opens on is a start note even when its guide role names another
     // degree (Start on 3rd can open on F, Dm7's ♭3, which is marked ♭7 for G7 → Cmaj7).
     const firstKey = hasGuidePairs && ordered[0] ? posKey(ordered[0]) : null;
+    const activeBarByKey = activeBar
+      ? new Map(activeBar.notes.map((n) => [posKey(n), n] as const))
+      : null;
     for (const n of pattern.notes) {
       const key = posKey(n);
-      const degree = (guideFrom.get(key) ?? guideTo.get(key) ?? n).degree;
+      const barNote = activeBarByKey?.get(key);
+      const inActiveBar = activeBarByKey === null || barNote !== undefined;
+      const shown = guideFrom.get(key) ?? guideTo.get(key) ?? barNote ?? n;
+      const degree = shown.degree;
       const isStart =
         hasStartPicker && start !== '1' && (matchesStart(degree, start) || key === firstKey);
       const isFrom = key === fromKey || guideFrom.has(key);
@@ -187,8 +213,9 @@ export function ArpeggioPage({
         string: n.string,
         fret: n.fret,
         midi: n.midi,
-        label: labels === 'degrees' ? degreeText(degree) : n.name,
+        label: labels === 'degrees' ? degreeText(degree) : shown.name,
         tone: isStart || isTo ? 'target' : degreeTone(degree),
+        dim: !inActiveBar || undefined,
         halo: isFrom || isTo || undefined,
         mark,
       });
@@ -204,13 +231,22 @@ export function ArpeggioPage({
     voiceLeadBridge,
     guidePairs,
     hasGuidePairs,
+    activeBar,
   ]);
 
-  const active = clock.current === null ? [] : [posKey(ordered[clock.current]!)];
+  const currentNote = clock.current === null ? undefined : ordered[clock.current];
+  const active = currentNote ? [posKey(currentNote)] : [];
   const columns = ordered.map((n): TabNote[] => [
     { key: posKey(n), string: n.string, fret: n.fret, midi: n.midi },
   ]);
-  const spelled = chordNotes(pattern.chord).map(format).join(' · ');
+  const baseFormula = CHORDS[pattern.chord.id].formula;
+  const baseNotes = chordNotes(pattern.chord);
+  const spelled = pattern.formula
+    .map((d) => {
+      const idx = baseFormula.indexOf(d);
+      return idx >= 0 && baseNotes[idx] ? format(baseNotes[idx]!) : degreeText(d);
+    })
+    .join(' · ');
   const suggestedSessions = arpeggio.sessions
     .map((slug) => findSession(slug))
     .filter((s): s is NonNullable<typeof s> => s !== undefined);
@@ -359,6 +395,18 @@ export function ArpeggioPage({
             active={active}
             label={fill(ui.arpeggios.fretboardLabel, { title: copy.title })}
           >
+            {pattern.frames?.map((f) => (
+              <PositionFrame
+                key={f.index}
+                g={geometry}
+                span={f}
+                on={
+                  currentNote !== undefined &&
+                  currentNote.fret >= f.minFret &&
+                  currentNote.fret <= f.maxFret
+                }
+              />
+            ))}
             {guidePairs?.map(
               (pair) =>
                 posKey(pair.from) !== posKey(pair.to) && (
@@ -381,12 +429,11 @@ export function ArpeggioPage({
                 y2={geometry.y(voiceLeadBridge.to.string)}
               />
             )}
-            {neckFrom === 0 &&
-              pattern.muted?.map((s) => (
-                <text key={s} className="mutex" x={geometry.x(0)} y={geometry.y(s)}>
-                  {ui.session.mutedMark}
-                </text>
-              ))}
+            {pattern.muted?.map((s) => (
+              <text key={s} className="mutex" x={geometry.x(0)} y={geometry.y(s)}>
+                {ui.session.mutedMark}
+              </text>
+            ))}
           </Fretboard>
           <p className="caption" aria-live="polite">
             {copy.fretboardNote}

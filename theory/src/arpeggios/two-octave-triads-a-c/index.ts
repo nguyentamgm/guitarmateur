@@ -32,7 +32,7 @@ function stringFivePattern(
 
 export const twoOctaveTriadsAC: Arpeggio = {
   slug: 'two-octave-triads-a-c',
-  group: 'neckAndSevenths',
+  group: 'triads',
   sessions: ['five-boxes-and-sequences'],
   patterns: [
     stringFivePattern('c-a', 'C', 'major', 'A'),

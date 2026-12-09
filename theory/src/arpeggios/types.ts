@@ -11,10 +11,10 @@ export type ArpeggioFeel = 'straight' | 'shuffle';
 import type { Chord, ChordId, DegreeLabel, Mode } from '../core/music';
 import type { Lang } from '../i18n';
 
-export type ArpeggioGroupId = 'openTriads' | 'neckAndSevenths' | 'soloing';
+export type ArpeggioGroupId = 'triads' | 'sevenths' | 'soloing';
 export const ARPEGGIO_GROUPS: readonly ArpeggioGroupId[] = [
-  'openTriads',
-  'neckAndSevenths',
+  'triads',
+  'sevenths',
   'soloing',
 ];
 
@@ -37,6 +37,12 @@ export interface ArpeggioPattern {
   readonly minFret: number;
   readonly maxFret: number;
   readonly box?: { readonly minFret: number; readonly maxFret: number };
+  /** Optional numbered position outlines on the neck (e.g. the 3 triad inversions up the neck). */
+  readonly frames?: readonly {
+    readonly index: number;
+    readonly minFret: number;
+    readonly maxFret: number;
+  }[];
   readonly notes: readonly ArpeggioNote[];
   /** Optional background scale notes (drawn dimmed, e.g. pentatonic box 1). */
   readonly scaleContext?: readonly ArpeggioNote[];

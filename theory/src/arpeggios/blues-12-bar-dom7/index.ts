@@ -46,7 +46,7 @@ function shapePattern(id: string, voicing: ArpeggioVoicing): ArpeggioPattern {
 
 export const blues12BarDom7: Arpeggio = {
   slug: 'blues-12-bar-dom7',
-  group: 'neckAndSevenths',
+  group: 'sevenths',
   sessions: ['shuffle-and-twelve-bar', 'first-blues-licks'],
   patterns: [
     {

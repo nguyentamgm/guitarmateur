@@ -30,7 +30,7 @@ const sampleEm = openChordArpeggio({ root: parseNote('E'), id: 'minor' })!;
 
 const sampleArpeggio: Arpeggio = {
   slug: 'sample-arpeggio',
-  group: 'openTriads',
+  group: 'triads',
   sessions: ['major-or-minor'],
   patterns: [
     {

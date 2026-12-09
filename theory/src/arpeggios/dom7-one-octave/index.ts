@@ -29,7 +29,7 @@ function dom7Pattern(
 
 export const dom7OneOctave: Arpeggio = {
   slug: 'dom7-one-octave',
-  group: 'neckAndSevenths',
+  group: 'sevenths',
   sessions: ['seventh-chords', 'shuffle-and-twelve-bar'],
   patterns: [
     dom7Pattern('a7', 'A', 'dom7'),

@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
 import { EIGHTHS_PER_BAR, STYLE_SWINGS, chordMidis } from '../../core/audio';
 import { parseNote } from '../../core/music';
 import { lickNotes, lickNotesFrom, lickPlan, planGlide } from '../../lessons/blues';
 import { guideTonePositions, soloWindow, toneIn } from '../../lessons/solo';
 import { chordIn, resolveBackingKey, type Block } from '../../sessions';
-import { chordShape, shapeMidis } from '../../sessions/voicing';
+import { backingMidis } from '../../sessions/voicing';
 import { BarGrid } from '../BarGrid';
 import { useTheory } from '../context';
 import { Button, ChipGroup, Tempo } from '../controls';
@@ -12,8 +12,8 @@ import { Fretboard, type FretDot } from '../Fretboard';
 import { useNeckGeometry } from '../geometry';
 import { degreeText, posKey } from '../keys';
 import { useBacking } from '../useBacking';
-import { useSessionStrumSpeed } from './sessionSettingsContext';
-import { STRUM_SPREADS } from './strumSpeed';
+import { SessionSettingsContext } from './sessionSettingsContext';
+import { BACKING_STRUM_SPREADS } from './strumSpeed';
 
 const isCallBar = (bar: number) => bar % 4 < 2;
 
@@ -38,7 +38,8 @@ export function BackingTrack({
     [selectedKey, block.in.mode],
   );
   const [bpm, setBpm] = useState(block.bpm);
-  const speed = useSessionStrumSpeed();
+  const sessionSettings = useContext(SessionSettingsContext);
+  const backingSpread = BACKING_STRUM_SPREADS[sessionSettings?.strumSpeed ?? 'medium'];
   const strums = block.style === 'strum' || block.style === 'comp';
   const swing = STYLE_SWINGS[block.style] ? 1 : 0;
   const box = useMemo(
@@ -66,7 +67,7 @@ export function BackingTrack({
       block.bars.map((spec) => {
         const { roman, symbol, chord } = chordIn(activeKey, spec);
         const midis = strums
-          ? shapeMidis(chordShape(chord))
+          ? backingMidis(chord)
           : block.fullChords
             ? chordMidis(chord)
             : undefined;
@@ -91,7 +92,7 @@ export function BackingTrack({
         }
       : undefined,
     true,
-    strums ? STRUM_SPREADS[speed] : undefined,
+    strums ? backingSpread : undefined,
   );
   const geometry = useNeckGeometry((box?.maxFret ?? 4) + 1, {
     from: Math.max(0, (box?.minFret ?? 0) - 1),
