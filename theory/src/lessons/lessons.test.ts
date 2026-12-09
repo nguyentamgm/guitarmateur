@@ -58,7 +58,6 @@ describe('lesson registry', () => {
       .map((m) => m[1])
       .filter(
         (slug) =>
-          slug !== 'review' &&
           slug !== 'library' &&
           slug !== 'arpeggios' &&
           !slug?.startsWith('s/') &&

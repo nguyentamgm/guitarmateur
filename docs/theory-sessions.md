@@ -555,7 +555,6 @@ chords: - | I | I | IV | I | I | I | V | V
 
 ## Future ideas
 
-- Storing session drill scores and listing them on `/theory/review`.
 - Links from Ear training back to sessions.
 - More controls in the settings bar (e.g. melody / chord / click balance via `player.setLevels`,
   or a default tempo for every strum-along of a session).

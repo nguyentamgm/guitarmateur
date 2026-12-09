@@ -33,9 +33,6 @@ export function PathPage({ missingPath }: { missingPath?: string }) {
               </a>
             </>
           )}
-          <Link href={hrefFor({ page: 'review' })} className="toc-review">
-            {ui.tocReview}
-          </Link>
         </div>
         <div className="board path-progress">
           <ProgressMeter

@@ -2,7 +2,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import type { Player } from '../core/audio';
 import { LANG_STORAGE_KEY } from '../i18n';
-import { LESSONS, barre, blues, pentatonicMap } from '../lessons';
+import { LESSONS, blues, pentatonicMap } from '../lessons';
 import { backingWindow, earQuestion, earWindow, encodeTake, recordNote } from '../lessons/solo';
 import { PARTS, SESSIONS, SONGS, majorOrMinor } from '../sessions';
 import { parseNote } from '../core/music';
@@ -157,13 +157,7 @@ describe('Theory app', () => {
       'Luyện tập',
       'Luyện tai',
       'Lý thuyết',
-      'Kiểm tra',
     ]);
-  });
-
-  it('highlights Tests in the header on the review page', () => {
-    render('/theory/review');
-    expect(container.querySelector('header nav a[aria-current="page"]')!.textContent).toBe('Tests');
   });
 
   it('tells a screen reader when playback starts and stops, in one polite region for the page', () => {
@@ -306,12 +300,12 @@ describe('Theory app', () => {
       expect(card('next')!.textContent).toBe(`Bài tiếp theo →${LESSONS[3]!.copy.vi.title}`);
     });
 
-    it('the last lesson has no next lesson and goes on to review', () => {
+    it('the last lesson has no next lesson and goes back to the library', () => {
       const last = LESSONS.at(-1)!;
       render(`/theory/${last.slug}`);
       expect(card('prev')!.getAttribute('href')).toBe(`/theory/${LESSONS.at(-2)!.slug}`);
-      expect(card('next')!.getAttribute('href')).toBe('/theory/review');
-      expect(card('next')!.textContent).toBe('TestsWhich quiz to do next →');
+      expect(card('next')!.getAttribute('href')).toBe('/theory/library');
+      expect(card('next')!.textContent).toBe('TheoryReference: all lessons');
     });
 
     it('navigates to the next lesson without a reload', () => {
@@ -704,30 +698,7 @@ describe('Theory app', () => {
     });
   });
 
-  describe('review', () => {
-    it('lists every quiz as not tried yet, in curriculum order', () => {
-      render('/theory/review');
-      const cards = [...container.querySelectorAll('.review-card')];
-      expect(cards).toHaveLength(QUIZZES.length);
-      expect(cards[0]!.textContent).toContain('Do this next');
-      expect(cards[1]!.textContent).toContain('Not tried yet');
-      expect(cards[0]!.querySelector('a')!.getAttribute('href')).toBe('/theory/fretboard#home');
-      expect(document.title).toBe('Review · Guitarmateur Theory');
-    });
-
-    it('puts a weak quiz first and shows its stored score', () => {
-      const now = Date.now();
-      let p = {};
-      for (const q of QUIZZES) p = recordAnswer(p, q.id, true, now);
-      p = recordAnswer(recordAnswer(p, 'barre-find', false, now), 'barre-find', false, now);
-      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(p));
-      render('/theory/review');
-      const first = container.querySelector('.review-card')!;
-      expect(first.textContent).toContain(barre.copy.en.steps.find.title);
-      expect(first.textContent).toContain('33% right in the last 3 · best streak 1');
-      expect(first.textContent).toContain('Last practised today');
-    });
-
+  describe('quiz scores', () => {
     it('counts a song skipped without an answer as a miss', () => {
       render('/theory/pentatonic');
       const section = container.querySelector('section#choose')!;
@@ -762,17 +733,6 @@ describe('Theory app', () => {
         right: 0,
         total: 1,
       });
-    });
-
-    it('is reachable from the header and the path', () => {
-      render('/theory');
-      const links = [...container.querySelectorAll('a')].filter(
-        (a) => a.getAttribute('href') === '/theory/review',
-      );
-      expect(links).toHaveLength(2);
-      click(links[1]!);
-      expect(window.location.pathname).toBe('/theory/review');
-      expect(text()).toContain('Each quiz in the lessons keeps its score');
     });
   });
 
@@ -1874,7 +1834,6 @@ describe('Theory app', () => {
 
     expect(done.querySelector('[role="status"]')?.textContent).toBe(allDone);
     expect(done.querySelector(`a[href="/?lang=${lang}"]`)).not.toBeNull();
-    expect(done.querySelector('a[href="/theory/review"]')).not.toBeNull();
     const practice = payload(done.querySelector('a.trainer')!);
     expect(practice).toMatchObject({
       lang,
@@ -1894,7 +1853,6 @@ describe('Theory app', () => {
     const hero = container.querySelector('.hero')!;
     expect(hero.textContent).toContain(allDone);
     expect(hero.querySelector(`a[href="/?lang=${lang}"]`)).not.toBeNull();
-    expect(hero.querySelector('a[href="/theory/review"]')).not.toBeNull();
   });
 
   it('echoes a box phrase and plays the transposable session 17 backing', () => {
@@ -2333,7 +2291,7 @@ describe('Theory app', () => {
     const headerLinks = [...container.querySelectorAll('header.topbar nav a')].map(
       (a) => a.textContent,
     );
-    expect(headerLinks).toEqual(['Practice', 'Ear training', 'Theory', 'Tests']);
+    expect(headerLinks).toEqual(['Practice', 'Ear training', 'Theory']);
 
     const appendixLink = container.querySelector('a[href="/theory/arpeggios"]')!;
     expect(appendixLink).not.toBeNull();

@@ -1,5 +1,5 @@
-/** The site's sections, in header order: Practice, the ear trainer, then Theory's two pages. */
-export type SiteSection = 'practice' | 'ear' | 'lessons' | 'review';
+/** The site's sections, in header order: Practice, the ear trainer, then Theory. */
+export type SiteSection = 'practice' | 'ear' | 'lessons';
 
 /**
  * Where each section lives. The order of this list is the order of the header; the header draws a
@@ -15,5 +15,4 @@ export const SITE_SECTIONS: readonly {
   { id: 'practice', href: '/', group: 'play' },
   { id: 'ear', href: '/ear-training', group: 'play' },
   { id: 'lessons', href: '/theory', group: 'theory' },
-  { id: 'review', href: '/theory/review', group: 'theory' },
 ];

@@ -6,15 +6,11 @@ import {
   RECENT,
   accuracy,
   loadProgress,
-  nextReview,
   lessonStatus,
-  reasonOf,
   recordAnswer,
   storeAnswer,
-  daysSince,
   type Progress,
 } from './progress';
-import { REVIEW_SLUG } from './router';
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = 100 * DAY;
@@ -34,10 +30,6 @@ const answers = (id: (typeof QUIZZES)[number]['id'], pattern: string, at: number
   [...pattern].reduce((p, c) => recordAnswer(p, id, c === '1', at), start);
 
 describe('quiz registry', () => {
-  it('keeps the review path free: no lesson is called "review"', () => {
-    expect(LESSONS.some((l) => l.slug === REVIEW_SLUG)).toBe(false);
-  });
-
   it('points every quiz at a real lesson step', () => {
     for (const q of QUIZZES) {
       const lesson = LESSONS.find((l) => l.slug === q.slug);
@@ -65,40 +57,6 @@ describe('recordAnswer', () => {
   });
 });
 
-describe('nextReview', () => {
-  it('puts untried quizzes first, in curriculum order', () => {
-    const order = nextReview({}, NOW);
-    expect(order.map((i) => i.id)).toEqual(QUIZZES.map((q) => q.id));
-    expect(order.every((i) => i.reason === 'new')).toBe(true);
-  });
-
-  it('ranks weak before due before fresh, weakest and oldest first', () => {
-    let p: Progress = {};
-    for (const q of QUIZZES) p = answers(q.id, '1111', NOW, p);
-    p = answers('chords-build', '1000', NOW, { ...p, 'chords-build': undefined }); // 25%
-    p = answers('blues-bend', '1100', NOW, { ...p, 'blues-bend': undefined }); // 50%
-    p = answers('keys-home', '1111', NOW - 9 * DAY, { ...p, 'keys-home': undefined });
-    p = answers('fretboard-root', '1111', NOW - 30 * DAY, { ...p, 'fretboard-root': undefined });
-    p = answers('pentatonic-shape', '1111', NOW - 2 * DAY, { ...p, 'pentatonic-shape': undefined });
-    const order = nextReview(p, NOW);
-    expect(order.map((i) => [i.id, i.reason])).toEqual([
-      ['chords-build', 'weak'],
-      ['blues-bend', 'weak'],
-      ['fretboard-root', 'stale'],
-      ['keys-home', 'stale'],
-      ['pentatonic-shape', 'fresh'],
-      ['barre-find', 'fresh'],
-      ['solo-ear', 'fresh'],
-    ]);
-  });
-
-  it('calls exactly 80% fine and exactly 7 days due', () => {
-    const p = answers('barre-find', '11110', NOW - 7 * DAY);
-    expect(reasonOf(p['barre-find'], NOW)).toBe('stale');
-    expect(reasonOf(p['barre-find'], NOW - DAY)).toBe('fresh');
-  });
-});
-
 describe('lessonStatus', () => {
   it('is new before any answer, and null for a lesson with no quiz', () => {
     expect(lessonStatus({}, 'blues')).toBe('new');
@@ -122,16 +80,6 @@ describe('lessonStatus', () => {
   it('goes back to started when recent answers slip under 80%', () => {
     const p = answers('blues-bend', '1'.repeat(RECENT) + '00000', NOW);
     expect(lessonStatus(p, 'blues')).toBe('started');
-  });
-});
-
-describe('daysSince', () => {
-  it('counts calendar days, not 24-hour periods', () => {
-    const at = (h: number, day = 10) => new Date(2026, 9, day, h).getTime();
-    const rec = answers('blues-bend', '1', at(23))['blues-bend']!;
-    expect(daysSince(rec, at(23, 10) + 30 * 60 * 1000)).toBe(0);
-    expect(daysSince(rec, at(8, 11))).toBe(1);
-    expect(daysSince(rec, at(1, 17))).toBe(7);
   });
 });
 

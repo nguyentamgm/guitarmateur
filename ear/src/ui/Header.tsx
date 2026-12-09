@@ -8,7 +8,7 @@ export function Header({ ui, lang, onLang }: { ui: UiStrings; lang: Lang; onLang
       <SiteHeader
         brand={ui.brand}
         navLabel={ui.navLabel}
-        labels={{ lessons: ui.navLessons, review: ui.navReview, practice: ui.navPractice, ear: ui.navEar }}
+        labels={{ lessons: ui.navLessons, practice: ui.navPractice, ear: ui.navEar }}
         current="ear"
         languageLabel={ui.langLabel}
         languages={LANGS.map((l) => ({ id: l, tag: l, name: ui.langName[l] }))}

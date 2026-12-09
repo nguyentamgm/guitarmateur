@@ -94,10 +94,7 @@ export function SessionDone({ session }: { session: Session }) {
             />
           )}
           {!unfinished && (
-            <>
-              <a href={`/?lang=${lang}`}>{ui.navPractice}</a>
-              <Link href={hrefFor({ page: 'review' })}>{ui.tocReview}</Link>
-            </>
+            <a href={`/?lang=${lang}`}>{ui.navPractice}</a>
           )}
         </div>
       )}

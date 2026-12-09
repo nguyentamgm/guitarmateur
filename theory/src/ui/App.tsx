@@ -20,7 +20,6 @@ import {
   type Progress,
   type QuizId,
 } from './progress';
-import { ReviewPage } from './ReviewPage';
 import { parseRoute } from './router';
 import { SessionPage } from './SessionPage';
 import {
@@ -121,9 +120,7 @@ export function App({ player: given }: { player?: Player } = {}) {
               ? `${ui.libraryTitle} · ${ui.appName}`
               : route.page === 'concepts'
                 ? `${ui.conceptsTitle} · ${ui.appName}`
-                : route.page === 'review'
-                  ? `${ui.reviewTitle} · ${ui.appName}`
-                  : ui.appName;
+                : ui.appName;
   }, [lang, lesson, session, arpeggio, ui, route.page]);
 
   const ctx = useMemo<TheoryContext>(
@@ -146,7 +143,7 @@ export function App({ player: given }: { player?: Player } = {}) {
     <Ctx.Provider value={ctx}>
       <ProgressCtx.Provider value={progress}>
         <SessionTicksCtx.Provider value={ticks}>
-          <Header section={route.page === 'review' ? 'review' : 'lessons'} />
+          <Header section="lessons" />
           <PlayStatus />
           {lesson ? (
             <LessonPage lesson={lesson} />
@@ -160,8 +157,6 @@ export function App({ player: given }: { player?: Player } = {}) {
             <LibraryPage />
           ) : route.page === 'concepts' ? (
             <ConceptsPage />
-          ) : route.page === 'review' ? (
-            <ReviewPage />
           ) : (
             <PathPage missingPath={route.page === 'notFound' ? route.path : undefined} />
           )}

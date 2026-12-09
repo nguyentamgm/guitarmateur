@@ -93,10 +93,10 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
               <span className="lesson-title">{prev.copy[lang].title}</span>
             </Link>
           )}
-          {/* The last lesson goes on to review instead. */}
-          <Link href={hrefFor(next ? { page: 'lesson', slug: next.slug } : { page: 'review' })} className="lesson-nav-card next">
-            <span className="eyebrow">{next ? ui.nextLesson : ui.navReview}</span>
-            <span className="lesson-title">{next ? next.copy[lang].title : ui.lastLessonNext}</span>
+          {/* The last lesson goes back to the library instead. */}
+          <Link href={hrefFor(next ? { page: 'lesson', slug: next.slug } : { page: 'library' })} className="lesson-nav-card next">
+            <span className="eyebrow">{next ? ui.nextLesson : ui.navLessons}</span>
+            <span className="lesson-title">{next ? next.copy[lang].title : ui.libraryTitle}</span>
           </Link>
         </div>
       </nav>

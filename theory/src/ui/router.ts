@@ -6,7 +6,6 @@ export type Route =
   | { readonly page: 'path' }
   | { readonly page: 'library' }
   | { readonly page: 'concepts' }
-  | { readonly page: 'review' }
   | { readonly page: 'arpeggios' }
   | { readonly page: 'arpeggio'; readonly slug: string }
   | { readonly page: 'session'; readonly slug: string }
@@ -19,9 +18,6 @@ export const LIBRARY_SLUG = 'library';
 /** The concepts glossary page's path segment; no lesson may use it as a slug. */
 export const CONCEPTS_SLUG = 'concepts';
 
-/** The review page's path segment; no lesson may use it as a slug. */
-export const REVIEW_SLUG = 'review';
-
 /** The arpeggios appendix path segment; no lesson may use it as a slug. */
 export const ARPEGGIOS_SLUG = 'arpeggios';
 
@@ -33,7 +29,6 @@ export const SESSION_PREFIX = 's';
  * - `/theory`, `/theory/` → `path`
  * - `/theory/library` → `library`
  * - `/theory/concepts` → `concepts`
- * - `/theory/review` → `review`
  * - `/theory/arpeggios` → `arpeggios`
  * - `/theory/arpeggios/<slug>` → `arpeggio` when isArpeggio(slug), else `notFound`
  * - `/theory/s/<slug>` → `session` when isSession(slug), else `notFound`
@@ -52,7 +47,6 @@ export function parseRoute(
   if (slug === '') return { page: 'path' };
   if (slug === LIBRARY_SLUG) return { page: 'library' };
   if (slug === CONCEPTS_SLUG) return { page: 'concepts' };
-  if (slug === REVIEW_SLUG) return { page: 'review' };
   if (slug === ARPEGGIOS_SLUG) return { page: 'arpeggios' };
   if (slug.startsWith(`${ARPEGGIOS_SLUG}/`)) {
     const arpSlug = slug.slice(ARPEGGIOS_SLUG.length + 1);
@@ -74,8 +68,6 @@ export function hrefFor(route: Route): string {
       return `${BASE}/${LIBRARY_SLUG}`;
     case 'concepts':
       return `${BASE}/${CONCEPTS_SLUG}`;
-    case 'review':
-      return `${BASE}/${REVIEW_SLUG}`;
     case 'arpeggios':
       return `${BASE}/${ARPEGGIOS_SLUG}`;
     case 'arpeggio':
