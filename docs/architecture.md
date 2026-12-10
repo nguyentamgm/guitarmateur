@@ -211,7 +211,7 @@ versions; roughly:
 | Lint                 | ESLint (flat config) + typescript-eslint + `eslint-plugin-react-hooks` |
 | Format               | Prettier                                                               |
 | Package manager      | npm                                                                    |
-| Runtime (CI + local) | Node 22 LTS                                                            |
+| Runtime (CI + local) | Node 24 LTS                                                            |
 | Hosting              | Vercel Hobby (free)                                                    |
 
 ## `src/audio/` internals
