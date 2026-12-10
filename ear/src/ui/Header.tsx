@@ -14,6 +14,10 @@ export function Header({ ui, lang, onLang }: { ui: UiStrings; lang: Lang; onLang
         languages={LANGS.map((l) => ({ id: l, tag: l, name: ui.langName[l] }))}
         language={lang}
         onLanguage={onLang}
+        themeLabel={ui.themeLabel}
+        themeLabels={ui.themeName}
+        settingsLabel={ui.settingsLabel}
+        closeLabel={ui.closeLabel}
       />
     </div>
   );

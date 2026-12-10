@@ -31,6 +31,10 @@ export function Header({ section }: { section: Section }) {
       languages={LANGS.map((l) => ({ id: l, tag: l, name: ui.langName[l] }))}
       language={lang}
       onLanguage={setLang}
+      themeLabel={ui.themeLabel}
+      themeLabels={ui.themeName}
+      settingsLabel={ui.settingsLabel}
+      closeLabel={ui.closeLabel}
       onNavigate={onNavigate}
     />
   );

@@ -10,6 +10,10 @@ const en = {
   brand: 'Guitarmateur',
   langLabel: 'Language',
   langName: { en: 'English', vi: 'Tiếng Việt' },
+  settingsLabel: 'Settings',
+  closeLabel: 'Close',
+  themeLabel: 'Appearance',
+  themeName: { system: 'System', light: 'Light', dark: 'Dark' },
   pathEyebrow: 'Music theory for electric guitar',
   pathTitle: 'Play songs by ear, then play lead',
   pathLead:
@@ -233,6 +237,10 @@ const vi: UiStrings = {
   brand: 'Guitarmateur',
   langLabel: 'Ngôn ngữ',
   langName: { en: 'English', vi: 'Tiếng Việt' },
+  settingsLabel: 'Cài đặt',
+  closeLabel: 'Đóng',
+  themeLabel: 'Giao diện',
+  themeName: { system: 'Theo máy', light: 'Sáng', dark: 'Tối' },
   pathEyebrow: 'Nhạc lý cho guitar điện',
   pathTitle: 'Chơi bài hát bằng tai, rồi chơi lead',
   pathLead:

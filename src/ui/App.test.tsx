@@ -2,6 +2,10 @@ import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { act, createElement, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
+const openSettings = (c: HTMLElement) => {
+  c.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')!.click();
+};
+
 /**
  * Import the App module to verify it compiles and can be mounted.
  * Uses act() for proper React 19 rendering lifecycle.
@@ -28,19 +32,16 @@ describe('App', () => {
       expect(document.title).toBe('Practice · Guitarmateur');
       expect(description.getAttribute('content')).toMatch(/^Guitarmateur Practice: /);
 
-      // The shared site header (its order and radios: shared/ui/SiteHeader.test.tsx), Practice current.
+      // The shared site header (its order and modal: shared/ui/SiteHeader.test.tsx), Practice current.
       const header = container.querySelector('header.topbar')!;
       expect(header.querySelector('nav a[aria-current="page"]')?.textContent).toBe('Practice');
 
-      // The page's own actions stay in the page, out of the site header.
-      expect(header.textContent).not.toContain('Share');
-      expect(
-        container.querySelector('[role="group"][aria-label="Practice actions"]')?.textContent,
-      ).toContain('Share');
-
-      // The EN/VI switch translates the nav: no untranslated labels in VI.
+      // The EN/VI switch inside the settings modal translates the nav: no untranslated labels in VI.
       await act(async () => {
-        header.querySelector<HTMLButtonElement>('button[lang="vi"]')!.click();
+        openSettings(container);
+      });
+      await act(async () => {
+        document.body.querySelector<HTMLButtonElement>('button[lang="vi"]')!.click();
       });
       expect([...header.querySelectorAll('nav a')].map((a) => a.textContent)).toEqual([
         'Luyện tập',
@@ -86,7 +87,10 @@ describe('App', () => {
       );
 
       await act(async () => {
-        container.querySelector<HTMLButtonElement>('button[lang="vi"]')!.click();
+        openSettings(container);
+      });
+      await act(async () => {
+        document.body.querySelector<HTMLButtonElement>('button[lang="vi"]')!.click();
       });
       // The lesson opens in the page's language too.
       expect(why()[0]).toEqual(['Bản đồ Pentatonic', '/theory/pentatonic-map?lang=vi#boxes']);
@@ -180,8 +184,11 @@ describe('App', () => {
       await act(async () => {
         root.render(createElement(StrictMode, null, createElement(App)));
       });
+      await act(async () => {
+        openSettings(container);
+      });
 
-      const exportBtn = [...container.querySelectorAll('button')].find(
+      const exportBtn = [...document.body.querySelectorAll('button')].find(
         (b) => b.textContent?.trim() === 'Export',
       )!;
 
@@ -214,101 +221,6 @@ describe('App', () => {
       // Anchor was detached after click
       const anchors = document.body.querySelectorAll('a[download="guitarmateur-practice.json"]');
       expect(anchors.length).toBe(0);
-    });
-  });
-
-  describe('Share button clipboard fallback', () => {
-    let originalExecCommand: Document['execCommand'] | undefined;
-
-    beforeEach(() => {
-      vi.stubGlobal('prompt', vi.fn());
-      originalExecCommand = (document as unknown as { execCommand?: Document['execCommand'] })
-        .execCommand;
-      Object.defineProperty(document, 'execCommand', {
-        value: vi.fn().mockReturnValue(true),
-        writable: true,
-        configurable: true,
-      });
-    });
-
-    afterEach(() => {
-      Object.defineProperty(document, 'execCommand', {
-        value: originalExecCommand,
-        writable: true,
-        configurable: true,
-      });
-      Object.defineProperty(navigator, 'clipboard', {
-        value: undefined,
-        writable: true,
-        configurable: true,
-      });
-      vi.restoreAllMocks();
-      vi.unstubAllGlobals();
-    });
-
-    it('writeText rejects -> execCommand fallback -> shows Copied!', async () => {
-      Object.defineProperty(navigator, 'clipboard', {
-        value: { writeText: vi.fn().mockRejectedValue(new Error('permission denied')) },
-        writable: true,
-        configurable: true,
-      });
-
-      const { App } = await import('./App');
-      const container = document.createElement('div');
-      document.body.appendChild(container);
-      const root = createRoot(container);
-
-      await act(async () => {
-        root.render(createElement(StrictMode, null, createElement(App)));
-      });
-
-      const shareBtn = [...container.querySelectorAll('button')].find(
-        (b) => b.textContent?.trim() === 'Share',
-      )!;
-
-      await act(async () => {
-        shareBtn.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await Promise.resolve();
-      });
-
-      expect(container.innerHTML).toContain('Copied!');
-
-      await act(async () => {
-        root.unmount();
-      });
-      document.body.removeChild(container);
-    });
-
-    it('navigator.clipboard undefined -> execCommand fallback -> shows Copied!', async () => {
-      Object.defineProperty(navigator, 'clipboard', {
-        value: undefined,
-        writable: true,
-        configurable: true,
-      });
-
-      const { App } = await import('./App');
-      const container = document.createElement('div');
-      document.body.appendChild(container);
-      const root = createRoot(container);
-
-      await act(async () => {
-        root.render(createElement(StrictMode, null, createElement(App)));
-      });
-
-      const shareBtn = [...container.querySelectorAll('button')].find(
-        (b) => b.textContent?.trim() === 'Share',
-      )!;
-
-      await act(async () => {
-        shareBtn.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-      });
-
-      expect(container.innerHTML).toContain('Copied!');
-
-      await act(async () => {
-        root.unmount();
-      });
-      document.body.removeChild(container);
     });
   });
 });

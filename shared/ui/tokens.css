@@ -1,9 +1,10 @@
 /* Design tokens both apps use (from Theory, the reference look). Light and dark follow the system;
-   `data-theme="light"` on <html> forces light. Each app has its own accent: Theory's blue is the
-   default, Practice sets `data-app="practice"` on <html> for lime. Fonts: each page's index.html
-   loads Bricolage Grotesque, Be Vietnam Pro (covers Vietnamese) and JetBrains Mono. */
+   `data-theme="light"` or `data-theme="dark"` on <html> forces that theme. Each app has its own
+   accent: Theory's blue is the default, Practice sets `data-app="practice"` on <html> for lime.
+   Fonts: each page's index.html loads Bricolage Grotesque, Be Vietnam Pro (covers Vietnamese) and
+   JetBrains Mono. */
 :root {
-  --bg: #f4f1ea; --surface: #fcfbf8; --ink: #1b1916; --muted: #5d574e; --line: #ddd6ca;
+  --bg: #f4f1ea; --surface: #fcfbf8; --modal-surface: #fcfbf8; --ink: #1b1916; --muted: #5d574e; --line: #ddd6ca;
   --accent: #2553c7; --accent-ink: #ffffff; --amber: #df8f16; --amber-ink: #1e1407;
   /* Text on light --bg / --surface needs 4.5:1; --amber stays bright for fills and --wood. */
   --amber-text: #8f5000;
@@ -24,6 +25,7 @@
   --shadow-card: 0 1px 2px rgba(27, 25, 22, 0.05), 0 4px 12px rgba(27, 25, 22, 0.04);
   --shadow-card-hover: 0 4px 12px rgba(27, 25, 22, 0.08), 0 10px 24px rgba(27, 25, 22, 0.06);
   --shadow-float: 0 6px 20px rgba(27, 25, 22, 0.1);
+  --scrim: rgba(12, 11, 10, 0.62);
   --bg-glow-1: color-mix(in srgb, var(--accent) 5.5%, transparent);
   --bg-glow-2: color-mix(in srgb, var(--amber) 5.5%, transparent);
   --bg-glow-3: color-mix(in srgb, var(--wood) 4%, transparent);
@@ -32,7 +34,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #121110; --surface: #1b1917; --ink: #efece6; --muted: #a19b90; --line: #2e2a25;
+    --bg: #121110; --surface: #1b1917; --modal-surface: #22201d; --ink: #efece6; --muted: #a19b90; --line: #2e2a25;
     --accent: #6694ff; --accent-ink: #07112b; --amber: #f1b13c; --amber-ink: #1e1407;
     --amber-text: #f1b13c;
     --neck-accent: #6694ff; --neck-accent-ink: #07112b;
@@ -41,6 +43,7 @@
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 4px 14px rgba(0, 0, 0, 0.22);
     --shadow-card-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 12px 28px rgba(0, 0, 0, 0.28);
     --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.42);
+    --scrim: rgba(0, 0, 0, 0.78);
     --bg-glow-1: color-mix(in srgb, var(--accent) 7.5%, transparent);
     --bg-glow-2: color-mix(in srgb, var(--amber) 5%, transparent);
     --bg-glow-3: color-mix(in srgb, var(--wood) 16%, transparent);
@@ -48,9 +51,27 @@
     color-scheme: dark;
   }
 }
-/* Practice's accent (after the dark block, so it wins in both schemes). The light page's lime is
+:root[data-theme='dark'] {
+  --bg: #121110; --surface: #1b1917; --modal-surface: #22201d; --ink: #efece6; --muted: #a19b90; --line: #2e2a25;
+  --accent: #6694ff; --accent-ink: #07112b; --amber: #f1b13c; --amber-ink: #1e1407;
+  --amber-text: #f1b13c;
+  --neck-accent: #6694ff; --neck-accent-ink: #07112b;
+  --wood: #251c17; --wood-edge: #3a2e26; --fret: #8e959c; --nut: #cfc8b8; --string: #b8b1a2;
+  --inlay: #3e3229; --dot: #e3dccd; --dot-ink: #17120e; --fretnum: #7d8994;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 4px 14px rgba(0, 0, 0, 0.22);
+  --shadow-card-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 12px 28px rgba(0, 0, 0, 0.28);
+  --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.42);
+  --scrim: rgba(0, 0, 0, 0.78);
+  --bg-glow-1: color-mix(in srgb, var(--accent) 7.5%, transparent);
+  --bg-glow-2: color-mix(in srgb, var(--amber) 5%, transparent);
+  --bg-glow-3: color-mix(in srgb, var(--wood) 16%, transparent);
+  --bg-grain-opacity: 0.055;
+  color-scheme: dark;
+}
+/* Practice's accent (after the dark blocks, so it wins in both schemes). The light page's lime is
    dark for contrast on the light background; on the dark wood the neck uses a brighter one. */
 :root[data-app='practice'] { --accent: #3f690b; --accent-ink: #ffffff; --neck-accent: #b5e04a; --neck-accent-ink: #18210a; }
 @media (prefers-color-scheme: dark) {
   :root[data-app='practice']:not([data-theme='light']) { --accent: #c3f04b; --accent-ink: #0e1209; --neck-accent: #c3f04b; --neck-accent-ink: #0e1209; }
 }
+:root[data-app='practice'][data-theme='dark'] { --accent: #c3f04b; --accent-ink: #0e1209; --neck-accent: #c3f04b; --neck-accent-ink: #0e1209; }

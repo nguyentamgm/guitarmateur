@@ -37,14 +37,11 @@ const PHRASE_LABEL: Record<PhraseKind, TranslationKey> = {
 export function PracticeSection({
   state,
   dispatch,
-  onPlay,
   onBar,
   labels = 'degree',
 }: {
   state: AppState;
   dispatch: (action: Action) => void;
-  /** Called when playback starts. */
-  onPlay?: () => void;
   /** Called with the bar being heard (0-based, a 2-bar chord counts twice), null when idle. */
   onBar?: (bar: number | null) => void;
   /** What the necks' dots show: degrees or note names (chosen in Step 1). */
@@ -70,12 +67,7 @@ export function PracticeSection({
     }
   }, [active?.entryIndex]);
 
-  const { isPlaying } = transport;
-  useEffect(() => {
-    if (isPlaying) onPlay?.();
-  }, [isPlaying, onPlay]);
-
-  const { bar } = transport;
+  const { isPlaying, bar } = transport;
   useEffect(() => {
     onBar?.(bar);
   }, [bar, onBar]);
