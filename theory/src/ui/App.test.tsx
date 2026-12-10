@@ -63,6 +63,11 @@ const button = (label: string) =>
   )!;
 const click = (el: Element) =>
   act(() => el.dispatchEvent(new MouseEvent('click', { bubbles: true, button: 0 })));
+const switchLang = (tag: string) => {
+  click(container.querySelector('button[aria-haspopup="dialog"]')!);
+  click(document.body.querySelector(`button[lang="${tag}"]`)!);
+  click(document.body.querySelector('button.modal-close')!);
+};
 
 beforeEach(() => {
   localStorage.clear();
@@ -98,7 +103,7 @@ describe('Theory app', () => {
     expect(text()).toContain('Concepts');
     expect(container.querySelector('#chord-tone')).not.toBeNull();
     expect(container.querySelector('#chord-tone')?.textContent).toContain('Chord tone');
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect(text()).toContain('Các khái niệm');
     expect(container.querySelector('#chord-tone')).not.toBeNull();
     expect(container.querySelector('#chord-tone')?.textContent).toContain('Nốt của hợp âm');
@@ -121,7 +126,7 @@ describe('Theory app', () => {
 
   it('switches to Vietnamese and remembers it', () => {
     render('/theory');
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect(text()).toContain('Chơi bài hát bằng tai, rồi chơi lead');
     expect(document.documentElement.lang).toBe('vi');
     expect(localStorage.getItem(LANG_STORAGE_KEY)).toBe('vi');
@@ -152,7 +157,7 @@ describe('Theory app', () => {
     render('/theory/fretboard');
     const header = container.querySelector('header.topbar')!;
     expect(header.querySelector('nav a[aria-current="page"]')!.textContent).toBe('Theory');
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect([...header.querySelectorAll('nav a')].map((a) => a.textContent)).toEqual([
       'Luyện tập',
       'Luyện tai',
@@ -179,7 +184,7 @@ describe('Theory app', () => {
     expect(status[0]!.textContent).toBe('Playing');
     click(play('shuffle'));
     expect(status[0]!.textContent).toBe('Stopped');
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect(status[0]!.textContent).toBe('Đã dừng');
   });
 
@@ -251,7 +256,7 @@ describe('Theory app', () => {
       scaleId: 'majorPentatonic',
     });
 
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect(link.textContent).toBe('Tập lick trong app Luyện tập, trên Am7–Dm7 →');
     expect(payload(link).lang).toBe('vi');
   });
@@ -692,7 +697,7 @@ describe('Theory app', () => {
         container.querySelector('a.lesson-card[href="/theory/blues"] .lesson-title')!.textContent,
       ).toBe(`${blues.copy.en.title} Quiz in progress`);
 
-      click(container.querySelector('button[lang="vi"]')!);
+      switchLang('vi');
       expect(status('fretboard')).toBe('Chưa làm bài đố');
       expect(status('blues')).toBe('Đang làm bài đố');
       expect(status('barre')).toBe('Đã xong bài đố');
@@ -1878,7 +1883,7 @@ describe('Theory app', () => {
     click(control('Play'));
     expect(control('Stop')).toBeDefined();
     click(control('Stop'));
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect(text()).toContain('Năm nốt trong box 1');
     expect(container.querySelector('.session-ear-link a')?.getAttribute('href')).toBe('/ear-training?level=12&lang=vi');
   });
@@ -1915,7 +1920,7 @@ describe('Theory app', () => {
     const { player, plucked } = fakePlayer();
     render('/theory/s/octave-shapes', player);
     expect(text()).toContain('Find the root with octave shapes');
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     const challenge = container.querySelector('#challenge .board')!;
     click(challenge.querySelector('button')!);
     const fret = plucked[0]! - 40;
@@ -1938,7 +1943,7 @@ describe('Theory app', () => {
     }
     expect(plucked).toEqual([69, 72, 74, 74, 72, 69]);
 
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect(text()).toContain('Nối các box pentatonic');
     const done = container.querySelector('#done')!;
     expect(done.querySelector('a.trainer')).toBeNull();
@@ -1978,7 +1983,7 @@ describe('Theory app', () => {
       expect(chords).toHaveLength(12);
       expect([chords[4], chords[8], chords[9]]).toEqual(['D7', 'E7', 'D7']);
 
-      click(container.querySelector('button[lang="vi"]')!);
+      switchLang('vi');
       expect(text()).toContain('Shuffle và 12-bar blues');
       const done = container.querySelector('#done')!;
       done.querySelectorAll('input[type="checkbox"]').forEach(click);
@@ -2010,7 +2015,7 @@ describe('Theory app', () => {
     expect(plucked).toHaveLength(beforeNext + 4);
     expect(plucked[beforeNext]).not.toBe(45);
 
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect(container.querySelector('h1')?.textContent).toBe('Blue note');
     expect(container.querySelector('a[href^="/ear-training?level=13"]')?.getAttribute('href')).toBe('/ear-training?level=13&lang=vi');
   });
@@ -2023,7 +2028,7 @@ describe('Theory app', () => {
     expect(plucked).toHaveLength(2);
     expect(plucked[0]! - plucked[1]!).toBe(2);
 
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect(container.querySelector('h1')?.textContent).toBe('Bend và vibrato');
     const challenge = container.querySelector('#challenge')!;
     click(challenge.querySelector('button')!);
@@ -2045,7 +2050,7 @@ describe('Theory app', () => {
       act(() => vi.advanceTimersByTime(7_000));
       expect(plucked).toEqual([69, 72, 69]);
 
-      click(container.querySelector('button[lang="vi"]')!);
+      switchLang('vi');
       expect(container.querySelector('h1')?.textContent).toBe('Legato và slide');
       expect(button('Phát câu trên tab')).toBeDefined();
     } finally {
@@ -2075,7 +2080,7 @@ describe('Theory app', () => {
 
       act(() => vi.advanceTimersByTime(5_000));
       expect(lead()).toEqual([...call, ...call]);
-      click(container.querySelector('button[lang="vi"]')!);
+      switchLang('vi');
       expect(container.querySelector('h1')?.textContent).toBe('Lick blues đầu tiên');
       expect(challenge.textContent).toContain('Nghe câu gọi');
       click(challenge.querySelector('button')!);
@@ -2111,7 +2116,7 @@ describe('Theory app', () => {
       click(a);
       click(riff.querySelector('button.btn')!);
       expect(plucked.slice(-2)).toEqual([45, 52]);
-      click(container.querySelector('button[lang="vi"]')!);
+      switchLang('vi');
       expect(container.querySelector('h1')?.textContent).toBe('Power chord và palm mute');
       expect(riff.querySelector('[aria-label="Dấu lặng"]')).not.toBeNull();
     } finally {
@@ -2130,7 +2135,7 @@ describe('Theory app', () => {
     const challenge = container.querySelector('#challenge')!;
     expect(challenge.querySelectorAll('.bars .sym')).toHaveLength(12);
     expect(challenge.textContent).toContain('beat 1 of bar 12');
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect(container.querySelector('h1')?.textContent).toBe('Double stop và boogie');
     expect(challenge.textContent).toContain('phách 1 của bar 12');
     expect(challenge.textContent).toContain('6/4');
@@ -2154,7 +2159,7 @@ describe('Theory app', () => {
       expect(muted.mock.calls.some(([midi]) => midi % 12 === 0)).toBe(true);
       act(() => vi.advanceTimersByTime(3_000));
       expect(onStringTwo('G', 8)?.textContent).toBe('1');
-      click(container.querySelector('button[lang="vi"]')!);
+      switchLang('vi');
       expect(container.querySelector('h1')?.textContent).toBe('Nốt của hợp âm trong box');
       expect(container.querySelector('.session-ear-link a')?.getAttribute('href')).toBe('/ear-training?level=9&lang=vi');
     } finally {
@@ -2184,7 +2189,7 @@ describe('Theory app', () => {
       click(jazz.querySelector('button')!);
       act(() => vi.advanceTimersByTime(3_000));
       expect(jazz.querySelector('[aria-label^="B, fret 7, string 1, 3"]')).not.toBeNull();
-      click(container.querySelector('button[lang="vi"]')!);
+      switchLang('vi');
       expect(container.querySelector('h1')?.textContent).toBe('Guide tone khi đổi hợp âm');
       expect(jazz.querySelector('[aria-label^="F, phím 6, dây 2, ♭7"]')).not.toBeNull();
     } finally {
@@ -2203,7 +2208,7 @@ describe('Theory app', () => {
       act(() => vi.advanceTimersByTime(11_000));
       expect(plucked).toEqual([45, 48, 52, 45, 48, 52, 45, 48, 53]);
       expect(clicks).toHaveLength(16);
-      click(container.querySelector('button[lang="vi"]')!);
+      switchLang('vi');
       expect(container.querySelector('h1')?.textContent).toBe('Xây câu nhạc với motif');
       expect(button('Nghe motif')).toBeDefined();
     } finally {
@@ -2225,7 +2230,7 @@ describe('Theory app', () => {
       expect(pluck.mock.calls.map(([midi]) => midi)).toEqual([45, 48, 52, 45, 47, 48, 52]);
       const challenge = container.querySelector('#challenge')!;
       expect(challenge.querySelector('[aria-label^="B, fret 7, string 6"]')).not.toBeNull();
-      click(container.querySelector('button[lang="vi"]')!);
+      switchLang('vi');
       expect(container.querySelector('h1')?.textContent).toBe('Ba nốt mỗi dây');
       expect(challenge.querySelector('[aria-label^="F, phím 8, dây 5"]')).not.toBeNull();
     } finally {
@@ -2265,7 +2270,7 @@ describe('Theory app', () => {
     expect(control(tracks[1]!, 'Stop')).toBeDefined();
     click(control(tracks[1]!, 'Stop'));
 
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect(text()).toContain('Giọng và mode');
     expect(container.querySelector('.session-ear-link a')?.getAttribute('href')).toBe('/ear-training?level=10&lang=vi');
   });
@@ -2277,7 +2282,7 @@ describe('Theory app', () => {
     expect(earLink.getAttribute('href')).toBe('/ear-training?level=5&lang=en');
     expect(earLink.textContent).toBe('More practice for your ear: Ear training, level 5 →');
 
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect(earLink.getAttribute('href')).toBe('/ear-training?level=5&lang=vi');
     expect(earLink.textContent).toBe('Luyện thêm cho tai: app Luyện tai, cấp 5 →');
 
@@ -2300,7 +2305,7 @@ describe('Theory app', () => {
     expect(text()).toContain('Arpeggios');
     expect(container.querySelectorAll('#triads, #sevenths, #soloing')).toHaveLength(3);
 
-    click(container.querySelector('button[lang="vi"]')!);
+    switchLang('vi');
     expect(container.querySelector('header nav a[aria-current="page"]')!.textContent).toBe('Arpeggio');
   });
 

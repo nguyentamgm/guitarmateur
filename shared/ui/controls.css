@@ -1,6 +1,6 @@
 /* Controls both apps use (shared/ui/controls.tsx renders most of them), on the shared tokens. */
 
-/* Site header (shared/ui/SiteHeader.tsx, on every page): brand · Lessons · Review · Practice · Ear training · language */
+/* Site header (shared/ui/SiteHeader.tsx, on every page): brand · sections · settings gear */
 /* A page without a body gutter (Practice, the ear trainer) wraps the header in .site-top: 16px gutters, as Theory's body has. */
 .site-top {
   padding: 0 16px;
@@ -89,10 +89,6 @@
   flex-wrap: wrap;
   gap: var(--s-2);
   align-items: center;
-}
-.group > .globe {
-  color: var(--muted);
-  margin-right: 2px;
 }
 .group > span {
   font-size: var(--t-label);
@@ -445,9 +441,220 @@
   transition: width 0.35s ease;
 }
 
+/* Icon-only button: the header gear and the modal's close button. */
+.iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--r-chip);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.iconbtn:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.iconbtn[aria-expanded='true'] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+
+/* Modal: centred card on desktop, bottom sheet on a phone. */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--s-5);
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.modal {
+  width: min(480px, 100%);
+  max-height: min(85vh, 720px);
+  display: flex;
+  flex-direction: column;
+  background: var(--modal-surface);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, var(--line));
+  border-radius: var(--r-board);
+  box-shadow: var(--shadow-float);
+  outline: none;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+.modal-title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+}
+.modal-body {
+  overflow-y: auto;
+  padding: 0 var(--s-5);
+}
+
+/* Settings content */
+.settings-section {
+  padding-block: var(--s-5);
+  display: grid;
+  gap: var(--s-4);
+}
+.settings-section + .settings-section {
+  border-top: 1px solid var(--line);
+}
+.settings-heading {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.settings-text {
+  min-width: 0;
+}
+.settings-title {
+  font-weight: 600;
+}
+.settings-desc {
+  margin: 2px 0 0;
+  font-size: var(--t-small);
+  color: var(--muted);
+  line-height: 1.45;
+}
+.settings-control {
+  flex: none;
+}
+.settings-status {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: var(--t-small);
+  color: var(--accent);
+}
+.settings-status[data-tone='warn'] {
+  color: var(--amber-text);
+}
+
+/* Language list: full-width option rows, the checked one tinted with a check mark. */
+.settings-langs {
+  display: grid;
+  gap: var(--s-1);
+}
+.settings-lang {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  padding: var(--s-3) var(--s-4);
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.settings-lang:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.settings-lang[aria-checked='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+}
+.settings-lang-name {
+  flex: 1;
+  font-weight: 600;
+}
+.settings-lang-code {
+  font-family: var(--f-mono);
+  font-size: var(--t-label);
+  color: var(--muted);
+}
+.settings-lang[aria-checked='true']::after {
+  content: '✓';
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Theme selector: three equal-width option cards (System / Light / Dark). */
+.settings-themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+.settings-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+.settings-theme svg {
+  color: var(--muted);
+  flex: none;
+}
+.settings-theme:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.settings-theme[aria-checked='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+}
+.settings-theme[aria-checked='true'] svg {
+  color: var(--accent);
+}
+
 /* Phone width: every control is at least 40px to tap. `.hit` is for an app's own small icon or
    text buttons. */
 @media (max-width: 560px) {
+  .iconbtn {
+    width: 40px;
+    height: 40px;
+  }
+  .modal-backdrop {
+    place-items: end stretch;
+    padding: 0;
+  }
+  .modal {
+    width: 100%;
+    max-height: 85vh;
+    border-radius: var(--r-board) var(--r-board) 0 0;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
   .chip,
   .finder button,
   .hit {

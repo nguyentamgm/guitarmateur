@@ -65,7 +65,8 @@ describe('ear trainer page', () => {
   it('switches language and remembers it for every page', () => {
     localStorage.setItem('gm.lang', 'en');
     render();
-    const vi = host.querySelector<HTMLButtonElement>('button[lang="vi"]')!;
+    act(() => host.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')!.click());
+    const vi = document.body.querySelector<HTMLButtonElement>('button[lang="vi"]')!;
     act(() => vi.click());
     expect(host.querySelector('h1')?.textContent).toBe('Luyện tai');
     expect(document.documentElement.lang).toBe('vi');
