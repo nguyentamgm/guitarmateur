@@ -6,7 +6,11 @@ export const en: ArpeggioCopy = {
     'Connect ii7 – V7 – Imaj7 inside one four-fret box using guide tones: drop each chord’s ♭7 down one fret to land on the next chord’s 3rd.',
   howItWorks: [
     'Through a ii – V7 – I progression (Dm7 – G7 – Cmaj7 in C major), you can connect every chord inside one four-fret position (frets 7–10) without jumping along the neck.',
-    'Each chord’s ♭7 steps down by one fret (one semitone) to become the 3rd of the next chord: C (♭7 of Dm7) → B (3 of G7), and F (♭7 of G7) → E (3 of Cmaj7).',
+    'Each chord’s ♭7 steps down by one fret (one semitone) to become the 3rd of the next chord:',
+    [
+      'Dm7 → G7: C (♭7 of Dm7) drops to B (3rd of G7) on string 4 frets 10 → 9.',
+      'G7 → Cmaj7: F (♭7 of G7) drops to E (3rd of Cmaj7) on string 3 frets 10 → 9.',
+    ],
     'Switch between the 4-bar ii – V7 – I loop and each single change (ii7 → V7 or V7 → Imaj7), and practise reversing direction across bar lines from either the 3rd or the ♭7.',
   ],
   variants: {

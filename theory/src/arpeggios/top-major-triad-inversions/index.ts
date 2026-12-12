@@ -8,6 +8,7 @@ export const topMajorTriadInversions: Arpeggio = {
   slug: 'top-major-triad-inversions',
   group: 'triads',
   sessions: ['barre-chords'],
+  concepts: ['inversion'],
   patterns: topTriadInversionPatterns({ root: parseNote('C'), id: 'major' }, 12),
   backing: {
     in: { tonic: 'C', mode: 'major' },

@@ -5,9 +5,20 @@ export const en: ArpeggioCopy = {
   summary:
     'Map all three major triad grips (A, E, and D shapes) up strings 3 – 2 – 1, then connect I – IV – V – I inside four frets without jumping along the neck.',
   howItWorks: [
-    'Every major triad uses the same three degrees (1 – 3 – 5), cut from three familiar CAGED grips on strings 3 – 2 – 1: root position (1 – 3 – 5, top of the A shape, root on string 3), inversion 1 (3 – 5 – 1, top of the E shape, mini-barre on strings 1–2 with root on string 1), and inversion 2 (5 – 1 – 3, the open D-shape triangle moved up the neck, root on string 2).',
+    'An inversion keeps the same three chord tones (1 – 3 – 5) while changing which note sits on the bottom: root on the lowest string is root position, 3rd on the bottom is inversion 1, and 5th on the bottom is inversion 2.',
+    'On strings 3 – 2 – 1, those three orders come from three familiar CAGED grips:',
+    [
+      'Root position (1 – 3 – 5): top of the A shape, root on string 3.',
+      'Inversion 1 (3 – 5 – 1): top of the E shape, mini-barre on strings 1–2 with root on string 1.',
+      'Inversion 2 (5 – 1 – 3): the open D-shape triangle moved up the neck, root on string 2.',
+    ],
     'Along one chord in C major (C – E – G), the three shapes climb the neck in order: 5 – 5 – 3 (frets 3–5), 9 – 8 – 8 (frets 8–9), and 12 – 13 – 12 (frets 12–13).',
-    'Their real payoff appears on chord changes: instead of sliding one root shape from fret 5 to frets 10 and 12 on C – F – G – C, you stay inside frets 3–6 by pairing C root (5 – 5 – 3) with F inversion 2 (5 – 6 – 5, keeping shared C on string 3) and G inversion 1 (4 – 3 – 3).',
+    'Their real payoff appears on chord changes: instead of sliding one root shape from fret 5 to frets 10 and 12 on C – F – G – C, you stay inside frets 3–6:',
+    [
+      'C root position: 5 – 5 – 3 (root on string 3).',
+      'F inversion 2: 5 – 6 – 5 (keeping shared C on string 3, root on string 2).',
+      'G inversion 1: 4 – 3 – 3 (root on string 1), then back to C (5 – 5 – 3).',
+    ],
   ],
   variants: {
     all: 'C · 3 shapes up the neck',

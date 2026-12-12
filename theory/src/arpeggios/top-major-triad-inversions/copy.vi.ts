@@ -5,9 +5,20 @@ export const vi: ArpeggioCopy = {
   summary:
     'Nắm trọn 3 shape major triad (A, E và D shape) dọc 3 dây 3 – 2 – 1, rồi nối mượt vòng I – IV – V – I gọn trong 4 phím mà không cần nhảy xa trên cần đàn.',
   howItWorks: [
-    'Mọi major triad đều chỉ gồm ba bậc 1 – 3 – 5, cắt gọn từ ba thế CAGED quen thuộc trên dây 3 – 2 – 1: thế root (1 – 3 – 5, phần cao của A shape, root ở dây 3), inversion 1 (3 – 5 – 1, phần cao của E shape với ngón trỏ chặn 2 dây 1–2, root ở dây 1) và inversion 2 (5 – 1 – 3, chính là tam giác D shape từ open chord D dời lên, root ở dây 2).',
+    'Inversion là giữ nguyên ba nốt của hợp âm (1 – 3 – 5) nhưng đổi nốt nằm trầm nhất: root ở dây trầm nhất là thế root, bậc 3 ở dưới cùng là inversion 1, bậc 5 ở dưới cùng là inversion 2.',
+    'Trên cụm dây 3 – 2 – 1, ba cách xếp đó cắt gọn từ ba thế CAGED quen thuộc:',
+    [
+      'Thế root (1 – 3 – 5): phần cao của A shape, root ở dây 3.',
+      'Inversion 1 (3 – 5 – 1): phần cao của E shape với ngón trỏ chặn 2 dây 1–2, root ở dây 1.',
+      'Inversion 2 (5 – 1 – 3): tam giác D shape từ open chord D dời lên, root ở dây 2.',
+    ],
     'Trên cùng một hợp âm C trưởng (C – E – G), ba shape xếp nối tiếp dọc cần đàn: 5 – 5 – 3 (phím 3–5), 9 – 8 – 8 (phím 8–9) và 12 – 13 – 12 (phím 12–13).',
-    'Sức mạnh thật sự nằm ở lúc đổi hợp âm: trên vòng C – F – G – C (I – IV – V – I), thay vì kéo một shape nhảy từ phím 5 lên phím 10 và 12, bạn giữ tay gọn trong phím 3–6 bằng cách nối C thế root (5 – 5 – 3) → F inversion 2 (5 – 6 – 5, giữ nguyên nốt C chung ở dây 3) → G inversion 1 (4 – 3 – 3).',
+    'Sức mạnh thật sự nằm ở lúc đổi hợp âm: trên vòng C – F – G – C (I – IV – V – I), thay vì kéo một shape nhảy từ phím 5 lên phím 10 và 12, bạn giữ tay gọn trong phím 3–6:',
+    [
+      'C thế root: 5 – 5 – 3 (root ở dây 3).',
+      'F inversion 2: 5 – 6 – 5 (giữ nguyên nốt C chung ở dây 3, root ở dây 2).',
+      'G inversion 1: 4 – 3 – 3 (root ở dây 1), rồi về lại C (5 – 5 – 3).',
+    ],
   ],
   variants: {
     all: 'C · 3 thế dọc cần đàn',

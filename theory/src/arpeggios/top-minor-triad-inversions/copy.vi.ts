@@ -5,9 +5,19 @@ export const vi: ArpeggioCopy = {
   summary:
     'Hạ bậc 3 xuống nửa cung ở cả 3 shape trên 3 dây đầu (Am, Em và Dm shape), rồi nối vòng i – iv – v – i gọn ngay trong phím 3–6.',
   howItWorks: [
-    'Từ ba shape major triad, chỉ cần hạ bậc 3 xuống một phím (nửa cung) là có đủ ba shape minor triad trên dây 3 – 2 – 1: thế root (1 – ♭3 – 5, bậc thang chéo của Am shape, root ở dây 3), inversion 1 (♭3 – 5 – 1, một ngón chặn phẳng cả 3 dây từ Em shape, root ở dây 1) và inversion 2 (5 – 1 – ♭3, chính là open chord Dm dời lên, root ở dây 2).',
+    'Từ ba shape major triad, chỉ cần hạ bậc 3 xuống một phím (nửa cung) là có đủ ba shape minor triad trên dây 3 – 2 – 1:',
+    [
+      'Thế root (1 – ♭3 – 5): bậc thang chéo của Am shape, root ở dây 3.',
+      'Inversion 1 (♭3 – 5 – 1): một ngón chặn phẳng cả 3 dây từ Em shape, root ở dây 1.',
+      'Inversion 2 (5 – 1 – ♭3): open chord Dm dời lên, root ở dây 2.',
+    ],
     'Với Cm (C – E♭ – G), ba shape nối dọc dây 3 – 2 – 1 tại 5 – 4 – 3 (phím 3–5), 8 – 8 – 8 (phím 8) và 12 – 13 – 11 (phím 11–13).',
-    'Khi vào vòng hợp âm thứ i – iv – v – i (Cm – Fm – Gm – Cm), ghép cả ba thế giữ tay trái gọn trong phím 3–6: Cm thế root (5 – 4 – 3) → Fm inversion 2 (5 – 6 – 4, giữ chung nốt C ở dây 3) → Gm inversion 1 (chặn phẳng 3 – 3 – 3) → về lại Cm (5 – 4 – 3).',
+    'Khi vào vòng hợp âm thứ i – iv – v – i (Cm – Fm – Gm – Cm), ghép cả ba thế giữ tay trái gọn trong phím 3–6:',
+    [
+      'Cm thế root: 5 – 4 – 3 (root ở dây 3).',
+      'Fm inversion 2: 5 – 6 – 4 (giữ chung nốt C ở dây 3, root ở dây 2).',
+      'Gm inversion 1: chặn phẳng 3 – 3 – 3 (root ở dây 1), rồi về lại Cm (5 – 4 – 3).',
+    ],
   ],
   variants: {
     all: 'Cm · 3 thế dọc cần đàn',

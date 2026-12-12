@@ -556,6 +556,27 @@ export const CONCEPT_GLOSSARY: readonly ConceptEntry[] = [
       },
     },
   },
+  {
+    id: 'inversion',
+    group: 'chords',
+    concepts: ['K4.7'],
+    copy: {
+      en: {
+        name: 'Inversion (and slash chord)',
+        definition:
+          'Voicing a chord with a chord tone other than the root as its lowest note: 3rd on the bottom is inversion 1, 5th is inversion 2 (and 7th is inversion 3). Written as a slash chord X/Y (chord X over bass Y).',
+        example:
+          'C = C–E–G (root position); C/E = E–G–C (inversion 1, 3rd on the bottom); C/G = G–C–E (inversion 2, 5th on the bottom).',
+      },
+      vi: {
+        name: 'Inversion (và slash chord)',
+        definition:
+          'Xếp hợp âm với một nốt khác của hợp âm (không phải root) nằm trầm nhất: bậc 3 ở dưới cùng là inversion 1, bậc 5 là inversion 2 (và bậc 7 là inversion 3). Ký hiệu bằng slash chord X/Y (hợp âm X với Y ở bass).',
+        example:
+          'C = C–E–G (thế root); C/E = E–G–C (inversion 1, bậc 3 ở dưới cùng); C/G = G–C–E (inversion 2, bậc 5 ở dưới cùng).',
+      },
+    },
+  },
 
   // --- Keys & Harmony ---
   {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { copyShape, emptyStrings } from '../i18n/copyShape';
 import { LANGS } from '../i18n';
-import { findArpeggio } from '../arpeggios';
+import { ARPEGGIOS, findArpeggio } from '../arpeggios';
 import { findConceptEntry, findLesson } from '../lessons';
 import { soloWindow } from '../lessons/solo';
 import { parseNote } from '../core/music';
@@ -377,6 +377,16 @@ describe('session registry', () => {
           expect(findArpeggio(slug), `appendix arpeggio '${slug}' not found`).toBeDefined();
         }
       });
+    }
+  });
+
+  it('validates optional arpeggio concept glossary links', () => {
+    for (const arp of ARPEGGIOS) {
+      const concepts = arp.concepts ?? [];
+      expect(new Set(concepts).size).toBe(concepts.length);
+      for (const id of concepts) {
+        expect(findConceptEntry(id), `${arp.slug}: concept '${id}' not found`).toBeDefined();
+      }
     }
   });
 });

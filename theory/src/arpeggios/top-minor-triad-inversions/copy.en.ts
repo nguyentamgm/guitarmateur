@@ -5,9 +5,19 @@ export const en: ArpeggioCopy = {
   summary:
     'Lower the 3rd by one semitone across all three top-string triad shapes (Am, Em, and Dm grips), then connect i – iv – v – i inside frets 3–6.',
   howItWorks: [
-    'Lowering the 3rd by one semitone in every major grip turns 1 – 3 – 5 into the three minor triad shapes on strings 3 – 2 – 1: root position (1 – ♭3 – 5, staircase from the Am shape, root on string 3), inversion 1 (♭3 – 5 – 1, flat one-finger barre from the Em shape, root on string 1), and inversion 2 (5 – 1 – ♭3, the open Dm shape moved up the neck, root on string 2).',
+    'Lowering the 3rd by one semitone in every major grip turns 1 – 3 – 5 into the three minor triad shapes on strings 3 – 2 – 1:',
+    [
+      'Root position (1 – ♭3 – 5): staircase from the Am shape, root on string 3.',
+      'Inversion 1 (♭3 – 5 – 1): flat one-finger barre from the Em shape, root on string 1.',
+      'Inversion 2 (5 – 1 – ♭3): the open Dm shape moved up the neck, root on string 2.',
+    ],
     'In C minor (C – E♭ – G), the three shapes climb strings 3 – 2 – 1 at 5 – 4 – 3 (frets 3–5), 8 – 8 – 8 (fret 8), and 12 – 13 – 11 (frets 11–13).',
-    'On a minor i – iv – v – i progression (Cm – Fm – Gm – Cm), combining all three shapes keeps your hand inside frets 3–6: Cm root (5 – 4 – 3) → Fm inversion 2 (5 – 6 – 4, sharing C on string 3) → Gm inversion 1 (flat barre 3 – 3 – 3) → Cm root (5 – 4 – 3).',
+    'On a minor i – iv – v – i progression (Cm – Fm – Gm – Cm), combining all three shapes keeps your hand inside frets 3–6:',
+    [
+      'Cm root position: 5 – 4 – 3 (root on string 3).',
+      'Fm inversion 2: 5 – 6 – 4 (sharing C on string 3, root on string 2).',
+      'Gm inversion 1: flat barre 3 – 3 – 3 (root on string 1), then back to Cm (5 – 4 – 3).',
+    ],
   ],
   variants: {
     all: 'Cm · 3 shapes up the neck',
