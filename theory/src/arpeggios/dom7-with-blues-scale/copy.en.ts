@@ -6,8 +6,12 @@ export const en: ArpeggioCopy = {
     'Blend the grit of minor blues box 1 (1 – ♭3 – 4 – ♭5 – 5 – ♭7) with each dominant 7th chord’s major 3rd and ♭7 across I7 – IV7 – V7.',
   howItWorks: [
     'A classic blues lead sound blends two ingredients: the minor blues scale (1 – ♭3 – 4 – ♭5 – 5 – ♭7) for grit, and the major 3rd from each dominant 7th arpeggio (1 – 3 – 5 – ♭7) right on the chord change.',
-    'Inside A minor blues box 1 (frets 5–8), passing through ♭5 → 5 (E♭ → E) and ♭3 → 3 (C → C♯) brings out A7’s major 3rd and ♭7 (G) without leaving the four-fret box.',
-    'When the chords move to IV7 (D7) and V7 (E7), the scale’s ♭3 (C) becomes D7’s ♭7 right next to its 3rd (F♯ at fret 7), and the scale’s 4 (D) becomes E7’s ♭7 next to its 3rd (G♯ at fret 6).',
+    'Inside A minor blues box 1 (frets 5–8), all three chords resolve right under your fingers without leaving the four-fret box:',
+    [
+      'I7 (A7): passing through ♭5 → 5 (E♭ → E) and ♭3 → 3 (C → C♯) brings out A7’s major 3rd and ♭7 (G).',
+      'IV7 (D7): the scale’s ♭3 (C) becomes D7’s ♭7 right next to its 3rd (F♯ at fret 7).',
+      'V7 (E7): the scale’s 4 (D) becomes E7’s ♭7 right next to its 3rd (G♯ at fret 6).',
+    ],
   ],
   variants: {
     flow: 'I7 – IV7 – V7 – I7 (A7–D7–E7–A7)',

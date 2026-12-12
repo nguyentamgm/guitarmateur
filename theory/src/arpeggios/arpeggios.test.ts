@@ -64,6 +64,9 @@ describe('arpeggio registry', () => {
       for (const lang of LANGS) {
         expect(emptyStrings(arp.copy[lang])).toEqual([]);
         expect(arp.copy[lang].howItWorks.length).toBeGreaterThan(0);
+        for (const block of arp.copy[lang].howItWorks) {
+          if (typeof block !== 'string') expect(block.length).toBeGreaterThan(0);
+        }
         if (arp.patterns.length > 1) {
           for (const p of arp.patterns) {
             expect(arp.copy[lang].variants?.[p.id], `missing variant '${p.id}'`).toBeTruthy();

@@ -14,6 +14,7 @@ import {
 import { CHORDS, chordNotes, chordSymbol, format, type DegreeLabel } from '../core/music';
 import { beatSeconds, cellSeconds, swingDelay, swingLength } from '../core/rhythm';
 import { fill } from '../i18n';
+import { findConceptEntry } from '../lessons';
 import { findSession } from '../sessions';
 import { useTheory } from './context';
 import { Button, ChipGroup, Tempo } from './controls';
@@ -250,6 +251,9 @@ export function ArpeggioPage({
   const suggestedSessions = arpeggio.sessions
     .map((slug) => findSession(slug))
     .filter((s): s is NonNullable<typeof s> => s !== undefined);
+  const conceptEntries = (arpeggio.concepts ?? [])
+    .map((id) => findConceptEntry(id))
+    .filter((e): e is NonNullable<typeof e> => e !== undefined);
 
   return (
     <main className="wrap">
@@ -281,6 +285,20 @@ export function ArpeggioPage({
             ))}
           </p>
         )}
+        {conceptEntries.length > 0 && (
+          <p className="prose muted">
+            {ui.session.conceptsLabel}
+            {': '}
+            {conceptEntries.map((entry, i) => (
+              <span key={entry.id}>
+                {i > 0 && ' · '}
+                <Link href={`${hrefFor({ page: 'concepts' })}#${entry.id}`}>
+                  {entry.copy[lang].name}
+                </Link>
+              </span>
+            ))}
+          </p>
+        )}
       </section>
 
       {/* Part 1: How it works */}
@@ -289,9 +307,17 @@ export function ArpeggioPage({
           <h2>{ui.arpeggios.howItWorksTitle}</h2>
         </div>
         <div className="text prose">
-          {copy.howItWorks.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+          {copy.howItWorks.map((block, i) =>
+            typeof block === 'string' ? (
+              <p key={i}>{block}</p>
+            ) : (
+              <ul key={i}>
+                {block.map((item, j) => (
+                  <li key={j}>{item}</li>
+                ))}
+              </ul>
+            ),
+          )}
         </div>
         <div className="formula">
           <span>{chordSymbol(pattern.chord)}</span>

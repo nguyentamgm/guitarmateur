@@ -2328,6 +2328,8 @@ describe('Theory app', () => {
       expect(link).not.toBeNull();
       click(link);
       expect(window.location.pathname).toBe('/theory/arpeggios/top-major-triad-inversions');
+      expect(container.querySelector('a[href="/theory/concepts#inversion"]')).not.toBeNull();
+      expect(container.querySelectorAll('#how-it-works ul li').length).toBeGreaterThan(0);
 
       // 3-shape climb: 3 position frames, 3 muted bass strings (×), 4 bars of 8 eighth notes
       expect(container.querySelectorAll('#fretboard .boxghost')).toHaveLength(3);

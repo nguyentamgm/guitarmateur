@@ -6,8 +6,12 @@ export const vi: ArpeggioCopy = {
     'Trộn độ bụi của minor blues box 1 (1 – ♭3 – 4 – ♭5 – 5 – ♭7) với bậc 3 trưởng và bậc ♭7 của từng hợp âm dominant 7 qua vòng I7 – IV7 – V7.',
   howItWorks: [
     'Chất blues mượt mà đến từ việc ghép hai nguồn: minor blues scale (1 – ♭3 – 4 – ♭5 – 5 – ♭7) tạo độ bụi, còn bậc 3 trưởng của dominant 7 arpeggio (1 – 3 – 5 – ♭7) làm rõ từng lần đổi hợp âm.',
-    'Ngay trong A minor blues box 1 (phím 5–8), lướt qua ♭5 → 5 (E♭ → E) và ♭3 → 3 (C → C♯) giúp nổi bật bậc 3 trưởng và bậc ♭7 (G) của A7 mà không phải rời vùng 4 phím.',
-    'Khi sang IV7 (D7) và V7 (E7), nốt ♭3 của giọng (C) trở thành bậc ♭7 của D7 ngay cạnh bậc 3 (F♯ ở phím 7), còn bậc 4 của giọng (D) trở thành bậc ♭7 của E7 ngay cạnh bậc 3 (G♯ ở phím 6).',
+    'Ngay trong A minor blues box 1 (phím 5–8), cả ba hợp âm đều hiện rõ dưới ngón tay mà không phải rời vùng 4 phím:',
+    [
+      'I7 (A7): lướt qua ♭5 → 5 (E♭ → E) và ♭3 → 3 (C → C♯) làm nổi bật bậc 3 trưởng và bậc ♭7 (G) của A7.',
+      'IV7 (D7): bậc ♭3 của scale (C) trở thành bậc ♭7 của D7 ngay cạnh bậc 3 (F♯ ở phím 7).',
+      'V7 (E7): bậc 4 của scale (D) trở thành bậc ♭7 của E7 ngay cạnh bậc 3 (G♯ ở phím 6).',
+    ],
   ],
   variants: {
     flow: 'I7 – IV7 – V7 – I7 (A7–D7–E7–A7)',

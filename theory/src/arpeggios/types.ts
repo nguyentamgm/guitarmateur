@@ -79,11 +79,13 @@ export interface ArpeggioBacking {
   readonly fullChords?: boolean;
 }
 
+export type ArpeggioProseBlock = string | readonly string[];
+
 export interface ArpeggioCopy {
   readonly title: string;
   readonly summary: string;
-  /** Part 1: 2–3 short sentences explaining how the formula works. */
-  readonly howItWorks: readonly string[];
+  /** Part 1: short paragraphs or bullet lists explaining how the formula works. */
+  readonly howItWorks: readonly ArpeggioProseBlock[];
   /** Labels for pattern variants when `patterns.length > 1`. */
   readonly variants?: Readonly<Record<string, string>>;
   /** Part 2 caption under the fretboard. */
@@ -100,6 +102,8 @@ export interface Arpeggio {
   readonly group: ArpeggioGroupId;
   /** Suggested sessions that link to this arpeggio (Option A). */
   readonly sessions: readonly string[];
+  /** Optional `/theory/concepts#<id>` glossary entries linked in the hero. */
+  readonly concepts?: readonly string[];
   readonly patterns: readonly ArpeggioPattern[];
   readonly backing: ArpeggioBacking;
   readonly copy: Readonly<Record<Lang, ArpeggioCopy>>;
