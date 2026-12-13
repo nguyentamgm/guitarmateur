@@ -27,6 +27,7 @@ export function SiteHeader({
         labels={{
           lessons: t('nav.lessons'),
           arpeggios: t('nav.arpeggios'),
+          legato: t('nav.legato'),
           practice: t('nav.practice'),
           ear: t('nav.ear'),
         }}

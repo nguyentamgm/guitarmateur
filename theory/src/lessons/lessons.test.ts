@@ -60,8 +60,10 @@ describe('lesson registry', () => {
         (slug) =>
           slug !== 'library' &&
           slug !== 'arpeggios' &&
+          slug !== 'legato' &&
           !slug?.startsWith('s/') &&
-          !slug?.startsWith('arpeggios/'),
+          !slug?.startsWith('arpeggios/') &&
+          !slug?.startsWith('legato/'),
       );
     expect(lessonUrls).toEqual(LESSONS.map((l) => l.slug));
   });

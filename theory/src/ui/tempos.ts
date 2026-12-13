@@ -30,7 +30,9 @@ export const PLAYERS = [
   'solo-jazz',
 ] as const;
 export type PlayerId = (typeof PLAYERS)[number];
-export type TempoId = DrillId | PlayerId;
+/** A legato exercise's level (`legatoTempoId()`): a drill with its own last and best tempo. */
+export type LegatoTempoId = `legato:${string}:${1 | 2 | 3}`;
+export type TempoId = DrillId | PlayerId | LegatoTempoId;
 
 export interface DrillTempo {
   readonly last: number;

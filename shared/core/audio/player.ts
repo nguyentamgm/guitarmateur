@@ -6,7 +6,7 @@
  */
 import { clickSamples } from './click';
 import { rateOf, type Glide } from './glide';
-import { pluckSamples } from './pluck';
+import { pluckSamples, type PluckTone } from './pluck';
 
 /** The slice of the Web Audio API the player uses; lets tests pass a fake. */
 export interface MiniAudioContext {
@@ -38,7 +38,8 @@ export interface Player {
    * Silently does nothing when disabled or unsupported.
    */
   /** `velocity` (0..1, default 1) scales this note against the others: accents, legato notes. */
-  pluck(midi: number, delaySec?: number, lengthSec?: number, glide?: Glide, velocity?: number, channel?: 'note' | 'backing'): void;
+  /** `tone` 'legato' or 'fretted' rings longer for a legato line (see `pluckSamples`); default 'pick'. */
+  pluck(midi: number, delaySec?: number, lengthSec?: number, glide?: Glide, velocity?: number, channel?: 'note' | 'backing', tone?: PluckTone): void;
   /** A palm-muted note (K6.5): darker and much shorter than `pluck`. Same rules. */
   mute(midi: number, delaySec?: number, velocity?: number, channel?: 'note' | 'backing'): void;
   /** A metronome click, `delaySec` from now; `accent` for beat 1. Same rules as `pluck`. */
@@ -182,8 +183,9 @@ export function createPlayer(opts: PlayerOptions = {}): Player {
       if (next.backing !== undefined) levels.backing = clamp(next.backing);
       if (next.click !== undefined) levels.click = clamp(next.click);
     },
-    pluck(midi, delaySec = 0, lengthSec, glide, velocity = 1, channel = 'note') {
-      play(`p${midi}`, (sampleRate) => pluckSamples({ midi, sampleRate }), delaySec, lengthSec, glide, levels[channel] * velocity);
+    pluck(midi, delaySec = 0, lengthSec, glide, velocity = 1, channel = 'note', tone = 'pick') {
+      const key = tone === 'pick' ? `p${midi}` : `${tone[0]}${midi}`;
+      play(key, (sampleRate) => pluckSamples({ midi, sampleRate, tone }), delaySec, lengthSec, glide, levels[channel] * velocity);
     },
     mute(midi, delaySec = 0, velocity = 1, channel = 'note') {
       play(`m${midi}`, (sampleRate) => pluckSamples({ midi, sampleRate, muted: true }), delaySec, undefined, undefined, levels[channel] * velocity);

@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { findArpeggio } from '../arpeggios';
+import { findLegato } from '../legato';
 import { createPlayer, type Player } from '../core/audio';
 import { LANG_STORAGE_KEY, UI, linkLang, loadLang, saveLang, type Lang } from '../i18n';
 import { findLesson } from '../lessons';
 import { findSession } from '../sessions';
 import { ArpeggioIndexPage } from './ArpeggioIndexPage';
 import { ArpeggioPage } from './ArpeggioPage';
+import { LegatoIndexPage } from './LegatoIndexPage';
+import { LegatoPage } from './LegatoPage';
 import { Ctx, ProgressCtx, SessionTicksCtx, type TheoryContext } from './context';
 import { ConceptsPage } from './ConceptsPage';
 import { Header } from './Header';
@@ -31,6 +34,7 @@ import {
 const isLesson = (slug: string) => findLesson(slug) !== undefined;
 const isSession = (slug: string) => findSession(slug) !== undefined;
 const isArpeggio = (slug: string) => findArpeggio(slug) !== undefined;
+const isLegato = (slug: string) => findLegato(slug) !== undefined;
 
 /** Once the page has rendered (next frame), scroll to the step with this id, or to the top. */
 function scrollToHash(id: string): void {
@@ -99,10 +103,11 @@ export function App({ player: given }: { player?: Player } = {}) {
     scrollToHash(new URL(href, window.location.href).hash.slice(1));
   }, []);
 
-  const route = parseRoute(path, isLesson, isSession, isArpeggio);
+  const route = parseRoute(path, isLesson, isSession, isArpeggio, isLegato);
   const lesson = route.page === 'lesson' ? findLesson(route.slug) : undefined;
   const session = route.page === 'session' ? findSession(route.slug) : undefined;
   const arpeggio = route.page === 'arpeggio' ? findArpeggio(route.slug) : undefined;
+  const legato = route.page === 'legatoExercise' ? findLegato(route.slug) : undefined;
   const fromSession = new URLSearchParams(search).get('from') ?? undefined;
   const ui = UI[lang];
 
@@ -114,14 +119,18 @@ export function App({ player: given }: { player?: Player } = {}) {
         ? `${session.copy[lang].title} · ${ui.appName}`
         : arpeggio
           ? `${arpeggio.copy[lang].title} · ${ui.appName}`
-          : route.page === 'arpeggios'
-            ? `${ui.arpeggios.title} · ${ui.appName}`
+          : legato
+            ? `${legato.copy[lang].title} · ${ui.appName}`
+            : route.page === 'legato'
+              ? `${ui.legato.title} · ${ui.appName}`
+              : route.page === 'arpeggios'
+                ? `${ui.arpeggios.title} · ${ui.appName}`
             : route.page === 'library'
               ? `${ui.libraryTitle} · ${ui.appName}`
               : route.page === 'concepts'
                 ? `${ui.conceptsTitle} · ${ui.appName}`
                 : ui.appName;
-  }, [lang, lesson, session, arpeggio, ui, route.page]);
+  }, [lang, lesson, session, arpeggio, legato, ui, route.page]);
 
   const ctx = useMemo<TheoryContext>(
     () => ({
@@ -143,7 +152,15 @@ export function App({ player: given }: { player?: Player } = {}) {
     <Ctx.Provider value={ctx}>
       <ProgressCtx.Provider value={progress}>
         <SessionTicksCtx.Provider value={ticks}>
-          <Header section={route.page === 'arpeggios' || route.page === 'arpeggio' ? 'arpeggios' : 'lessons'} />
+          <Header
+            section={
+              route.page === 'arpeggios' || route.page === 'arpeggio'
+                ? 'arpeggios'
+                : route.page === 'legato' || route.page === 'legatoExercise'
+                  ? 'legato'
+                  : 'lessons'
+            }
+          />
           <PlayStatus />
           {lesson ? (
             <LessonPage lesson={lesson} />
@@ -151,6 +168,10 @@ export function App({ player: given }: { player?: Player } = {}) {
             <SessionPage key={session.slug} session={session} />
           ) : arpeggio ? (
             <ArpeggioPage key={arpeggio.slug} arpeggio={arpeggio} fromSession={fromSession} />
+          ) : legato ? (
+            <LegatoPage key={legato.slug} exercise={legato} fromSession={fromSession} />
+          ) : route.page === 'legato' ? (
+            <LegatoIndexPage />
           ) : route.page === 'arpeggios' ? (
             <ArpeggioIndexPage />
           ) : route.page === 'library' ? (

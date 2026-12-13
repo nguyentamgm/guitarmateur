@@ -36,14 +36,32 @@ export interface PluckOptions {
    * smoothing) and a fast fade, so the note is a short, thick chug.
    */
   readonly muted?: boolean;
+  /**
+   * A legato line (K6.4): one pick carries several notes, so the string rings longer (slower
+   * decay, longer buffer). `'legato'` keeps the pick's attack; `'fretted'` softens it for a note
+   * the fretting hand starts alone (a hammer-on from nowhere). Default `'pick'`: the plain pluck.
+   */
+  readonly tone?: PluckTone;
 }
+
+export type PluckTone = 'pick' | 'legato' | 'fretted';
+
+/**
+ * Feedback per period of a legato line: it rings several times longer than a plain pluck, and its
+ * buffer lasts a whole bar of trill at 40 BPM (6 s) even read faster by a hammer-on.
+ */
+const LEGATO_DECAY = 0.999;
+const LEGATO_SECONDS = 7;
 
 /** Seconds for a palm-muted note to fade to about a third. */
 export const MUTE_FADE_SEC = 0.09;
 
 /** Render one plucked note into a mono buffer of samples in −1…1. */
 export function pluckSamples(opts: PluckOptions): Float32Array {
-  const { midi, sampleRate, muted = false, durationSec = muted ? 0.6 : 1.8, seed = midi, softness = muted ? 0.8 : 0.45 } = opts;
+  const { midi, sampleRate, muted = false, tone = 'pick', seed = midi } = opts;
+  const sustained = !muted && tone !== 'pick';
+  const durationSec = opts.durationSec ?? (muted ? 0.6 : sustained ? LEGATO_SECONDS : 1.8);
+  const softness = opts.softness ?? (muted ? 0.8 : tone === 'fretted' ? 0.75 : 0.45);
   const period = Math.max(2, Math.round(sampleRate / midiToFrequency(midi)));
   const length = Math.floor(sampleRate * durationSec);
   const out = new Float32Array(length);
@@ -57,7 +75,7 @@ export function pluckSamples(opts: PluckOptions): Float32Array {
   }
 
   // Delay line with an averaging filter: the string's high partials fade first.
-  const k = decayFactor(midi) * 0.5;
+  const k = (sustained ? LEGATO_DECAY : decayFactor(midi)) * 0.5;
   for (let i = period; i < length; i++) {
     out[i] = k * (out[i - period]! + out[i - period + 1]!);
   }

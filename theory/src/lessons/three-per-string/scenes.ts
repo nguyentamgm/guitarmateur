@@ -5,17 +5,23 @@
  */
 import {
   byHomeFret,
-  positions,
+  fingerMap,
   sequence,
-  STRINGS,
+  SHAPE_GAPS,
+  STRING_SHAPES,
+  sevenPositions as corePositions,
+  stringRows,
   type Direction,
   type SequenceId,
-  type StringNumber,
   neckNote,
   samePos,
   scaleNeck,
   upAndDown,
   type NeckNote,
+  type StringRow,
+  type StringShape,
+  type ThreeNpsMode,
+  type ThreeNpsPosition,
 } from '../../core/fretboard';
 import {
   MAJOR_KEY_TONICS,
@@ -28,7 +34,7 @@ import { countTriplets, TRIPLET_CELLS, type TripletSyllable } from '../../core/r
 
 export { TRIPLET_CELLS };
 
-export type Mode = 'major' | 'minor';
+export type Mode = ThreeNpsMode;
 const SCALE_OF = { major: 'major', minor: 'naturalMinor' } as const;
 
 /** Steps 1–3 work in G major: position 1 starts at fret 3 and the whole chain fits frets 2–17. */
@@ -38,27 +44,10 @@ export const EXAMPLE_TONIC: NoteName = parseNote('G');
 export const MAJOR_KEYS: readonly NoteName[] = byHomeFret(MAJOR_KEY_TONICS);
 
 export type { NeckNote };
-
-export interface Position {
-  /** 1–7: position k starts on degree k of the scale on string 6. */
-  readonly index: number;
-  readonly minFret: number;
-  readonly maxFret: number;
-  /** The position's 18 notes, three per string, lowest pitch first. */
-  readonly notes: readonly NeckNote[];
-}
+export type Position = ThreeNpsPosition;
 
 /** The seven three-notes-per-string positions of a major or natural minor scale (K2.9). */
-export function sevenPositions(tonic: NoteName = EXAMPLE_TONIC, mode: Mode = 'major'): Position[] {
-  const scale = SCALE_OF[mode];
-  const context = scaleNotes(tonic, scale);
-  return positions({ tonic, scale, notesPerString: 3 }).map((p) => ({
-    index: p.index,
-    minFret: p.minFret,
-    maxFret: p.maxFret,
-    notes: p.notes.map((n) => neckNote(n, tonic, context)),
-  }));
-}
+export const sevenPositions = (tonic: NoteName = EXAMPLE_TONIC, mode: Mode = 'major'): Position[] => corePositions(tonic, mode);
 
 /**
  * Frets drawn on every neck: the highest position in any key ends at fret 18, and a next position
@@ -68,50 +57,7 @@ export const NECK_FRETS = 19;
 
 // --- Step 1: three notes on every string ---
 
-/** Frets between the three notes on a string: whole–whole, whole–half or half–whole. */
-export type StringShape = 'ww' | 'wh' | 'hw';
-
-export interface StringRow {
-  readonly string: StringNumber;
-  readonly notes: readonly [NeckNote, NeckNote, NeckNote];
-  readonly shape: StringShape;
-  /** Fret gaps, low to high: [2, 2], [2, 1] or [1, 2]. */
-  readonly gaps: readonly [number, number];
-  /**
-   * Fretting fingers, index = 1. A half step goes finger to next finger, so wh = 1-3-4 and
-   * hw = 1-2-4; ww = 1-2-4 with the hand stretched across five frets.
-   */
-  readonly fingers: readonly [number, number, number];
-}
-
-/** The fret gaps of each shape, low to high. */
-export const SHAPE_GAPS: Readonly<Record<StringShape, readonly [number, number]>> = { ww: [2, 2], wh: [2, 1], hw: [1, 2] };
-export const STRING_SHAPES = Object.keys(SHAPE_GAPS) as StringShape[];
-const SHAPE_OF: Readonly<Record<string, StringShape>> = Object.fromEntries(STRING_SHAPES.map((s) => [SHAPE_GAPS[s].join(','), s]));
-const FINGERS: Readonly<Record<StringShape, readonly [number, number, number]>> = {
-  ww: [1, 2, 4],
-  wh: [1, 3, 4],
-  hw: [1, 2, 4],
-};
-
-/** One row per string, string 6 first. Throws if a string is not one of the three shapes. */
-export function stringRows(pos: Position): StringRow[] {
-  return STRINGS.map((string) => {
-    const [a, b, c] = pos.notes.filter((n) => n.string === string);
-    if (!a || !b || !c) throw new Error(`string ${string} does not hold three notes`);
-    const gaps = [b.fret - a.fret, c.fret - b.fret] as const;
-    const shape = SHAPE_OF[gaps.join(',')];
-    if (!shape) throw new Error(`string ${string}: gaps ${gaps.join(',')}`);
-    return { string, notes: [a, b, c], shape, gaps, fingers: FINGERS[shape] };
-  });
-}
-
-/** Finger number of each note of a position, by position key '6:3'. */
-export function fingerMap(pos: Position): Map<string, number> {
-  const out = new Map<string, number>();
-  for (const row of stringRows(pos)) row.notes.forEach((n, i) => out.set(`${n.string}:${n.fret}`, row.fingers[i]!));
-  return out;
-}
+export { fingerMap, SHAPE_GAPS, STRING_SHAPES, stringRows, type StringRow, type StringShape };
 
 // --- Step 2: seven positions tile the neck ---
 

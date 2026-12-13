@@ -42,7 +42,7 @@ export const noteBeats = (id: NoteValueId): string => beatsText(NOTE_CELLS[id]);
 
 export type CountLevel = 'beats' | 'eighths' | 'sixteenths';
 export const COUNT_LEVELS: readonly CountLevel[] = ['beats', 'eighths', 'sixteenths'];
-export const PER_BEAT_OF: Readonly<Record<CountLevel, PerBeat>> = { beats: 1, eighths: 2, sixteenths: 4 };
+export const PER_BEAT_OF: Readonly<Record<CountLevel, Exclude<PerBeat, 3>>> = { beats: 1, eighths: 2, sixteenths: 4 };
 
 // --- Step 4: strumming (K1.4) ---
 

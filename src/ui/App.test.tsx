@@ -48,6 +48,7 @@ describe('App', () => {
         'Luyện tai',
         'Lý thuyết',
         'Arpeggio',
+        'Legato',
       ]);
       expect(container.querySelector('h1')?.textContent).toBe('Luyện tập');
       expect(document.title).toBe('Luyện tập · Guitarmateur');

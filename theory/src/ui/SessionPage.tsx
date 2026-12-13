@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { ARPEGGIOS, findArpeggio } from '../arpeggios';
+import { LEGATO, findLegato } from '../legato';
 import { fill } from '../i18n';
 import { findConceptEntry } from '../lessons';
 import {
@@ -11,7 +12,7 @@ import {
 } from '../sessions';
 import { useTheory } from './context';
 import { Link } from './Link';
-import { hrefFor } from './router';
+import { hrefFor, type Route } from './router';
 import { SessionBlock } from './sessions/SessionBlock';
 import { SessionCheck } from './sessions/SessionCheck';
 import { SessionDone } from './sessions/SessionDone';
@@ -25,6 +26,9 @@ export function SessionPage({ session }: { session: Session }) {
   const appendixItems = (session.appendix ?? [])
     .map((slug) => findArpeggio(slug))
     .filter((a): a is NonNullable<typeof a> => a !== undefined);
+  const legatoItems = (session.legato ?? [])
+    .map((slug) => findLegato(slug))
+    .filter((e): e is NonNullable<typeof e> => e !== undefined);
   const sessionNumber = (slug: string) => SESSIONS.findIndex((s) => s.slug === slug) + 1;
 
   return (
@@ -139,27 +143,30 @@ export function SessionPage({ session }: { session: Session }) {
                 );
               })}
               {part === 'play' && appendixItems.length > 0 && (
-                <aside className="board session-appendix">
-                  <span className="eyebrow">{ui.arpeggios.sessionCardTitle}</span>
-                  <p className="prose muted">{ui.arpeggios.sessionCardNote}</p>
-                  <ol className="lesson-list">
-                    {appendixItems.map((item) => {
-                      const num = ARPEGGIOS.indexOf(item) + 1;
-                      return (
-                        <li key={item.slug}>
-                          <Link
-                            href={`${hrefFor({ page: 'arpeggio', slug: item.slug })}?from=${session.slug}`}
-                            className="lesson-card"
-                          >
-                            <b className="num">{String(num).padStart(2, '0')}</b>
-                            <span className="lesson-title">{item.copy[lang].title}</span>
-                            <span className="lesson-summary">{item.copy[lang].summary}</span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </aside>
+                <PracticeCard
+                  title={ui.arpeggios.sessionCardTitle}
+                  note={ui.arpeggios.sessionCardNote}
+                  from={session.slug}
+                  items={appendixItems.map((item) => ({
+                    slug: item.slug,
+                    num: ARPEGGIOS.indexOf(item) + 1,
+                    route: { page: 'arpeggio', slug: item.slug },
+                    copy: item.copy[lang],
+                  }))}
+                />
+              )}
+              {part === 'play' && legatoItems.length > 0 && (
+                <PracticeCard
+                  title={ui.legato.sessionCardTitle}
+                  note={ui.legato.sessionCardNote}
+                  from={session.slug}
+                  items={legatoItems.map((item) => ({
+                    slug: item.slug,
+                    num: LEGATO.indexOf(item) + 1,
+                    route: { page: 'legatoExercise', slug: item.slug },
+                    copy: item.copy[lang],
+                  }))}
+                />
               )}
             </section>
           );
@@ -204,5 +211,36 @@ export function SessionPage({ session }: { session: Session }) {
         <footer className="foot">{ui.lessonFooter}</footer>
       </main>
     </SessionSettingsProvider>
+  );
+}
+
+/** An optional practice list at the end of a session's Play part: arpeggios or legato exercises. */
+function PracticeCard({
+  title,
+  note,
+  from,
+  items,
+}: {
+  title: string;
+  note: string;
+  from: string;
+  items: readonly { slug: string; num: number; route: Route; copy: { title: string; summary: string } }[];
+}) {
+  return (
+    <aside className="board session-appendix">
+      <span className="eyebrow">{title}</span>
+      <p className="prose muted">{note}</p>
+      <ol className="lesson-list">
+        {items.map((item) => (
+          <li key={item.slug}>
+            <Link href={`${hrefFor(item.route)}?from=${from}`} className="lesson-card">
+              <b className="num">{String(item.num).padStart(2, '0')}</b>
+              <span className="lesson-title">{item.copy.title}</span>
+              <span className="lesson-summary">{item.copy.summary}</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </aside>
   );
 }

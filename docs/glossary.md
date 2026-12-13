@@ -158,6 +158,12 @@ còn *parallel* là hai giọng cùng root. Lời giảng dùng *relative*.
 | bend, curl, bend & release | bend, curl, bend & release | | `nhéo dây`, `nhéo` |
 | hammer-on, pull-off, legato | hammer-on, pull-off, legato | | `luyến lên`, `luyến xuống` |
 | slide, vibrato | slide, vibrato | | |
+| trill (two notes back and forth by hammer-on and pull-off) | trill | | |
+| hammer-on from nowhere (a new string sounded by the fretting hand alone) | hammer-on from nowhere | | |
+| pedal tone (a note the line keeps coming back to) | nốt pedal | | |
+| stretch (fingers spread over five or six frets) | giãn ngón | | |
+| fret-hand muting | mute tay trái | | |
+| burst (a short fast run, then space) | burst | | |
 | palm mute, chug | palm mute, chug | | `chặn tiếng` |
 | distortion | distortion | | `tiếng méo` |
 | lick, riff, sequence | lick, riff, sequence | | `câu mẫu`, `mẫu luyện ngón` |

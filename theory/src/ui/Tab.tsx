@@ -18,6 +18,8 @@ export interface TabNote {
   readonly midi: number;
   /** Shown instead of the fret number: '7b9', 'h7', '/7~' (K6.4). */
   readonly text?: string;
+  /** Sounded by the pick: a small down-stroke mark over the number (a legato note has none). */
+  readonly picked?: boolean;
 }
 
 interface Props {
@@ -106,6 +108,7 @@ export function Tab({ columns, label, active = [], column = null, onNote, counts
               onKeyDown={(e) => onKey(e, n, i)}
             >
               <rect x={x(i) - boxW(n) / 2} y={y(n.string) - 9} width={boxW(n)} height={18} rx={4} />
+              {n.picked && <path className="tabpick" d={`M${x(i) - 4} ${y(n.string) - 10}v-4h8v4`} />}
               <text x={x(i)} y={y(n.string)}>
                 {n.text ?? n.fret}
               </text>

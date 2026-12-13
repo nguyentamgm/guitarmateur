@@ -4,7 +4,14 @@
  * timing from `swingOnset()`, pitch movements from core/audio's glides. The bends, demos and the
  * lick name notes by their place in box 1 (degree, or index in pitch order), never by fret.
  */
-import { EIGHTHS_PER_BAR, semisAt, type Glide, type PitchPoint } from '../../core/audio';
+import {
+  EIGHTHS_PER_BAR,
+  isLegato as coreIsLegato,
+  legatoPlan,
+  planGlide,
+  planSeconds,
+  type PluckPlan,
+} from '../../core/audio';
 import {
   byHomeFret,
   midiAt,
@@ -356,78 +363,13 @@ export function decorate(line: readonly { index: number; at: number; length: num
 }
 
 /** True for techniques that sound without a new pick: they carry on the previous note's sound. */
-export const isLegato = (t: Technique): boolean => t !== 'pick' && t !== 'bend';
+export const isLegato = (t: Technique): boolean => coreIsLegato(t);
 
-export interface PluckPlan {
-  /** Eighth the pick happens on. */
-  readonly cell: number;
-  readonly midi: number;
-  /** Eighths until the sound stops. */
-  readonly cells: number;
-  /** Pitch movement in eighths (not seconds) and semitones from the picked note. */
-  readonly points: readonly PitchPoint[];
-}
-
-/** How long a bend takes to rise or fall, in eighths. */
-const BEND_CELLS = 0.5;
+export type { PluckPlan };
+export { planGlide, planSeconds };
 
 /** Group the lick into picks: each legato note becomes a pitch movement of the note before it. */
-export function lickPlan(notes: readonly LickNote[]): PluckPlan[] {
-  const plans: { cell: number; midi: number; cells: number; points: PitchPoint[] }[] = [];
-  for (const n of notes) {
-    const e = n.event;
-    const last = plans.at(-1);
-    if (!isLegato(e.technique) || !last) {
-      const points: PitchPoint[] = [{ t: 0, semis: 0, ramp: 'step' }];
-      if (e.technique === 'bend') points.push({ t: BEND_CELLS, semis: e.bend ?? 2, ramp: 'linear' });
-      plans.push({ cell: e.cell, midi: n.midi, cells: e.cells, points });
-    } else {
-      const at = e.cell - last.cell;
-      const semis = n.midi - last.midi;
-      if (e.technique === 'release') {
-        last.points.push({ t: at, semis: semis + (e.bend ?? 2), ramp: 'step' }, { t: at + BEND_CELLS, semis, ramp: 'linear' });
-      } else if (e.technique === 'slide') {
-        last.points.push({ t: at - 0.4, semis: semisAt(last.points, at - 0.4), ramp: 'step' }, { t: at, semis, ramp: 'linear' });
-      } else {
-        last.points.push({ t: at, semis, ramp: 'step' });
-      }
-      last.cells = at + e.cells;
-    }
-    if (e.vibrato) {
-      // Over the second half of the note: two wobbles per eighth (about 5–6 a second at a blues
-      // tempo), ±0.35 semitone, eight points per wobble.
-      const p = plans.at(-1)!;
-      const end = e.cell - p.cell + e.cells;
-      const base = semisAt(p.points, end);
-      const from = end - e.cells / 2;
-      const steps = Math.round((e.cells / 2) * 2 * 8);
-      // Hold the pitch until the wobble starts: a linear point would otherwise ramp to it.
-      p.points.push({ t: from, semis: base, ramp: 'step' });
-      for (let i = 1; i <= steps; i++) {
-        p.points.push({ t: from + i / 16, semis: base + 0.35 * Math.sin((2 * Math.PI * i) / 8), ramp: 'linear' });
-      }
-    }
-  }
-  return plans;
-}
-
-/** Turn a plan's eighths into seconds at a tempo and swing, ready for the player. */
-export function planGlide(plan: PluckPlan, bpm: number, swing: number): Glide {
-  const beat = 60 / bpm;
-  const at = (cell: number) => {
-    const whole = Math.floor(cell);
-    const frac = cell - whole;
-    const a = swingOnset(whole, swing);
-    const b = swingOnset(whole + 1, swing);
-    return (a + (b - a) * frac) * beat;
-  };
-  const start = at(plan.cell);
-  return plan.points.map((p) => ({ ...p, t: at(plan.cell + p.t) - start }));
-}
-
-/** Seconds a plan's sound lasts. */
-export const planSeconds = (plan: PluckPlan, bpm: number, swing: number): number =>
-  (swingOnset(plan.cell + plan.cells, swing) - swingOnset(plan.cell, swing)) * (60 / bpm);
+export const lickPlan = (notes: readonly LickNote[]): PluckPlan[] => legatoPlan(notes.map((n) => ({ ...n.event, midi: n.midi })));
 
 export type DemoId = 'hammer' | 'pull' | 'slide' | 'vibrato' | 'bendRelease';
 export const DEMOS: readonly DemoId[] = ['hammer', 'pull', 'slide', 'vibrato', 'bendRelease'];

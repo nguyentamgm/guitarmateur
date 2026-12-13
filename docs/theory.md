@@ -22,6 +22,9 @@ theory/
    ├─ lessons/           one folder per lesson: steps + concept IDs, copy.en.ts, copy.vi.ts,
    │                     scenes.ts (pure scene data derived from core), registry in index.ts
    ├─ sessions/          sessions: paths, stages, parts, copy.en.ts, copy.vi.ts, registry in index.ts
+   ├─ arpeggios/         arpeggio practice: one folder per exercise, registry in index.ts
+   ├─ legato/            legato practice: one folder per exercise (3 levels, a line built from core),
+   │                     registry in index.ts; see "Legato practice" below
    ├─ ui/                React: App, router, Fretboard, pages, lessons/<Lesson>Scene.tsx,
    │                     sessions/ (session blocks, check, done, settings bar); theory.css
    │                     (the generic look and controls come from shared/ui, see below)
@@ -30,7 +33,8 @@ theory/
 
 Theory is a second Vite page: `theory/index.html` builds to `dist/theory/index.html`. Routes are
 `/theory` (the path), `/theory/library` (reference: all lessons), `/theory/s/<slug>` (a session),
-`/theory/<slug>` (a lesson), and `/theory/arpeggios` (arpeggio practice, a main-menu section next to Theory); `vercel.json` (production, rewrite destination `/theory`:
+`/theory/<slug>` (a lesson), `/theory/arpeggios` (arpeggio practice, a main-menu section next to Theory)
+and `/theory/legato` (legato practice, the section after Arpeggios; one exercise at `/theory/legato/<slug>`); `vercel.json` (production, rewrite destination `/theory`:
 with `cleanUrls`, a destination ending in `.html` is not served) and the `theory-routes`
 plugin in `vite.config.ts` (dev, preview) serve the Theory page for every `/theory/*` path. The
 site-wide service worker (`public/sw.js`) falls back to the cached `/theory` shell offline.
@@ -220,6 +224,32 @@ after the challenge part. A session with `practice` links to Practice when compl
 `new-song` opens G major over I–V–vi–IV, and `your-first-solo` opens the full A blues in box 1
 with swing. After all 32 sessions are complete, the path page and completion panel offer Practice
 and Theory Review.
+
+## Legato practice
+
+`/theory/legato` holds legato exercises outside the 32 sessions, laid out like the arpeggios
+(how it works, fretboard map, rhythm pattern and tab, apply on backing). The data is in
+`theory/src/legato/` (core and i18n only, like `arpeggios/`):
+
+- A `LegatoExercise` has keys, three `LegatoLevel`s (subdivision 2, 3 or 4, a start `bpm` and a
+  `goalBpm`; each level changes the split of the beat, how often the pick sounds, the range or
+  where the groups fall, not only the tempo) and `phrase({ tonic, level, direction, seed })`,
+  which returns the timed line (`LegatoNote`s), its loop length in whole bars, the frames and the
+  notes drawn on the neck. `newLick` exercises take a seed for "New lick".
+- Lines are built from the core, never typed: notes from `neckNote()` and the positions,
+  techniques from `techniques()` (same string: hammer-on going up, pull-off going down; a new
+  string picked or hammered from nowhere), fingers from `handFingers()` or `fingerMap()`
+  (`core/fretboard/legatoLine.ts`, `threeNps.ts`). `legatoFaults()` states the rules every line
+  keeps; `legato.test.ts` runs it over every exercise, level and direction in a sharp and a flat key.
+- Sound: `legatoPlan()` (`shared/core/audio/legatoPlan.ts`, also behind the blues `lickPlan()`)
+  turns a line into one pluck per pick with a glide for every legato note; a hammer-on from nowhere
+  is a new, softer pluck. A line of several notes uses the player's `'legato'` tone (rings longer);
+  the plain pluck and the mix levels are unchanged.
+- Each exercise × level keeps its tempo under `theory.tempo` as `legato:<slug>:<level>` (last and
+  best, `useStoredTempo`); Speed up adds 4 BPM after every whole round up to the goal, and the index
+  shows the highest level reached (`Level 3 · 104/132 BPM`).
+- A session lists its exercises in `legato` (like `appendix` for arpeggios): a card at the end of
+  its Play part, never part of `isDone()`. The test checks both directions of the link.
 
 ## Commands
 

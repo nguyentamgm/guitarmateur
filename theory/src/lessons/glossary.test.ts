@@ -8,6 +8,7 @@ import { avoidRules, findAvoided, type GlossaryMiss } from '@shared/i18n/glossar
 import { UI, type Lang } from '../i18n';
 import { CONCEPT_GLOSSARY, CONCEPT_NAMES, LESSONS } from '.';
 import { ARPEGGIOS } from '../arpeggios';
+import { LEGATO } from '../legato';
 import { SESSIONS } from '../sessions';
 
 const rules = avoidRules(glossary);
@@ -34,6 +35,7 @@ function misses(lang: Lang): GlossaryMiss[] {
     ...LESSONS.flatMap((l) => strings(l.copy[lang], l.slug)),
     ...SESSIONS.flatMap((s) => strings(s.copy[lang], `session:${s.slug}`)),
     ...ARPEGGIOS.flatMap((a) => strings(a.copy[lang], `arpeggio:${a.slug}`)),
+    ...LEGATO.flatMap((e) => strings(e.copy[lang], `legato:${e.slug}`)),
   ];
   return all
     .flatMap(([where, text]) => findAvoided(text, rules, lang, where))

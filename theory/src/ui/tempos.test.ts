@@ -1,3 +1,4 @@
+import { legatoTempoId } from '../legato';
 import { DRILLS, PLAYERS, TEMPO_STORAGE_KEY, finishRound, isRoundEnd, loadTempo, saveTempo } from './tempos';
 
 function memory(initial: Record<string, string> = {}) {
@@ -25,6 +26,15 @@ describe('drill tempos', () => {
     expect(loadTempo('solo-jazz', 104, store)).toEqual({ last: 120, best: 0 });
     expect(loadTempo('solo-pop', 92, store)).toEqual({ last: 92, best: 0 });
     expect(new Set([...DRILLS, ...PLAYERS]).size).toBe(DRILLS.length + PLAYERS.length);
+  });
+
+  it('keeps a best per legato exercise and level, and drops a broken one', () => {
+    const level3 = legatoTempoId('scale-step-trills', 3);
+    const store = memory({ [TEMPO_STORAGE_KEY]: JSON.stringify({ [legatoTempoId('scale-step-trills', 2)]: { best: 'fast' } }) });
+    saveTempo(level3, (t) => finishRound(t, 104), 80, store);
+    expect(loadTempo(level3, 80, store)).toEqual({ last: 80, best: 104 });
+    expect(loadTempo(legatoTempoId('scale-step-trills', 1), 70, store)).toEqual({ last: 70, best: 0 });
+    expect(loadTempo(legatoTempoId('scale-step-trills', 2), 60, store)).toEqual({ last: 60, best: 0 });
   });
 
   it('raises the best on a finished round, never lowers it', () => {
