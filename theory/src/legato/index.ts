@@ -10,17 +10,49 @@ import { pentatonicBoxGroupings } from './pentatonic-box-groupings';
 import { bluesRockRepeatingLicks } from './blues-rock-repeating-licks';
 import { blueNoteLegato } from './blue-note-legato';
 import { pentatonicSlideConnect } from './pentatonic-slide-connect';
+import { threeNpsTripletsToSixteenths } from './three-nps-triplets-to-sixteenths';
+import { threeNpsSixNoteLoops } from './three-nps-six-note-loops';
+import { threeNpsSequences } from './three-nps-sequences';
+import { threeNpsPositionShift } from './three-nps-position-shift';
 import type { LegatoExercise, LegatoGroupId, LegatoLevelId } from './types';
 
 export * from './types';
 export { chordsIn } from './build';
-export { scaleStepTrills, oneStringThreeNoteShapes, pedalToneLegato, singleStringSlideLegato, pentatonicBoxGroupings, bluesRockRepeatingLicks, blueNoteLegato, pentatonicSlideConnect };
+export {
+  scaleStepTrills,
+  oneStringThreeNoteShapes,
+  pedalToneLegato,
+  singleStringSlideLegato,
+  pentatonicBoxGroupings,
+  bluesRockRepeatingLicks,
+  blueNoteLegato,
+  pentatonicSlideConnect,
+  threeNpsTripletsToSixteenths,
+  threeNpsSixNoteLoops,
+  threeNpsSequences,
+  threeNpsPositionShift,
+};
 
-export const LEGATO: readonly LegatoExercise[] = [scaleStepTrills, oneStringThreeNoteShapes, pedalToneLegato, singleStringSlideLegato, pentatonicBoxGroupings, bluesRockRepeatingLicks, blueNoteLegato, pentatonicSlideConnect];
+export const LEGATO: readonly LegatoExercise[] = [
+  scaleStepTrills,
+  oneStringThreeNoteShapes,
+  pedalToneLegato,
+  singleStringSlideLegato,
+  pentatonicBoxGroupings,
+  bluesRockRepeatingLicks,
+  blueNoteLegato,
+  pentatonicSlideConnect,
+  threeNpsTripletsToSixteenths,
+  threeNpsSixNoteLoops,
+  threeNpsSequences,
+  threeNpsPositionShift,
+];
 
-export const findLegato = (slug: string): LegatoExercise | undefined => LEGATO.find((e) => e.slug === slug);
+export const findLegato = (slug: string): LegatoExercise | undefined =>
+  LEGATO.find((e) => e.slug === slug);
 
-export const legatoOf = (group: LegatoGroupId): LegatoExercise[] => LEGATO.filter((e) => e.group === group);
+export const legatoOf = (group: LegatoGroupId): LegatoExercise[] =>
+  LEGATO.filter((e) => e.group === group);
 
 export function legatoNeighbours(slug: string): { prev?: LegatoExercise; next?: LegatoExercise } {
   const i = LEGATO.findIndex((e) => e.slug === slug);
@@ -29,4 +61,5 @@ export function legatoNeighbours(slug: string): { prev?: LegatoExercise; next?: 
 }
 
 /** Where a level's tempo is kept in `theory.tempo`: one last and best tempo per exercise and level. */
-export const legatoTempoId = (slug: string, level: LegatoLevelId) => `legato:${slug}:${level}` as const;
+export const legatoTempoId = (slug: string, level: LegatoLevelId) =>
+  `legato:${slug}:${level}` as const;
