@@ -4,10 +4,12 @@
  * written as notes plus a rhythm (cells), never as typed tab.
  */
 import {
+  fingerMap,
   handFingers,
   homeFret,
   neckNote,
   positions,
+  sevenPositions,
   techniques,
   type Finger,
   type FretPos,
@@ -30,7 +32,7 @@ import {
   type ScaleId,
   type TwelveBarOptions,
 } from '../core/music';
-import type { FretSpan, LegatoChordSpec, LegatoPhrase, MapNote } from './types';
+import type { FretSpan, LegatoBacking, LegatoChordSpec, LegatoPhrase, MapNote } from './types';
 
 /** The note at a place on the neck, named and numbered in `tonic`'s `scale`. */
 export const noteAt = (pos: FretPos, tonic: NoteName, scale: ScaleId = 'naturalMinor'): NeckNote =>
@@ -185,3 +187,59 @@ const BLUES_SPEC: Readonly<Record<BluesDegree, LegatoChordSpec>> = {
 
 /** The 12-bar blues in dominant 7 chords (A7 D7 E7 in A), one per bar. */
 export const twelveBarBlues = (opts?: TwelveBarOptions): LegatoChordSpec[] => twelveBar(opts).map((d) => BLUES_SPEC[d]);
+
+/** A natural minor three-notes-per-string position as the hand plays it. */
+export interface NpsPosition {
+  readonly index: number;
+  readonly minFret: number;
+  readonly maxFret: number;
+  /** 18 notes, lowest first. */
+  readonly notes: readonly NeckNote[];
+  /** The three notes on a string, low to high. */
+  readonly on: (string: StringNumber) => readonly [NeckNote, NeckNote, NeckNote];
+  /** The finger of a note of this position (wh = 1-3-4, hw/ww = 1-2-4). */
+  readonly finger: (n: Pick<NeckNote, 'string' | 'fret'>) => Finger;
+}
+
+/**
+ * Natural minor 3NPS positions `from`, `from + 1`… (`count` of them), each moved by octaves to sit
+ * above the one before, so a line can climb through them. Position 1 has the root on string 6.
+ */
+export function npsPositions(tonic: NoteName, from: number, count = 1): NpsPosition[] {
+  const all = sevenPositions(tonic, 'minor');
+  const out: NpsPosition[] = [];
+  for (let k = 0; k < count; k++) {
+    const raw = all[(from - 1 + k) % 7]!;
+    const floor = out.length > 0 ? out[out.length - 1]!.minFret : 1;
+    let shift = 0;
+    while (raw.minFret + shift < floor) shift += 12;
+    while (out.length > 0 && raw.minFret + shift - 12 >= floor) shift -= 12;
+    const notes = raw.notes.map((n) => noteAt({ string: n.string, fret: n.fret + shift }, tonic));
+    const fingers = fingerMap({ notes });
+    out.push({
+      index: raw.index,
+      minFret: raw.minFret + shift,
+      maxFret: raw.maxFret + shift,
+      notes,
+      on: (string) => notes.filter((n) => n.string === string) as unknown as readonly [NeckNote, NeckNote, NeckNote],
+      finger: (n) => fingers.get(`${n.string}:${n.fret}`) as Finger,
+    });
+  }
+  return out;
+}
+
+/** A 3NPS position as a frame on the neck. */
+export const positionFrame = (p: NpsPosition): FretSpan => ({ index: p.index, minFret: p.minFret, maxFret: p.maxFret });
+
+/** i – ♭VI – ♭VII – i on a rock beat: the backing of the three-notes-per-string exercises. */
+export const MINOR_ROCK: LegatoBacking = {
+  mode: 'minor',
+  bars: [
+    { root: '1', id: 'minor' },
+    { root: 'b6', id: 'major' },
+    { root: 'b7', id: 'major' },
+    { root: '1', id: 'minor' },
+  ],
+  style: 'rock',
+  bpm: 84,
+};
