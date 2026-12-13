@@ -41,6 +41,6 @@ export const legatoAndSlides: Session = {
     ],
   },
   checkAnswers: [1, 2, 0],
-  legato: ['scale-step-trills'],
+  legato: ['scale-step-trills', 'one-string-three-note-shapes', 'pedal-tone-legato', 'single-string-slide-legato'],
   copy: { en, vi },
 };

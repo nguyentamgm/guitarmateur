@@ -27,5 +27,6 @@ export const melodyByEar: Session = {
     ],
   },
   checkAnswers: [1, 0, 2],
+  legato: ['single-string-slide-legato'],
   copy: { en, vi },
 };
