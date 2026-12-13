@@ -64,7 +64,7 @@ For inline styles in Practice (`src/ui/`), read CSS variables via [`src/ui/theme
 | **Spacing** | `--s-1` (`4px`), `--s-2` (`6px`), `--s-3` (`10px`), `--s-4` (`14px`), `--s-5` (`18px`), `--s-6` (`24px`) | Use for gaps and padding |
 | **Radii** | `--r-chip` (`7px`), `--r-btn` (`9px`), `--r-panel` (`12px`), `--r-board` (`15px`) | Match component hierarchy |
 | **Elevation** | `--shadow-card`, `--shadow-card-hover`, `--shadow-float` | Soft card depth, interactive hover lift, floating overlays (e.g. sticky bars) |
-| **Backdrop** | `--bg-glow-1`, `--bg-glow-2`, `--bg-glow-3`, `--bg-grain-opacity` | Subtle tonal ambient gradient, organic distortion contours, and fine grain behind content (`base.css`) |
+| **Backdrop** | `--bg-glow-1`, `--bg-glow-2`, `--bg-glow-3`, `--bg-grain-opacity` | Subtle tonal ambient gradient, organic distortion contours, and fine grain behind content (`base.css`, on the `.backdrop` element in each app's `index.html`). Move its layers only with `transform`/`translate`: animating a gradient's position or an SVG's own `<animate>` repaints every frame and keeps the GPU busy |
 
 ## 4. Shared UI inventory (`shared/ui/`)
 
