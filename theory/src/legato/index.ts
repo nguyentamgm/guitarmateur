@@ -3,13 +3,16 @@
  * curriculum order here and list each URL in public/sitemap.xml.
  */
 import { scaleStepTrills } from './scale-step-trills';
+import { oneStringThreeNoteShapes } from './one-string-three-note-shapes';
+import { pedalToneLegato } from './pedal-tone-legato';
+import { singleStringSlideLegato } from './single-string-slide-legato';
 import type { LegatoExercise, LegatoGroupId, LegatoLevelId } from './types';
 
 export * from './types';
 export { chordsIn } from './build';
-export { scaleStepTrills };
+export { scaleStepTrills, oneStringThreeNoteShapes, pedalToneLegato, singleStringSlideLegato };
 
-export const LEGATO: readonly LegatoExercise[] = [scaleStepTrills];
+export const LEGATO: readonly LegatoExercise[] = [scaleStepTrills, oneStringThreeNoteShapes, pedalToneLegato, singleStringSlideLegato];
 
 export const findLegato = (slug: string): LegatoExercise | undefined => LEGATO.find((e) => e.slug === slug);
 

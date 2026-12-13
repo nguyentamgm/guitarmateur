@@ -12,10 +12,11 @@ import {
   type FretPos,
   type LegatoNote,
   type NeckNote,
+  type StringNumber,
   type TechniqueOptions,
 } from '../core/fretboard';
 import { BEATS_PER_BAR } from '../core/rhythm';
-import { interval, scaleNotes, transpose, type Chord, type NoteName, type ScaleId } from '../core/music';
+import { interval, mod, pc, scaleNotes, transpose, type Chord, type NoteName, type ScaleId } from '../core/music';
 import type { FretSpan, LegatoChordSpec, LegatoPhrase, MapNote } from './types';
 
 /** The note at a place on the neck, named and numbered in `tonic`'s `scale`. */
@@ -93,3 +94,23 @@ export function phrase(
 /** The chords of a backing in a key, one per bar. */
 export const chordsIn = (tonic: NoteName, bars: readonly LegatoChordSpec[]): Chord[] =>
   bars.map((b) => ({ root: transpose(tonic, interval(b.root)), id: b.id }));
+
+/** Lowest fret at or above `min` where `string` sounds the key's root. */
+export function rootFret(tonic: NoteName, string: StringNumber, min = 1): number {
+  for (let f = min; f < min + 12; f++) if (noteAt({ string, fret: f }, tonic).isTonic) return f;
+  throw new Error('unreachable: every 12 frets hold a root');
+}
+
+/**
+ * `count` notes of `scale` climbing one string, from the first scale note at or above `fromFret`.
+ * Index 0 is that note; index 7 an octave above it in a seven-note scale.
+ */
+export function stringRun(tonic: NoteName, string: StringNumber, fromFret: number, count: number, scale: ScaleId = 'naturalMinor'): NeckNote[] {
+  const pcs = new Set(scaleNotes(tonic, scale).map((n) => pc(n)));
+  const out: NeckNote[] = [];
+  for (let f = fromFret; out.length < count; f++) {
+    const n = noteAt({ string, fret: f }, tonic, scale);
+    if (pcs.has(mod(n.midi, 12))) out.push(n);
+  }
+  return out;
+}

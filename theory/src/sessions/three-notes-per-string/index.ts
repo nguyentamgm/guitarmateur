@@ -59,5 +59,6 @@ export const threeNotesPerString: Session = {
     ],
   },
   checkAnswers: [0, 2, 1],
+  legato: ['one-string-three-note-shapes'],
   copy: { en, vi },
 };
