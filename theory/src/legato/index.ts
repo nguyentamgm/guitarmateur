@@ -1,0 +1,25 @@
+/**
+ * Legato practice (/theory/legato), separate from the 32 guided sessions. Add exercises in
+ * curriculum order here and list each URL in public/sitemap.xml.
+ */
+import { scaleStepTrills } from './scale-step-trills';
+import type { LegatoExercise, LegatoGroupId, LegatoLevelId } from './types';
+
+export * from './types';
+export { chordsIn } from './build';
+export { scaleStepTrills };
+
+export const LEGATO: readonly LegatoExercise[] = [scaleStepTrills];
+
+export const findLegato = (slug: string): LegatoExercise | undefined => LEGATO.find((e) => e.slug === slug);
+
+export const legatoOf = (group: LegatoGroupId): LegatoExercise[] => LEGATO.filter((e) => e.group === group);
+
+export function legatoNeighbours(slug: string): { prev?: LegatoExercise; next?: LegatoExercise } {
+  const i = LEGATO.findIndex((e) => e.slug === slug);
+  if (i < 0) return {};
+  return { prev: LEGATO[i - 1], next: LEGATO[i + 1] };
+}
+
+/** Where a level's tempo is kept in `theory.tempo`: one last and best tempo per exercise and level. */
+export const legatoTempoId = (slug: string, level: LegatoLevelId) => `legato:${slug}:${level}` as const;

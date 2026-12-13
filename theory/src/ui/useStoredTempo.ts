@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { finishRound, isRoundEnd, loadTempo, saveTempo, type DrillId, type DrillTempo, type PlayerId } from './tempos';
+import { finishRound, isRoundEnd, loadTempo, saveTempo, type DrillId, type DrillTempo, type LegatoTempoId, type PlayerId } from './tempos';
 
 export interface StoredTempo {
   readonly bpm: number;
@@ -17,7 +17,7 @@ export interface StoredTempo {
  * A drill's tempo, remembered under `theory.tempo`: the last one the learner set, and the best.
  * The id and fallback are read once; each drill scene passes constants.
  */
-export function useStoredTempo(id: DrillId, fallback: number): StoredTempo {
+export function useStoredTempo(id: DrillId | LegatoTempoId, fallback: number): StoredTempo {
   const [tempo, setTempo] = useState<DrillTempo>(() => loadTempo(id, fallback));
   const live = useRef(tempo.last);
   live.current = tempo.last;

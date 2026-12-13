@@ -77,12 +77,20 @@ export const slotsCells = (slots: readonly Slot[]): number => slots.reduce((n, s
 /** A spoken count syllable: the beat number, or "e", "and", "a" between beats. */
 export type Syllable = { readonly kind: 'beat'; readonly n: number } | { readonly kind: 'e' | 'and' | 'a' };
 
-export type PerBeat = 1 | 2 | 4;
-export const PER_BEAT: readonly PerBeat[] = [1, 2, 4];
+/** Cells a beat splits into: quarters, eighths, triplets or sixteenths. */
+export type PerBeat = 1 | 2 | 3 | 4;
+/** The straight splits the rhythm lessons count (a triplet is counted with `countTriplets`). */
+export const PER_BEAT: readonly Exclude<PerBeat, 3>[] = [1, 2, 4];
 
-/** Syllables of one bar: "1 2 3 4", "1 & 2 & …" or "1 e & a 2 e & a …". */
-export function countBar(perBeat: PerBeat): Syllable[] {
-  const between: Record<PerBeat, readonly ('e' | 'and' | 'a')[]> = { 1: [], 2: ['and'], 4: ['e', 'and', 'a'] };
+/**
+ * Syllables of one bar: "1 2 3 4", "1 & 2 & …", "1 trip let 2 trip let …" or "1 e & a 2 e & a …".
+ */
+export function countBar(perBeat: 3): TripletSyllable[];
+export function countBar(perBeat: Exclude<PerBeat, 3>): Syllable[];
+export function countBar(perBeat: PerBeat): (Syllable | TripletSyllable)[];
+export function countBar(perBeat: PerBeat): (Syllable | TripletSyllable)[] {
+  if (perBeat === 3) return countTriplets();
+  const between: Record<Exclude<PerBeat, 3>, readonly ('e' | 'and' | 'a')[]> = { 1: [], 2: ['and'], 4: ['e', 'and', 'a'] };
   return Array.from({ length: BEATS_PER_BAR }, (_, b) => [
     { kind: 'beat', n: b + 1 } as const,
     ...between[perBeat].map((kind) => ({ kind })),

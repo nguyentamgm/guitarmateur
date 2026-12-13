@@ -5,7 +5,7 @@ import { SiteHeader } from './SiteHeader';
 import type { SiteSection } from './siteSections';
 import { THEME_STORAGE_KEY } from './useTheme';
 
-const LABELS = { practice: 'Practice', ear: 'Ear training', lessons: 'Theory', arpeggios: 'Arpeggios' };
+const LABELS = { practice: 'Practice', ear: 'Ear training', lessons: 'Theory', arpeggios: 'Arpeggios', legato: 'Legato' };
 const LANGUAGES = [
   { id: 'en', tag: 'en', name: 'English' },
   { id: 'vi', tag: 'vi', name: 'Tiếng Việt' },
@@ -73,6 +73,7 @@ describe('SiteHeader', () => {
       '|',
       ['Theory', '/theory'],
       ['Arpeggios', '/theory/arpeggios'],
+      ['Legato', '/theory/legato'],
     ]);
   });
 
@@ -81,6 +82,7 @@ describe('SiteHeader', () => {
     ['ear', '/ear-training'],
     ['lessons', '/theory'],
     ['arpeggios', '/theory/arpeggios'],
+    ['legato', '/theory/legato'],
   ] as const)('marks %s as the current page', (current, href) => {
     const { container } = render({ current });
     const marked = container.querySelectorAll('[aria-current="page"]');

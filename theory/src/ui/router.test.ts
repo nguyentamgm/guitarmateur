@@ -2,6 +2,7 @@ import { SITE_SECTIONS } from '@shared/ui/siteSections';
 import { LESSONS } from '../lessons';
 import {
   ARPEGGIOS_SLUG,
+  LEGATO_SLUG,
   CONCEPTS_SLUG,
   LIBRARY_SLUG,
   SESSION_PREFIX,
@@ -13,6 +14,7 @@ import {
 const isLesson = (slug: string) => slug === 'pentatonic-map';
 const isSession = (slug: string) => slug === 'major-or-minor';
 const isArpeggio = (slug: string) => slug === 'top-major-triad-inversions';
+const isLegato = (slug: string) => slug === 'scale-step-trills';
 
 describe('parseRoute', () => {
   it('maps /theory and /theory/ to the path', () => {
@@ -104,22 +106,25 @@ describe('hrefFor', () => {
       { page: 'concepts' },
       { page: 'arpeggios' },
       { page: 'arpeggio', slug: 'top-major-triad-inversions' },
+      { page: 'legato' },
+      { page: 'legatoExercise', slug: 'scale-step-trills' },
       { page: 'session', slug: 'major-or-minor' },
       { page: 'lesson', slug: 'pentatonic-map' },
       { page: 'notFound', path: '/theory/nope' },
     ];
     for (const route of routes) {
-      expect(parseRoute(hrefFor(route), isLesson, isSession, isArpeggio)).toEqual(route);
+      expect(parseRoute(hrefFor(route), isLesson, isSession, isArpeggio, isLegato)).toEqual(route);
     }
   });
 });
 
 describe('reserved slugs', () => {
-  it('ensures no lesson slug is library, concepts, arpeggios or s', () => {
+  it('ensures no lesson slug is library, concepts, arpeggios, legato or s', () => {
     const reserved = new Set([
       LIBRARY_SLUG,
       CONCEPTS_SLUG,
       ARPEGGIOS_SLUG,
+      LEGATO_SLUG,
       SESSION_PREFIX,
     ]);
     for (const lesson of LESSONS) {

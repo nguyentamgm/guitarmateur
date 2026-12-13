@@ -84,8 +84,9 @@ describe('note lengths (K1.2)', () => {
 });
 
 describe('counting (K1.3)', () => {
-  it('counts beats, eighths and sixteenths', () => {
+  it('counts beats, eighths, triplets and sixteenths', () => {
     expect(countBar(1).map(say).join(' ')).toBe('1 2 3 4');
+    expect(countBar(3)).toEqual(countTriplets());
     expect(countBar(2).map(say).join(' ')).toBe('1 and 2 and 3 and 4 and');
     expect(countBar(4).map(say).join(' ')).toBe('1 e and a 2 e and a 3 e and a 4 e and a');
   });

@@ -306,6 +306,8 @@ export interface Session {
   readonly settings?: readonly SessionSettingId[];
   /** Optional related arpeggio appendix slugs (Option A: shown as optional practice, never affects isDone()). */
   readonly appendix?: readonly string[];
+  /** Optional related legato exercise slugs (/theory/legato), shown like `appendix`; never affects isDone(). */
+  readonly legato?: readonly string[];
 }
 
 export type SessionSettingId = 'strumSpeed';

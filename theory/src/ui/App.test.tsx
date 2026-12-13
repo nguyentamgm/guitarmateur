@@ -163,6 +163,7 @@ describe('Theory app', () => {
       'Luyện tai',
       'Lý thuyết',
       'Arpeggio',
+      'Legato',
     ]);
   });
 
@@ -2297,7 +2298,7 @@ describe('Theory app', () => {
     const headerLinks = [...container.querySelectorAll('header.topbar nav a')].map(
       (a) => a.textContent,
     );
-    expect(headerLinks).toEqual(['Practice', 'Ear training', 'Theory', 'Arpeggios']);
+    expect(headerLinks).toEqual(['Practice', 'Ear training', 'Theory', 'Arpeggios', 'Legato']);
 
     click(container.querySelector('header nav a[href="/theory/arpeggios"]')!);
     expect(window.location.pathname).toBe('/theory/arpeggios');
@@ -2307,6 +2308,40 @@ describe('Theory app', () => {
 
     switchLang('vi');
     expect(container.querySelector('header nav a[aria-current="page"]')!.textContent).toBe('Arpeggio');
+  });
+
+  it('opens a legato exercise from its session card, plays level 3 and stops every note on Stop', () => {
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
+    });
+    try {
+      const { player, plucked } = fakePlayer();
+      render('/theory/s/legato-and-slides', player);
+      click(container.querySelector('#play .session-appendix a[href="/theory/legato/scale-step-trills?from=legato-and-slides"]')!);
+      expect(window.location.pathname).toBe('/theory/legato/scale-step-trills');
+      expect(container.querySelector('header nav a[aria-current="page"]')!.textContent).toBe('Legato');
+      expect(container.querySelector('a[href="/theory/s/legato-and-slides"]')).not.toBeNull();
+
+      const patternBtn = (label: string) => [...container.querySelectorAll('#pattern button')].find((b) => b.textContent === label)!;
+      click(patternBtn('3 · Challenge'));
+      // One pick per pair, the rest hammer-ons and pull-offs: only the picked numbers carry the mark.
+      const tab = container.querySelector('#pattern svg.tab')!;
+      expect(tab.querySelectorAll('.tabpick')).toHaveLength(5);
+      expect(tab.textContent).toContain('h6');
+      expect(tab.textContent).toContain('p5');
+
+      click(patternBtn('Start'));
+      act(() => vi.advanceTimersByTime(1500));
+      // A pair's trill is one pluck carrying the hammer-ons and pull-offs.
+      expect(plucked.length).toBeGreaterThan(0);
+      expect(plucked.length).toBeLessThan(5);
+      click(patternBtn('Stop'));
+      const heard = plucked.length;
+      act(() => vi.advanceTimersByTime(3000));
+      expect(plucked.length).toBe(heard);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('navigates from a session arpeggio card to top-major-triad-inversions, checks inversions and in-position I–IV–V–I, and links back without touching session ticks', () => {
