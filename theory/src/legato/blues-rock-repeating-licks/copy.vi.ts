@@ -17,7 +17,7 @@ export const vi: LegatoCopy = {
   levels: [
     'Triplet, ba nốt mỗi phách: 8p5 trên dây 1, 8 trên dây 2 (ở giọng A). Một bar như vậy, rồi root trên dây 1.',
     'Triplet, bốn nốt: 5h8p5 trên dây 1, 8 trên dây 2. Mỗi lần lặp bắt đầu ở chỗ mới của phách; ba lần lặp đủ một bar. Rồi về root.',
-    'Móc kép, sáu nốt trên ba dây: 8p5 8p5 7p5. Câu chạy lệch qua vạch bar suốt bốn bar; cắt ngang và đáp root của hợp âm IV đúng phách 1 của bar 5.',
+    'Móc kép, sáu nốt trên ba dây: 8p5 8p5 7p5. Câu chạy lệch qua vạch bar suốt bốn bar; cắt ngang và đáp root của hợp âm IV đúng phách 1 của bar 5. Câu khác tạo một cụm 6 nốt mới từ box 1.',
   ],
   fretboardNote:
     'Box 1 với các nốt mà câu dùng trên dây 1 tới dây 3. Đổi sang Ngón tay: ngón 1 giữ phím thấp trên cả ba dây.',

@@ -123,3 +123,17 @@ export function legatoFaults(notes: readonly LegatoNote[]): string[] {
   });
   return faults;
 }
+
+/**
+ * A legato burst into a target note: the `length` notes just below the target (`from` 'below',
+ * climbing) or just above it (`from` 'above', falling) in a run ordered by pitch, then the target.
+ * In a three-notes-per-string position that is a run of hammer-ons or pull-offs that changes string
+ * where the position does. Undefined when the run has too few notes on that side.
+ */
+export function burstInto<T>(run: readonly T[], target: number, length: number, from: 'below' | 'above'): T[] | undefined {
+  const start = from === 'below' ? target - length : target + length;
+  if (start < 0 || start >= run.length) return undefined;
+  const out: T[] = [];
+  for (let i = start; i !== target; i += from === 'below' ? 1 : -1) out.push(run[i]!);
+  return [...out, run[target]!];
+}

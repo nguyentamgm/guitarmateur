@@ -119,8 +119,8 @@ export interface LegatoExercise {
   readonly keys: readonly string[];
   readonly levels: readonly [LegatoLevel, LegatoLevel, LegatoLevel];
   readonly phrase: (input: LegatoInput) => LegatoPhrase;
-  /** Offer a "New lick" button: the phrase depends on `seed`. */
-  readonly newLick?: boolean;
+  /** Levels that offer a "New lick" button: their phrase depends on `seed`. */
+  readonly newLick?: readonly LegatoLevelId[];
   readonly backing: LegatoBacking;
   readonly copy: Readonly<Record<Lang, LegatoCopy>>;
 }
