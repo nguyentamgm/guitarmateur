@@ -44,5 +44,6 @@ export const shuffleAndTwelveBar: Session = {
   },
   checkAnswers: [1, 0, 2],
   practice: { in: key, bars: standardBlues12, scale: 'minorBlues', swing: true },
+  legato: ['blues-rock-repeating-licks'],
   copy: { en, vi },
 };

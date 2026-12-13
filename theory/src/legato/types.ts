@@ -69,6 +69,12 @@ export interface LegatoPhrase {
   readonly chords?: readonly Chord[];
   /** Indexes of landing notes (a target on a chord change, a held note), ringed on the neck. */
   readonly targets?: readonly number[];
+  /**
+   * The bar of the backing form (from 0) the line starts on, for a line written to land on one
+   * chord of the form (`chords` are then the form's chords from here). It plays once a pass; without
+   * it, a line that fits the form a whole number of times loops through it.
+   */
+  readonly startBar?: number;
 }
 
 /** A chord by its root's degree in the key and its quality: Am = { root: '1', id: 'minor' } in A minor. */

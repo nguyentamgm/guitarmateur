@@ -87,5 +87,6 @@ export const firstBluesLicks: Session = {
   },
   checkAnswers: [2, 0, 1],
   practice: { in: key, bars: standardBlues12, scale: 'minorBlues', boxes: [1], swing: true },
+  legato: ['blues-rock-repeating-licks'],
   copy: { en, vi },
 };

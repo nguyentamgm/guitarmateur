@@ -7,6 +7,7 @@ import {
   handFingers,
   homeFret,
   neckNote,
+  positions,
   techniques,
   type Finger,
   type FretPos,
@@ -16,7 +17,19 @@ import {
   type TechniqueOptions,
 } from '../core/fretboard';
 import { BEATS_PER_BAR } from '../core/rhythm';
-import { interval, mod, pc, scaleNotes, transpose, type Chord, type NoteName, type ScaleId } from '../core/music';
+import {
+  interval,
+  mod,
+  pc,
+  scaleNotes,
+  transpose,
+  twelveBar,
+  type BluesDegree,
+  type Chord,
+  type NoteName,
+  type ScaleId,
+  type TwelveBarOptions,
+} from '../core/music';
 import type { FretSpan, LegatoChordSpec, LegatoPhrase, MapNote } from './types';
 
 /** The note at a place on the neck, named and numbered in `tonic`'s `scale`. */
@@ -77,7 +90,14 @@ export function mapOf(notes: readonly (NeckNote & { readonly finger: Finger })[]
 export function phrase(
   notes: readonly LegatoNote[],
   perBeat: number,
-  extra: { frames?: readonly FretSpan[]; map?: readonly MapNote[]; chords?: readonly Chord[]; targets?: readonly number[]; cells?: number } = {},
+  extra: {
+    frames?: readonly FretSpan[];
+    map?: readonly MapNote[];
+    chords?: readonly Chord[];
+    targets?: readonly number[];
+    cells?: number;
+    startBar?: number;
+  } = {},
 ): LegatoPhrase {
   const end = notes.reduce((m, n) => Math.max(m, n.cell + n.cells), 0);
   return {
@@ -88,6 +108,7 @@ export function phrase(
     map: extra.map ?? mapOf(notes),
     chords: extra.chords,
     targets: extra.targets,
+    startBar: extra.startBar,
   };
 }
 
@@ -114,3 +135,53 @@ export function stringRun(tonic: NoteName, string: StringNumber, fromFret: numbe
   }
   return out;
 }
+
+/** A minor pentatonic box as a hand position: its two notes on each string, low and high. */
+export interface PentaBox {
+  readonly index: number;
+  readonly minFret: number;
+  readonly maxFret: number;
+  /** Low to high pitch, two per string. */
+  readonly notes: readonly NeckNote[];
+  /** The two notes on a string: [lower fret, higher fret]. */
+  readonly on: (string: StringNumber) => readonly [NeckNote, NeckNote];
+}
+
+/**
+ * Minor pentatonic box `index` (1–5) from `positions()`, moved by octaves to sit next to box 1:
+ * box 2 just above it, box 5 just below. Notes are named in the minor blues scale, so a ♭5 added
+ * next to them is spelled in step (E♭ in A, not D♯).
+ */
+export function pentatonicBox(tonic: NoteName, index: number): PentaBox {
+  const all = positions({ tonic, scale: 'minorPentatonic', notesPerString: 2 });
+  const home = all[0]!.minFret;
+  const raw = all[index - 1]!;
+  let shift = 0;
+  while (raw.minFret + shift <= home && index !== 1 && index < 4) shift += 12;
+  while (raw.minFret + shift >= home && index >= 4) shift -= 12;
+  if (raw.minFret + shift < 0) shift += 12;
+  const notes = raw.notes.map((n) => noteAt({ string: n.string, fret: n.fret + shift }, tonic, 'minorBlues'));
+  return {
+    index,
+    minFret: raw.minFret + shift,
+    maxFret: raw.maxFret + shift,
+    notes,
+    on: (string) => notes.filter((n) => n.string === string) as unknown as readonly [NeckNote, NeckNote],
+  };
+}
+
+/** The finger over a fret when the first finger sits on `anchor` (fret 0 is open). */
+export const fingerAt = (anchor: number) => (n: Pick<NeckNote, 'fret'>): Finger =>
+  n.fret === 0 ? 0 : (Math.min(4, Math.max(1, n.fret - anchor + 1)) as Finger);
+
+/** A box as frame on the neck. */
+export const boxFrame = (b: PentaBox): FretSpan => ({ index: b.index, minFret: b.minFret, maxFret: b.maxFret });
+
+const BLUES_SPEC: Readonly<Record<BluesDegree, LegatoChordSpec>> = {
+  I: { root: '1', id: 'dom7' },
+  IV: { root: '4', id: 'dom7' },
+  V: { root: '5', id: 'dom7' },
+};
+
+/** The 12-bar blues in dominant 7 chords (A7 D7 E7 in A), one per bar. */
+export const twelveBarBlues = (opts?: TwelveBarOptions): LegatoChordSpec[] => twelveBar(opts).map((d) => BLUES_SPEC[d]);

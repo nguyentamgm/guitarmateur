@@ -24,5 +24,6 @@ export const fiveBoxesAndSequences: Session = {
     scale: 'minorPentatonic',
     boxes: [1, 2],
   },
+  legato: ['pentatonic-box-groupings', 'pentatonic-slide-connect'],
   copy: { en, vi },
 };
