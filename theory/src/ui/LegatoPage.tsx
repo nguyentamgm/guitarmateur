@@ -163,7 +163,7 @@ export function LegatoPage({ exercise, fromSession }: { exercise: LegatoExercise
           setSoundMode,
           speedUp,
           setSpeedUp,
-          newLick: exercise.newLick ? () => setSeed((s) => s + 1) : undefined,
+          newLick: exercise.newLick?.includes(levelId) ? () => setSeed((s) => s + 1) : undefined,
         }}
       />
 

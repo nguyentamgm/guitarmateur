@@ -235,12 +235,17 @@ and Theory Review.
   `goalBpm`; each level changes the split of the beat, how often the pick sounds, the range or
   where the groups fall, not only the tempo) and `phrase({ tonic, level, direction, seed })`,
   which returns the timed line (`LegatoNote`s), its loop length in whole bars, the frames and the
-  notes drawn on the neck. `newLick` exercises take a seed for "New lick".
+  notes drawn on the neck. `newLick` lists the levels that offer "New lick": their phrase
+  depends on the seed (seeded RNG, seed 0 is the line the copy describes), and the test runs
+  several seeds there. A phrase written to land on one chord of the backing names the bar it
+  starts on (`startBar`) and its `chords`; it then plays once a pass from that bar, and the test
+  checks that a target on a bar line is a tone of that bar's chord.
 - Lines are built from the core, never typed: notes from `neckNote()` and the positions,
   techniques from `techniques()` (same string: hammer-on going up, pull-off going down; a new
   string picked or hammered from nowhere), fingers from `handFingers()` or `fingerMap()`
   (`core/fretboard/legatoLine.ts`, `threeNps.ts`). `legatoFaults()` states the rules every line
-  keeps; `legato.test.ts` runs it over every exercise, level and direction in a sharp and a flat key.
+  keeps; `legato.test.ts` runs it over every exercise, level and direction in a sharp and a flat key,
+  and checks every key stays within 22 frets.
 - Sound: `legatoPlan()` (`shared/core/audio/legatoPlan.ts`, also behind the blues `lickPlan()`)
   turns a line into one pluck per pick with a glide for every legato note; a hammer-on from nowhere
   is a new, softer pluck. A line of several notes uses the player's `'legato'` tone (rings longer);

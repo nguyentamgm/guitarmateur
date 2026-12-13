@@ -17,7 +17,7 @@ export const en: LegatoCopy = {
   levels: [
     'Triplets, three notes a beat: 8p5 on string 1, 8 on string 2 (in A). A bar of it, then the root on string 1.',
     'Triplets, four notes: 5h8p5 on string 1, 8 on string 2. Each repeat starts on a new part of the beat; three repeats fill a bar. Then the root.',
-    'Sixteenths, six notes on three strings: 8p5 8p5 7p5. It runs across the bar lines for four bars; cut it off and land on the root of the IV chord on beat 1 of bar 5.',
+    'Sixteenths, six notes on three strings: 8p5 8p5 7p5. It runs across the bar lines for four bars; cut it off and land on the root of the IV chord on beat 1 of bar 5. New lick builds another six-note cell from box 1.',
   ],
   fretboardNote:
     'Box 1 with the notes the licks use on strings 1 to 3. Switch to Fingers: the first finger holds the lower fret on all three strings.',

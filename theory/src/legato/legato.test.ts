@@ -60,14 +60,27 @@ describe('legato registry', () => {
 });
 
 describe('legato lines', () => {
-  it('keep the legato rules, whole bars and the hand frame at every level, in a sharp and a flat key', () => {
+  it('stay on a 22-fret neck in every key offered', () => {
+    for (const ex of LEGATO) {
+      for (const key of ex.keys) {
+        for (const level of ex.levels) {
+          const p = ex.phrase({ tonic: parseNote(key), level: level.level, direction: level.directions?.[0] ?? 'up', seed: 0 });
+          expect(Math.max(...p.notes.map((n) => n.fret)), `${ex.slug} in ${key}, level ${level.level}`).toBeLessThanOrEqual(22);
+        }
+      }
+    }
+  });
+
+  it('keep the legato rules, whole bars, the hand frame and their landings at every level, in a sharp and a flat key', () => {
     for (const ex of LEGATO) {
       for (const key of keysToCheck(ex)) {
         const tonic: NoteName = parseNote(key);
         for (const level of ex.levels) {
-          for (const direction of level.directions ?? (['up'] as const)) {
-            const label = `${ex.slug} in ${key}, level ${level.level} ${direction}`;
-            const p = ex.phrase({ tonic, level: level.level, direction, seed: 0 });
+          // A New lick level writes a different line per seed: check several.
+          const seeds = ex.newLick?.includes(level.level) ? [0, 1, 2, 3, 4, 5, 6, 7] : [0];
+          for (const [direction, seed] of (level.directions ?? (['up'] as const)).flatMap((d) => seeds.map((s) => [d, s] as const))) {
+            const label = `${ex.slug} in ${key}, level ${level.level} ${direction}, seed ${seed}`;
+            const p = ex.phrase({ tonic, level: level.level, direction, seed });
             expect(p.notes.length, label).toBeGreaterThan(0);
             expect(legatoFaults(p.notes), label).toEqual([]);
             expect(p.cells % (4 * p.perBeat), label).toBe(0);

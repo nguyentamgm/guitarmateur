@@ -41,5 +41,6 @@ export const pentatonicKeysAndModes: Session = {
     challenge: [{ kind: 'lesson', key: 'choose', lesson: 'pentatonic', step: 'choose' }],
   },
   checkAnswers: [1, 1, 0],
+  legato: ['wide-stretch-pentatonic'],
   copy: { en, vi },
 };

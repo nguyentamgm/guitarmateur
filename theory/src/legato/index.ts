@@ -14,6 +14,9 @@ import { threeNpsTripletsToSixteenths } from './three-nps-triplets-to-sixteenths
 import { threeNpsSixNoteLoops } from './three-nps-six-note-loops';
 import { threeNpsSequences } from './three-nps-sequences';
 import { threeNpsPositionShift } from './three-nps-position-shift';
+import { hammerOnFromNowhere } from './hammer-on-from-nowhere';
+import { wideStretchPentatonic } from './wide-stretch-pentatonic';
+import { legatoPhrasingCapstone } from './legato-phrasing-capstone';
 import type { LegatoExercise, LegatoGroupId, LegatoLevelId } from './types';
 
 export * from './types';
@@ -31,6 +34,9 @@ export {
   threeNpsSixNoteLoops,
   threeNpsSequences,
   threeNpsPositionShift,
+  hammerOnFromNowhere,
+  wideStretchPentatonic,
+  legatoPhrasingCapstone,
 };
 
 export const LEGATO: readonly LegatoExercise[] = [
@@ -46,6 +52,9 @@ export const LEGATO: readonly LegatoExercise[] = [
   threeNpsSixNoteLoops,
   threeNpsSequences,
   threeNpsPositionShift,
+  hammerOnFromNowhere,
+  wideStretchPentatonic,
+  legatoPhrasingCapstone,
 ];
 
 export const findLegato = (slug: string): LegatoExercise | undefined =>

@@ -36,5 +36,6 @@ export const yourFirstSolo: Session = {
     challenge: [{ kind: 'lesson', key: 'record', lesson: 'solo', step: 'record' }],
   },
   checkAnswers: [0, 2, 1],
+  legato: ['legato-phrasing-capstone'],
   copy: { en, vi },
 };

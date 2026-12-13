@@ -54,5 +54,6 @@ export const phrasingAndMotifs: Session = {
     ],
   },
   checkAnswers: [1, 2, 0],
+  legato: ['legato-phrasing-capstone'],
   copy: { en, vi },
 };
