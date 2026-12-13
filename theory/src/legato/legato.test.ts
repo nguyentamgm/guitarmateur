@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import sitemap from '../../../public/sitemap.xml?raw';
 import { legatoFaults } from '../core/fretboard';
-import { chordSymbol, parseNote, scaleNotes, type NoteName } from '../core/music';
+import { chordNotes, chordSymbol, mod, parseNote, pc, scaleNotes, type NoteName } from '../core/music';
 import { LANGS } from '../i18n';
 import { copyShape, emptyStrings } from '../i18n/copyShape';
 import { SESSIONS, chordIn, findSession } from '../sessions';
@@ -73,6 +73,14 @@ describe('legato lines', () => {
             expect(p.cells % (4 * p.perBeat), label).toBe(0);
             const end = Math.max(...p.notes.map((n) => n.cell + n.cells));
             expect(end, label).toBeLessThanOrEqual(p.cells);
+            // A line written over chord changes lands on a tone of the chord it lands on.
+            for (const i of p.chords ? (p.targets ?? []) : []) {
+              const n = p.notes[i]!;
+              const bar = n.cell / (4 * p.perBeat);
+              if (!Number.isInteger(bar)) continue;
+              const tones = chordNotes(p.chords![bar]!).map(pc);
+              expect(tones, `${label}: lands on ${n.name} in bar ${bar + 1}`).toContain(mod(n.midi, 12));
+            }
             if (p.frames.length > 0) {
               for (const n of p.notes) {
                 const inside = p.frames.some((f) => n.fret === 0 || (n.fret >= f.minFret && n.fret <= f.maxFret));

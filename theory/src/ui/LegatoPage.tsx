@@ -428,7 +428,8 @@ function LegatoBacking({
   const { perBeat } = phrase;
   const barCells = 4 * perBeat;
   const phraseBars = phrase.cells / barCells;
-  const loops = bars.length % phraseBars === 0;
+  const startBar = phrase.startBar;
+  const loops = startBar === undefined && bars.length % phraseBars === 0;
   const swing = STYLE_SWINGS[style] || (perBeat === 2 && feel === 'shuffle') ? 1 : 0;
   const plans = useMemo(() => plansByCell(soundNotes(phrase.notes, soundMode), perBeat), [phrase.notes, soundMode, perBeat]);
 
@@ -438,8 +439,9 @@ function LegatoBacking({
     bpm,
     withLine
       ? ({ bar, eighth, delay }) => {
-          if (!loops && bar >= phraseBars) return;
-          const start = (bar % phraseBars) * barCells;
+          const at = bar - (startBar ?? 0);
+          if (at < 0 || (!loops && at >= phraseBars)) return;
+          const start = (at % phraseBars) * barCells;
           if (perBeat === 2) {
             const noteAt = swing ? delay + swingDelay(eighth, swing, bpm) : delay;
             for (const plan of plans.get(start + eighth) ?? []) sound(player, plan, noteAt, bpm, swing, 2);

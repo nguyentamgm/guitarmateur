@@ -36,5 +36,6 @@ export const minorPentatonicBox: Session = {
     challenge: [{ kind: 'boxEcho', key: 'echo', tonic: 'A', notes: 3 }],
   },
   checkAnswers: [1, 2, 0],
+  legato: ['pentatonic-box-groupings'],
   copy: { en, vi },
 };

@@ -37,5 +37,6 @@ export const theBlueNote: Session = {
     ],
   },
   checkAnswers: [0, 2, 1],
+  legato: ['blue-note-legato'],
   copy: { en, vi },
 };
