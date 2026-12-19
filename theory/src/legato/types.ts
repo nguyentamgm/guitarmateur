@@ -11,6 +11,7 @@ export const LEGATO_LEVELS: readonly LegatoLevelId[] = [1, 2, 3];
 
 export type LegatoDirection = 'up' | 'down' | 'upDown';
 export type LegatoFeel = 'straight' | 'shuffle';
+export type LegatoLabels = 'degrees' | 'notes' | 'fingers';
 
 /** Notes per beat: eighths, triplets or sixteenths. */
 export type Subdivision = 2 | 3 | 4;
@@ -95,6 +96,8 @@ export type LegatoProseBlock = string | readonly string[];
 export interface LegatoCopy {
   readonly title: string;
   readonly summary: string;
+  /** Shown in the page hero under the Goal label (separate from the index-card `summary`). */
+  readonly goal?: string;
   /** Part 1: what each hand does, what to listen for, why the pattern is hard. */
   readonly howItWorks: readonly LegatoProseBlock[];
   /** What each level asks, shown under the level picker. */
@@ -117,6 +120,8 @@ export interface LegatoExercise {
   readonly concepts?: readonly string[];
   /** Keys offered, by root (the first is the default), in `backing.mode`. */
   readonly keys: readonly string[];
+  /** Initial fretboard dot labels (defaults to `'degrees'`). */
+  readonly defaultLabels?: LegatoLabels;
   readonly levels: readonly [LegatoLevel, LegatoLevel, LegatoLevel];
   readonly phrase: (input: LegatoInput) => LegatoPhrase;
   /** Levels that offer a "New lick" button: their phrase depends on `seed`. */

@@ -79,6 +79,7 @@ export const scaleStepTrills: LegatoExercise = {
   sessions: ['legato-and-slides'],
   concepts: ['legato'],
   keys: ['A', 'E', 'G', 'C', 'D'],
+  defaultLabels: 'fingers',
   levels: [
     { level: 1, subdivision: 2, bpm: 70, goalBpm: 100 },
     { level: 2, subdivision: 3, bpm: 60, goalBpm: 90 },

@@ -12,7 +12,7 @@ export const en: LegatoCopy = {
       'Moving pedal: the pedal follows the chords, so each bar the hand moves to a new root and the shape above it changes with it.',
     ],
     'What to listen for: every pedal note as loud as the moving note before it. A weak pull-off makes the pedal vanish; pull slightly sideways so the finger plucks the string as it leaves.',
-    'Mute what you are not playing: the picking hand rests on the low strings, and the fretting fingers lie lightly on the strings below the one you play.',
+    'Mute what you are not playing: rest the picking hand on the thicker (lower-pitched) strings, and let the underside of the fretting fingers lightly touch the thinner strings.',
   ],
   levels: [
     'Eighths, fretted pedal on string 1 (the root, first finger): the second and third scale notes picked and pulled off to it. Straight or shuffle.',

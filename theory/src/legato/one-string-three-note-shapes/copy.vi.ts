@@ -12,7 +12,7 @@ export const vi: LegatoCopy = {
       'Cung–cung (2 + 2 phím): ngón 1-2-4, giãn tay qua 5 phím. C–D–E.',
     ],
     'Mỗi cụm mới được gảy đúng phách: tay trái nhảy tới trong lúc tay phải gảy, rồi hammer-on theo sau. Khi đi xuống, gảy nốt cao nhất rồi pull-off hai lần.',
-    'Cần nghe ba nốt đều nhau cho mỗi lần gảy, không phải nốt đầu to và hai nốt sau yếu. Giữ các dây khác im: tay phải đặt lên các dây phía dưới, ngón 1 nằm nhẹ ngang các dây phía trên.',
+    'Cần nghe ba nốt đều nhau cho mỗi lần gảy, không phải nốt đầu to và hai nốt sau yếu. Giữ các dây khác im: tì nhẹ cạnh bàn tay phải lên các dây trầm hơn (dây dày hơn), và để ngón 1 nằm nhẹ ngang các dây mảnh hơn.',
   ],
   levels: [
     'Triplet trên dây 1: mỗi bar một shape, đi lên bằng hai hammer-on và đi xuống bằng hai pull-off.',

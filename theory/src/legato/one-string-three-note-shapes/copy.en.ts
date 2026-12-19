@@ -12,7 +12,7 @@ export const en: LegatoCopy = {
       'Whole–whole (2 + 2 frets): fingers 1-2-4 with the hand stretched over five frets. C–D–E.',
     ],
     'Each new window is picked on the beat: the hand jumps there while the pick plays, and the hammer-ons follow. On the way down, pick the top note and pull-off twice.',
-    'Listen for three even notes per pick, never a loud first note and two weak ones. Keep the other strings quiet: the picking hand rests on the strings below, the first finger lies lightly across the strings above.',
+    'Listen for three even notes per pick, never a loud first note and two weak ones. Keep the other strings quiet: rest the picking hand on the thicker (lower-pitched) strings, and let the first finger lie lightly across the thinner strings.',
   ],
   levels: [
     'Triplets on string 1: one shape a bar, up with two hammer-ons and down with two pull-offs.',

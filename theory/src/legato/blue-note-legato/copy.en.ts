@@ -12,7 +12,7 @@ export const en: LegatoCopy = {
       'Coming down: pick the ♭5 (or the 5), pull-off to the 4, pull-off to the ♭3. Leave the lower fingers pressed so the pull-offs have somewhere to land.',
     ],
     'Level 3 stretches across five frets on string 3 (in A: 5-7-8-9, fingers 1-2-3-4) and pulls off down to the root on string 4. Let the hand open from the first finger rather than moving it.',
-    'Mute the strings you are not playing: the picking hand rests on the low strings, the first finger lies lightly across the strings above.',
+    'Mute the strings you are not playing: rest the picking hand on the thicker (lower-pitched) strings, and let the first finger lie lightly across the thinner strings.',
   ],
   levels: [
     'String 5 in box 1, triplets: the 4 and the ♭5 as a pickup, the 5 landing on the beat and held. Twice a bar.',

@@ -12,7 +12,7 @@ export const vi: LegatoCopy = {
       'Đi xuống: gảy ♭5 (hoặc bậc 5), pull-off về bậc 4, pull-off về ♭3. Để các ngón thấp bấm sẵn để pull-off có chỗ rơi xuống.',
     ],
     'Mức 3 giãn tay qua 5 phím trên dây 3 (ở giọng A: 5-7-8-9, ngón 1-2-3-4) và pull-off xuống tới root trên dây 4. Mở bàn tay từ ngón 1 thay vì dời ngón 1 đi.',
-    'Mute các dây không chơi: tay phải đặt lên các dây trầm, ngón 1 tay trái nằm nhẹ ngang các dây phía trên.',
+    'Mute các dây không chơi: tì nhẹ cạnh bàn tay phải lên các dây trầm hơn (dây dày hơn), và để ngón 1 tay trái nằm nhẹ ngang các dây mảnh hơn.',
   ],
   levels: [
     'Dây 5 trong box 1, triplet: bậc 4 và ♭5 làm nốt dẫn, bậc 5 đáp đúng phách và ngân. Hai lần mỗi bar.',

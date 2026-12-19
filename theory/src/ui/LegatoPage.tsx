@@ -10,6 +10,7 @@ import {
   type LegatoDirection,
   type LegatoExercise,
   type LegatoFeel,
+  type LegatoLabels,
   type LegatoLevel,
   type LegatoLevelId,
   type LegatoPhrase,
@@ -33,7 +34,7 @@ import { useBacking } from './useBacking';
 import { useClock } from './useClock';
 import { useStoredTempo } from './useStoredTempo';
 
-type Labels = 'degrees' | 'notes' | 'fingers';
+type Labels = LegatoLabels;
 type Sound = 'legato' | 'picked';
 
 /** The notes as the chosen sound plays them: every note picked, for comparison, or as written. */
@@ -65,7 +66,7 @@ export function LegatoPage({ exercise, fromSession }: { exercise: LegatoExercise
   const level = exercise.levels[levelId - 1]!;
   const [direction, setDirection] = useState<LegatoDirection>(() => level.directions?.[0] ?? 'up');
   const [feel, setFeel] = useState<LegatoFeel>(() => level.feels?.[0] ?? 'straight');
-  const [labels, setLabels] = useState<Labels>('degrees');
+  const [labels, setLabels] = useState<Labels>(exercise.defaultLabels ?? 'degrees');
   const [soundMode, setSoundMode] = useState<Sound>('legato');
   const [speedUp, setSpeedUp] = useState(false);
   const [seed, setSeed] = useState(0);
@@ -91,7 +92,14 @@ export function LegatoPage({ exercise, fromSession }: { exercise: LegatoExercise
         </div>
         <span className="eyebrow">{ui.legato.groups[exercise.group].title}</span>
         <h1>{copy.title}</h1>
-        <p className="lead">{copy.summary}</p>
+        {copy.goal ? (
+          <div className="prose">
+            <span className="eyebrow">{ui.session.goalLabel}</span>
+            <p className="lead">{copy.goal}</p>
+          </div>
+        ) : (
+          <p className="lead">{copy.summary}</p>
+        )}
         {suggestedSessions.length > 0 && (
           <p className="prose muted">
             {ui.legato.suggestedIn}

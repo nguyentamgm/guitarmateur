@@ -456,10 +456,12 @@ button.lv-open:hover {
     transform 0.12s ease,
     box-shadow 0.15s ease;
 }
-.lv-answer:hover {
-  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-card-hover);
+@media (hover: hover) {
+  .lv-answer:hover:not([aria-disabled='true']) {
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card-hover);
+  }
 }
 .lv-answer:active:not([aria-disabled='true']) {
   transform: translateY(1px);

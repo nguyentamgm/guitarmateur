@@ -10,7 +10,7 @@ export const en: LegatoCopy = {
     [
       'Slide: keep the finger pressed as it moves, with the same pressure from fret to fret, and stop exactly on the new fret.',
       'The thumb travels with the hand behind the neck; do not stretch from a fixed thumb.',
-      'Only the string you play should sound: rest the side of the picking hand on the others, and let the fretting fingers lie on the strings above.',
+      'Only the string you play should sound: rest the side of the picking hand on the thicker (lower-pitched) strings, and let the underside of the fretting fingers lie lightly on the thinner strings.',
     ],
     'What to listen for: no gap and no extra pick on the slide, and the hammered note after it as loud as the slide.',
   ],
