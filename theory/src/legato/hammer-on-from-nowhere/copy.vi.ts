@@ -9,7 +9,7 @@ export const vi: LegatoCopy = {
     [
       'Đi lên (sang dây cao hơn) thì dễ hơn: ngón 1 đập xuống dây mới.',
       'Đi xuống thì khó hơn: ngón út đập xuống dây thấp hơn, ở nốt cao nhất trong ba nốt của dây đó, rồi pull-off hai lần.',
-      'Mute bằng tay trái: các ngón không dùng nằm nhẹ trên các dây quanh dây đang chơi, và ngón 1 hơi nằm dẹt để che các dây phía trên. Với ít lần gảy như vậy, không còn gì khác chặn các dây ngân.',
+      'Mute bằng tay trái: các ngón không dùng nằm nhẹ trên các dây quanh dây đang chơi, và ngón 1 hơi nằm dẹt để che các dây mảnh hơn. Với ít lần gảy như vậy, không còn gì khác giữ các dây kia im.',
     ],
     'Hãy nhắm tới âm lượng bằng một nốt được gảy. Tập riêng nốt đầu của từng dây: đập, nghe, nhấc lên, làm lại, tới khi lần nào cũng kêu rõ.',
     'Đây là âm hưởng của legato hiện đại: mượt, đều, gần như kèn hơi. Nó cũng đỡ việc cho tay phải khi chơi nhanh, nhưng chỉ khi tay trái đã đủ khỏe.',

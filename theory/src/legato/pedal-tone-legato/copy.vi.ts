@@ -12,7 +12,7 @@ export const vi: LegatoCopy = {
       'Pedal đi theo hợp âm: pedal đổi theo hợp âm, nên mỗi bar tay chuyển tới một root mới và shape phía trên đổi theo.',
     ],
     'Cần nghe gì: mỗi nốt pedal to bằng nốt chạy ngay trước nó. Pull-off yếu thì nốt pedal biến mất; kéo ngón hơi lệch sang bên để ngón móc vào dây khi rời ra.',
-    'Mute những gì bạn không chơi: tay phải đặt lên các dây trầm, các ngón tay trái chạm nhẹ vào các dây dưới dây đang chơi.',
+    'Mute các dây không chơi: tì nhẹ cạnh bàn tay phải lên các dây trầm hơn (dây dày hơn), và để phần bụng ngón tay trái chạm nhẹ vào các dây mảnh hơn.',
   ],
   levels: [
     'Móc đơn, pedal có bấm trên dây 1 (root, ngón 1): bậc 2 và bậc 3 của scale được gảy rồi pull-off về pedal. Thẳng hoặc shuffle.',

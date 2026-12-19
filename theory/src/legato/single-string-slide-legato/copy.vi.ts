@@ -10,7 +10,7 @@ export const vi: LegatoCopy = {
     [
       'Slide: giữ ngón bấm trong lúc di chuyển, lực đều từ phím này sang phím kia, và dừng đúng phím mới.',
       'Ngón cái đi cùng bàn tay phía sau cần đàn; đừng giãn tay từ một ngón cái đứng yên.',
-      'Chỉ dây đang chơi được kêu: đặt cạnh tay phải lên các dây còn lại, để các ngón tay trái nằm nhẹ trên các dây phía trên.',
+      'Chỉ dây đang chơi được kêu: tì nhẹ cạnh bàn tay phải lên các dây trầm hơn (dây dày hơn), và để phần bụng ngón tay trái nằm nhẹ lên các dây mảnh hơn.',
     ],
     'Cần nghe gì: không có khoảng hở và không gảy thêm ở cú slide, và nốt hammer-on sau đó to bằng nốt slide.',
   ],

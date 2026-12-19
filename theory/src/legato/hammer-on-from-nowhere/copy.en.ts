@@ -9,7 +9,7 @@ export const en: LegatoCopy = {
     [
       'Going up (to a higher string) it is easier: the first finger hammers onto the new string.',
       'Going down it is harder: the little finger hammers onto the lower string, at the top of the next string\'s three notes, then pulls off twice.',
-      'Fret-hand muting: the fingers you are not using lie lightly on the strings around the one you play, and the first finger flattens a little to cover the strings above. With so few picks, nothing else stops strings ringing.',
+      'Fret-hand muting: the fingers you are not using lie lightly on the strings around the one you play, and the first finger flattens a little to cover the thinner strings. With so few picks, nothing else stops strings ringing.',
     ],
     'Aim for the same volume as a picked note. Practise the first note of each string alone: hammer, listen, lift, again, until it speaks every time.',
     'This is the sound of modern legato: smooth, even, almost like a horn. It is also less work for the picking hand at speed, but only once the fretting hand is strong enough.',
