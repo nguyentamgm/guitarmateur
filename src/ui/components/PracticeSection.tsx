@@ -127,6 +127,7 @@ export function PracticeSection({
         chords,
         clickGain: state.clickGain,
         backingGain: state.backingGain,
+        drumGain: state.drumGain,
         noteGain: state.noteGain,
       });
     }
@@ -146,6 +147,7 @@ export function PracticeSection({
         swingEnabled={state.swingEnabled}
         clickGain={state.clickGain}
         backingGain={state.backingGain}
+        drumGain={state.drumGain}
         noteGain={state.noteGain}
       />
       <StepHead language={state.language} step="practice" />
@@ -240,9 +242,11 @@ export function PracticeSection({
               onSwingChange={(v) => dispatch({ type: 'setSwing', value: v })}
               clickGain={state.clickGain}
               backingGain={state.backingGain}
+              drumGain={state.drumGain}
               noteGain={state.noteGain}
               onClickGainChange={(gain) => dispatch({ type: 'setClickGain', gain })}
               onBackingGainChange={(gain) => dispatch({ type: 'setBackingGain', gain })}
+              onDrumGainChange={(gain) => dispatch({ type: 'setDrumGain', gain })}
               onNoteGainChange={(gain) => dispatch({ type: 'setNoteGain', gain })}
               language={state.language}
             />

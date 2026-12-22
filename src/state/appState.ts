@@ -45,6 +45,8 @@ export interface AppState {
   clickGain: number;
   /** Backing chord gain [0–1], default 0.5. */
   backingGain: number;
+  /** Drum groove gain [0–1], default 0.5; 0 turns the drums off. Absent in older payloads. */
+  drumGain: number;
   /** Note gain [0–1], added in schema v5. */
   noteGain: number;
   /** Mirror fretboard and tab for left-handed players, added in schema v6. */
@@ -78,6 +80,7 @@ export type Action =
   | { type: 'setSwing'; value: boolean }
   | { type: 'setClickGain'; gain: number }
   | { type: 'setBackingGain'; gain: number }
+  | { type: 'setDrumGain'; gain: number }
   | { type: 'setNoteGain'; gain: number }
   | { type: 'setLeftHanded'; value: boolean }
   | { type: 'setLanguage'; language: LocaleId }
@@ -145,6 +148,7 @@ export function defaultState(nextSeed: () => number = defaultNextSeed, language:
     swingEnabled: false,
     clickGain: 0.6,
     backingGain: 0.5,
+    drumGain: 0.5,
     noteGain: 0.9,
     leftHanded: false,
     language,
@@ -225,6 +229,8 @@ export function reducer(state: AppState, action: Action, nextSeed: () => number)
       return { ...state, clickGain: action.gain };
     case 'setBackingGain':
       return { ...state, backingGain: action.gain };
+    case 'setDrumGain':
+      return { ...state, drumGain: action.gain };
     case 'setNoteGain':
       return { ...state, noteGain: action.gain };
     case 'setLeftHanded':

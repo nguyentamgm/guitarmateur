@@ -50,7 +50,7 @@ export type PluckTone = 'pick' | 'legato' | 'fretted';
  * Feedback per period of a legato line: it rings several times longer than a plain pluck, and its
  * buffer lasts a whole bar of trill at 40 BPM (6 s) even read faster by a hammer-on.
  */
-const LEGATO_DECAY = 0.999;
+const LEGATO_DECAY = 0.9993;
 const LEGATO_SECONDS = 7;
 
 /** Seconds for a palm-muted note to fade to about a third. */
@@ -67,17 +67,61 @@ export function pluckSamples(opts: PluckOptions): Float32Array {
   const out = new Float32Array(length);
   const rand = seededRandom(seed);
 
-  // Excitation: one period of low-passed noise (the pick hitting the string).
+  // Excitation: one period of low-passed noise (the pick hitting the string), zero-mean so no DC
+  // offset rides the delay line.
+  const initLen = Math.min(period, length);
   let prev = 0;
-  for (let i = 0; i < Math.min(period, length); i++) {
+  let sum = 0;
+  for (let i = 0; i < initLen; i++) {
     prev = prev * softness + (rand() * 2 - 1) * (1 - softness);
     out[i] = prev;
+    sum += prev;
+  }
+  const mean = initLen > 0 ? sum / initLen : 0;
+  let a1 = 0;
+  let b1 = 0;
+  for (let i = 0; i < initLen; i++) {
+    const v = out[i]! - mean;
+    out[i] = v;
+    const ang = (2 * Math.PI * i) / period;
+    a1 += v * Math.cos(ang);
+    b1 += v * Math.sin(ang);
+  }
+  // A single period of random noise occasionally lands with almost no energy at the fundamental
+  // (e.g. MIDI 57 / A3 or MIDI 68), leaving that pitch hollow and easy for a bass note an octave
+  // below to swallow. Top up only the missing fundamental along its existing phase.
+  if (initLen > 0) {
+    a1 = (2 * a1) / initLen;
+    b1 = (2 * b1) / initLen;
+    const r1 = Math.hypot(a1, b1);
+    const floor = (0.14 * (1 - softness)) / 0.55;
+    if (r1 < floor) {
+      const add = floor - r1;
+      const c = r1 > 1e-6 ? a1 / r1 : 0;
+      const s = r1 > 1e-6 ? b1 / r1 : 1;
+      let peak = 0;
+      for (let i = 0; i < initLen; i++) {
+        const ang = (2 * Math.PI * i) / period;
+        const v = out[i]! + add * (c * Math.cos(ang) + s * Math.sin(ang));
+        out[i] = v;
+        peak = Math.max(peak, Math.abs(v));
+      }
+      if (peak > 0.98) {
+        const scale = 0.98 / peak;
+        for (let i = 0; i < initLen; i++) out[i]! *= scale;
+      }
+    }
   }
 
-  // Delay line with an averaging filter: the string's high partials fade first.
-  const k = (sustained ? LEGATO_DECAY : decayFactor(midi)) * 0.5;
+  // Delay line with an averaging filter: the string's high partials fade first. For sustained
+  // legato lines, scale the filter blend with sample rate so low test rates (8 kHz) do not damp
+  // the fundamental 36× faster than browser rates (44.1 / 48 kHz).
+  const decay = sustained ? LEGATO_DECAY : decayFactor(midi);
+  const blend = sustained ? Math.min(0.5, 0.5 * (sampleRate / 48000) ** 2) : 0.5;
+  const keep = decay * (1 - blend);
+  const mix = decay * blend;
   for (let i = period; i < length; i++) {
-    out[i] = k * (out[i - period]! + out[i - period + 1]!);
+    out[i] = keep * out[i - period]! + mix * out[i - period + 1]!;
   }
   if (muted) {
     // Fade after the loop so the string model still rings at its pitch, only shorter.

@@ -48,6 +48,29 @@ describe('pluck synthesis', () => {
     expect(Math.abs(bestLag - period)).toBeLessThanOrEqual(1);
   });
 
+  it('keeps a clear fundamental without DC offset across the fretboard (incl. A3 / MIDI 57)', () => {
+    const sr = 48000;
+    for (const m of [43, 45, 57, 68]) {
+      const x = pluckSamples({ midi: m, sampleRate: sr, durationSec: 0.4 });
+      const p = Math.round(sr / midiToFrequency(m));
+      const f = sr / (p - 0.5);
+      const start = Math.floor(sr * 0.05);
+      const len = Math.floor(sr * 0.25);
+      let mean = 0;
+      let re = 0;
+      let im = 0;
+      for (let i = start; i < start + len; i++) {
+        mean += x[i]!;
+        const ang = (2 * Math.PI * f * i) / sr;
+        re += x[i]! * Math.cos(ang);
+        im += x[i]! * Math.sin(ang);
+      }
+      const h1 = (2 * Math.hypot(re, im)) / len;
+      expect(Math.abs(mean / len), `dc ${m}`).toBeLessThan(0.01);
+      expect(h1, `fundamental ${m}`).toBeGreaterThan(0.08);
+    }
+  });
+
   it('produces uniform noise in [0, 1)', () => {
     const r = seededRandom(1);
     const xs = Array.from({ length: 1000 }, r);
@@ -96,6 +119,9 @@ describe('player', () => {
     expect(f.ctx.resume).toHaveBeenCalled();
     expect(f.started).toEqual([1, 1.5]);
     expect(f.buffers).toHaveLength(1);
+    // Backing uses its own buffer so a unison chord tone does not phase-cancel a lead note.
+    p.pluck(60, 0.5, undefined, undefined, 1, 'backing');
+    expect(f.buffers).toHaveLength(2);
   });
 
   it('stays silent when disabled', () => {

@@ -25,9 +25,11 @@ export function PlaybackControls({
   onSwingChange,
   clickGain,
   backingGain,
+  drumGain,
   noteGain,
   onClickGainChange,
   onBackingGainChange,
+  onDrumGainChange,
   onNoteGainChange,
   language,
 }: {
@@ -46,9 +48,11 @@ export function PlaybackControls({
   onSwingChange: (v: boolean) => void;
   clickGain: number;
   backingGain?: number;
+  drumGain?: number;
   noteGain: number;
   onClickGainChange: (gain: number) => void;
   onBackingGainChange?: (gain: number) => void;
+  onDrumGainChange?: (gain: number) => void;
   onNoteGainChange: (gain: number) => void;
   language: LocaleId;
 }) {
@@ -89,7 +93,7 @@ export function PlaybackControls({
     if (transport.isPlaying) {
       transport.stop();
     } else {
-      transport.play(licks, { tempoBpm, countIn, loop, trade, metronome: true, swing: swingEnabled ? 1 : 0, chords, clickGain, backingGain, noteGain });
+      transport.play(licks, { tempoBpm, countIn, loop, trade, metronome: true, swing: swingEnabled ? 1 : 0, chords, clickGain, backingGain, drumGain, noteGain });
     }
   };
 
@@ -223,6 +227,14 @@ export function PlaybackControls({
             ariaLabel={t('playback.mixVolumeAria', { label: t('playback.backing') })}
             value={backingGain}
             onChange={(v) => { transport.setBackingGain?.(v); onBackingGainChange(v); }}
+          />
+        )}
+        {drumGain !== undefined && onDrumGainChange && (
+          <MixSlider
+            label={t('playback.drums')}
+            ariaLabel={t('playback.mixVolumeAria', { label: t('playback.drums') })}
+            value={drumGain}
+            onChange={(v) => { transport.setDrumGain(v); onDrumGainChange(v); }}
           />
         )}
         <MixSlider

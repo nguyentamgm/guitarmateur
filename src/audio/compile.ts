@@ -1,4 +1,4 @@
-import { EIGHTHS_PER_BAR, backingAt, strumNoteEighths, type BackingStyle } from '@shared/core/audio';
+import { EIGHTHS_PER_BAR, backingAt, drumsAt, strumNoteEighths, type BackingStyle, type DrumPiece } from '@shared/core/audio';
 import type { Chord as SharedChord, ChordId } from '@shared/core/music';
 import { strumDelays, swingOnset } from '@shared/core/rhythm';
 import { midi, type Chord, type QualityId } from '../music';
@@ -61,6 +61,12 @@ export type AudioEvent =
       durationSec: number;
       muted?: boolean;
       velocity?: number;
+    }
+  | {
+      timeSec: number;
+      kind: 'drum';
+      piece: DrumPiece;
+      velocity: number;
     };
 
 export interface CompileOptions {
@@ -77,6 +83,8 @@ export interface CompileOptions {
   chords?: readonly Chord[];
   /** Backing pattern style; defaults to `'shuffle'` when `swing > 0`, otherwise `'strum'`. */
   backingStyle?: BackingStyle;
+  /** Play a drum groove for the backing style under the chords (only with `chords`). Default true. */
+  drums?: boolean;
   /** When set, compile only this progression card (0-based index into `licks`), preserving its `entryIndex` and bar offset. */
   cardIndex?: number;
   /** Trade bars (call and response): odd passes play the lick; even passes silence the lick notes and keep click (and backing) for the learner to answer. */
@@ -222,6 +230,11 @@ export function compileProgression(licks: Lick[], opts: CompileOptions): Compile
             const onsetBeats = swingOnset(eighth, swing);
             const atSec = (barStartBeat + onsetBeats) * secPerBeat;
             const chordScale = style === 'strum' || style === 'comp' ? 0.65 : 1;
+            if (opts.drums ?? true) {
+              for (const d of drumsAt(style, eighth)) {
+                events.push({ timeSec: atSec, kind: 'drum', piece: d.piece, velocity: d.velocity });
+              }
+            }
             for (const hit of backingAt(sharedChord, style, eighth)) {
               const hitVel = (hit.velocity ?? 1) * chordScale;
               const durationSec = (swingOnset(eighth + hit.eighths, swing) - onsetBeats) * secPerBeat * BACKING_RING;

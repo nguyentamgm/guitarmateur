@@ -21,6 +21,7 @@ const transport: UseTransport = {
   stop: noop,
   setClickGain: noop,
   setBackingGain: noop,
+  setDrumGain: noop,
   setNoteGain: noop,
 };
 

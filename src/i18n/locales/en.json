@@ -50,6 +50,7 @@
   "playback.backing": "Backing",
   "playback.bpm": "BPM",
   "playback.click": "Click",
+  "playback.drums": "Drums",
   "playback.countIn": "Count-in",
   "playback.countInAria": "Count-in on or off",
   "playback.countInBeatAria": "Count-in beat {n}",

@@ -6,3 +6,4 @@ export * from './pluck';
 export * from './scheduler';
 export * from './sequencer';
 export * from './legatoPlan';
+export * from './drums';

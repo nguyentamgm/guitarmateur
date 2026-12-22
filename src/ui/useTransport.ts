@@ -14,6 +14,7 @@ export interface PlayOptions extends Omit<CompileOptions, 'repeats'> {
   /** The click / backing / note mix, 0..1, applied as playback starts. */
   clickGain?: number;
   backingGain?: number;
+  drumGain?: number;
   noteGain?: number;
 }
 
@@ -34,6 +35,7 @@ export interface UseTransport {
   stop: () => void;
   setClickGain: (value: number) => void;
   setBackingGain: (value: number) => void;
+  setDrumGain: (value: number) => void;
   setNoteGain: (value: number) => void;
 }
 
@@ -89,8 +91,8 @@ export function useTransport(): UseTransport {
     (licks: Lick[], opts: PlayOptions) => {
       const sequencer = ensureSequencer();
       if (!sequencer) return;
-      const { loop = false, clickGain, backingGain, noteGain, ...compile } = opts;
-      getPlayer().setLevels({ click: clickGain, backing: backingGain, note: noteGain });
+      const { loop = false, clickGain, backingGain, drumGain, noteGain, ...compile } = opts;
+      getPlayer().setLevels({ click: clickGain, backing: backingGain, drums: drumGain, note: noteGain });
       const activeLicks =
         compile.cardIndex !== undefined
           ? licks[compile.cardIndex]
@@ -127,6 +129,7 @@ export function useTransport(): UseTransport {
 
   const setClickGain = useCallback((value: number) => getPlayer().setLevels({ click: value }), []);
   const setBackingGain = useCallback((value: number) => getPlayer().setLevels({ backing: value }), []);
+  const setDrumGain = useCallback((value: number) => getPlayer().setLevels({ drums: value }), []);
   const setNoteGain = useCallback((value: number) => getPlayer().setLevels({ note: value }), []);
 
   useEffect(() => {
@@ -137,5 +140,5 @@ export function useTransport(): UseTransport {
     };
   }, []);
 
-  return { supported, isPlaying, position, bar, countInBeat, cardIndex, isResponding, play, stop, setClickGain, setBackingGain, setNoteGain };
+  return { supported, isPlaying, position, bar, countInBeat, cardIndex, isResponding, play, stop, setClickGain, setBackingGain, setDrumGain, setNoteGain };
 }
