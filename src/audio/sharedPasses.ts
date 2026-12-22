@@ -99,6 +99,10 @@ export function toSeqEvents(events: readonly AudioEvent[], following: readonly A
       };
       continue;
     }
+    if (e.kind === 'drum') {
+      out[i] = { timeSec: e.timeSec, kind: 'drum', piece: e.piece, velocity: e.velocity };
+      continue;
+    }
     if (e.kind === 'backing') {
       out[i] = {
         timeSec: e.timeSec,

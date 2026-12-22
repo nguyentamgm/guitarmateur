@@ -273,4 +273,17 @@ describe("swing feel", () => {
     // Off-beat eighth (eighth 1) is swung to 2/3 s
     expect(backings.some((e) => Math.abs(e.timeSec - 2 / 3) < 1e-6)).toBe(true);
   });
+
+  it('plays a drum groove under the chords, swung with them, and none when drums are off', () => {
+    const aMinor = { tonic: { letter: 'A', alter: 0 }, quality: 'm' } as const;
+    const opts = { tempoBpm: 60, metronome: false, swing: 1, chords: [aMinor] };
+    const drums = compileProgression([lick(4, [0])], opts).events.filter((e) => e.kind === 'drum');
+    const at = (sec: number) => drums.filter((e) => Math.abs(e.timeSec - sec) < 1e-6).map((e) => e.kind === 'drum' && e.piece);
+    expect(at(0)).toContain('kick');
+    expect(at(1)).toContain('snare');
+    // The hi-hat on the "and" of 1 is swung to 2/3 s, like the chords.
+    expect(at(2 / 3)).toContain('hat');
+    expect(at(0.5)).toEqual([]);
+    expect(compileProgression([lick(4, [0])], { ...opts, drums: false }).events.some((e) => e.kind === 'drum')).toBe(false);
+  });
 });

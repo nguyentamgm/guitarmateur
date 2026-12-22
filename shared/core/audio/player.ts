@@ -5,6 +5,7 @@
  * import time.
  */
 import { clickSamples } from './click';
+import { drumSamples, type DrumPiece } from './drums';
 import { rateOf, type Glide } from './glide';
 import { pluckSamples, type PluckTone } from './pluck';
 
@@ -44,6 +45,8 @@ export interface Player {
   mute(midi: number, delaySec?: number, velocity?: number, channel?: 'note' | 'backing'): void;
   /** A metronome click, `delaySec` from now; `accent` for beat 1. Same rules as `pluck`. */
   click(accent?: boolean, delaySec?: number): void;
+  /** A drum hit (`drums.ts`), `delaySec` from now, scaled by `velocity` and the drums level. Same rules as `pluck`. Optional, so a fake player may leave it out. */
+  drum?(piece: DrumPiece, delaySec?: number, velocity?: number): void;
   /** Stop every note and click that is scheduled or still sounding, with a short fade. */
   cancel(): void;
   setEnabled(on: boolean): void;
@@ -53,8 +56,8 @@ export interface Player {
    * there is none yet (so call it from a user gesture, like `pluck`); null when there is no audio.
    */
   now(): number | null;
-  /** Levels, 0..1, for the notes (pluck, mute), backing chords, and the click: a mix. Defaults: note 0.5, backing 0.5, click 1. */
-  setLevels(levels: { readonly note?: number; readonly backing?: number; readonly click?: number }): void;
+  /** Levels, 0..1, for the notes (pluck, mute), backing chords, drums, and the click: a mix. Defaults: note 0.5, backing 0.5, drums 0.5, click 1. */
+  setLevels(levels: { readonly note?: number; readonly backing?: number; readonly drums?: number; readonly click?: number }): void;
 }
 
 export function isAudioSupported(): boolean {
@@ -66,7 +69,7 @@ export function createPlayer(opts: PlayerOptions = {}): Player {
   const make = opts.createContext ?? (() => new AudioContext() as unknown as MiniAudioContext);
   let ctx: MiniAudioContext | null = null;
   let enabled = true;
-  const levels = { note: 0.5, backing: 0.5, click: 1 };
+  const levels = { note: 0.5, backing: 0.5, drums: 0.5, click: 1 };
   const cache = new Map<string, AudioBuffer>();
   /** Notes and clicks scheduled or sounding, for `cancel()`. */
   const active = new Set<{ readonly src: AudioBufferSourceNode; readonly gain: GainNode }>();
@@ -181,17 +184,33 @@ export function createPlayer(opts: PlayerOptions = {}): Player {
     setLevels(next) {
       if (next.note !== undefined) levels.note = clamp(next.note);
       if (next.backing !== undefined) levels.backing = clamp(next.backing);
+      if (next.drums !== undefined) levels.drums = clamp(next.drums);
       if (next.click !== undefined) levels.click = clamp(next.click);
     },
     pluck(midi, delaySec = 0, lengthSec, glide, velocity = 1, channel = 'note', tone = 'pick') {
-      const key = tone === 'pick' ? `p${midi}` : `${tone[0]}${midi}`;
-      play(key, (sampleRate) => pluckSamples({ midi, sampleRate, tone }), delaySec, lengthSec, glide, levels[channel] * velocity);
+      // Backing chords use their own warmer, differently-seeded buffer so a chord tone played
+      // milliseconds after the same lead note does not phase-cancel or mask it.
+      const isBackingPick = channel === 'backing' && tone === 'pick';
+      const key = isBackingPick ? `b${midi}` : tone === 'pick' ? `p${midi}` : `${tone[0]}${midi}`;
+      play(
+        key,
+        (sampleRate) =>
+          pluckSamples(isBackingPick ? { midi, sampleRate, seed: midi + 1000, softness: 0.62 } : { midi, sampleRate, tone }),
+        delaySec,
+        lengthSec,
+        glide,
+        levels[channel] * velocity,
+      );
     },
     mute(midi, delaySec = 0, velocity = 1, channel = 'note') {
       play(`m${midi}`, (sampleRate) => pluckSamples({ midi, sampleRate, muted: true }), delaySec, undefined, undefined, levels[channel] * velocity);
     },
     click(accent = false, delaySec = 0) {
       play(accent ? 'cA' : 'c', (sampleRate) => clickSamples({ sampleRate, accent }), delaySec, undefined, undefined, levels.click);
+    },
+    drum(piece, delaySec = 0, velocity = 1) {
+      if (levels.drums <= 0) return;
+      play(`d${piece}`, (sampleRate) => drumSamples(piece, sampleRate), delaySec, undefined, undefined, levels.drums * velocity);
     },
     cancel() {
       if (!ctx) return;

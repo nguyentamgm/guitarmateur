@@ -50,6 +50,7 @@
   "playback.backing": "Backing",
   "playback.bpm": "BPM",
   "playback.click": "Click",
+  "playback.drums": "Trống",
   "playback.countIn": "Count-in",
   "playback.countInAria": "Bật/tắt count-in",
   "playback.countInBeatAria": "Phách count-in {n}",

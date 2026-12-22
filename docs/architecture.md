@@ -183,13 +183,14 @@ accessor the apps use; and the shared look in `shared/ui/` (Theory's, the refere
 
 **Sound (`shared/core/audio`, Theory's).** Plucked strings and clicks rendered once into buffers
 and played by a `Player` (`createPlayer`): one AudioContext, created on the first sound (a user
-gesture); `setEnabled` turns it on or off, `setLevels({ note, backing, click })` the mix, `now()` the audio
-clock, and `cancel()` stops every note and click scheduled or sounding, with a short fade. On it: `backing.ts` (shuffle, strum, rock, comp patterns per chord), `useClock` /
+gesture); `setEnabled` turns it on or off, `setLevels({ note, backing, drums, click })` the mix, `now()` the audio
+clock, and `cancel()` stops every note and click scheduled or sounding, with a short fade. On it: `backing.ts` (shuffle, strum, rock, comp patterns per chord), `drums.ts` (a synthesized
+kick/snare/hi-hat/ride kit and a groove per backing style, played by `player.drum`), `useClock` /
 `useBacking` (a step clock and a backing track over one chord per bar, swung when the style
-swings), and `Sequencer`: a timeline of notes (with length, glide, palm mute, and channel `'note' | 'backing'`) and clicks played
+swings), and `Sequencer`: a timeline of notes (with length, glide, palm mute, and channel `'note' | 'backing'`), drum hits and clicks played
 sample-accurately through the lookahead `Scheduler`, looping pass after pass, reporting each event
 as it sounds. Practice's licks and chord backing reach it through `src/audio/sharedPasses.ts`: `compileProgression`
-still lays out count-in, swing, bars per chord, backing chords (`backingAt`) and the metronome; `lickPasses` turns that into
+still lays out count-in, swing, bars per chord, backing chords (`backingAt`), their drum groove (`drumsAt`, swung with the chords) and the metronome; `lickPasses` turns that into
 sequencer passes (a note rings until the next one on its string; a technique becomes a glide).
 
 An app imports the CSS once, in order, from its entry (`tokens`, `base`, `controls`, `fretboard`,

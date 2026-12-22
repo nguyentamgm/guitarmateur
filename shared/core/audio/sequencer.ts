@@ -7,6 +7,7 @@
  * What a timeline means musically (count-in, swing, bars per chord, a lick per chord) is the
  * caller's: it hands over passes of events already laid out in seconds.
  */
+import type { DrumPiece } from './drums';
 import type { Glide } from './glide';
 import type { Player } from './player';
 import { Scheduler, drainDue } from './scheduler';
@@ -34,6 +35,14 @@ export type SeqEvent<Tag = unknown> =
       /** Which mix level scales this note: 'note' (default) or 'backing'. */
       readonly channel?: 'note' | 'backing';
       /** Handed back to `onSound`, e.g. which chord and note this is. */
+      readonly tag?: Tag;
+    }
+  | {
+      readonly timeSec: number;
+      readonly kind: 'drum';
+      readonly piece: DrumPiece;
+      /** How hard it is hit, 0..1 (default 1). */
+      readonly velocity?: number;
       readonly tag?: Tag;
     };
 
@@ -169,6 +178,7 @@ export class Sequencer<Tag = unknown> {
   private fire(e: SeqEvent<Tag>, now: number): void {
     const delay = Math.max(0, e.timeSec - now);
     if (e.kind === 'click') this.player.click(e.accent, delay);
+    else if (e.kind === 'drum') this.player.drum?.(e.piece, delay, e.velocity);
     else if (e.muted) this.player.mute(e.midi, delay, e.velocity, e.channel);
     else this.player.pluck(e.midi, delay, e.lengthSec, e.glide, e.velocity, e.channel);
     if (this.cb.onSound) {
