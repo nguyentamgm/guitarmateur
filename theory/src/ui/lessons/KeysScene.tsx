@@ -33,8 +33,10 @@ import {
   type Size,
   type StepId,
 } from '../../lessons/keys';
+import { sessionChordView } from '../../sessions/voicing';
 import { BarGrid } from '../BarGrid';
 import { BarreBar } from '../BarreBar';
+import { useTheory } from '../context';
 import { useQuizScore } from '../useQuizScore';
 import { TrainerLink } from '../TrainerLink';
 import { Button, ChipGroup, KeyFinder, Tempo } from '../controls';
@@ -46,10 +48,18 @@ import { useSequence } from '../useSequence';
 import { useStrum } from '../useStrum';
 import { useLastTempo } from '../useStoredTempo';
 
-export function KeysScene({ step, copy }: { step: StepId; copy: SceneCopy }) {
+export function KeysScene({
+  step,
+  copy,
+  inSession = false,
+}: {
+  step: StepId;
+  copy: SceneCopy;
+  inSession?: boolean;
+}) {
   switch (step) {
     case 'family':
-      return <FamilyScene copy={copy} />;
+      return <FamilyScene copy={copy} inSession={inSession} />;
     case 'numbers':
       return <NumbersScene copy={copy} />;
     case 'home':
@@ -111,21 +121,32 @@ const symbols = (path: readonly ChordView[]) => path.map((v) => v.symbol).join('
 
 // --- Step 1 ---
 
-function FamilyScene({ copy }: { copy: SceneCopy }) {
+function FamilyScene({ copy, inSession = false }: { copy: SceneCopy; inSession?: boolean }) {
   const c = copy.family;
+  const { ui } = useTheory();
   const strum = useStrum();
-  const g = useNeck();
   const [tonic, setTonic] = useState<NoteName>(FAMILY_TONIC);
   const [size, setSize] = useState<Size>(3);
   const [degree, setDegree] = useState(1);
-  const chords = useMemo(() => family(tonic, size), [tonic, size]);
+  const activeSize: Size = inSession ? 3 : size;
+  const chords = useMemo(() => {
+    const raw = family(tonic, activeSize);
+    return inSession ? raw.map(sessionChordView) : raw;
+  }, [tonic, activeSize, inSession]);
   const scale = useMemo(() => scaleRow(tonic), [tonic]);
   const all = useSequence(7, LEAD_MS, (i) => {
     setDegree(i + 1);
     strum(chords[i]!);
   });
   const view = chords[degree - 1]!;
-  const picked = stackIndices(degree, size);
+  const sessionFrets = Math.max(
+    view.shape !== null ? view.fret + 3 : 4,
+    ...view.notes.map((n) => n.fret),
+  );
+  const g = useNeckGeometry(inSession ? sessionFrets : KEYS_FRETS, {
+    fretWidth: inSession && sessionFrets <= 5 ? 72 : 46,
+  });
+  const picked = stackIndices(degree, activeSize);
   const caption = fill(c.caption, {
     roman: view.roman,
     symbol: view.symbol,
@@ -142,15 +163,17 @@ function FamilyScene({ copy }: { copy: SceneCopy }) {
     <div className="board">
       <KeyFinder keys={KEY_CHOICES} label={copy.key} value={tonic} onChange={(k) => setTonic(k)} />
       <div className="controls">
-        <ChipGroup<Size>
-          label={c.size}
-          items={[
-            { value: 3, text: c.triads },
-            { value: 4, text: c.sevenths },
-          ]}
-          value={size}
-          onChange={setSize}
-        />
+        {!inSession && (
+          <ChipGroup<Size>
+            label={c.size}
+            items={[
+              { value: 3, text: c.triads },
+              { value: 4, text: c.sevenths },
+            ]}
+            value={size}
+            onChange={setSize}
+          />
+        )}
         <Button onClick={all.toggle}>{all.playing ? copy.stop : c.playAll}</Button>
       </div>
       <ol className="letters" aria-label={c.scale}>
@@ -172,6 +195,11 @@ function FamilyScene({ copy }: { copy: SceneCopy }) {
       <QualityLegend copy={copy} />
       <Fretboard geometry={g} dots={chordDots(view)} label={caption}>
         <BarreBar g={g} view={view} />
+        {view.muted?.map((s) => (
+          <text key={s} className="mutex" x={g.x(0)} y={g.y(s)}>
+            {ui.session.mutedMark}
+          </text>
+        ))}
       </Fretboard>
       <p className="caption" aria-live="polite">
         {caption}

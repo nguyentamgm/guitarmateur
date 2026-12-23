@@ -16,6 +16,7 @@ import {
   stackShape,
   type BarreShape,
   type FretPos,
+  type StringNumber,
 } from '../../core/fretboard';
 import {
   CHORDS,
@@ -66,6 +67,8 @@ export interface ChordView extends Slot {
   readonly fret: number;
   /** Low string to high. */
   readonly notes: readonly ChordNote[];
+  /** Muted strings (shown as × at the nut when voiced as an open or session chord). */
+  readonly muted?: readonly StringNumber[];
 }
 
 interface Place {

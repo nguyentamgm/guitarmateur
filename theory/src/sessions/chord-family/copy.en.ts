@@ -21,10 +21,10 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'Count the letters C–D–E: three letter names, so C to E (or E♭) is a 3rd. On your guitar, compare C → E (4 semitones, a major 3rd) with C → E♭ (3 semitones, a minor 3rd).',
-        'To build a triad from a major scale, take every other note. In C major (C–D–E–F–G–A–B), C–E–G stacks 4 + 3 semitones (major: C), while D–F–A stacks 3 + 4 semitones (minor: Dm, written ii). That 3rd decides whether the chord is major or minor.',
-        'Now return to the key of G in the family block and the G–C–D loop below: taking every other note in G major gives G–B–D for I (G), C–E–G for IV (C), and D–F♯–A for V (D).',
-        'Players write them as Roman numerals: I, IV, V. A row of chords is a progression.',
+        'The chords in a song fit together because they are built from the same seven notes of one major scale. In the key of G, those seven degrees are G (1), A (2), B (3), C (4), D (5), E (6) and F♯ (7).',
+        'To build a triad (a three-note chord) on any degree, start on that note and pick every other note of the scale—each skip of one scale note is a 3rd. In G major, degree 1 gives G–B–D (G), degree 4 gives C–E–G (C), and degree 5 gives D–F♯–A (D).',
+        'Because the steps of a major scale are uneven (two semitones in most places, one semitone at B–C and F♯–G), that first 3rd spans either 4 semitones (a major 3rd, giving a major chord like G, C or D) or 3 semitones (a minor 3rd, giving a minor chord like Am on degree 2). In every major key, degrees 1, 4 and 5 always give major chords—the three chords songs use most.',
+        'Players name these chords with Roman numerals by their degree in the key: uppercase for major (I, IV, V) and lowercase for minor (ii, iii, vi). In G: I = G, IV = C, V = D. A sequence of chords played one after another is a progression.',
       ],
     },
     play: {
@@ -52,7 +52,7 @@ export const en: SessionCopy = {
       wrong: 'That was {answer}: {detail}. Hear the four bars again, played slower.',
     },
     family: {
-      intro: 'Press chords 1, 4 and 5 of G. Ignore the others for now: session 10 comes back to them.',
+      intro: 'Click I (G), IV (C) and V (D) below to hear each chord and see its three scale notes light up. Ignore the other chords for now: session 10 comes back to them.',
     },
     shapes: {
       intro: 'Learn G and C first, then D. Click any chord to hear it.',
