@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { openVoicing } from '../core/fretboard';
 import { chordNotes, parseNote, pc, type Chord } from '../core/music';
-import { OPEN_SHAPE_CHORDS, chordShape, shapeMidis } from './voicing';
+import { family } from '../lessons/keys';
+import { OPEN_SHAPE_CHORDS, chordShape, sessionChordView, shapeMidis } from './voicing';
 
 describe('sessions chordShape and voicings', () => {
   it('every chord of OPEN_SHAPE_CHORDS has an open voicing', () => {
@@ -90,5 +91,28 @@ describe('sessions chordShape and voicings', () => {
       const hasThird = degrees.has('3') || degrees.has('b3');
       expect(hasThird).toBe(true);
     }
+  });
+
+  it('sessionChordView uses open shapes for beginner chords, lowest barre otherwise, and preserves dim triads', () => {
+    const views = family(parseNote('G'), 3).map(sessionChordView);
+    const bySymbol = (s: string) => views.find((v) => v.symbol === s)!;
+
+    for (const sym of ['G', 'Am', 'C', 'D', 'Em']) {
+      const v = bySymbol(sym);
+      const expected = chordShape(v.chord);
+      expect(v.shape, sym).toBeNull();
+      expect(v.fret, sym).toBe(0);
+      expect(v.notes, sym).toEqual(expected.notes);
+      expect(v.muted, sym).toEqual(expected.muted);
+    }
+
+    const bm = bySymbol('Bm');
+    expect(bm.shape).toBe('A');
+    expect(bm.fret).toBe(2);
+    expect(bm.muted).toEqual([6]);
+
+    const dim = bySymbol('F♯°');
+    expect(dim.shape).toBeNull();
+    expect(dim.notes).toHaveLength(3);
   });
 });

@@ -1,3 +1,4 @@
+import type { ChordView } from '../lessons/keys';
 import {
   barreOptions,
   fretsOf,
@@ -104,6 +105,27 @@ export function chordShape(chord: Chord): Shape {
   }
 
   throw new Error(`No chord shape found for ${chordSymbol(chord)}`);
+}
+
+/**
+ * Re-voices a `keys/family` chord for sessions: open shape for beginner chords (`OPEN_SHAPE_CHORDS`),
+ * lowest barre >= 1 otherwise, or `view` unchanged when the chord has no barre shape (e.g. dim triad).
+ */
+export function sessionChordView(view: ChordView): ChordView {
+  const isOpen = OPEN_SHAPE_CHORDS.some(
+    (c) => c.id === view.chord.id && sameNote(c.root, view.chord.root),
+  );
+  if (isOpen || barreOptions(view.chord).some((v) => v.fret >= 1)) {
+    const shape = chordShape(view.chord);
+    return {
+      ...view,
+      shape: shape.barreShape ?? null,
+      fret: shape.barreFret ?? 0,
+      notes: shape.notes,
+      muted: shape.muted,
+    };
+  }
+  return view;
 }
 
 /** The notes' midi, low to high (string 6 → 1). */

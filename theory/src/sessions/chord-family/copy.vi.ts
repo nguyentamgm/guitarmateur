@@ -21,10 +21,10 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Đếm ba chữ cái C–D–E: được ba tên chữ, nên từ C đến E (hoặc E♭) đều là quãng 3. Trên đàn thật, hãy nghe C → E (4 nửa cung, quãng 3 trưởng) so với C → E♭ (3 nửa cung, quãng 3 thứ).',
-        'Để dựng một hợp âm ba từ major scale, ta lấy các nốt xen kẽ. Trong C major (C–D–E–F–G–A–B), C–E–G chồng 4 + 3 nửa cung (trưởng: C), còn D–F–A chồng 3 + 4 nửa cung (thứ: Dm, viết là ii). Chính quãng 3 quyết định chất trưởng hay thứ.',
-        'Quay lại giọng G ở bảng hợp âm và vòng G–C–D bên dưới: lấy xen kẽ trong G major cho ra G–B–D là I (G), C–E–G là IV (C), và D–F♯–A là V (D).',
-        'Người chơi đàn viết chúng bằng số La Mã: I, IV, V. Một hàng các hợp âm là một vòng hợp âm.',
+        'Các hợp âm trong một bài hát nghe ăn khớp vì chúng cùng được dựng từ bảy nốt của một major scale. Ở giọng G, bảy bậc đó là G (1), A (2), B (3), C (4), D (5), E (6) và F♯ (7).',
+        'Để dựng một triad (hợp âm ba nốt) trên một bậc bất kỳ, ta bắt đầu từ nốt đó rồi chọn cách một nốt của scale—mỗi bước nhảy cách một nốt như vậy là một quãng 3. Trong giọng G, bậc 1 cho ra G–B–D (hợp âm G), bậc 4 cho ra C–E–G (C), và bậc 5 cho ra D–F♯–A (D).',
+        'Vì khoảng cách giữa các bậc trong major scale không đều nhau (có chỗ hai nửa cung, có chỗ một nửa cung như B–C và F♯–G), nên quãng 3 đầu tiên sẽ dài 4 nửa cung (quãng 3 trưởng, tạo hợp âm trưởng như G, C, D) hoặc 3 nửa cung (quãng 3 thứ, tạo hợp âm thứ như Am ở bậc 2). Nhờ vậy, ở mọi giọng trưởng, bậc 1, 4 và 5 luôn cho ra hợp âm trưởng—ba hợp âm các bài hát dùng nhiều nhất.',
+        'Người chơi đàn gọi các hợp âm này bằng số La Mã theo bậc trong giọng: chữ hoa cho hợp âm trưởng (I, IV, V) và chữ thường cho hợp âm thứ (ii, iii, vi). Ở giọng G: I = G, IV = C, V = D. Một chuỗi các hợp âm nối tiếp nhau là một vòng hợp âm.',
       ],
     },
     play: {
@@ -52,7 +52,7 @@ export const vi: SessionCopy = {
       wrong: 'Đó là {answer}: {detail}. Hãy nghe lại bốn bar, được chơi chậm hơn.',
     },
     family: {
-      intro: 'Bấm các hợp âm 1, 4 và 5 của G. Tạm bỏ qua các hợp âm còn lại: buổi học 10 sẽ quay lại với chúng.',
+      intro: 'Bấm lần lượt ba nút I (G), IV (C) và V (D) bên dưới để nghe và thấy ba nốt cách một sáng lên trên hàng scale của giọng G. Tạm bỏ qua các hợp âm còn lại: buổi học 10 sẽ quay lại với chúng.',
     },
     shapes: {
       intro: 'Học G và C trước, sau đó đến D. Bấm vào hợp âm bất kỳ để nghe thử.',

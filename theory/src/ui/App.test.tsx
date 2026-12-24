@@ -1296,6 +1296,15 @@ describe('Theory app', () => {
     expect(container.querySelector('section#check')).not.toBeNull();
     expect(container.querySelector('section#done')).not.toBeNull();
 
+    // Understand part: family block hides 7th chords toggle and shows open chord shapes (no barre bar on G or C)
+    const understandSection = container.querySelector('section#understand')!;
+    expect(understandSection.textContent).not.toContain('7th chords');
+    expect(understandSection.querySelector('.barrebar')).toBeNull();
+    const degreeButtons = [...understandSection.querySelectorAll('.degrees button')];
+    click(degreeButtons[3]!); // IV (C)
+    expect(understandSection.querySelector('.barrebar')).toBeNull();
+    expect(understandSection.querySelectorAll('text.mutex')).toHaveLength(1);
+
     // Play part: chord cards show G, C, D with I, IV, V
     const playSection = container.querySelector('section#play')!;
     const cardSymbols = [...playSection.querySelectorAll('.power-symbol')].map((b) => [

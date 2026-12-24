@@ -67,7 +67,7 @@ export function LessonScene({
     case 'chord-table':
       return <ChordTableScene step={step as ChordTable.StepId} copy={copy as ChordTable.SceneCopy} />;
     case 'keys':
-      return <KeysScene step={step as Keys.StepId} copy={copy as Keys.SceneCopy} />;
+      return <KeysScene step={step as Keys.StepId} copy={copy as Keys.SceneCopy} inSession={inSession} />;
     case 'solo':
       return <SoloScene step={step as Solo.StepId} copy={copy as Solo.SceneCopy} />;
     case 'three-per-string':
