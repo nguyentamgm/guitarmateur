@@ -287,7 +287,7 @@ the learner opens it and may play a reference note or show a chord shape then.
 | `quality` | 1 (listen and reveal) | One strummed open chord with root E, A or D. The reveal shows its symbol and shape. | `major`, `minor` | the other quality, then the chord again |
 | `onBeat` | 2 | Four clicks (first accented) at 80 BPM with an Em strum on every click, or every strum half a beat after its click. | `on`, `off` | the other version |
 | `finished` | 3 | Four strummed chords in a major key (G, A, D, C or E): I–IV–V–I, or stopping away from home (I–IV–I–V, I–V–I–IV). | `finished`, `notFinished` | the same four, then the I chord |
-| `rootNote` | 3 (reveal) | I–IV–V–I in a key whose tonic is a natural note, then the I chord held. `answer`: the root's fret on string 6 (`homeFret()`), `detail`: the note name. | (reveal) | — |
+| `rootNote` | 3 (reveal) | I–IV–V–I in a key whose tonic is a natural note, then the I chord held. `answer`: the root's fret on string 6 (`homeFret()`), `detail`: the note name; revealing also plays that single root note on string 6. | (reveal) | — |
 | `moves` | 4 | Two notes of the G major scale: the second one scale step away, or 3–4 steps away, above or below. | `stepUp`, `stepDown`, `leapUp`, `leapDown` | both notes again, slower |
 | `chordCount` | 5 | Four strummed bars in G with two different chords (I–IV–I–IV, I–V–I–V) or three (I–IV–V–I, I–V–IV–I). | `two`, `three` | the same bars, slower |
 | `fourOrFive` | 7 | I, then IV or V, then I, in G, D, A or C. | `IV`, `V` | the other one, then this one |
@@ -346,7 +346,7 @@ Blocks are listed part by part. `lesson a/b` is the lesson block `{ lesson: 'a',
 | --- | --- | --- | --- | --- |
 | 1 | `listen quality` | `lesson fretboard/strings`, `lesson chords/open` | `chords` Em and E | `reveal quality`. Hear an E, A or D chord in major or minor, play it back and show the answer. |
 | 2 | `listen onBeat` | `lesson rhythm/beat`, `lesson rhythm/counting` | `chords` Em and Am, then `strumAlong` Em Em Am Am at 60 BPM, all downstrums | `strumAlong` Em Am Em Am at 80 BPM. Loop for eight bars without a late change. |
-| 3 | `listen finished` | `lesson fretboard/home` (string 6 naturals only) | `strumAlong` in G: G G G G (`symbolsOnly`, hum the root over it) | `reveal rootNote` (with string 6 neck) |
+| 3 | `listen finished` | `lesson fretboard/home` (string 6 naturals only) | `strumAlong` in G (with keys G, A, E): 4 bars of I (`symbolsOnly`, hum and pluck the root) | `reveal rootNote` (with string 6 neck and root-note playback) |
 | 4 | `listen moves` | `lesson major-scale/formula` | `melodyEcho` 3 notes, degrees 1–5 | `melodyEcho` the tune "Frère Jacques", phrase by phrase |
 | 5 | `listen chordCount` | `lesson keys/family` | `chords` G C D with numerals; `strumAlong` I IV V I in G | `strumAlong` I IV V I in G (`numeralsOnly`) |
 | 6 | `changeTap` (easy: a change every 2 bars) | `lesson rhythm/strum` | `strumAlong` I I IV IV V V I I, pattern `D-D-D-DU` | `changeTap` (changes after 1 or 2 bars) |
