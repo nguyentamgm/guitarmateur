@@ -1,5 +1,5 @@
 import { MAJOR_KEY_TONICS, diatonicChords, format, type NoteName } from '../../core/music';
-import { homeFret } from '../../core/fretboard';
+import { homeFret, midiAt } from '../../core/fretboard';
 import { then } from '../sound';
 import { strumChords } from './finished';
 import type { Drill, DrillQuestion } from './types';
@@ -13,12 +13,14 @@ const TONICS: readonly NoteName[] = MAJOR_KEY_TONICS.filter(
 export function rootNoteQuestion(tonic: NoteName): DrillQuestion {
   const chords = diatonicChords({ tonic, mode: 'major' }).map((d) => d.chord);
   const home = chords[0]!;
+  const fret = homeFret(tonic, 6);
   const sound = then(strumChords([1, 4, 5, 1].map((d) => chords[d - 1]!)), strumChords([home], 4), 0);
   return {
-    answer: String(homeFret(tonic, 6)),
+    answer: String(fret),
     sound,
+    revealSound: { bpm: 80, events: [{ at: 0, midis: [midiAt({ string: 6, fret })], length: 2 }] },
     detail: format(tonic),
-    pos: { string: 6, fret: homeFret(tonic, 6) },
+    pos: { string: 6, fret },
   };
 }
 

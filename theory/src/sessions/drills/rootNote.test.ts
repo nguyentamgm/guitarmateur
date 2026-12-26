@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '@shared/core/rng';
+import { midiAt } from '../../core/fretboard';
 import { diatonicChords, parseNote } from '../../core/music';
 import { chordShape, shapeMidis } from '../voicing';
 import { rootNote, rootNoteQuestion } from './rootNote';
@@ -22,6 +23,9 @@ describe('rootNote drill', () => {
     expect(q.detail).toBe(tonic);
     expect(q.pos).toEqual({ string: 6, fret: fretNum });
     expect(q.chord).toBeUndefined();
+    expect(q.revealSound?.events).toEqual([
+      { at: 0, midis: [midiAt({ string: 6, fret: fretNum })], length: 2 },
+    ]);
   });
 
   it('plays I, IV, V, I for 2 beats each at 80 BPM, then holds the I chord for 4 beats', () => {

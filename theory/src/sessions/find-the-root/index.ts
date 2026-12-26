@@ -17,6 +17,7 @@ export const findTheRoot: Session = {
         kind: 'strumAlong',
         key: 'hum',
         in: { tonic: 'G', mode: 'major' },
+        keys: ['G', 'A', 'E'],
         bars: [1, 1, 1, 1],
         bpm: 70,
         symbolsOnly: true,
