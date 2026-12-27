@@ -168,6 +168,25 @@ export const NUMBERS_TONIC: NoteName = parseNote('G');
 
 export const progressionViews = (tonic: NoteName, id: ProgressionId): ChordView[] => loopViews(progression(tonic, id));
 
+export type SessionNumberProgressionId = 'I-IV-V-I' | 'I-IV-I-V' | 'I-V-IV-I';
+export const SESSION_NUMBER_PROGRESSIONS: readonly SessionNumberProgressionId[] = [
+  'I-IV-V-I',
+  'I-IV-I-V',
+  'I-V-IV-I',
+];
+const SESSION_NUMBER_DEGREES: Readonly<Record<SessionNumberProgressionId, readonly number[]>> = {
+  'I-IV-V-I': [1, 4, 5, 1],
+  'I-IV-I-V': [1, 4, 1, 5],
+  'I-V-IV-I': [1, 5, 4, 1],
+};
+export const sessionNumberViews = (
+  tonic: NoteName,
+  id: SessionNumberProgressionId,
+): ChordView[] => {
+  const chords = majorChords(tonic, 3);
+  return loopViews(SESSION_NUMBER_DEGREES[id].map((d) => chords[d - 1]!));
+};
+
 // --- Step 3: which chord is home? (K5.1) ---
 
 /**

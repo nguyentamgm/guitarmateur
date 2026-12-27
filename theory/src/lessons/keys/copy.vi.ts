@@ -72,6 +72,7 @@ export const vi: KeysCopy = {
       progression: 'Vòng',
       grid: 'Vòng hợp âm, số La Mã ở trên, tên hợp âm ở dưới',
       caption: 'Giọng {key}: {chords}. Ngón chặn đi {travel} phím quanh vòng.',
+      sessionCaption: 'Giọng {key}: {chords}. Số La Mã giữ nguyên ở mọi giọng.',
     },
     home: {
       question: 'Hợp âm nào nghe như nhà?',

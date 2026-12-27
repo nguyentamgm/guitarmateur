@@ -1384,6 +1384,10 @@ describe('Theory app', () => {
     for (const p of PARTS) {
       expect(container.querySelector(`section#${p}`)).not.toBeNull();
     }
+    const understandText = container.querySelector('section#understand')!.textContent ?? '';
+    expect(understandText).toContain('I–IV–V–I');
+    expect(understandText).not.toContain('I–V–vi–IV');
+    expect(understandText).not.toContain('barre travels');
     expect(container.querySelector('section#check')).not.toBeNull();
     expect(container.querySelector('section#done')).not.toBeNull();
 

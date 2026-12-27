@@ -11,6 +11,7 @@ import {
   NUMBERS_TONIC,
   NUMBER_PROGRESSIONS,
   RELATIVE_TONIC,
+  SESSION_NUMBER_PROGRESSIONS,
   TWO_FIVE_TONIC,
   approachLoop,
   family,
@@ -24,12 +25,14 @@ import {
   relativeChords,
   relativeLoop,
   scaleRow,
+  sessionNumberViews,
   stackIndices,
   type Approach,
   type ChordView,
   type HomeQuestion,
   type HomeResult,
   type SceneCopy,
+  type SessionNumberProgressionId,
   type Size,
   type StepId,
 } from '../../lessons/keys';
@@ -61,7 +64,7 @@ export function KeysScene({
     case 'family':
       return <FamilyScene copy={copy} inSession={inSession} />;
     case 'numbers':
-      return <NumbersScene copy={copy} />;
+      return <NumbersScene copy={copy} inSession={inSession} />;
     case 'home':
       return <HomeScene copy={copy} />;
     case 'twoFive':
@@ -210,19 +213,38 @@ function FamilyScene({ copy, inSession = false }: { copy: SceneCopy; inSession?:
 
 // --- Step 2 ---
 
-const progressionText = (id: ProgressionId) => id.replaceAll('-', '–');
+const progressionText = (id: string) => id.replaceAll('-', '–');
 
-function NumbersScene({ copy }: { copy: SceneCopy }) {
+function NumbersScene({ copy, inSession = false }: { copy: SceneCopy; inSession?: boolean }) {
   const c = copy.numbers;
+  const { ui } = useTheory();
   const [tonic, setTonic] = useState<NoteName>(NUMBERS_TONIC);
   const [id, setId] = useState<ProgressionId>('I-V-vi-IV');
+  const [sessionId, setSessionId] = useState<SessionNumberProgressionId>('I-IV-V-I');
   const [bpm, setBpm] = useLastTempo('keys-numbers', STRUM_LOOP_BPM);
-  const path = useMemo(() => progressionViews(tonic, id), [tonic, id]);
+  const path = useMemo(() => {
+    if (inSession) return sessionNumberViews(tonic, sessionId).map(sessionChordView);
+    return progressionViews(tonic, id);
+  }, [tonic, id, sessionId, inSession]);
   const seq = useStrumLoop(path, bpm);
-  const caption = fill(c.caption, { key: format(tonic), chords: symbols(path), travel: loopTravel(path.map((v) => v.fret)) });
+  const now = path[seq.bar ?? 0]!;
+  const sessionFrets = Math.max(
+    now.shape !== null ? now.fret + 3 : 4,
+    ...now.notes.map((n) => n.fret),
+  );
+  const sessionNeck = useNeckGeometry(sessionFrets, {
+    fretWidth: sessionFrets <= 5 ? 72 : 46,
+  });
+  const caption = inSession
+    ? fill(c.sessionCaption, { key: format(tonic), chords: symbols(path) })
+    : fill(c.caption, { key: format(tonic), chords: symbols(path), travel: loopTravel(path.map((v) => v.fret)) });
   const pick = (next: ProgressionId) => {
     seq.stop();
     setId(next);
+  };
+  const pickSession = (next: SessionNumberProgressionId) => {
+    seq.stop();
+    setSessionId(next);
   };
   const move = (k: NoteName) => {
     seq.stop();
@@ -233,16 +255,43 @@ function NumbersScene({ copy }: { copy: SceneCopy }) {
     <div className="board">
       <KeyFinder keys={KEY_CHOICES} label={copy.key} value={tonic} onChange={move} />
       <div className="controls">
-        <ChipGroup<ProgressionId> label={c.progression} items={NUMBER_PROGRESSIONS.map((p) => ({ value: p, text: progressionText(p) }))} value={id} onChange={pick} />
+        {inSession ? (
+          <ChipGroup<SessionNumberProgressionId>
+            label={c.progression}
+            items={SESSION_NUMBER_PROGRESSIONS.map((p) => ({ value: p, text: progressionText(p) }))}
+            value={sessionId}
+            onChange={pickSession}
+          />
+        ) : (
+          <ChipGroup<ProgressionId>
+            label={c.progression}
+            items={NUMBER_PROGRESSIONS.map((p) => ({ value: p, text: progressionText(p) }))}
+            value={id}
+            onChange={pick}
+          />
+        )}
         <Button onClick={seq.toggle}>{seq.playing ? copy.stop : copy.playLoop}</Button>
         <Tempo label={copy.tempo} text={fill(copy.bpm, { bpm })} bpm={bpm} onChange={setBpm} />
       </div>
       <BarGrid label={c.grid} bars={bars(path)} current={seq.bar} />
-      <LoopNeck path={path} current={seq.bar} label={caption} />
+      {inSession ? (
+        <Fretboard geometry={sessionNeck} dots={chordDots(now)} label={caption}>
+          <BarreBar g={sessionNeck} view={now} />
+          {now.muted?.map((s) => (
+            <text key={s} className="mutex" x={sessionNeck.x(0)} y={sessionNeck.y(s)}>
+              {ui.session.mutedMark}
+            </text>
+          ))}
+        </Fretboard>
+      ) : (
+        <LoopNeck path={path} current={seq.bar} label={caption} />
+      )}
       <p className="caption" aria-live="polite">
         {caption}
       </p>
-      <TrainerLink trainerKey={{ tonic, scale: 'major' }} chords={path.map((v) => v.chord)} progressionKey={`${format(tonic)} ${id}`} />
+      {!inSession && (
+        <TrainerLink trainerKey={{ tonic, scale: 'major' }} chords={path.map((v) => v.chord)} progressionKey={`${format(tonic)} ${id}`} />
+      )}
     </div>
   );
 }

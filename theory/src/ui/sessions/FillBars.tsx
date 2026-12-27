@@ -9,7 +9,7 @@ import type { Block, FillBarsCopy } from '../../sessions/types';
 import { chordShape, shapeMidis } from '../../sessions/voicing';
 import { BarGrid, type BarCell, type BarMark } from '../BarGrid';
 import { useTheory } from '../context';
-import { Button, ChipGroup } from '../controls';
+import { Button, ChipGroup, Tempo } from '../controls';
 import { useClock } from '../useClock';
 import { playSound } from './playSound';
 import { playStrumStep } from './playStrumStep';
@@ -43,9 +43,13 @@ export function FillBars({ block, copy }: { block: FillBarsBlock; copy: FillBars
   );
 
   const [tonic, setTonic] = useState(block.in.tonic);
+  const [bpm, setBpm] = useState(block.bpm);
   useEffect(() => {
     setTonic(block.in.tonic);
   }, [block.in.tonic]);
+  useEffect(() => {
+    setBpm(block.bpm);
+  }, [block.bpm]);
 
   const [plan, setPlan] = useState<readonly number[] | null>(null);
   const [picks, setPicks] = useState<readonly (number | null)[]>(() => Array(barCount).fill(null));
@@ -53,6 +57,7 @@ export function FillBars({ block, copy }: { block: FillBarsBlock; copy: FillBars
   const [checked, setChecked] = useState(false);
   const [rightRounds, setRightRounds] = useState(0);
   const [totalRounds, setTotalRounds] = useState(0);
+  const [streak, setStreak] = useState(0);
 
   const planRef = useRef<readonly number[] | null>(null);
 
@@ -84,18 +89,19 @@ export function FillBars({ block, copy }: { block: FillBarsBlock; copy: FillBars
 
       const planIndex = planRef.current ? planRef.current[step.bar] : undefined;
       const chord = planIndex !== undefined ? poolChordsRef.current[planIndex] : undefined;
-      playStrumStep(player, step, chord?.midis, delay, block.bpm, spread);
+      playStrumStep(player, step, chord?.midis, delay, bpm, spread);
     },
-    [block.bpm, player, spread, steps],
+    [bpm, player, spread, steps],
   );
 
   const clock = useClock(
     steps.length,
-    beatSeconds(block.bpm) / 2,
+    beatSeconds(bpm) / 2,
     onStep,
     false,
     fixed ? () => setHeard(true) : undefined,
   );
+  const stopClock = clock.stop;
 
   // Reset when block key changes
   useEffect(() => {
@@ -106,9 +112,23 @@ export function FillBars({ block, copy }: { block: FillBarsBlock; copy: FillBars
     setChecked(false);
     setRightRounds(0);
     setTotalRounds(0);
-    clock.stop();
+    setStreak(0);
+    stopClock();
     player.cancel();
-  }, [barCount, block.key]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [barCount, block.key, player, stopClock]);
+
+  const stopPlayback = useCallback(() => {
+    stopClock();
+    player.cancel();
+  }, [player, stopClock]);
+
+  const changeKey = useCallback(
+    (nextTonic: string) => {
+      stopPlayback();
+      setTonic(nextTonic);
+    },
+    [stopPlayback],
+  );
 
   const startOrNextRound = useCallback(() => {
     const newPlan =
@@ -121,10 +141,11 @@ export function FillBars({ block, copy }: { block: FillBarsBlock; copy: FillBars
     setChecked(false);
 
     if (clock.playing) {
-      clock.stop();
+      stopClock();
+      player.cancel();
     }
     clock.toggle();
-  }, [barCount, block.pool.length, clock, writtenPlan]);
+  }, [barCount, block.pool.length, clock, player, stopClock, writtenPlan]);
 
   const playAgain = useCallback(() => {
     if (clock.playing) return;
@@ -139,7 +160,7 @@ export function FillBars({ block, copy }: { block: FillBarsBlock; copy: FillBars
         playSound(
           player,
           {
-            bpm: block.bpm,
+            bpm,
             events: [strummed(chord.midis, 0, 2)],
           },
           { strumSpreadSec: spread },
@@ -154,7 +175,7 @@ export function FillBars({ block, copy }: { block: FillBarsBlock; copy: FillBars
         });
       }
     },
-    [block.bpm, checked, player, spread],
+    [bpm, checked, player, spread],
   );
 
   const canPick = !fixed || (heard && !clock.playing);
@@ -166,6 +187,9 @@ export function FillBars({ block, copy }: { block: FillBarsBlock; copy: FillBars
     setTotalRounds((t) => t + 1);
     if (judgeFill(plan, picks, blanks).every(Boolean)) {
       setRightRounds((r) => r + 1);
+      setStreak((s) => s + 1);
+    } else {
+      setStreak(0);
     }
   }, [allPicked, blanks, canPick, picks, plan]);
 
@@ -204,7 +228,7 @@ export function FillBars({ block, copy }: { block: FillBarsBlock; copy: FillBars
             label={ui.session.key}
             items={block.keys.map((k) => ({ value: k, text: k }))}
             value={tonic}
-            onChange={setTonic}
+            onChange={changeKey}
           />
         </div>
       )}
@@ -214,17 +238,12 @@ export function FillBars({ block, copy }: { block: FillBarsBlock; copy: FillBars
           <Button onClick={startOrNextRound}>{ui.session.start}</Button>
         ) : (
           <>
-            {fixed && clock.playing ? (
-              <Button
-                onClick={() => {
-                  clock.stop();
-                  player.cancel();
-                }}
-              >
+            {clock.playing ? (
+              <Button onClick={stopPlayback} ghost>
                 {ui.session.stop}
               </Button>
             ) : (
-              <button type="button" className="btn" disabled={clock.playing} onClick={playAgain}>
+              <button type="button" className="btn" onClick={playAgain}>
                 {ui.session.playAgain}
               </button>
             )}
@@ -244,6 +263,12 @@ export function FillBars({ block, copy }: { block: FillBarsBlock; copy: FillBars
             )}
           </>
         )}
+        <Tempo
+          label={ui.session.tempo}
+          text={fill(ui.session.bpm, { bpm })}
+          bpm={bpm}
+          onChange={setBpm}
+        />
       </div>
 
       <BarGrid label={gridLabel} bars={barCells} current={currentBar} marks={marks} />
@@ -280,7 +305,7 @@ export function FillBars({ block, copy }: { block: FillBarsBlock; copy: FillBars
 
       {totalRounds > 0 && (
         <p className="muted small">
-          {fill(ui.session.roundsRight, { right: rightRounds, total: totalRounds })}
+          {`${fill(ui.session.roundsRight, { right: rightRounds, total: totalRounds })} · ${fill(ui.session.streakCount, { streak })}`}
         </p>
       )}
     </div>
