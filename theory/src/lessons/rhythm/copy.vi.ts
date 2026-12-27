@@ -90,7 +90,12 @@ export const vi: RhythmCopy = {
     },
     strum: {
       pattern: 'Mẫu',
-      presets: { downs: 'Chỉ quạt xuống', downUp: 'Xuống-lên', folk: 'D – D U – U D U' },
+      presets: {
+        downs: 'Chỉ quạt xuống',
+        downUp: 'Xuống-lên',
+        lastUp: 'D – D – D – D U',
+        folk: 'D – D U – U D U',
+      },
       custom: 'Mẫu của bạn',
       down: 'xuống',
       up: 'lên',

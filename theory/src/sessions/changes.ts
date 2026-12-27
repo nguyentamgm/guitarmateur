@@ -8,12 +8,18 @@ function sameChord(a: ChordSpec, b: ChordSpec): boolean {
   return false;
 }
 
+function canFill(remaining: number, holds: readonly number[]): boolean {
+  if (remaining === 0) return true;
+  if (remaining < 0) return false;
+  return holds.some((h) => h > 0 && canFill(remaining - h, holds));
+}
+
 /** One chord per bar: starts on pool[0], each chord lasts one of `holds` bars, a chord never follows itself. */
 export function changePlan(
   random: () => number,
   pool: readonly ChordSpec[],
   bars: number,
-  holds: readonly (1 | 2)[],
+  holds: readonly (1 | 2 | 3)[],
 ): ChordSpec[] {
   if (bars <= 0 || pool.length === 0 || holds.length === 0) return [];
 
@@ -22,8 +28,9 @@ export function changePlan(
 
   while (plan.length < bars) {
     const remaining = bars - plan.length;
-    const validHolds = holds.filter((h) => h <= remaining);
-    const holdChoices = validHolds.length > 0 ? validHolds : holds;
+    const exactHolds = holds.filter((h) => h <= remaining && canFill(remaining - h, holds));
+    const fittingHolds = exactHolds.length > 0 ? exactHolds : holds.filter((h) => h <= remaining);
+    const holdChoices = fittingHolds.length > 0 ? fittingHolds : holds;
     const hold = holdChoices[Math.floor(random() * holdChoices.length)]!;
     const actualHold = Math.min(hold, remaining);
 
@@ -55,6 +62,8 @@ export function changeBars(plan: readonly ChordSpec[]): number[] {
 export interface TapScore {
   readonly caught: readonly boolean[];
   readonly extra: number;
+  /** 0-based bar index of each extra tap (4 beats per bar). */
+  readonly extraBars: readonly number[];
 }
 
 /** `changes` and `taps` in beats from the start. A change is caught by a tap from 0.5 beat before it to 1.5 beats after it; each tap counts for one change at most; the other taps are extra. */
@@ -75,6 +84,12 @@ export function judgeTaps(changes: readonly number[], taps: readonly number[]): 
     }
   }
 
-  const extra = sortedTaps.length - usedTapIndices.size;
-  return { caught, extra };
+  const extraBars: number[] = [];
+  sortedTaps.forEach((t, idx) => {
+    if (!usedTapIndices.has(idx)) {
+      extraBars.push(Math.max(0, Math.floor(t / 4)));
+    }
+  });
+
+  return { caught, extra: extraBars.length, extraBars };
 }

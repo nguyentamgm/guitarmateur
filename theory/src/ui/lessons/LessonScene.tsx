@@ -49,7 +49,13 @@ export function LessonScene({
         />
       );
     case 'rhythm':
-      return <RhythmScene step={step as Rhythm.StepId} copy={copy as Rhythm.SceneCopy} />;
+      return (
+        <RhythmScene
+          step={step as Rhythm.StepId}
+          copy={copy as Rhythm.SceneCopy}
+          inSession={inSession}
+        />
+      );
     case 'major-scale':
       return <MajorScaleScene step={step as MajorScale.StepId} copy={copy as MajorScale.SceneCopy} />;
     case 'pentatonic-map':

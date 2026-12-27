@@ -122,6 +122,8 @@ export type Block =
       readonly keys?: readonly string[];
       readonly numeralsOnly?: boolean;
       readonly symbolsOnly?: boolean;
+      /** Play one bar of metronome count-in clicks before bar 1. */
+      readonly countIn?: boolean;
     }
   | { readonly kind: 'listen'; readonly key: string; readonly drill: DrillId }
   | { readonly kind: 'reveal'; readonly key: string; readonly drill: DrillId }
@@ -138,9 +140,10 @@ export type Block =
       readonly kind: 'changeTap';
       readonly key: string;
       readonly in: SessionKey;
+      readonly keys?: readonly string[];
       readonly pool: readonly ChordSpec[];
       /** How many bars a chord may last. */
-      readonly holds: readonly (1 | 2)[];
+      readonly holds: readonly (1 | 2 | 3)[];
       readonly bars: number;
       readonly bpm: number;
     }

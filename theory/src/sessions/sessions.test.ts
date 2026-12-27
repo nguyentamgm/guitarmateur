@@ -134,7 +134,9 @@ const BLOCK_CHECKS: { [K in Block['kind']]?: (block: Extract<Block, { kind: K }>
     expect(b.pool.length).toBeGreaterThan(0);
     expect(b.bars).toBeGreaterThanOrEqual(4);
     expect(b.holds.length).toBeGreaterThan(0);
-    for (const spec of b.pool) playable(b.in, spec);
+    for (const tonic of [b.in.tonic, ...(b.keys ?? [])]) {
+      for (const spec of b.pool) playable({ ...b.in, tonic }, spec);
+    }
   },
   fillBars: (b) => {
     const barCount = typeof b.bars === 'number' ? b.bars : b.bars.plan.length;

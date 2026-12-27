@@ -46,10 +46,11 @@ export const PER_BEAT_OF: Readonly<Record<CountLevel, Exclude<PerBeat, 3>>> = { 
 
 // --- Step 4: strumming (K1.4) ---
 
-export type StrumPresetId = 'downs' | 'downUp' | 'folk';
+export type StrumPresetId = 'downs' | 'downUp' | 'lastUp' | 'folk';
 export const STRUM_PRESETS: Readonly<Record<StrumPresetId, string>> = {
   downs: 'D-D-D-D-',
   downUp: 'DUDUDUDU',
+  lastUp: 'D-D-D-DU',
   folk: 'D-DU-UDU',
 };
 export const STRUM_PRESET_IDS = Object.keys(STRUM_PRESETS) as StrumPresetId[];

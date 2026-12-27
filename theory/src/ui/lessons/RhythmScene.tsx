@@ -50,7 +50,15 @@ import { useClock } from '../useClock';
 import { useLastTempo, useStoredTempo } from '../useStoredTempo';
 
 
-export function RhythmScene({ step, copy }: { step: StepId; copy: SceneCopy }) {
+export function RhythmScene({
+  step,
+  copy,
+  inSession = false,
+}: {
+  step: StepId;
+  copy: SceneCopy;
+  inSession?: boolean;
+}) {
   switch (step) {
     case 'beat':
       return <BeatScene copy={copy} />;
@@ -59,7 +67,7 @@ export function RhythmScene({ step, copy }: { step: StepId; copy: SceneCopy }) {
     case 'counting':
       return <CountingScene copy={copy} />;
     case 'strum':
-      return <StrumScene copy={copy} />;
+      return <StrumScene copy={copy} defaultPreset={inSession ? 'lastUp' : 'folk'} />;
     case 'fingers':
       return <FingersScene copy={copy} />;
   }
@@ -233,12 +241,18 @@ function CountingScene({ copy }: { copy: SceneCopy }) {
 
 type PatternChoice = StrumPresetId | 'custom';
 
-function StrumScene({ copy }: { copy: SceneCopy }) {
+function StrumScene({
+  copy,
+  defaultPreset = 'folk',
+}: {
+  copy: SceneCopy;
+  defaultPreset?: StrumPresetId;
+}) {
   const { player } = useTheory();
   const c = copy.strum;
   const [bpm, setBpm] = useLastTempo('rhythm-strum', DEFAULT_BPM.strum);
-  const [choice, setChoice] = useState<PatternChoice>('folk');
-  const [hits, setHits] = useState<readonly boolean[]>(() => presetHits('folk'));
+  const [choice, setChoice] = useState<PatternChoice>(defaultPreset);
+  const [hits, setHits] = useState<readonly boolean[]>(() => presetHits(defaultPreset));
   const cell = cellSeconds(bpm, 2);
   const clock = useClock(STRUM_CELLS, cell, (i, delay) => {
     if (isBeat(i, 2)) player.click(i === 0, delay);

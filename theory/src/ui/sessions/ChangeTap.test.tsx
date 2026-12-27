@@ -60,6 +60,7 @@ const testBlock: ChangeTapBlock = {
   kind: 'changeTap',
   key: 'test',
   in: { tonic: 'G', mode: 'major' },
+  keys: ['G', 'D', 'A'],
   pool: [1, 4, 5],
   holds: [2],
   bars: 8,
@@ -68,6 +69,7 @@ const testBlock: ChangeTapBlock = {
 
 describe('ChangeTap', () => {
   beforeEach(() => {
+    vi.clearAllMocks();
     vi.useFakeTimers({
       toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'],
     });
@@ -94,7 +96,7 @@ describe('ChangeTap', () => {
     expect(symTexts.every((t) => t === '?')).toBe(true);
   });
 
-  it('runs a full round with taps, scores marks, and allows another round', () => {
+  it('counts in, hides bar cursor while tapping (click or Space), marks extra taps, and replays the exact round', () => {
     const container = render(
       <Ctx.Provider value={mockCtx}>
         <ChangeTap block={testBlock} copy={testCopy} />
@@ -106,53 +108,125 @@ describe('ChangeTap', () => {
     )!;
     click(startBtn);
 
-    // Now tap button is visible
-    const tapBtn = [...container.querySelectorAll('button')].find(
-      (b) => b.textContent === testCopy.ask,
-    )!;
-    expect(tapBtn).toBeDefined();
+    // During count-in (1 bar = 2.0s at 120 BPM): clicks only, no chord plucks yet, tap disabled
+    expect(mockPlayer.click).toHaveBeenCalled();
+    expect(mockPlayer.pluck).not.toHaveBeenCalled();
+    const countInBtn = container.querySelector('button.change-tap-btn') as HTMLButtonElement;
+    expect(countInBtn.disabled).toBe(true);
+    expect(container.querySelector('.bar.on')).toBeNull();
 
-    // Advance 4 beats (at 120 BPM, 0.5s per beat, 1 bar = 2.0s)
-    // Tap near bar 2 (starts at beat 8 = 4.0s)
-    act(() => vi.advanceTimersByTime(4050));
+    // Advance past 1-bar count-in (2.0s) into bar 1
+    act(() => vi.advanceTimersByTime(2150));
+    expect(mockPlayer.pluck).toHaveBeenCalled();
+    const tapBtn = container.querySelector('button.change-tap-btn') as HTMLButtonElement;
+    expect(tapBtn.disabled).toBe(false);
+    expect(tapBtn.textContent).toBe(testCopy.ask);
+    // Bar cursor stays hidden during the live test so the learner uses their ear
+    expect(container.querySelector('.bar.on')).toBeNull();
+
+    // Accidental extra tap in bar 1 (should later show '+' mark on bar 1)
     click(tapBtn);
 
-    // Tap near bar 4 (starts at beat 16 = 8.0s)
+    // Tap near bar 3 change (beat 8 = 4.0s from bar 1) using Space key
+    act(() => vi.advanceTimersByTime(3950));
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', bubbles: true }));
+    });
+
+    // Tap near bar 5 change (beat 16 = 8.0s from bar 1) using click
     act(() => vi.advanceTimersByTime(4000));
     click(tapBtn);
 
-    // Let the clock run out all 8 bars (total ~16 seconds)
+    // Let the remaining bars finish
     act(() => vi.advanceTimersByTime(10000));
 
-    // Finished: "Another round" button appears
+    // Finished: both "Play again" and "Another round" buttons appear
+    const playAgainBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.playAgain,
+    );
     const againBtn = [...container.querySelectorAll('button')].find(
       (b) => b.textContent === UI.en.session.again,
     );
+    expect(playAgainBtn).toBeDefined();
     expect(againBtn).toBeDefined();
 
-    // Bars now show real Roman numerals and symbols instead of ?
-    const symTexts = [...container.querySelectorAll('.sym')].map((el) => el.textContent);
-    expect(symTexts.some((t) => t === '?')).toBe(false);
+    // Bars now reveal real Roman numerals and symbols
+    const revealedSyms = [...container.querySelectorAll('.sym')].map((el) => el.textContent);
+    expect(revealedSyms.some((t) => t === '?')).toBe(false);
 
-    // Result caption appears with score
-    const caption = container.querySelector('.caption.good');
-    expect(caption).toBeDefined();
-    expect(caption?.textContent).toContain('chord changes');
+    // Extra tap on bar 1 is marked '+' on the grid
+    const firstBarMark = container.querySelector('.bar:first-child .mark');
+    expect(firstBarMark?.lastChild?.textContent).toBe('+');
+    expect(firstBarMark?.querySelector('title')?.textContent).toBe(UI.en.session.changeExtra);
 
-    // Marks are displayed on change bars
-    const markTexts = [...container.querySelectorAll('.mark')].map((el) => el.lastChild!.textContent);
-    expect(markTexts.length).toBeGreaterThan(0);
-    expect(markTexts.every((m) => m === '✓' || m === '✗')).toBe(true);
-
-    // Mark description comes from ui strings
-    const markTitles = [...container.querySelectorAll('.mark title')].map((el) => el.textContent);
-    expect(markTitles.every((t) => t === UI.en.session.changeCaught || t === UI.en.session.changeMissed)).toBe(true);
-
-    // Clicking Another round starts over
-    click(againBtn!);
-    const newTapBtn = [...container.querySelectorAll('button')].find(
-      (b) => b.textContent === testCopy.ask,
+    // Clicking Play again replays the same bars and lights up the active bar cursor
+    click(playAgainBtn!);
+    act(() => vi.advanceTimersByTime(100));
+    expect(container.querySelector('.bar.on')).not.toBeNull();
+    expect([...container.querySelectorAll('.sym')].map((el) => el.textContent)).toEqual(
+      revealedSyms,
     );
-    expect(newTapBtn).toBeDefined();
+
+    // Stopping replay keeps the revealed results
+    const stopReplayBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.stop,
+    )!;
+    click(stopReplayBtn);
+    expect([...container.querySelectorAll('.sym')].map((el) => el.textContent)).toEqual(
+      revealedSyms,
+    );
+
+    // Clicking Another round starts a fresh round
+    const nextAgainBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.again,
+    )!;
+    click(nextAgainBtn);
+    expect(container.querySelector('button.change-tap-btn')).not.toBeNull();
+  });
+
+  it('stops playback mid-round without scoring and lets the learner start again', () => {
+    const container = render(
+      <Ctx.Provider value={mockCtx}>
+        <ChangeTap block={testBlock} copy={testCopy} />
+      </Ctx.Provider>,
+    );
+
+    const startBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.start,
+    )!;
+    click(startBtn);
+
+    act(() => vi.advanceTimersByTime(2500));
+    const stopBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.stop,
+    );
+    expect(stopBtn).toBeDefined();
+
+    mockPlayer.cancel.mockClear();
+    mockPlayer.pluck.mockClear();
+    mockPlayer.click.mockClear();
+
+    click(stopBtn!);
+
+    expect(mockPlayer.cancel).toHaveBeenCalledTimes(1);
+
+    // Advance past the rest of the 8 bars: no further sound is scheduled
+    act(() => vi.advanceTimersByTime(20000));
+    expect(mockPlayer.pluck).not.toHaveBeenCalled();
+    expect(mockPlayer.click).not.toHaveBeenCalled();
+
+    // Start button returns, bars stay hidden, and no score is shown
+    const startAgainBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.start,
+    );
+    expect(startAgainBtn).toBeDefined();
+    expect([...container.querySelectorAll('.sym')].every((el) => el.textContent === '?')).toBe(
+      true,
+    );
+    expect(container.querySelector('.caption')).toBeNull();
+
+    // Clicking Start begins a fresh round
+    click(startAgainBtn!);
+    expect(container.querySelector('button.change-tap-btn')).not.toBeNull();
   });
 });
