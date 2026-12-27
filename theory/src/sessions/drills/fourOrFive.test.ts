@@ -6,8 +6,13 @@ import { fourOrFive } from './fourOrFive';
 import type { DrillQuestion } from './types';
 
 describe('fourOrFive drill', () => {
-  it('has answers "IV" and "V"', () => {
+  it('has answers "IV" and "V" with preview examples in G', () => {
     expect(fourOrFive.answers).toEqual(['IV', 'V']);
+    expect(fourOrFive.examples?.IV?.events).toHaveLength(3);
+    expect(fourOrFive.examples?.V?.events).toHaveLength(3);
+    expect(fourOrFive.examples?.IV?.events[1]?.midis).not.toEqual(
+      fourOrFive.examples?.V?.events[1]?.midis,
+    );
   });
 
   it('generates questions where the middle chord is degree 4 or 5 as answered', () => {
@@ -55,6 +60,7 @@ describe('fourOrFive drill', () => {
       expect(q.sound.events[2]!.midis).toEqual(homeMidis);
 
       expect(q.detail).toBe([home, expectedMiddle, home].map(chordSymbol).join(' – '));
+      expect(q.vars).toEqual({ other: q.answer === 'IV' ? 'V' : 'IV' });
 
       // Compare: other chord at 0, 2, 4, then silence 1 beat, then question at 7, 9, 11
       const cmp = q.compare;

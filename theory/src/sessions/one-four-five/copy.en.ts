@@ -14,10 +14,9 @@ export const en: SessionCopy = {
     listen: {
       title: 'Listen',
       body: [
-        'Each chord in a key has a job.',
-        'V leans back towards I: it creates tension and wants to go home.',
-        'IV moves away from I and can stay away.',
-        'Listen to three chords: I, then IV or V, then I. Can you hear whether the middle chord was IV or V?',
+        'Each chord in a key has a job. V leans hard back towards I, like a full stop; IV moves away warmly and settles back more gently, like an “Amen” ending.',
+        'One ear trick: I and IV share the key’s root (in G, both G and C contain G), while V leaves it out and holds the note a semitone below it, pulling back home.',
+        'Use Hear first to compare IV and V side by side, then start the eight-question round and listen for whether the middle chord is IV or V.',
       ],
     },
     understand: {
@@ -32,44 +31,44 @@ export const en: SessionCopy = {
     play: {
       title: 'Play',
       body: [
-        'Here are two loops to play. In the first loop (I–IV–I–V), bar 4 (V) pulls you back to bar 1.',
-        'In the second loop (I–V–IV–I), IV comes after V and the pull is softer. Try humming G steadily across the loop (G–D–C–G) to hear G stay home while each chord’s root changes.',
-        'Strum with the pattern D-D-D-DU at 80 BPM. Say the numbers aloud as you change chords.',
+        'Here are two loops to play after a one-bar count-in. In the first loop (I–IV–I–V), bar 4 (V) pulls you back to bar 1.',
+        'In the second loop (I–V–IV–I), IV comes after V and the pull is softer. Pluck open string 3 for G and hum it steadily across G–D–C–G to hear G stay home while each chord’s root changes.',
+        'Strum with D-D-D-DU at 80 BPM, say the numbers aloud, then switch to D or A to feel the same numbers in a new key.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
         'Four bars, and the first bar is always I.',
-        'Listen to the progression, pick a number for each bar, press a chip to hear that chord, then check.',
-        'Aim for three rounds right in a row.',
+        'Listen to the progression, slow the tempo down if you need to, pick a number for each bar, press a chip to check its sound, then check.',
+        'Aim for three rounds right in a row, then try keys D and A.',
       ],
     },
   },
   blocks: {
     which: {
-      intro: 'Each chord has a job. V pulls back towards I, while IV moves away. Listen to three chords: I, then the mystery chord, then I.',
+      intro: 'Compare IV and V with Hear first, then press Start. Listen to three chords: I, then the mystery chord, then I.',
       ask: 'Was the middle chord IV or V?',
       answers: {
         IV: 'IV',
         V: 'V',
       },
       right: 'Right: {answer}. The chords were {detail}.',
-      wrong: 'That was {answer}: {detail}. Hear both versions to compare.',
+      wrong: 'That was {answer}: {detail}. Listen: first {other}, then {answer}.',
     },
     numbers: {
-      intro: 'Play I–V–vi–IV… pick the progression I–IV–V and move it to another key: the numbers stay.',
+      intro: 'Pick I–IV–V–I, I–IV–I–V or I–V–IV–I and switch keys: the chord names change, but the numbers stay the same.',
     },
     a: {
-      intro: 'Bar 4 (V) pulls you back to bar 1 (I). Play along with the D-D-D-DU pattern at 80 BPM.',
+      intro: 'Bar 4 (V) pulls you back to bar 1 (I). Play along with D-D-D-DU at 80 BPM in G, then try D or A.',
     },
     b: {
-      intro: 'Here IV follows V and the pull is softer. Say the numbers aloud as you play.',
+      intro: 'Here IV follows V and the pull is softer. Say the numbers aloud, or hum open string 3 (G) across the loop.',
     },
     fill: {
-      intro: 'Four bars, the first is always I. Listen, pick a number for each bar, press a chip to hear that chord, then check. Aim for three rounds right in a row.',
+      intro: 'Four bars, the first is always I. Listen, slow the tempo if needed, pick a number for each bar, then check. Aim for three in a row.',
       ask: 'Pick the chord for each bar',
-      allRight: 'All four bars right!',
+      allRight: 'All four bars right.',
       someWrong: 'Some bars were different. Press Play again to compare.',
     },
   },
@@ -93,6 +92,6 @@ export const en: SessionCopy = {
   canDo: [
     'I can hear IV from V after the I chord.',
     'I can fill in a four-bar progression of I, IV, V by ear.',
-    'I can play I–IV–I–V and I–V–IV–I in G.',
+    'I can play I–IV–I–V and I–V–IV–I in G, D and A.',
   ],
 };

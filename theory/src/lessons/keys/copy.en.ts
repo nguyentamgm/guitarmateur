@@ -72,6 +72,7 @@ export const en: KeysCopy = {
       progression: 'Progression',
       grid: 'The progression, numerals above, chord names below',
       caption: 'In {key}: {chords}. The barre travels {travel} frets around the loop.',
+      sessionCaption: 'In {key}: {chords}. The numerals stay the same in every key.',
     },
     home: {
       question: 'Which chord sounds like home?',

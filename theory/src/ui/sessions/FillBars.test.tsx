@@ -121,11 +121,11 @@ describe('FillBars', () => {
     )!;
     click(startBtn);
 
-    // Play again and check buttons exist now
-    const playAgainBtn = [...container.querySelectorAll('button')].find(
-      (b) => b.textContent === UI.en.session.playAgain,
+    // Stop button appears while playing, along with check button
+    const stopBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.stop,
     );
-    expect(playAgainBtn).toBeDefined();
+    expect(stopBtn).toBeDefined();
 
     const checkBtn = [...container.querySelectorAll('button')].find(
       (b) => b.textContent === UI.en.session.check,
@@ -161,7 +161,11 @@ describe('FillBars', () => {
     // Let clock finish playing the 4 bars (at 80 BPM, 4 beats * 4 bars = 16 beats = 12s)
     act(() => vi.advanceTimersByTime(13000));
 
-    // Now check button is enabled
+    // Play again button appears once stopped, and check button is enabled
+    const playAgainBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.playAgain,
+    );
+    expect(playAgainBtn).toBeDefined();
     expect(checkBtn?.disabled).toBe(false);
 
     // Grid shows learner's picks (I, IV, V, I), but never symbols before Check
@@ -190,10 +194,11 @@ describe('FillBars', () => {
     expect(caption).toBeDefined();
     expect([testCopy.allRight, testCopy.someWrong]).toContain(caption?.textContent);
 
-    // Visit-only roundsRight line appears
+    // Visit-only roundsRight and streak line appears
     const scoreLine = container.querySelector('p.muted.small');
     expect(scoreLine).toBeDefined();
     expect(scoreLine?.textContent).toContain('of 1 rounds right');
+    expect(scoreLine?.textContent).toContain('in a row');
 
     // Next button appears
     const nextBtn = [...container.querySelectorAll('button')].find(
@@ -245,5 +250,37 @@ describe('FillBars', () => {
     const chipPlucks = mockPlayer.pluck.mock.calls;
     expect(chipPlucks.length).toBeGreaterThanOrEqual(6);
     expect(chipPlucks[1]![1] - chipPlucks[0]![1]).toBeCloseTo(0.08, 3);
+  });
+
+  it('stops random playback on Stop and exposes a tempo slider', () => {
+    const container = render(
+      <Ctx.Provider value={mockCtx}>
+        <FillBars block={testBlock} copy={testCopy} />
+      </Ctx.Provider>,
+    );
+
+    const tempoSlider = container.querySelector('input[type="range"]') as HTMLInputElement | null;
+    expect(tempoSlider).not.toBeNull();
+    expect(tempoSlider?.value).toBe('80');
+
+    const startBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.start,
+    )!;
+    click(startBtn);
+
+    const stopBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.stop,
+    )!;
+    expect(stopBtn).toBeDefined();
+
+    mockPlayer.cancel.mockClear();
+    mockPlayer.pluck.mockClear();
+    mockPlayer.click.mockClear();
+    click(stopBtn);
+
+    expect(mockPlayer.cancel).toHaveBeenCalledTimes(1);
+    act(() => vi.advanceTimersByTime(15000));
+    expect(mockPlayer.pluck).not.toHaveBeenCalled();
+    expect(mockPlayer.click).not.toHaveBeenCalled();
   });
 });

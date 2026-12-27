@@ -26,6 +26,8 @@ export interface SceneCopy {
     readonly grid: string;
     /** {key} {chords} {travel} */
     readonly caption: string;
+    /** {key} {chords} */
+    readonly sessionCaption: string;
   };
   readonly home: {
     readonly question: string;

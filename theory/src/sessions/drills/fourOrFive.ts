@@ -2,6 +2,7 @@ import {
   MAJOR_KEY_TONICS,
   chordSymbol,
   diatonicChords,
+  parseNote,
   type Chord,
   type NoteName,
 } from '../../core/music';
@@ -22,8 +23,15 @@ function strumEvents(chords: readonly Chord[], beats = 2): readonly SoundEvent[]
   return chords.map((c, i) => strummed(shapeMidis(chordShape(c)), i * beats, beats));
 }
 
+const exampleChords = diatonicChords({ tonic: parseNote('G'), mode: 'major' }).map((d) => d.chord);
+const EXAMPLES: Readonly<Record<(typeof ANSWERS)[number], Sound>> = {
+  IV: { bpm: 80, events: strumEvents([exampleChords[0]!, exampleChords[3]!, exampleChords[0]!], 2) },
+  V: { bpm: 80, events: strumEvents([exampleChords[0]!, exampleChords[4]!, exampleChords[0]!], 2) },
+};
+
 export const fourOrFive: Drill = {
   answers: ANSWERS,
+  examples: EXAMPLES,
   next(random: () => number, previous?: DrillQuestion): DrillQuestion {
     const tonic = pick(KEY_TONICS, random);
 
@@ -60,11 +68,14 @@ export const fourOrFive: Drill = {
     const compare = then(otherSound, sound, 1);
     const detail = questionChords.map(chordSymbol).join(' – ');
 
+    const otherAnswer: (typeof ANSWERS)[number] = answer === 'IV' ? 'V' : 'IV';
+
     return {
       answer,
       sound,
       compare,
       detail,
+      vars: { other: otherAnswer },
       chord: home,
       run,
     };

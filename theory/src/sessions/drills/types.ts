@@ -16,5 +16,7 @@ export interface DrillQuestion {
 
 export interface Drill {
   readonly answers: readonly string[];
+  /** Optional example sound per answer id for hearing choices side by side before starting. */
+  readonly examples?: Readonly<Record<string, Sound>>;
   next(random: () => number, previous?: DrillQuestion): DrillQuestion;
 }

@@ -36,6 +36,12 @@ export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy })
     }
   };
 
+  const stopPlayback = () => {
+    clearPlayTimer();
+    setIsPlaying(false);
+    player.cancel();
+  };
+
   useEffect(() => {
     return () => {
       clearPlayTimer();
@@ -92,15 +98,22 @@ export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy })
     setPicked(id);
     const answerLabel = copy.answers[question.answer] ?? question.answer;
     const detail = question.detail ?? '';
+    const extraVars: Record<string, string | number> = {};
+    if (question.vars) {
+      for (const [k, v] of Object.entries(question.vars)) {
+        extraVars[k] = typeof v === 'string' && copy.answers[v] ? copy.answers[v] : v;
+      }
+    }
+    const vars = { ...extraVars, answer: answerLabel, detail };
 
     if (id === question.answer) {
       setRightCount((c) => c + 1);
-      setFeedback(fill(copy.right, { answer: answerLabel, detail }));
+      setFeedback(fill(copy.right, vars));
     } else {
       if (question.compare) {
         play(question.compare, 0.3);
       }
-      setFeedback(fill(copy.wrong, { answer: answerLabel, detail }));
+      setFeedback(fill(copy.wrong, vars));
     }
   };
 
@@ -113,16 +126,38 @@ export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy })
       setFeedback('');
       play(nextQ.sound, 0.45);
     } else {
-      clearPlayTimer();
-      setIsPlaying(false);
+      stopPlayback();
       setIsDone(true);
-      player.cancel();
     }
   };
 
   if (!question) {
+    const exampleIds = drill.examples
+      ? drill.answers.filter((id) => drill.examples?.[id] !== undefined)
+      : [];
     return (
       <div className="board">
+        {exampleIds.length > 0 && (
+          <div className="controls">
+            <div className="group" role="group" aria-label={ui.session.hearFirst}>
+              <span aria-hidden="true">{ui.session.hearFirst}</span>
+              {exampleIds.map((id) => (
+                <Button
+                  key={id}
+                  ghost
+                  onClick={() => play(drill.examples![id]!, 0.1)}
+                >
+                  {copy.answers[id] ?? id}
+                </Button>
+              ))}
+            </div>
+            {isPlaying && (
+              <Button ghost onClick={stopPlayback}>
+                {ui.session.stop}
+              </Button>
+            )}
+          </div>
+        )}
         <div className="quiz">
           <Button onClick={startRound}>{ui.session.start}</Button>
         </div>
@@ -148,6 +183,16 @@ export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy })
       <div className="quiz">
         <span className="question">{copy.ask}</span>
         <Button onClick={() => play(question.sound, 0.15)}>{ui.session.playAgain}</Button>
+        {isPlaying && (
+          <Button ghost onClick={stopPlayback}>
+            {ui.session.stop}
+          </Button>
+        )}
+        {picked !== null && picked !== question.answer && question.compare && (
+          <Button ghost onClick={() => play(question.compare!, 0.15)}>
+            {ui.session.compare}
+          </Button>
+        )}
         {isPlaying && (
           <span className="caption good" aria-live="polite">
             {ui.session.listening}
