@@ -1131,6 +1131,68 @@ body {
   min-height: 52px;
   cursor: pointer;
   user-select: none;
+  transition: transform 80ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.change-tap-btn.is-tapped {
+  transform: scale(0.96);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* StrumAlong eighth-note pattern grid */
+.strum-pattern-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-mono);
+}
+
+.strum-pattern-label {
+  font-size: var(--t-label);
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+
+.strum-slot {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 34px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+.strum-slot .strum-stroke {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.strum-slot.is-ghost .strum-stroke {
+  opacity: 0.35;
+  font-weight: 400;
+}
+
+.strum-slot .strum-count {
+  font-size: 0.78rem;
+}
+
+.strum-slot.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.strum-slot.is-active .strum-stroke {
+  color: var(--accent-ink);
+  opacity: 1;
 }
 
 /* SongBench block */

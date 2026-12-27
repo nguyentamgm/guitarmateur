@@ -1038,7 +1038,8 @@ describe('Theory app', () => {
       expect(startBtn).toBeDefined();
       click(startBtn);
 
-      // At step 0, ChangeTap plays chord strum with slow speed (spread = 0.08)
+      // Count-in lasts 1 bar (4 beats at 80 BPM = 3.0s) before bar 1 strums with slow speed (spread = 0.08)
+      act(() => vi.advanceTimersByTime(3100));
       expect(plucks.length).toBeGreaterThanOrEqual(6);
       const firstStrum = plucks.slice(0, 6);
       expect(firstStrum[1]!.delay! - firstStrum[0]!.delay!).toBeCloseTo(0.08, 3);

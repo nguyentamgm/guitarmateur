@@ -45,6 +45,20 @@ describe('changePlan', () => {
     expect(plan.length).toBe(8);
     expect(plan[0]).toBe(1);
   });
+
+  it('with holds: [2, 3] keeps every chord hold strictly 2 or 3 bars', () => {
+    const rng = mulberry32(404);
+    const pool = [1, 4, 5];
+    for (let trial = 0; trial < 20; trial++) {
+      const plan = changePlan(rng, pool, 8, [2, 3]);
+      expect(plan).toHaveLength(8);
+      const starts = [0, ...changeBars(plan), 8];
+      for (let i = 1; i < starts.length; i++) {
+        const hold = starts[i]! - starts[i - 1]!;
+        expect([2, 3]).toContain(hold);
+      }
+    }
+  });
 });
 
 describe('changeBars', () => {
@@ -62,33 +76,36 @@ describe('changeBars', () => {
 });
 
 describe('judgeTaps', () => {
-  it('scores caught and extra taps correctly: judgeTaps([8, 16], [8.4, 12, 15.7])', () => {
+  it('scores caught and extra taps with extra bar positions', () => {
     const score = judgeTaps([8, 16], [8.4, 12, 15.7]);
     expect(score.caught).toEqual([true, true]);
     expect(score.extra).toBe(1);
+    expect(score.extraBars).toEqual([3]);
   });
 
   it('handles empty taps: judgeTaps([8], []) -> [false], 0', () => {
     const score = judgeTaps([8], []);
     expect(score.caught).toEqual([false]);
     expect(score.extra).toBe(0);
+    expect(score.extraBars).toEqual([]);
   });
 
   it('a tap 2 beats late is not a catch', () => {
     const score = judgeTaps([8], [10]);
     expect(score.caught).toEqual([false]);
     expect(score.extra).toBe(1);
+    expect(score.extraBars).toEqual([2]);
   });
 
   it('accepts taps from 0.5 beat before to 1.5 beats after', () => {
     // Exactly 0.5 before (7.5) -> caught
-    expect(judgeTaps([8], [7.5])).toEqual({ caught: [true], extra: 0 });
+    expect(judgeTaps([8], [7.5])).toEqual({ caught: [true], extra: 0, extraBars: [] });
     // Exactly 1.5 after (9.5) -> caught
-    expect(judgeTaps([8], [9.5])).toEqual({ caught: [true], extra: 0 });
-    // 0.6 before (7.4) -> not caught
-    expect(judgeTaps([8], [7.4])).toEqual({ caught: [false], extra: 1 });
-    // 1.6 after (9.6) -> not caught
-    expect(judgeTaps([8], [9.6])).toEqual({ caught: [false], extra: 1 });
+    expect(judgeTaps([8], [9.5])).toEqual({ caught: [true], extra: 0, extraBars: [] });
+    // 0.6 before (7.4) -> not caught (bar 1, index 1)
+    expect(judgeTaps([8], [7.4])).toEqual({ caught: [false], extra: 1, extraBars: [1] });
+    // 1.6 after (9.6) -> not caught (bar 2, index 2)
+    expect(judgeTaps([8], [9.6])).toEqual({ caught: [false], extra: 1, extraBars: [2] });
   });
 
   it('each tap counts for one change at most, remaining taps are extra', () => {
@@ -96,5 +113,6 @@ describe('judgeTaps', () => {
     const score = judgeTaps([8], [7.9, 8.2]);
     expect(score.caught).toEqual([true]);
     expect(score.extra).toBe(1);
+    expect(score.extraBars).toEqual([2]);
   });
 });

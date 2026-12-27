@@ -90,7 +90,12 @@ export const en: RhythmCopy = {
     },
     strum: {
       pattern: 'Pattern',
-      presets: { downs: 'Downs only', downUp: 'Down-up', folk: 'D – D U – U D U' },
+      presets: {
+        downs: 'Downs only',
+        downUp: 'Down-up',
+        lastUp: 'D – D – D – D U',
+        folk: 'D – D U – U D U',
+      },
       custom: 'Your own',
       down: 'down',
       up: 'up',
