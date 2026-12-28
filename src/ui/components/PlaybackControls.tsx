@@ -195,7 +195,7 @@ export function PlaybackControls({
       </label>
 
       {/* Count-in / loop / trade */}
-      <div style={{ display: 'flex', gap: 6 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
         <PillButton selected={countIn} onClick={() => onCountInChange(!countIn)} wide ariaLabel={t('playback.countInAria')}>
           {t('playback.countIn')}
         </PillButton>
@@ -214,7 +214,7 @@ export function PlaybackControls({
       </div>
 
       {/* Mix */}
-      <div style={{ display: 'flex', gap: 14 }}>
+      <div className="transport-mix" style={{ display: 'flex', flexWrap: 'wrap' }}>
         <MixSlider
           label={t('playback.click')}
           ariaLabel={t('playback.mixVolumeAria', { label: t('playback.click') })}
@@ -307,7 +307,7 @@ function MixSlider({
   onChange: (value: number) => void;
 }) {
   return (
-    <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+    <label className="transport-mix-slider" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
       <span style={{ fontSize: 13, color: theme.muted, fontWeight: 600 }}>{label}</span>
       <input
         type="range"
