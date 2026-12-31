@@ -4,18 +4,20 @@ import { soundSeconds } from '../../sessions/sound';
 import type { Drill, DrillQuestion } from '../../sessions/drills';
 import type { ListenCopy } from '../../sessions/types';
 import { useTheory } from '../context';
-import { Button } from '../controls';
+import { Button, ChipGroup } from '../controls';
 import { useReportPlaying } from '../playing';
 import { playSound } from './playSound';
 import { useSessionStrumSpeed } from './sessionSettingsContext';
 import { STRUM_SPREADS } from './strumSpeed';
 
 const ROUND = 8;
+const ALL_KEYS = 'all';
 
 export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy }) {
   const { player, ui } = useTheory();
   const strumSpeed = useSessionStrumSpeed();
 
+  const [selectedKey, setSelectedKey] = useState<string>(() => drill.keys?.[0] ?? ALL_KEYS);
   const [question, setQuestion] = useState<DrillQuestion | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [rightCount, setRightCount] = useState(0);
@@ -26,6 +28,7 @@ export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy })
   const [isPlaying, setIsPlaying] = useState(false);
   const playTimer = useRef<number | null>(null);
   const isInitialSpeed = useRef(true);
+  const prevDrill = useRef(drill);
 
   useReportPlaying(isPlaying);
 
@@ -48,6 +51,25 @@ export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy })
       player.cancel();
     };
   }, [player]);
+
+  useEffect(() => {
+    if (prevDrill.current === drill) return;
+    prevDrill.current = drill;
+    clearPlayTimer();
+    setIsPlaying(false);
+    player.cancel();
+    setSelectedKey(drill.keys?.[0] ?? ALL_KEYS);
+    setQuestion(null);
+    setPicked(null);
+    setRightCount(0);
+    setQuestionNumber(1);
+    setIsDone(false);
+    setFeedback('');
+  }, [drill, player]);
+
+  const activeKey = selectedKey === ALL_KEYS ? undefined : selectedKey;
+  const drillOptions = activeKey ? { key: activeKey } : undefined;
+  const examples = drill.examplesFor ? drill.examplesFor(activeKey) : drill.examples;
 
   const play = (sound: DrillQuestion['sound'], leadInSec = 0, speed = strumSpeed) => {
     clearPlayTimer();
@@ -81,8 +103,19 @@ export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy })
     }
   }, [strumSpeed]);
 
+  const changeKey = (nextKey: string) => {
+    stopPlayback();
+    setSelectedKey(nextKey);
+    setQuestion(null);
+    setPicked(null);
+    setRightCount(0);
+    setQuestionNumber(1);
+    setIsDone(false);
+    setFeedback('');
+  };
+
   const startRound = () => {
-    const firstQ = drill.next(Math.random);
+    const firstQ = drill.next(Math.random, undefined, drillOptions);
     setQuestion(firstQ);
     setQuestionNumber(1);
     setRightCount(0);
@@ -119,7 +152,7 @@ export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy })
 
   const advance = () => {
     if (questionNumber < ROUND) {
-      const nextQ = drill.next(Math.random, question ?? undefined);
+      const nextQ = drill.next(Math.random, question ?? undefined, drillOptions);
       setQuestion(nextQ);
       setQuestionNumber((n) => n + 1);
       setPicked(null);
@@ -131,12 +164,28 @@ export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy })
     }
   };
 
+  const keyPicker =
+    drill.keys && drill.keys.length > 0 ? (
+      <div className="controls">
+        <ChipGroup<string>
+          label={ui.session.key}
+          items={[
+            ...drill.keys.map((k) => ({ value: k, text: k })),
+            { value: ALL_KEYS, text: ui.session.allKeys },
+          ]}
+          value={selectedKey}
+          onChange={changeKey}
+        />
+      </div>
+    ) : null;
+
   if (!question) {
-    const exampleIds = drill.examples
-      ? drill.answers.filter((id) => drill.examples?.[id] !== undefined)
+    const exampleIds = examples
+      ? drill.answers.filter((id) => examples[id] !== undefined)
       : [];
     return (
       <div className="board">
+        {keyPicker}
         {exampleIds.length > 0 && (
           <div className="controls">
             <div className="group" role="group" aria-label={ui.session.hearFirst}>
@@ -145,7 +194,7 @@ export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy })
                 <Button
                   key={id}
                   ghost
-                  onClick={() => play(drill.examples![id]!, 0.1)}
+                  onClick={() => play(examples![id]!, 0.1)}
                 >
                   {copy.answers[id] ?? id}
                 </Button>
@@ -168,6 +217,7 @@ export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy })
   if (isDone) {
     return (
       <div className="board">
+        {keyPicker}
         <p className="caption good" aria-live="polite">
           {fill(ui.session.roundScore, { right: rightCount, total: ROUND })}
         </p>
@@ -180,9 +230,15 @@ export function ListenDrill({ drill, copy }: { drill: Drill; copy: ListenCopy })
 
   return (
     <div className="board">
+      {keyPicker}
       <div className="quiz">
         <span className="question">{copy.ask}</span>
         <Button onClick={() => play(question.sound, 0.15)}>{ui.session.playAgain}</Button>
+        {question.hintSound && (
+          <Button ghost onClick={() => play(question.hintSound!, 0.1)}>
+            {ui.session.hearRoot}
+          </Button>
+        )}
         {isPlaying && (
           <Button ghost onClick={stopPlayback}>
             {ui.session.stop}

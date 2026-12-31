@@ -1,18 +1,18 @@
 import {
-  MAJOR_KEY_TONICS,
   chordSymbol,
   diatonicChords,
+  format,
   parseNote,
   type Chord,
   type NoteName,
 } from '../../core/music';
 import { strummed, then, type Sound, type SoundEvent } from '../sound';
 import { chordShape, shapeMidis } from '../voicing';
-import type { Drill, DrillQuestion } from './types';
+import type { Drill, DrillOptions, DrillQuestion } from './types';
 
-const KEY_TONICS: readonly NoteName[] = MAJOR_KEY_TONICS.filter(
-  (t) => ['G', 'D', 'A', 'C'].includes(t.letter) && t.alter === 0,
-);
+const KEY_NAMES = ['G', 'D', 'A', 'C'] as const;
+
+const KEY_TONICS: readonly NoteName[] = KEY_NAMES.map(parseNote);
 
 const ANSWERS = ['IV', 'V'] as const;
 
@@ -23,17 +23,29 @@ function strumEvents(chords: readonly Chord[], beats = 2): readonly SoundEvent[]
   return chords.map((c, i) => strummed(shapeMidis(chordShape(c)), i * beats, beats));
 }
 
-const exampleChords = diatonicChords({ tonic: parseNote('G'), mode: 'major' }).map((d) => d.chord);
-const EXAMPLES: Readonly<Record<(typeof ANSWERS)[number], Sound>> = {
-  IV: { bpm: 80, events: strumEvents([exampleChords[0]!, exampleChords[3]!, exampleChords[0]!], 2) },
-  V: { bpm: 80, events: strumEvents([exampleChords[0]!, exampleChords[4]!, exampleChords[0]!], 2) },
-};
+function examplesForTonic(tonic: NoteName): Readonly<Record<(typeof ANSWERS)[number], Sound>> {
+  const chords = diatonicChords({ tonic, mode: 'major' }).map((d) => d.chord);
+  return {
+    IV: { bpm: 80, events: strumEvents([chords[0]!, chords[3]!, chords[0]!], 2) },
+    V: { bpm: 80, events: strumEvents([chords[0]!, chords[4]!, chords[0]!], 2) },
+  };
+}
+
+const EXAMPLES = examplesForTonic(KEY_TONICS[0]!);
 
 export const fourOrFive: Drill = {
   answers: ANSWERS,
+  keys: KEY_NAMES,
   examples: EXAMPLES,
-  next(random: () => number, previous?: DrillQuestion): DrillQuestion {
-    const tonic = pick(KEY_TONICS, random);
+  examplesFor(key?: string) {
+    const tonic = key ? KEY_TONICS.find((t) => format(t) === key) : undefined;
+    return tonic ? examplesForTonic(tonic) : EXAMPLES;
+  },
+  next(random: () => number, previous?: DrillQuestion, options?: DrillOptions): DrillQuestion {
+    const chosen = options?.key
+      ? KEY_TONICS.find((t) => format(t) === options.key)
+      : undefined;
+    const tonic = chosen ?? pick(KEY_TONICS, random);
 
     let answer: (typeof ANSWERS)[number];
     let run: number;
@@ -66,6 +78,11 @@ export const fourOrFive: Drill = {
     };
 
     const compare = then(otherSound, sound, 1);
+    const rootMidi = shapeMidis(chordShape(home))[0]!;
+    const hintSound: Sound = {
+      bpm: 80,
+      events: [{ at: 0, midis: [rootMidi], length: 2 }],
+    };
     const detail = questionChords.map(chordSymbol).join(' – ');
 
     const otherAnswer: (typeof ANSWERS)[number] = answer === 'IV' ? 'V' : 'IV';
@@ -74,6 +91,7 @@ export const fourOrFive: Drill = {
       answer,
       sound,
       compare,
+      hintSound,
       detail,
       vars: { other: otherAnswer },
       chord: home,

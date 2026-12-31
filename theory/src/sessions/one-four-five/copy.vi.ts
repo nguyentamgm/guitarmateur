@@ -16,7 +16,8 @@ export const vi: SessionCopy = {
       body: [
         'Mỗi hợp âm trong một giọng có một nhiệm vụ riêng. V kéo mạnh về I như dấu chấm hết câu; IV mở ra ấm áp rồi trở về dịu nhẹ như tiếng "A-men" cuối bài.',
         'Một mẹo nghe rất hiệu quả: I và IV chung chính nốt root của giọng (ở giọng G, cả G và C đều có nốt G), còn V không có nốt đó mà giữ nốt nằm sát dưới root một nửa cung nên muốn kéo mạnh về nhà.',
-        'Dùng Nghe mẫu trước để so trực tiếp IV và V, rồi bấm Bắt đầu cho tám câu hỏi và đoán xem hợp âm ở giữa là IV hay V.',
+        'Để nghe rõ ở mọi giọng, hãy ngân theo nốt trầm nhất của hợp âm đầu tiên (I) rồi giữ nguyên nốt đó sang hợp âm ở giữa: nếu hòa êm thì là IV; nếu nghe chỏi và bị kéo mạnh về hợp âm cuối thì là V. Bạn có thể chỉnh Tốc độ quạt về Chậm để nghe tách từng dây, và đừng đoán theo cao hay thấp vì mỗi giọng có thế bấm khác nhau.',
+        'Bắt đầu ở giọng G: dùng Nghe mẫu trước để so trực tiếp IV và V, rồi bấm Bắt đầu cho tám câu hỏi. Khi đã đúng từ 6/8 câu trở lên ở giọng G, hãy chuyển sang D, A, C hoặc Tất cả.',
       ],
     },
     understand: {
@@ -47,7 +48,7 @@ export const vi: SessionCopy = {
   },
   blocks: {
     which: {
-      intro: 'So sánh IV và V bằng Nghe mẫu trước, rồi bấm Bắt đầu. Lắng nghe ba hợp âm: I, rồi hợp âm bí ẩn, rồi I.',
+      intro: 'Bắt đầu ở giọng G, so sánh IV và V bằng Nghe mẫu trước, rồi bấm Bắt đầu. Lắng nghe ba hợp âm: I, hợp âm bí ẩn, rồi I. Dùng Nghe root bất cứ lúc nào bạn muốn neo lại nốt root.',
       ask: 'Hợp âm ở giữa là IV hay V?',
       answers: {
         IV: 'IV',

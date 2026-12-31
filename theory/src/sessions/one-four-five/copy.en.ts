@@ -16,7 +16,8 @@ export const en: SessionCopy = {
       body: [
         'Each chord in a key has a job. V leans hard back towards I, like a full stop; IV moves away warmly and settles back more gently, like an “Amen” ending.',
         'One ear trick: I and IV share the key’s root (in G, both G and C contain G), while V leaves it out and holds the note a semitone below it, pulling back home.',
-        'Use Hear first to compare IV and V side by side, then start the eight-question round and listen for whether the middle chord is IV or V.',
+        'To hear this in any key, hum the lowest note of the first chord (I) and hold it through the middle chord: if it blends in smoothly, that is IV; if it clashes and pulls towards the last chord, that is V. Set Strum speed to Slow if you want to hear the strings one by one, and do not guess by higher or lower pitch — different keys use different shapes.',
+        'Start in G: compare IV and V with Hear first, then press Start for eight questions. Once you get at least 6 of 8 right in G, switch to D, A, C or All.',
       ],
     },
     understand: {
@@ -47,7 +48,7 @@ export const en: SessionCopy = {
   },
   blocks: {
     which: {
-      intro: 'Compare IV and V with Hear first, then press Start. Listen to three chords: I, then the mystery chord, then I.',
+      intro: 'Start in G and compare IV and V with Hear first, then press Start. Listen to three chords: I, the mystery chord, then I. Use Hear root whenever you want to lock onto the root again.',
       ask: 'Was the middle chord IV or V?',
       answers: {
         IV: 'IV',

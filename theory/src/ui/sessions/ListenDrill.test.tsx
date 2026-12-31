@@ -137,4 +137,69 @@ describe('ListenDrill', () => {
     click(compareBtn);
     expect(mockPlayer.pluck).toHaveBeenCalled();
   });
+
+  it('lets the learner pick a key or All, updates previews, and plays Hear root without answering', () => {
+    const nextSpy = vi.fn((_rng, _prev, opts?: { key?: string }) => ({
+      answer: 'IV',
+      detail: opts?.key === 'D' ? 'D – G – D' : 'G – C – G',
+      vars: { other: 'V' },
+      sound: { bpm: 80, events: [{ at: 0, midis: [43, 48, 52], strum: true, length: 2 }] },
+      hintSound: { bpm: 80, events: [{ at: 0, midis: [opts?.key === 'D' ? 50 : 43], length: 2 }] },
+    }));
+
+    const keyedDrill: Drill = {
+      answers: ['IV', 'V'],
+      keys: ['G', 'D'],
+      examplesFor: (key) => ({
+        IV: { bpm: 80, events: [{ at: 0, midis: [key === 'D' ? 50 : 43], strum: true, length: 2 }] },
+        V: { bpm: 80, events: [{ at: 0, midis: [key === 'D' ? 45 : 50], strum: true, length: 2 }] },
+      }),
+      next: nextSpy,
+    };
+
+    const container = render(
+      <Ctx.Provider value={mockCtx}>
+        <ListenDrill drill={keyedDrill} copy={testCopy} />
+      </Ctx.Provider>,
+    );
+
+    // Defaults to first key (G) and switches preview + questions when D is picked
+    const dKeyBtn = [...container.querySelectorAll('button')].find((b) => b.textContent === 'D')!;
+    click(dKeyBtn);
+
+    mockPlayer.pluck.mockClear();
+    const ivPreview = [...container.querySelectorAll('button')].find((b) => b.textContent === 'IV')!;
+    click(ivPreview);
+    expect(mockPlayer.pluck).toHaveBeenCalledWith(50, expect.any(Number), expect.any(Number), undefined);
+
+    const startBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.start,
+    )!;
+    click(startBtn);
+    expect(nextSpy).toHaveBeenLastCalledWith(expect.any(Function), undefined, { key: 'D' });
+
+    // Hear root plays the single root note without locking answer buttons
+    mockPlayer.pluck.mockClear();
+    const hearRootBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.hearRoot,
+    )!;
+    click(hearRootBtn);
+    expect(mockPlayer.pluck).toHaveBeenCalledTimes(1);
+    expect(mockPlayer.pluck).toHaveBeenCalledWith(50, expect.any(Number), expect.any(Number), undefined);
+    const ivAnswer = [...container.querySelectorAll('.answers button')].find(
+      (b) => b.textContent === 'IV',
+    ) as HTMLButtonElement;
+    expect(ivAnswer.disabled).toBe(false);
+
+    // Switching to All resets the round and passes undefined options to drill.next
+    const allKeyBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.allKeys,
+    )!;
+    click(allKeyBtn);
+    const startAllBtn = [...container.querySelectorAll('button')].find(
+      (b) => b.textContent === UI.en.session.start,
+    )!;
+    click(startAllBtn);
+    expect(nextSpy).toHaveBeenLastCalledWith(expect.any(Function), undefined, undefined);
+  });
 });
