@@ -6,13 +6,18 @@ import { fourOrFive } from './fourOrFive';
 import type { DrillQuestion } from './types';
 
 describe('fourOrFive drill', () => {
-  it('has answers "IV" and "V" with preview examples in G', () => {
+  it('has answers "IV" and "V", keys G/D/A/C, and per-key preview examples', () => {
     expect(fourOrFive.answers).toEqual(['IV', 'V']);
+    expect(fourOrFive.keys).toEqual(['G', 'D', 'A', 'C']);
     expect(fourOrFive.examples?.IV?.events).toHaveLength(3);
     expect(fourOrFive.examples?.V?.events).toHaveLength(3);
     expect(fourOrFive.examples?.IV?.events[1]?.midis).not.toEqual(
       fourOrFive.examples?.V?.events[1]?.midis,
     );
+
+    const dExamples = fourOrFive.examplesFor?.('D');
+    expect(dExamples?.IV?.events[0]?.midis).not.toEqual(fourOrFive.examples?.IV?.events[0]?.midis);
+    expect(dExamples?.IV?.events[1]?.midis).not.toEqual(dExamples?.V?.events[1]?.midis);
   });
 
   it('generates questions where the middle chord is degree 4 or 5 as answered', () => {
@@ -59,6 +64,11 @@ describe('fourOrFive drill', () => {
       expect(q.sound.events[1]!.midis).toEqual(middleMidis);
       expect(q.sound.events[2]!.midis).toEqual(homeMidis);
 
+      expect(q.hintSound).toEqual({
+        bpm: 80,
+        events: [{ at: 0, midis: [homeMidis[0]!], length: 2 }],
+      });
+
       expect(q.detail).toBe([home, expectedMiddle, home].map(chordSymbol).join(' – '));
       expect(q.vars).toEqual({ other: q.answer === 'IV' ? 'V' : 'IV' });
 
@@ -86,6 +96,17 @@ describe('fourOrFive drill', () => {
     });
 
     expect(seenAnswers).toEqual(new Set(['IV', 'V']));
+  });
+
+  it('locks generated questions to the chosen key when options.key is set', () => {
+    const rng = mulberry32(77);
+    let prev: DrillQuestion | undefined;
+    for (let i = 0; i < 20; i++) {
+      const q = fourOrFive.next(rng, prev, { key: 'D' });
+      expect(q.chord!.root.letter).toBe('D');
+      expect(q.detail).toMatch(/^D – (G|A) – D$/);
+      prev = q;
+    }
   });
 
   it('breaks a run even when random always says the same', () => {
