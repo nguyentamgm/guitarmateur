@@ -14,6 +14,8 @@ import {
 } from '@shared/ui/useBacking';
 import { useTheory } from './context';
 import { useReportPlaying } from './playing';
+import { useSessionStrumSpeed } from './sessions/sessionSettingsContext';
+import { BACKING_STRUM_SPREADS } from './sessions/strumSpeed';
 
 export { STRUM_LOOP_BPM, type Backing, type BackingStep };
 
@@ -38,7 +40,8 @@ export function useBacking(
 
 export function useStrumLoop(views: readonly { readonly chord: Chord; readonly notes: readonly { readonly midi: number }[] }[], bpm: number): Backing {
   const { player } = useTheory();
-  const backing = useSharedStrumLoop(player, views, bpm);
+  const speed = useSessionStrumSpeed();
+  const backing = useSharedStrumLoop(player, views, bpm, BACKING_STRUM_SPREADS[speed]);
   useReportPlaying(backing.playing);
   return backing;
 }

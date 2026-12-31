@@ -47,6 +47,7 @@ export function useBacking(
   onEighth?: (step: BackingStep) => void,
   loop = true,
   strumSpread?: number,
+  channel: 'backing' | 'note' = 'backing',
 ): Backing {
   const swing = STYLE_SWINGS[style] ? 1 : 0;
   const clock = useClock(bars.length * EIGHTHS_PER_BAR, beatSeconds(bpm) / 2, (step, delay) => {
@@ -57,12 +58,14 @@ export function useBacking(
     const { chord, midis } = bars[bar]!;
     const fullCount = midis?.length ?? 4;
     const chordScale =
-      style === 'strum' || style === 'comp' ? 1 / Math.sqrt(Math.max(1, fullCount / 2)) : 1;
+      channel === 'backing' && (style === 'strum' || style === 'comp')
+        ? 1 / Math.sqrt(Math.max(1, fullCount / 2))
+        : 1;
     for (const hit of backingAt(chord, style, eighth, midis)) {
       const hitVel = (hit.velocity ?? 1) * chordScale;
       const length = seconds(hit.eighths) * RING;
       if (hit.muted) {
-        for (const m of hit.midis) player.mute(m, at, hitVel, 'backing');
+        for (const m of hit.midis) player.mute(m, at, hitVel, channel);
       } else if (
         hit.stroke ||
         (style === 'comp' && strumSpread !== undefined && hit.midis.length > 1)
@@ -78,10 +81,10 @@ export function useBacking(
           } else {
             noteLen = Math.max(0.05, length - s.delay);
           }
-          player.pluck(s.item, at + s.delay, noteLen, undefined, hitVel * taper, 'backing');
+          player.pluck(s.item, at + s.delay, noteLen, undefined, hitVel * taper, channel);
         });
       } else {
-        for (const m of hit.midis) player.pluck(m, at, length, undefined, hitVel, 'backing');
+        for (const m of hit.midis) player.pluck(m, at, length, undefined, hitVel, channel);
       }
     }
     onEighth?.({ step, bar, eighth, delay, at, seconds });
@@ -93,12 +96,16 @@ export function useBacking(
 /** Tempo a chord loop starts at: a relaxed pop strum. */
 export const STRUM_LOOP_BPM = 92;
 
-/** A loop of chord shapes, one bar each, strummed D . D U . U D U as drawn on the neck. `bar` is the chord heard. */
+/**
+ * A standalone loop of chord shapes, one bar each, strummed D . D U . U D U as drawn on the neck.
+ * Plays on `'note'` at full chord level because no lead line sits above it. `bar` is the chord heard.
+ */
 export function useStrumLoop(
   player: Player,
   views: readonly { readonly chord: Chord; readonly notes: readonly { readonly midi: number }[] }[],
   bpm: number,
+  strumSpread?: number,
 ): Backing {
   const bars = useMemo(() => views.map((v) => ({ chord: v.chord, midis: v.notes.map((n) => n.midi) })), [views]);
-  return useBacking(player, bars, 'strum', bpm);
+  return useBacking(player, bars, 'strum', bpm, undefined, true, strumSpread, 'note');
 }
