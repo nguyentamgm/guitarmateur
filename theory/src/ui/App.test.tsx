@@ -2227,6 +2227,9 @@ describe('Theory app', () => {
     const { player, plucked } = fakePlayer();
     render('/theory/s/double-stops-and-boogie', player);
     expect(container.querySelector('h1')?.textContent).toBe('Double stops and boogie');
+    const listen = container.querySelector('#listen')!;
+    expect(listen.textContent).toContain('Hear first');
+    expect(listen.textContent).toContain('Double stops a fourth apart');
     click(button('2–1 · 5'));
     click(button('Slide in'));
     expect(plucked).toEqual([62, 67]);
