@@ -41,6 +41,7 @@ export const changeKey: Session = {
         bpm: 80,
         keys: ['G', 'D', 'A'],
         pattern: 'D-D-D-DU',
+        countIn: true,
       },
     ],
     challenge: [
