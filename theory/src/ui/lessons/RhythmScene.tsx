@@ -65,7 +65,7 @@ export function RhythmScene({
     case 'lengths':
       return <LengthsScene copy={copy} />;
     case 'counting':
-      return <CountingScene copy={copy} />;
+      return <CountingScene copy={copy} defaultLevel={inSession ? 'beats' : 'eighths'} />;
     case 'strum':
       return <StrumScene copy={copy} defaultPreset={inSession ? 'lastUp' : 'folk'} />;
     case 'fingers':
@@ -185,11 +185,17 @@ function LengthsScene({ copy }: { copy: SceneCopy }) {
 
 type CountSound = 'notes' | 'click';
 
-function CountingScene({ copy }: { copy: SceneCopy }) {
+function CountingScene({
+  copy,
+  defaultLevel = 'eighths',
+}: {
+  copy: SceneCopy;
+  defaultLevel?: CountLevel;
+}) {
   const { player } = useTheory();
   const c = copy.counting;
   const [bpm, setBpm] = useLastTempo('rhythm-counting', DEFAULT_BPM.counting);
-  const [level, setLevel] = useState<CountLevel>('eighths');
+  const [level, setLevel] = useState<CountLevel>(defaultLevel);
   const [sound, setSound] = useState<CountSound>('notes');
   const perBeat = PER_BEAT_OF[level];
   const cells = BEATS_PER_BAR * perBeat;

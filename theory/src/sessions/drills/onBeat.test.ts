@@ -29,11 +29,19 @@ describe('onBeat drill', () => {
       expect(s.length).toBe(0.5);
     }
 
-    // compare is the other version (off)
+    // compare plays the other version (off) first, then this one (on)
+    expect(q.vars).toEqual({ other: 'off' });
     expect(q.compare).toBeDefined();
+    const compareClicks = new Set(
+      q.compare!.events.filter((e) => e.click !== undefined).map((c) => c.at),
+    );
     const compareStrums = q.compare!.events.filter((e) => e.strum);
-    for (const s of compareStrums) {
-      expect(clickAts.has(s.at)).toBe(false);
+    expect(compareStrums).toHaveLength(8);
+    for (const s of compareStrums.slice(0, 4)) {
+      expect(compareClicks.has(s.at)).toBe(false);
+    }
+    for (const s of compareStrums.slice(4)) {
+      expect(compareClicks.has(s.at)).toBe(true);
     }
   });
 
@@ -54,12 +62,31 @@ describe('onBeat drill', () => {
       expect(s.length).toBe(0.5);
     }
 
-    // compare is the other version (on)
+    // compare plays the other version (on) first, then this one (off)
+    expect(q.vars).toEqual({ other: 'on' });
     expect(q.compare).toBeDefined();
+    const compareClicks = new Set(
+      q.compare!.events.filter((e) => e.click !== undefined).map((c) => c.at),
+    );
     const compareStrums = q.compare!.events.filter((e) => e.strum);
-    for (const s of compareStrums) {
-      expect(clickAts.has(s.at)).toBe(true);
+    expect(compareStrums).toHaveLength(8);
+    for (const s of compareStrums.slice(0, 4)) {
+      expect(compareClicks.has(s.at)).toBe(true);
     }
+    for (const s of compareStrums.slice(4)) {
+      expect(compareClicks.has(s.at)).toBe(false);
+    }
+  });
+
+  it('provides on-beat and off-beat preview examples', () => {
+    const onEx = onBeat.examples?.on;
+    const offEx = onBeat.examples?.off;
+    expect(onEx).toBeDefined();
+    expect(offEx).toBeDefined();
+    const onClicks = new Set(onEx!.events.filter((e) => e.click !== undefined).map((e) => e.at));
+    expect(onEx!.events.filter((e) => e.strum).every((s) => onClicks.has(s.at))).toBe(true);
+    const offClicks = new Set(offEx!.events.filter((e) => e.click !== undefined).map((e) => e.at));
+    expect(offEx!.events.filter((e) => e.strum).every((s) => !offClicks.has(s.at))).toBe(true);
   });
 
   it('never has three equal answers in a row', () => {
