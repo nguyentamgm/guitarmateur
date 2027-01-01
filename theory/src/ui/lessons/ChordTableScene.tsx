@@ -10,6 +10,7 @@ import {
   MOVABLE,
   OPEN_SEVENTHS,
   ROOTS,
+  SESSION_SEVENTHS,
   SEVENTHS,
   STACK_FRETS,
   TABLE,
@@ -39,10 +40,18 @@ import { useNeckGeometry, type NeckGeometry } from '../geometry';
 import { degreeText, posKey } from '../keys';
 import { useSequence } from '../useSequence';
 
-export function ChordTableScene({ step, copy }: { step: StepId; copy: SceneCopy }) {
+export function ChordTableScene({
+  step,
+  copy,
+  inSession = false,
+}: {
+  step: StepId;
+  copy: SceneCopy;
+  inSession?: boolean;
+}) {
   switch (step) {
     case 'sevenths':
-      return <SeventhsScene copy={copy} />;
+      return <SeventhsScene copy={copy} inSession={inSession} />;
     case 'table':
       return <TableScene copy={copy} />;
     case 'openSevenths':
@@ -115,22 +124,29 @@ function MutedMarks({ g, view, mark }: { g: NeckGeometry; view: VoicingView; mar
 
 // --- Step 1 ---
 
-function SeventhsScene({ copy }: { copy: SceneCopy }) {
+function SeventhsScene({ copy, inSession = false }: { copy: SceneCopy; inSession?: boolean }) {
   const play = usePlay();
   const g = useNeckGeometry(STACK_FRETS, { fretWidth: 42 });
-  const [root, setRoot] = useState('G');
-  const [id, setId] = useState<ChordId>('maj7');
+  const [root, setRoot] = useState(inSession ? 'D' : 'G');
+  const [id, setId] = useState<ChordId>(inSession ? 'dom7' : 'maj7');
+  const choices = inSession ? SESSION_SEVENTHS : SEVENTHS;
   const view = useMemo(() => stackView(rootOf(root), id), [root, id]);
   const pick = (next: ChordId) => {
     setId(next);
     play.arpeggio(stackView(rootOf(root), next).notes.map((n) => n.midi));
   };
-  const caption = fill(copy.sevenths.caption, {
-    symbol: view.symbol,
-    formula: view.formula.map(degreeText).join(' '),
-    notes: view.spelled.join(' '),
-    gaps: view.gaps.map((gp) => nameOf(copy, gp.name)).join(' + '),
-  });
+  const caption = inSession
+    ? fill(copy.sevenths.sessionCaption, {
+        symbol: view.symbol,
+        formula: view.formula.map(degreeText).join(' '),
+        notes: view.spelled.join(' '),
+      })
+    : fill(copy.sevenths.caption, {
+        symbol: view.symbol,
+        formula: view.formula.map(degreeText).join(' '),
+        notes: view.spelled.join(' '),
+        gaps: view.gaps.map((gp) => nameOf(copy, gp.name)).join(' + '),
+      });
 
   return (
     <div className="board">
@@ -138,18 +154,19 @@ function SeventhsScene({ copy }: { copy: SceneCopy }) {
         <ChipGroup<string> label={copy.root} items={rootItems} value={root} onChange={setRoot} />
       </div>
       <div className="controls">
-        <ChipGroup<ChordId> label={copy.chord} items={SEVENTHS.map((k) => ({ value: k, text: chordSymbol({ root: rootOf(root), id: k }) }))} value={id} onChange={pick} />
+        <ChipGroup<ChordId> label={copy.chord} items={choices.map((k) => ({ value: k, text: chordSymbol({ root: rootOf(root), id: k }) }))} value={id} onChange={pick} />
         <Button onClick={() => play.arpeggio(view.notes.map((n) => n.midi))}>{copy.arpeggio}</Button>
       </div>
       <Fretboard geometry={g} dots={view.notes.map((n) => noteDot(n))} label={caption}>
-        {view.gaps.map((gp, i) => (
-          <g key={i} className="olink">
-            <line x1={g.x(gp.from.fret)} x2={g.x(gp.to.fret)} y1={g.y(gp.from.string)} y2={g.y(gp.to.string)} />
-            <text x={(g.x(gp.from.fret) + g.x(gp.to.fret)) / 2 + 34} y={(g.y(gp.from.string) + g.y(gp.to.string)) / 2}>
-              {nameOf(copy, gp.name)}
-            </text>
-          </g>
-        ))}
+        {!inSession &&
+          view.gaps.map((gp, i) => (
+            <g key={i} className="olink">
+              <line x1={g.x(gp.from.fret)} x2={g.x(gp.to.fret)} y1={g.y(gp.from.string)} y2={g.y(gp.to.string)} />
+              <text x={(g.x(gp.from.fret) + g.x(gp.to.fret)) / 2 + 34} y={(g.y(gp.from.string) + g.y(gp.to.string)) / 2}>
+                {nameOf(copy, gp.name)}
+              </text>
+            </g>
+          ))}
       </Fretboard>
       <p className="caption" aria-live="polite">
         {caption}

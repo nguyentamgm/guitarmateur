@@ -28,6 +28,7 @@ export const seventhChords: Session = {
         bars: [1, 4, V7, 1],
         bpm: 85,
         pattern: 'D-D-D-DU',
+        countIn: true,
         keys: ['G', 'D', 'A'],
       },
     ],

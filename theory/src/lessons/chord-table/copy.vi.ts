@@ -70,6 +70,7 @@ export const vi: ChordTableCopy = {
     },
     sevenths: {
       caption: '{symbol} = {formula} = {notes}. Chồng: {gaps}.',
+      sessionCaption: '{symbol} = {formula} = {notes}.',
     },
     table: {
       group: 'Nhóm',

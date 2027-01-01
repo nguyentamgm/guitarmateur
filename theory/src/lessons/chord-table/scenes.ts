@@ -74,6 +74,8 @@ export function roleOf(degree: DegreeLabel): Role {
 // --- Step 1: 7th chords stacked (K4.3) ---
 
 export const SEVENTHS: readonly ChordId[] = ['maj7', 'dom7', 'm7', 'm7b5', 'dim7', 'aug7'];
+/** Session 12 compares a plain major triad against its dominant 7th. */
+export const SESSION_SEVENTHS: readonly ChordId[] = ['major', 'dom7'];
 /** Frets drawn for stacks: a root at fret 16 still fits. */
 export const STACK_FRETS = 17;
 /**

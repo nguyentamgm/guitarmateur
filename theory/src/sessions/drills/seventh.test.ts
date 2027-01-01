@@ -29,12 +29,17 @@ describe('seventh drill', () => {
       expect(['E', 'A', 'D', 'G']).toContain(rootLetter);
       expect(q.chord!.root.alter).toBe(0);
 
-      // detail ends in '7' exactly when answer is 'seventh'
+      // detail and vars name this chord and its contrast chord
       expect(q.detail).toBeDefined();
+      expect(q.vars).toBeDefined();
       if (q.answer === 'seventh') {
         expect(q.detail!.endsWith('7')).toBe(true);
+        expect(q.vars!.other).toBe('plain');
+        expect(String(q.vars!.otherDetail).endsWith('7')).toBe(false);
       } else {
         expect(q.detail!.endsWith('7')).toBe(false);
+        expect(q.vars!.other).toBe('seventh');
+        expect(String(q.vars!.otherDetail).endsWith('7')).toBe(true);
       }
 
       // Never three equal answers in a row
@@ -60,5 +65,10 @@ describe('seventh drill', () => {
     expect(answersSeen).toEqual(new Set(['plain', 'seventh']));
     // Roots E, A, D, G occur
     expect(rootsSeen).toEqual(new Set(['E', 'A', 'D', 'G']));
+  });
+
+  it('provides strummed preview examples for plain and seventh', () => {
+    expect(seventh.examples?.plain?.events[0]?.strum).toBe(true);
+    expect(seventh.examples?.seventh?.events[0]?.strum).toBe(true);
   });
 });

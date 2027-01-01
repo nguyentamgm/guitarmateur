@@ -8,6 +8,7 @@ import {
   MOVABLE,
   OPEN_SEVENTHS,
   ROOTS,
+  SESSION_SEVENTHS,
   SEVENTHS,
   STACK_FRETS,
   TABLE,
@@ -51,6 +52,12 @@ describe('step 1: 7th chords (K4.3)', () => {
       const v = stackView(r, id);
       expect(v.notes.map((x) => x.string)).toEqual([5, 4, 3, 2]);
       expect(v.notes[0]!.fret).toBeGreaterThanOrEqual(MIN_ROOT_FRET);
+      expect(Math.max(...v.notes.map((x) => x.fret))).toBeLessThanOrEqual(STACK_FRETS);
+      expect(Math.min(...v.notes.map((x) => x.fret))).toBeGreaterThanOrEqual(0);
+    }
+    for (const id of SESSION_SEVENTHS) {
+      const v = stackView(r, id);
+      expect(v.notes.length).toBe(id === 'major' ? 3 : 4);
       expect(Math.max(...v.notes.map((x) => x.fret))).toBeLessThanOrEqual(STACK_FRETS);
       expect(Math.min(...v.notes.map((x) => x.fret))).toBeGreaterThanOrEqual(0);
     }
