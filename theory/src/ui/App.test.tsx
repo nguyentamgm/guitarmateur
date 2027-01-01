@@ -2111,14 +2111,19 @@ describe('Theory app', () => {
     const { player, plucked } = fakePlayer();
     render('/theory/s/bends-and-vibrato', player);
     expect(container.querySelector('h1')?.textContent).toBe('Bends and vibrato');
-    click(container.querySelector('#listen button')!);
+    const listen = container.querySelector('#listen')!;
+    expect(listen.textContent).toContain('Hear first');
+    click([...listen.querySelectorAll('button')].find((b) => b.textContent === 'Start')!);
     expect(plucked).toHaveLength(2);
     expect(plucked[0]! - plucked[1]!).toBe(2);
+
+    const understand = container.querySelector('#understand')!;
+    expect(understand.textContent).not.toContain('Ear check: did the bend land?');
 
     switchLang('vi');
     expect(container.querySelector('h1')?.textContent).toBe('Bend và vibrato');
     const challenge = container.querySelector('#challenge')!;
-    click(challenge.querySelector('button')!);
+    click([...challenge.querySelectorAll('button')].find((b) => b.textContent === 'Bắt đầu')!);
     expect(plucked).toHaveLength(4);
     expect(plucked[2]! - plucked[3]!).toBe(2);
     expect(challenge.textContent).toContain('Đúng cao độ');

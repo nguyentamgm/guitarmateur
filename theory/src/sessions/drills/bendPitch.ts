@@ -6,7 +6,8 @@ import type { Sound } from '../sound';
 import type { Drill } from './types';
 
 const answers = ['flat', 'inTune', 'sharp'] as const;
-const semitones = { flat: 1.35, inTune: 2, sharp: 2.55 } as const;
+type Answer = (typeof answers)[number];
+const semitones: Readonly<Record<Answer, number>> = { flat: 1.35, inTune: 2, sharp: 2.55 };
 const keys = ['A', 'G', 'E', 'D', 'C'] as const;
 
 function referenceAndBend(view: BendView, semis: number): Sound {
@@ -19,8 +20,16 @@ function referenceAndBend(view: BendView, semis: number): Sound {
   };
 }
 
+const exampleView = bendView(FULL_BENDS[0]!, parseNote('A'));
+const EXAMPLES: Readonly<Record<Answer, Sound>> = {
+  flat: referenceAndBend(exampleView, semitones.flat),
+  inTune: referenceAndBend(exampleView, semitones.inTune),
+  sharp: referenceAndBend(exampleView, semitones.sharp),
+};
+
 export const bendPitch: Drill = {
   answers,
+  examples: EXAMPLES,
   next(random, previous) {
     const answer = choice(
       random,
