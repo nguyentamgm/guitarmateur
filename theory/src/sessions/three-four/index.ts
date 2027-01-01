@@ -19,6 +19,7 @@ export const threeFour: Session = {
         bars: [1, 1, 4, 1],
         bpm: 90,
         beatsPerBar: 3,
+        countIn: true,
       },
       {
         kind: 'strumAlong',
@@ -28,6 +29,7 @@ export const threeFour: Session = {
         bpm: 90,
         beatsPerBar: 3,
         pattern: 'D-DUDU',
+        countIn: true,
       },
     ],
     challenge: [

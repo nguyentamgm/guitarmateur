@@ -36,8 +36,14 @@ const FOUR_SOUND: Sound = {
   events: makeMeterEvents(4),
 };
 
+const EXAMPLES: Readonly<Record<(typeof ANSWERS)[number], Sound>> = {
+  three: THREE_SOUND,
+  four: FOUR_SOUND,
+};
+
 export const meter: Drill = {
   answers: ANSWERS,
+  examples: EXAMPLES,
   next(random: () => number, previous?: DrillQuestion): DrillQuestion {
     let answer: (typeof ANSWERS)[number];
     let run: number;
@@ -51,6 +57,7 @@ export const meter: Drill = {
       run = previous && previous.answer === answer ? (previous.run ?? 1) + 1 : 1;
     }
 
+    const otherAnswer: (typeof ANSWERS)[number] = answer === 'three' ? 'four' : 'three';
     const sound = answer === 'three' ? THREE_SOUND : FOUR_SOUND;
     const compare = answer === 'three' ? FOUR_SOUND : THREE_SOUND;
 
@@ -58,6 +65,7 @@ export const meter: Drill = {
       answer,
       sound,
       compare,
+      vars: { other: otherAnswer },
       run,
     };
   },
