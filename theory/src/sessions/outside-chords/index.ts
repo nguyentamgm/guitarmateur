@@ -14,14 +14,14 @@ export const outsideChords: Session = {
   settings: ['strumSpeed'],
   parts: {
     listen: [{ kind: 'listen', key: 'odd', drill: 'oddChord' }],
-    understand: [{ kind: 'chords', key: 'guests', in: { tonic: 'G', mode: 'major' }, chords: [5, bVII, 4, iv, 6, III7] }],
+    understand: [{ kind: 'chords', key: 'guests', in: { tonic: 'G', mode: 'major' }, chords: [5, bVII, 4, iv, III7, 6] }],
     play: [
-      { kind: 'strumAlong', key: 'flat7', in: { tonic: 'G', mode: 'major' }, bars: [1, bVII, 4, 1], bpm: 85, pattern: 'D-D-D-DU' },
-      { kind: 'strumAlong', key: 'minor4', in: { tonic: 'G', mode: 'major' }, bars: [1, 4, iv, 1], bpm: 80, pattern: 'D-D-D-DU' },
-      { kind: 'strumAlong', key: 'three7', in: { tonic: 'G', mode: 'major' }, bars: [1, III7, 6, 4], bpm: 85, pattern: 'D-D-D-DU' },
+      { kind: 'strumAlong', key: 'flat7', in: { tonic: 'G', mode: 'major' }, bars: [1, bVII, 4, 1], bpm: 75, pattern: 'D-D-D-DU', countIn: true },
+      { kind: 'strumAlong', key: 'minor4', in: { tonic: 'G', mode: 'major' }, bars: [1, 4, iv, 1], bpm: 75, pattern: 'D-D-D-DU', countIn: true },
+      { kind: 'strumAlong', key: 'three7', in: { tonic: 'G', mode: 'major' }, bars: [1, III7, 6, 4], bpm: 80, pattern: 'D-D-D-DU', countIn: true },
     ],
     challenge: [{ kind: 'fillBars', key: 'fill', in: { tonic: 'G', mode: 'major' }, keys: ['G', 'D'], pool: [1, 4, 5, 6, bVII, iv, III7], bars: 4, bpm: 85 }],
   },
-  checkAnswers: [0, 0, 0],
+  checkAnswers: [1, 0, 2],
   copy: { en, vi },
 };
