@@ -8,6 +8,7 @@ import {
   MOVABLE,
   OPEN_SEVENTHS,
   ROOTS,
+  SESSION_OPEN_SEVENTHS,
   SESSION_SEVENTHS,
   SEVENTHS,
   STACK_FRETS,
@@ -102,6 +103,10 @@ describe('step 3: open 7th and m11 chords (K4.5, K4.6)', () => {
       'Am11 x00010',
       'Em11 000000',
     ]);
+  });
+
+  it('focuses session open sevenths on dominant 7th shapes starting with A blues', () => {
+    expect(SESSION_OPEN_SEVENTHS.map((c) => openView(c).symbol)).toEqual(['A7', 'D7', 'E7', 'G7', 'C7', 'B7']);
   });
 
   it('finds the triad underneath: E7 → E, Am11 → Am, B7 → none open', () => {

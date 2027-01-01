@@ -10,6 +10,7 @@ import {
   MOVABLE,
   OPEN_SEVENTHS,
   ROOTS,
+  SESSION_OPEN_SEVENTHS,
   SESSION_SEVENTHS,
   SEVENTHS,
   STACK_FRETS,
@@ -55,7 +56,7 @@ export function ChordTableScene({
     case 'table':
       return <TableScene copy={copy} />;
     case 'openSevenths':
-      return <OpenSeventhsScene copy={copy} />;
+      return <OpenSeventhsScene copy={copy} inSession={inSession} />;
     case 'inversions':
       return <InversionsScene copy={copy} />;
     case 'simplify':
@@ -238,16 +239,17 @@ function TableScene({ copy }: { copy: SceneCopy }) {
 
 // --- Step 3 ---
 
-function OpenSeventhsScene({ copy }: { copy: SceneCopy }) {
+function OpenSeventhsScene({ copy, inSession = false }: { copy: SceneCopy; inSession?: boolean }) {
   const c = copy.openSevenths;
   const play = usePlay();
   const g = useNeckGeometry(4, { fretWidth: 72 });
   const gm = useNeckGeometry(15, { fretWidth: 46 });
+  const choices = inSession ? SESSION_OPEN_SEVENTHS : OPEN_SEVENTHS;
   const [index, setIndex] = useState(0);
   const [compare, setCompare] = useState(false);
   const [kind, setKind] = useState<ChordId>('m11');
   const [root, setRoot] = useState('D');
-  const chord = OPEN_SEVENTHS[index]!;
+  const chord = choices[index] ?? choices[0]!;
   const view = useMemo(() => openView(chord), [chord]);
   const base = useMemo(() => baseTriadView(chord), [chord]);
   const shown = compare && base ? base : view;
@@ -258,7 +260,7 @@ function OpenSeventhsScene({ copy }: { copy: SceneCopy }) {
   const pick = (i: number) => {
     setIndex(i);
     setCompare(false);
-    play.strum(openView(OPEN_SEVENTHS[i]!).notes.map((n) => n.midi));
+    play.strum(openView(choices[i]!).notes.map((n) => n.midi));
   };
   const toggle = () => {
     const next = !compare;
@@ -272,7 +274,7 @@ function OpenSeventhsScene({ copy }: { copy: SceneCopy }) {
   return (
     <div className="board">
       <div className="controls">
-        <ChipGroup<number> label={copy.chord} items={OPEN_SEVENTHS.map((ch, i) => ({ value: i, text: chordSymbol(ch) }))} value={index} onChange={pick} />
+        <ChipGroup<number> label={copy.chord} items={choices.map((ch, i) => ({ value: i, text: chordSymbol(ch) }))} value={index} onChange={pick} />
       </div>
       <div className="controls">
         <Button onClick={() => play.strum(shown.notes.map((n) => n.midi))}>{copy.together}</Button>
@@ -289,23 +291,25 @@ function OpenSeventhsScene({ copy }: { copy: SceneCopy }) {
       <p className="caption" aria-live="polite">
         {`${caption} ${changed}`.trim()}
       </p>
-      <div className="subquiz">
-        <h3>{c.movable}</h3>
-        <div className="controls">
-          <ChipGroup<ChordId> label={c.kind} items={MOVABLE.map((k) => ({ value: k, text: chordSymbol({ root: rootOf(root), id: k }) }))} value={kind} onChange={setKind} />
+      {!inSession && (
+        <div className="subquiz">
+          <h3>{c.movable}</h3>
+          <div className="controls">
+            <ChipGroup<ChordId> label={c.kind} items={MOVABLE.map((k) => ({ value: k, text: chordSymbol({ root: rootOf(root), id: k }) }))} value={kind} onChange={setKind} />
+          </div>
+          <div className="controls">
+            <ChipGroup<string> label={copy.root} items={rootItems} value={root} onChange={setRoot} />
+            <Button onClick={() => play.strum(movable.notes.map((n) => n.midi))}>{copy.together}</Button>
+          </div>
+          <Fretboard geometry={gm} dots={movable.notes.map((n) => noteDot(n))} label={movableCaption}>
+            <rect className="barrebar" x={gm.x(movable.fret) - 13} y={gm.y(1) - 13} width={26} height={gm.y(5) - gm.y(1) + 26} rx={13} />
+            <MutedMarks g={gm} view={movable} mark={copy.mutedMark} />
+          </Fretboard>
+          <p className="caption" aria-live="polite">
+            {movableCaption}
+          </p>
         </div>
-        <div className="controls">
-          <ChipGroup<string> label={copy.root} items={rootItems} value={root} onChange={setRoot} />
-          <Button onClick={() => play.strum(movable.notes.map((n) => n.midi))}>{copy.together}</Button>
-        </div>
-        <Fretboard geometry={gm} dots={movable.notes.map((n) => noteDot(n))} label={movableCaption}>
-          <rect className="barrebar" x={gm.x(movable.fret) - 13} y={gm.y(1) - 13} width={26} height={gm.y(5) - gm.y(1) + 26} rx={13} />
-          <MutedMarks g={gm} view={movable} mark={copy.mutedMark} />
-        </Fretboard>
-        <p className="caption" aria-live="polite">
-          {movableCaption}
-        </p>
-      </div>
+      )}
     </div>
   );
 }

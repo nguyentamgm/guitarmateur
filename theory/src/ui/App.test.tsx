@@ -2019,9 +2019,30 @@ describe('Theory app', () => {
   it('plays a full chorus before session 21 asks for the three missing chords', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'] });
     try {
-      const { player, clicks } = fakePlayer();
+      const { player, clicks, plucked } = fakePlayer();
       render('/theory/s/shuffle-and-twelve-bar', player);
       expect(text()).toContain('Shuffle and the 12-bar blues');
+
+      const listen = container.querySelector('#listen')!;
+      const preview = [...listen.querySelectorAll('button')].find((b) => b.textContent === 'Shuffle')!;
+      expect(preview).toBeDefined();
+      click(preview);
+      expect(plucked).toHaveLength(8);
+      plucked.length = 0;
+
+      const understand = container.querySelector('#understand')!;
+      expect(understand.querySelector('a.trainer')).toBeNull();
+      const openChords = understand.querySelector('[role="radiogroup"][aria-label="Chord"]')!;
+      expect([...openChords.querySelectorAll('button')].map((b) => b.textContent)).toEqual([
+        'A7',
+        'D7',
+        'E7',
+        'G7',
+        'C7',
+        'B7',
+      ]);
+      expect(understand.querySelector('.subquiz')).toBeNull();
+
       const challenge = container.querySelector('#challenge')!;
       const control = (label: string) => [...challenge.querySelectorAll('button')].find((b) => b.textContent === label)!;
       const choices = () => [...challenge.querySelectorAll('[role="radiogroup"]')];
