@@ -1,12 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '@shared/core/rng';
-import { diatonicChords, sameNote, type ChordId, type NoteName } from '../../core/music';
+import { diatonicChords, format, sameNote, type ChordId, type NoteName } from '../../core/music';
 import { oddChord, type OddChordQuestion } from './oddChord';
 import type { DrillQuestion } from './types';
 
 describe('oddChord drill', () => {
   it('has answers "2", "3", "4"', () => {
     expect(oddChord.answers).toEqual(['2', '3', '4']);
+  });
+
+  it('exposes keys and four-bar worked previews per answer and key', () => {
+    expect(oddChord.keys).toEqual(['G', 'D', 'A', 'C']);
+    expect(oddChord.examples).toBeDefined();
+    for (const id of oddChord.answers) {
+      expect(oddChord.examples![id]!.events).toHaveLength(16);
+    }
+    const inD = oddChord.examplesFor?.('D');
+    expect(inD).toBeDefined();
+    expect(inD!['2']!.events[0]!.midis).not.toEqual(oddChord.examples!['2']!.events[0]!.midis);
+  });
+
+  it('locks to the chosen key when options.key is set and fills vars.diatonic', () => {
+    const rng = mulberry32(42);
+    for (let i = 0; i < 12; i++) {
+      const q = oddChord.next(rng, undefined, { key: 'G' }) as OddChordQuestion;
+      expect(format(q.keyTonic!)).toBe('G');
+      expect(q.vars?.diatonic).toMatch(/^(V \(D\)|IV \(C\)|vi \(Em\))$/);
+    }
   });
 
   it('generates 200 questions: exactly one bar has a chord not in diatonicChords(key), in the bar the answer names', () => {
