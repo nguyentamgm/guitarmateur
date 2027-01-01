@@ -3,10 +3,10 @@ import type { SessionCopy } from '../types';
 export const en: SessionCopy = {
   title: 'The sad chord in a happy key: vi',
   summary: 'Meet the vi chord — a common minor chord in pop progressions — and hear how it softens the progression.',
-  goal: 'After this session you can spot the vi chord by ear, play I–V–vi–IV and I–vi–IV–V, and know how vi fits into the key.',
+  goal: 'After this session you can spot the vi chord by ear, play I–V–vi–IV and I–vi–IV–V in G, and know how vi fits into the key.',
   needs: 'A guitar in tune. About 15 minutes.',
   recap: [
-    'I, IV, and V are the three major chords of a major key (G, C, D in G).',
+    'I, IV and V are the three major chords of a major key (G, C and D in G).',
     'Major chords sound bright and open; minor chords sound darker and reflective.',
     'Chords change on beat 1.',
   ],
@@ -14,41 +14,36 @@ export const en: SessionCopy = {
     listen: {
       title: 'Listen',
       body: [
-        'A song in a major key doesn’t have to stay bright all the time.',
-        'Many songs slip in one minor chord to give the melody a touch of sadness or reflection.',
-        'Listen to four bars in G. The first bar is always G (I). Exactly one of the next three bars is a minor chord: can you hear which bar it is?',
+        'A song in a major key does not have to stay bright all the time. Many songs slip in one minor chord to add a touch of sadness or warmth.',
+        'Below are four bars in G, with four downstrums per bar. Bar 1 is always G (I), and exactly one of bars 2, 3 or 4 is a minor chord.',
       ],
     },
     understand: {
       title: 'Understand',
       body: [
-        'Build a triad on degree 6 of the G major scale (E) and you get an E minor chord: Em.',
-        'Because it is minor, musicians write it in lowercase Roman numerals: vi.',
-        'Notice that Em (E–G–B) shares two notes with G (G–B–D). That is why vi feels like an alternate home: stable like the I chord, but sadder.',
-        'Together with I, IV, and V, vi is one of the most common minor chords in pop progressions (a major key also has minor chords on ii and iii—Am and Bm in G major).',
+        'Build a triad on degree 6 of the G major scale (E) and you get E minor: Em. Because it is minor, it is written in lowercase Roman numerals: vi.',
+        'Em (E–G–B) shares two notes with G (G–B–D). That is why vi feels almost like home—stable like I, but sadder.',
+        'Together with I, IV and V, vi is one of the most common chords in pop songs (a major key also has minor chords on ii and iii—Am and Bm in G).',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Play the four chords in G on your guitar: G (I), D (V), Em (vi), and C (IV) are all open chords you know.',
-        'In the first loop (I–V–vi–IV), the vi chord steps in right after the tension of V.',
-        'In the second loop (I–vi–IV–V), vi follows I immediately to create an emotional early lift.',
-        'Switch the key chip to D to hear the same numbers higher: I is D, V is A, IV is G, and vi is Bm. Because Bm is a barre chord (taught in session 14), listen to the app and follow the names on D rather than trying to barre Bm yet.',
+        'In G, all four chords—G (I), D (V), Em (vi) and C (IV)—are open chords you already know. Check each shape first, then play two classic four-bar progressions using D-D-D-DU.',
+        'Both loops stay in G so you can play every chord as an open shape. Other keys need a barre chord for vi (for example Bm in D, taught in session 14); to play these loops in another key today, put a capo on fret 2 and play the same G shapes to sound in A.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'Listen to a four-bar progression using chords I, IV, V, and vi.',
-        'Bar 1 is always I. Listen for where the minor colour appears: that is your vi chord.',
-        'Fill in all four bars and aim for three rounds right in a row.',
+        'Bar 1 is always I, and bars 2, 3 and 4 use I, IV, V or vi. Spot any darker minor bar first—that is vi—then listen for whether the bright bars rest at home (I), move away warmly (IV) or pull back (V).',
+        'Start in G and aim for three rounds right in a row. Then switch Key to D to hear the same numbers higher—in D, vi is Bm, and because this is an ear drill you only listen.',
       ],
     },
   },
   blocks: {
     minor: {
-      intro: 'Pop songs in a major key often bring in one minor chord to add feeling. Listen to four bars.',
+      intro: 'Use Hear first to hear the minor chord (Em) in bar 2, 3 or 4, then press Start for eight questions. Count 1 2 3 4 through each bar and aim for at least 6 of 8 right.',
       ask: 'Which bar has the minor chord?',
       answers: {
         '2': 'Bar 2',
@@ -56,25 +51,25 @@ export const en: SessionCopy = {
         '4': 'Bar 4',
       },
       right: 'Right: {answer}. The minor chord was {detail}.',
-      wrong: 'That was {answer}: {detail}. Hear the four bars again, with the minor chord held longer.',
+      wrong: 'That was {answer}: {detail}. Listen again—the minor chord is played as one held strum.',
     },
     family: {
-      intro: 'Look at the chords of G major. Chords 1, 4, 5 are major, while chord 6 is minor: Em, written as vi.',
+      intro: 'Click I (G) and then vi (Em) below to compare their sound and see G and B light up in both chords. Ignore ii, iii and vii° for now.',
     },
     shapes: {
-      intro: 'The four most popular chords in modern songs: G, D, Em, C (I, V, vi, IV). Click any chord to hear it.',
+      intro: 'Press Strum on each card to check G (I), D (V), Em (vi) and C (IV). Practise moving smoothly between D, Em and C before starting the loops.',
     },
     loopA: {
-      intro: 'Play I–V–vi–IV at 80 BPM. Notice how vi (Em) softens the progression between V (D) and IV (C).',
+      intro: 'Press Play, wait through the four-beat count-in, then strum I–V–vi–IV (G–D–Em–C) with D-D-D-DU (lower Tempo if 80 BPM is fast). Aim for two clean passes in a row, hearing Em soften the move between D and C.',
     },
     loopB: {
-      intro: 'Now try I–vi–IV–V. Play along in G with open chords; when you switch to D, listen to the app and follow the names (Bm is a barre chord taught in session 14).',
+      intro: 'Now try I–vi–IV–V (G–Em–C–D), where Em follows G right away. Press Play, wait for the count-in, and aim for two clean passes in a row.',
     },
     fill: {
-      intro: 'Four bars, bar 1 is always I. Listen, identify where the vi chord (and IV or V) lands, then check.',
+      intro: 'Press Start to hear four bars (lower Tempo if needed). Pick a Roman numeral for bars 2, 3 and 4—each chip strums its chord so you can check by ear—then press Check.',
       ask: 'Pick the chord for each bar',
-      allRight: 'All four bars right!',
-      someWrong: 'Some bars were different. Press Play again to compare.',
+      allRight: 'All four bars right.',
+      someWrong: 'Some bars were different. Press Play again to compare, then Next for a new round.',
     },
   },
   check: [
@@ -95,8 +90,8 @@ export const en: SessionCopy = {
     },
   ],
   canDo: [
-    'I can hear when a progression touches the vi chord.',
-    'I can play I–V–vi–IV and I–vi–IV–V in the key of G.',
+    'I can spot the vi chord by ear among I, IV and V.',
+    'I can play I–V–vi–IV and I–vi–IV–V cleanly in the key of G.',
     'I know that in the key of G, vi is Em.',
   ],
 };

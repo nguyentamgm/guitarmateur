@@ -24,8 +24,8 @@ export const theSixChord: Session = {
         in: { tonic: 'G', mode: 'major' },
         bars: [1, 5, 6, 4],
         bpm: 80,
-        keys: ['G', 'D'],
         pattern: 'D-D-D-DU',
+        countIn: true,
       },
       {
         kind: 'strumAlong',
@@ -33,8 +33,8 @@ export const theSixChord: Session = {
         in: { tonic: 'G', mode: 'major' },
         bars: [1, 6, 4, 5],
         bpm: 80,
-        keys: ['G', 'D'],
         pattern: 'D-D-D-DU',
+        countIn: true,
       },
     ],
     challenge: [

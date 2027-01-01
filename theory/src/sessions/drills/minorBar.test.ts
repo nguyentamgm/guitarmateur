@@ -115,4 +115,19 @@ describe('minorBar drill', () => {
       prev = q;
     }
   });
+
+  it('provides preview examples placing Em in bars 2, 3 and 4', () => {
+    for (const answer of minorBar.answers) {
+      const example = minorBar.examples?.[answer];
+      expect(example).toBeDefined();
+      expect(example!.events).toHaveLength(16);
+      const bars = [0, 4, 8, 12].map((i) => JSON.stringify(example!.events[i]!.midis));
+      expect(bars[0]).toBe(JSON.stringify(homeMidis));
+      const viIdx = Number(answer) - 1;
+      expect(bars[viIdx]).toBe(viMidisStr);
+      bars.forEach((m, idx) => {
+        if (idx !== viIdx) expect(majorMidiSets).toContain(m);
+      });
+    }
+  });
 });

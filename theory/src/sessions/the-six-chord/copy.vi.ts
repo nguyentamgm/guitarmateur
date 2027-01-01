@@ -3,10 +3,10 @@ import type { SessionCopy } from '../types';
 export const vi: SessionCopy = {
   title: 'Hợp âm trầm trong giọng trưởng: vi',
   summary: 'Làm quen với hợp âm vi — một hợp âm thứ thường gặp trong vòng pop — và lắng nghe cách nó làm dịu vòng hợp âm.',
-  goal: 'Sau buổi học này bạn có thể nhận ra hợp âm vi bằng tai, chơi I–V–vi–IV và I–vi–IV–V, và biết hợp âm vi nằm ở đâu trong giọng.',
+  goal: 'Sau buổi học này bạn có thể nhận ra hợp âm vi bằng tai, chơi I–V–vi–IV và I–vi–IV–V ở giọng G, và biết hợp âm vi nằm ở đâu trong giọng.',
   needs: 'Một cây đàn guitar đã lên dây chuẩn. Khoảng 15 phút.',
   recap: [
-    'I, IV và V là ba hợp âm trưởng của một giọng trưởng (G, C, D trong giọng G).',
+    'I, IV và V là ba hợp âm trưởng của một giọng trưởng (G, C và D trong giọng G).',
     'Hợp âm trưởng nghe sáng và mở; hợp âm thứ nghe trầm và lắng đọng hơn.',
     'Hợp âm đổi ở phách 1.',
   ],
@@ -14,41 +14,36 @@ export const vi: SessionCopy = {
     listen: {
       title: 'Lắng nghe',
       body: [
-        'Một bài hát ở giọng trưởng không nhất thiết lúc nào cũng phải tươi vui.',
-        'Nhiều bài hát đan cài một hợp âm thứ để giai điệu thêm chút lắng đọng và chiều sâu cảm xúc.',
-        'Hãy nghe bốn bar ở giọng G. Bar đầu tiên luôn là G (I). Đúng một trong ba bar tiếp theo là hợp âm thứ: bạn có nghe ra nó nằm ở bar nào không?',
+        'Một bài hát ở giọng trưởng không nhất thiết lúc nào cũng sáng. Nhiều bài đan cài một hợp âm thứ để thêm nét trầm và lắng đọng.',
+        'Bên dưới là bốn bar ở giọng G, mỗi bar bốn nhịp quạt xuống. Bar 1 luôn là G (I), và đúng một trong các bar 2, 3 hoặc 4 là hợp âm thứ.',
       ],
     },
     understand: {
       title: 'Hiểu',
       body: [
-        'Dựng một triad trên bậc 6 của scale G major (nốt E) và bạn có hợp âm E minor: Em.',
-        'Vì là hợp âm thứ, người chơi đàn viết nó bằng số La Mã chữ thường: vi.',
-        'Để ý rằng Em (E–G–B) chia sẻ hai nốt với G (G–B–D). Đó là lý do vi mang lại cảm giác gần như về nhà: êm dịu như hợp âm I, nhưng phảng phất nét buồn.',
-        'Cùng với I, IV và V, vi là một hợp âm thứ rất thường gặp trong các vòng pop (trong giọng trưởng còn có các hợp âm thứ khác là ii và iii—tức Am và Bm trong giọng G).',
+        'Dựng một triad trên bậc 6 của G major scale (nốt E), bạn được hợp âm E thứ: Em. Vì là hợp âm thứ, nó được viết bằng số La Mã chữ thường: vi.',
+        'Em (E–G–B) có chung hai nốt với G (G–B–D). Vì vậy vi nghe gần như về nhà—vững giống hợp âm I, nhưng trầm hơn.',
+        'Cùng với I, IV và V, vi là một trong những hợp âm thường gặp nhất trong nhạc pop (một giọng trưởng còn có hợp âm thứ ở ii và iii—tức Am và Bm trong giọng G).',
       ],
     },
     play: {
       title: 'Chơi đàn',
       body: [
-        'Chơi bốn hợp âm ở giọng G trên đàn của bạn: G (I), D (V), Em (vi) và C (IV) đều là hợp âm mở quen thuộc.',
-        'Trong vòng lặp đầu tiên (I–V–vi–IV), hợp âm vi xuất hiện ngay sau sức căng của V.',
-        'Trong vòng lặp thứ hai (I–vi–IV–V), vi đi liền sau I tạo nên bước chuyển cảm xúc sâu lắng ngay từ đầu.',
-        'Chuyển sang giọng D để nghe cùng các con số ở cao độ mới: I là D, V là A, IV là G và vi là Bm. Vì Bm là hợp âm chặn (dạy ở buổi 14), hãy nghe app phát và đọc tên hợp âm ở giọng D thay vì cố bấm chặn Bm ngay lúc này.',
+        'Ở giọng G, cả bốn hợp âm—G (I), D (V), Em (vi) và C (IV)—đều là open chord bạn đã biết. Kiểm tra từng shape trước, rồi chơi hai vòng bốn bar quen thuộc theo kiểu D-D-D-DU.',
+        'Cả hai vòng lặp đều giữ ở giọng G để bạn chơi trọn bằng open chord. Các giọng khác cần hợp âm chặn cho bậc vi (chẳng hạn Bm ở giọng D, dạy ở buổi 14); nếu muốn chơi ở giọng khác ngay hôm nay, hãy kẹp capo ở phím 2 và giữ nguyên các shape của giọng G để vang ra giọng A.',
       ],
     },
     challenge: {
       title: 'Thử thách',
       body: [
-        'Lắng nghe một vòng bốn bar sử dụng các hợp âm I, IV, V và vi.',
-        'Bar 1 luôn là I. Hãy chú ý lắng nghe màu sắc hợp âm thứ xuất hiện ở đâu: đó chính là hợp âm vi.',
-        'Điền đúng cả bốn bar và hướng tới mục tiêu làm đúng ba vòng liên tiếp.',
+        'Bar 1 luôn là I, còn bar 2, 3 và 4 dùng I, IV, V hoặc vi. Hãy bắt bar nghe trầm trước—đó là vi—rồi nghe xem các bar sáng hơn đang nghỉ ở nhà (I), đi xa êm dịu (IV) hay kéo về (V).',
+        'Bắt đầu ở giọng G và đặt mục tiêu đúng ba vòng liên tiếp. Sau đó đổi Giọng sang D để nghe cùng các số bậc ở cao độ cao hơn—trong giọng D, vi là Bm, và vì đây là bài luyện tai nên bạn chỉ cần nghe.',
       ],
     },
   },
   blocks: {
     minor: {
-      intro: 'Các bài pop ở giọng trưởng thường dùng một hợp âm thứ để thêm chiều sâu cảm xúc. Hãy nghe bốn bar.',
+      intro: 'Bấm Nghe mẫu trước để nghe hợp âm thứ (Em) nằm ở bar 2, 3 hoặc 4, rồi bấm Bắt đầu cho tám câu hỏi. Đếm 1 2 3 4 theo mỗi bar và đặt mục tiêu đúng ít nhất 6 / 8 câu.',
       ask: 'Bar nào có hợp âm thứ?',
       answers: {
         '2': 'Bar 2',
@@ -56,25 +51,25 @@ export const vi: SessionCopy = {
         '4': 'Bar 4',
       },
       right: 'Đúng: {answer}. Hợp âm thứ là {detail}.',
-      wrong: 'Đó là {answer}: {detail}. Hãy nghe lại bốn bar, với hợp âm thứ được ngân dài hơn.',
+      wrong: 'Đó là {answer}: {detail}. Nghe lại bốn bar—hợp âm thứ được quạt một lần ngân trọn bar.',
     },
     family: {
-      intro: 'Quan sát các hợp âm của giọng G major. Các hợp âm 1, 4, 5 là hợp âm trưởng, còn hợp âm 6 là hợp âm thứ: Em, viết là vi.',
+      intro: 'Bấm I (G) rồi bấm vi (Em) bên dưới để so tiếng hai hợp âm và thấy nốt G cùng nốt B sáng lên ở cả hai. Tạm bỏ qua ii, iii và vii°.',
     },
     shapes: {
-      intro: 'Bốn hợp âm phổ biến nhất trong âm nhạc hiện đại: G, D, Em, C (I, V, vi, IV). Bấm vào hợp âm bất kỳ để nghe thử.',
+      intro: 'Bấm Quạt trên từng thẻ để kiểm tra G (I), D (V), Em (vi) và C (IV). Tập chuyển mượt giữa D, Em và C trước khi bật vòng lặp.',
     },
     loopA: {
-      intro: 'Chơi I–V–vi–IV ở 80 BPM. Hãy lắng nghe cách vi (Em) làm dịu vòng hợp âm giữa V (D) và IV (C).',
+      intro: 'Bấm Phát, chờ một bar đếm vào 1 2 3 4 rồi quạt I–V–vi–IV (G–D–Em–C) theo kiểu D-D-D-DU (giảm Tempo nếu 80 BPM hơi nhanh). Nhắm chơi sạch hai vòng liên tiếp và nghe Em làm dịu đoạn nối giữa D và C.',
     },
     loopB: {
-      intro: 'Bây giờ thử I–vi–IV–V. Chơi theo giọng G bằng hợp âm mở; khi chuyển sang giọng D, hãy nghe app và đọc tên hợp âm (Bm là hợp âm chặn dạy ở buổi 14).',
+      intro: 'Bây giờ thử I–vi–IV–V (G–Em–C–D), nơi Em đi ngay sau G. Bấm Phát, chờ bar đếm vào và nhắm chơi sạch hai vòng liên tiếp.',
     },
     fill: {
-      intro: 'Bốn bar, bar 1 luôn là I. Lắng nghe, nhận biết vị trí của hợp âm vi (và IV hoặc V), rồi kiểm tra.',
+      intro: 'Bấm Bắt đầu để nghe bốn bar (giảm Tempo nếu cần). Chọn số La Mã cho bar 2, 3 và 4—mỗi nút sẽ quạt hợp âm đó để bạn dò bằng tai—rồi bấm Kiểm tra.',
       ask: 'Chọn hợp âm cho mỗi bar',
-      allRight: 'Cả bốn bar đều đúng!',
-      someWrong: 'Một số bar chưa đúng. Bấm Nghe lại để so sánh.',
+      allRight: 'Cả bốn bar đều đúng.',
+      someWrong: 'Một số bar chưa đúng. Bấm Nghe lại để so sánh, rồi bấm Tiếp theo cho vòng mới.',
     },
   },
   check: [
@@ -86,17 +81,17 @@ export const vi: SessionCopy = {
     {
       question: 'Trong giọng G, hợp âm vi là…',
       options: ['Em', 'Am', 'Bm'],
-      why: 'Đếm sáu bậc của scale G major (G, A, B, C, D, E) cho ra E: hợp âm vi là Em.',
+      why: 'Đếm sáu bậc của G major scale (G, A, B, C, D, E) cho ra E: hợp âm vi là Em.',
     },
     {
       question: 'Vòng bốn hợp âm I–V–vi–IV nổi tiếng vì hợp âm vi…',
-      options: ['thêm nét lắng đọng vào giọng trưởng.', 'đổi hẳn bài hát sang giọng thứ.', 'luôn bắt buộc phải bấm chặn.'],
+      options: ['thêm nét lắng đọng vào giọng trưởng.', 'đổi hẳn bài hát sang giọng thứ.', 'luôn phải bấm bằng hợp âm chặn.'],
       why: 'Hợp âm vi mang lại sự tương phản cảm xúc sâu lắng trước khi IV và V nâng âm nhạc quay về nhà.',
     },
   ],
   canDo: [
-    'Tôi có thể nghe ra khi nào một vòng hợp âm đi qua hợp âm vi.',
-    'Tôi có thể chơi I–V–vi–IV và I–vi–IV–V ở giọng G.',
+    'Tôi có thể nhận ra hợp âm vi bằng tai giữa I, IV và V.',
+    'Tôi có thể chơi sạch I–V–vi–IV và I–vi–IV–V ở giọng G.',
     'Tôi biết trong giọng G, hợp âm vi là Em.',
   ],
 };

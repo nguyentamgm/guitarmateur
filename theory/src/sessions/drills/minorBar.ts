@@ -1,4 +1,4 @@
-import { chordSymbol, diatonicChords, parseNote } from '../../core/music';
+import { chordSymbol, diatonicChords, parseNote, type Chord } from '../../core/music';
 import { strummed, type Sound, type SoundEvent } from '../sound';
 import { chordShape, shapeMidis } from '../voicing';
 import type { Drill, DrillQuestion } from './types';
@@ -9,14 +9,39 @@ export type MinorBarAnswer = (typeof ANSWERS)[number];
 const TONIC = parseNote('G');
 const DIATONIC = diatonicChords({ tonic: TONIC, mode: 'major' }).map((d) => d.chord);
 const HOME = DIATONIC[0]!;
+const IV_CHORD = DIATONIC[3]!;
+const V_CHORD = DIATONIC[4]!;
 const VI_CHORD = DIATONIC[5]!;
 const OTHER_DEGREES = [1, 4, 5] as const;
 
 const pick = <T>(items: readonly T[], random: () => number): T =>
   items[Math.min(items.length - 1, Math.floor(random() * items.length))]!;
 
+function fourBarSound(barsChords: readonly Chord[], holdBarIdx?: number): Sound {
+  const events: SoundEvent[] = [];
+  for (let barIdx = 0; barIdx < barsChords.length; barIdx++) {
+    const midis = shapeMidis(chordShape(barsChords[barIdx]!));
+    if (barIdx === holdBarIdx) {
+      events.push(strummed(midis, barIdx * 4, 4));
+    } else {
+      for (let beat = 0; beat < 4; beat++) {
+        events.push(strummed(midis, barIdx * 4 + beat, 1));
+      }
+    }
+  }
+  return { bpm: 85, events };
+}
+
+// Worked-example previews in G with vi (Em) in bar 2, 3 or 4.
+const EXAMPLES: Readonly<Record<MinorBarAnswer, Sound>> = {
+  '2': fourBarSound([HOME, VI_CHORD, IV_CHORD, V_CHORD]),
+  '3': fourBarSound([HOME, V_CHORD, VI_CHORD, IV_CHORD]),
+  '4': fourBarSound([HOME, IV_CHORD, V_CHORD, VI_CHORD]),
+};
+
 export const minorBar: Drill = {
   answers: ANSWERS,
+  examples: EXAMPLES,
   next(random: () => number, previous?: DrillQuestion): DrillQuestion {
     const availableAnswers =
       previous && previous.run === 2
@@ -39,42 +64,10 @@ export const minorBar: Drill = {
       }
     }
 
-    const soundEvents: SoundEvent[] = [];
-    const compareEvents: SoundEvent[] = [];
-
-    for (let barIdx = 0; barIdx < 4; barIdx++) {
-      const chord = barsChords[barIdx]!;
-      const midis = shapeMidis(chordShape(chord));
-
-      // Sound: four down strums per bar
-      for (let beat = 0; beat < 4; beat++) {
-        soundEvents.push(strummed(midis, barIdx * 4 + beat, 1));
-      }
-
-      // Compare: same bars with the vi bar played as one held strum
-      if (barIdx === viBarIdx) {
-        compareEvents.push(strummed(midis, barIdx * 4, 4));
-      } else {
-        for (let beat = 0; beat < 4; beat++) {
-          compareEvents.push(strummed(midis, barIdx * 4 + beat, 1));
-        }
-      }
-    }
-
-    const sound: Sound = {
-      bpm: 85,
-      events: soundEvents,
-    };
-
-    const compare: Sound = {
-      bpm: 85,
-      events: compareEvents,
-    };
-
     return {
       answer,
-      sound,
-      compare,
+      sound: fourBarSound(barsChords),
+      compare: fourBarSound(barsChords, viBarIdx),
       detail: chordSymbol(VI_CHORD),
       chord: VI_CHORD,
       run,
