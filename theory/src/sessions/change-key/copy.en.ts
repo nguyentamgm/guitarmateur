@@ -7,7 +7,7 @@ export const en: SessionCopy = {
   goal: 'After this session you can move a I–IV–V song to the keys of G, D and A, and use a capo to reach other keys.',
   needs: 'A guitar in tune. About 15 minutes.',
   recap: [
-    'I, IV and V and what each does: I is home, V pulls home, IV moves away.',
+    'I, IV and V and what each does: I sounds like home, V pulls home, IV moves away.',
     'In the key of G they are G, C and D.',
     'You found the chords of two tunes using them.',
   ],
@@ -15,57 +15,60 @@ export const en: SessionCopy = {
     listen: {
       title: 'Listen',
       body: [
-        'Play both rows. It is the same progression: one is just higher.',
-        'What stayed the same? The numbers.',
+        'A song can sit too high or too low for a singer, so guitarists move the whole progression to another key.',
+        'Below is the same four-bar progression in two keys: G and D.',
       ],
     },
     understand: {
       title: 'Understand',
       body: [
-        'To change key (to transpose), keep the numbers and start from another root.',
-        'The table gives I, IV, V in four keys. For the C row, listen to the app and read the chord names: C needs the F chord, which is a barre chord taught in session 14, so you do not need to play F on guitar yet.',
-        'On guitar, you can already play the progressions in G, D and A with familiar open chords. A capo is a clamp across one fret; it raises every open chord by that many semitones—play the shapes of G with a capo on fret 2 and the song sounds in A.',
+        'To change key (to transpose), keep the Roman numerals and start from a new root.',
+        'You can already play G, D and A with open chords. For the C row, just listen and read the chord names: C needs F, a barre chord taught in session 14, so you do not need to play it yet.',
+        'Another way is a capo—a clamp placed across one fret. It raises every open shape by one semitone per fret, so familiar shapes sound in higher keys.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Two new shapes, A and E (you met E in session 1); D you know.',
-        'Then the same loop in G, D and A: switch key with the chips.',
+        'To play I–IV–V in G, D and A without a capo, you only need one new open shape: A. You already know G, C and D, and you met E in session 1.',
+        'Learn the A shape first, check that A, D and E ring cleanly, then play the same four-bar loop in all three keys.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'The tune from the last session, now in D, then in A.',
-        'Fill the slots from the numbers you remember, not by trial.',
+        'In session 8 you worked out Twinkle Twinkle Little Star in G. Now move the same 12-bar tune to D and A.',
+        'Because the Roman numerals never change when a song moves key, fill the slots from the I, IV and V pattern you remember instead of guessing chord by chord.',
       ],
     },
   },
   blocks: {
     same: {
-      intro: 'Listen to the same progression in two different keys. Compare how both rows sound.',
+      intro:
+        'Press Play on Key of G and let all four bars finish, then press Play on Key of D. Listen for how both rows move in the same way, just starting higher.',
       caption:
-        'Play both rows. It is the same progression: one is just higher. What stayed the same? The numbers.',
+        'The chord names changed (G–C–D–G became D–G–A–D), but the Roman numerals I–IV–V–I and the pull back to I stayed the same.',
     },
     table: {
       intro:
-        'To change key (to transpose), keep the numbers and start from another root. The table gives I, IV, V in four keys.',
-      caption: 'Play the shapes of G with a capo on fret 2 and the song sounds in A.',
+        'Press Play on each row to hear I–IV–V–I in G, D, A and C. Then check the capo table below to see which key G shapes sound in on frets 1 to 5.',
+      caption:
+        'Example: with a capo on fret 2, G shapes (G, C, D) sound two semitones higher—in A (A, D, E). Put the capo on fret 5 and the same shapes sound in C without needing F.',
     },
     shapes: {
       intro:
-        'Two new shapes to learn: A and E. Together with D, they form the I, IV and V chords of A major.',
+        'Press Strum on each card for I, IV and V in A major. For A, mute string 6 (×), leave string 5 open for the root (1), and fret strings 4, 3 and 2 on fret 2; strum each chord slowly until every note rings clearly.',
     },
     keys: {
-      intro: 'Play the same loop in G, D and A. Switch key with the chips and keep the rhythm steady.',
+      intro:
+        'Press Play, wait through the four-beat count-in, and strum I–IV–V–I with D-D-D-DU (lower Tempo if 80 BPM feels fast). Aim for two clean loops in G, then switch Key to D (D–G–A–D) and A (A–D–E–A).',
     },
     moved: {
       intro:
-        'Twinkle Twinkle Little Star in D, then A. Fill the slots from the numbers you remember, not by trial.',
+        'Start in D: press Play tune if you need a reminder, click the chord buttons to fill all 24 slots, then press Play and Check. Once every slot is right, switch Key to A—your numerals stay and turn into A, D and E—press Play and strum along on guitar in both D and A.',
       ask: 'Pick a chord for each slot',
       result: '{right} of {total} slots right.',
-      allRight: 'All right: the tune works in D and in A using the same numbers!',
+      allRight: 'All right: the same Roman numerals work in both D and A.',
     },
   },
   check: [
@@ -86,8 +89,8 @@ export const en: SessionCopy = {
     },
   ],
   canDo: [
-    'I can play I–IV–V–I in G, D and A.',
-    'I moved the tune to D and A without looking anything up.',
-    'I can say what a capo on fret 2 does.',
+    'I can play I–IV–V–I cleanly in G, D and A.',
+    'I moved Twinkle Twinkle Little Star to D and A using the same Roman numerals.',
+    'I can say what a capo on fret 2 does to G shapes.',
   ],
 };
