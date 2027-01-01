@@ -13,53 +13,59 @@ export const en: SessionCopy = {
     listen: {
       title: 'Listen',
       body: [
-        'The first chord and lead note establish the key. When the second chord arrives, listen to the lead. Does it move to the new chord’s third, or stay on the key’s root?',
+        'Each clip strums two dominant 7 chords (I7 then IV7) with one long lead note held over each chord. The first note is the key’s root. When the second chord arrives, listen to whether the lead drops down to the new chord’s 3rd or stays on the same pitch.',
       ],
     },
     understand: {
       title: 'Understand',
       body: [
-        'The third and seventh are guide tones. They help your ear recognise the chord. Take the root, third and ♭7 from familiar dominant 7 chords and put them on the three thinnest strings. Listen to the middle voice of the two shapes below.',
+        'The 3rd and 7th of a chord are its guide tones: they spell out the chord change more clearly than the root or 5th. Inside box 1 of the A minor blues scale, the major 3rds of A7, D7 and E7 are missing, so the line below uses each chord’s ♭7 instead.',
+        'To get the major 3rd of D7 (F♯), you only need a one-fret step outside box 1. The two three-note shapes below put root, 3rd and ♭7 on strings 3, 2 and 1 so you can hear string 2 step down from G (♭7 of A7) to F♯ (3rd of D7).',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Start the shuffle in A. On string 2, sing and play G at fret 8 over A7. Land one fret lower, on F♯, on beat 1 of D7 in bar 5. Say the roles as you play: ♭7 of A7, then 3 of D7. Try another pass holding A at fret 5 on string 1 across the change and compare how clearly each line points to D7.',
+        'Start the A shuffle backing. In bar 4 (A7), play and sing G at fret 8 on string 2 (the ♭7 of A7). On beat 1 of bar 5 (D7), step one fret lower to F♯ at fret 7 on string 2 (the 3rd of D7) and let it ring. Rest through bars 6–12—or catch F♯ again on beat 1 of bar 10—until you land cleanly two choruses in a row.',
+        'On the next pass, hold A at fret 5 on string 1 across bars 4 and 5 instead, and compare how much more clearly G → F♯ announces D7.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'Use the A backing in Play again. End a short lick with E on beat 3 and G on beat 4 of bar 4, then F♯ on beat 1 of bar 5. Stay on string 2 at frets 5, 8 and 7. Repeat in the next chorus and sing F♯ before you play it. Try the ii–V–I below once you can hear the A blues change.',
+        'Scroll back to the A backing in Play. Stay on string 2 to end a short phrase across the change: play E (fret 5) on beat 3 and G (fret 8) on beat 4 of bar 4, then land on F♯ (fret 7) on beat 1 of bar 5 and let it ring. Sing F♯ before you play it, and aim for two clean choruses in a row.',
+        'Once you can hear and hit the A blues change, try the optional C major ii–V–I below to use the same one-fret ♭7 → 3rd move in a new setting.',
       ],
     },
   },
   blocks: {
     third: {
       intro:
-        'Both versions use the same chords. Focus on the lead note as the second chord starts.',
-      ask: 'What happened to the lead note at the chord change?',
-      answers: { third: 'Moved to the new chord’s third', root: 'Stayed on the key’s root' },
-      right: 'Yes. At {detail} the lead {answer}.',
-      wrong: 'At {detail} the lead {answer}. Hear the other landing first, then the original.',
+        'Keep Key on A (A7 → D7) and press both buttons under Hear first before pressing Start. Use Play again anytime, and aim for at least 6 of 8 right on the first try in A before trying another key or All.',
+      ask: 'At the chord change, did the lead move to the new chord’s 3rd or stay on the key’s root?',
+      answers: { third: 'Moved to the 3rd', root: 'Stayed on the root' },
+      right: 'Yes. On {detail}: {answer}.',
+      wrong: 'On {detail}: {answer}. Compare: {other} first, then {answer}.',
     },
     guide: {
       intro:
-        'Play the line in the 12-bar blues scene. Its targets come from the current scale, so listen to how its seventh can help outline a chord change.',
+        'Keep Backing on 12-bar blues in A with Play the line On, then press Play the backing. Watch the line move between each chord’s ♭7 (G on A7, C on D7, D on E7). Switch Play the line Off once to try playing those targets yourself.',
     },
-    one: { intro: 'Strum this three-note A7. Sing G, the ♭7 that sounds on string 2 at fret 8.' },
+    one: {
+      intro:
+        'Press Strum to hear this three-note A7 on strings 3–2–1 (frets 6–8–5; strings 6–4 muted). Tap the ♭7 dot at fret 8 on string 2 to hear and sing G alone.',
+    },
     four: {
       intro:
-        'Strum this three-note D7. Sing F♯, the 3 on string 2 at fret 7. Alternate the two shapes and listen for the middle voice moving down a half step.',
+        'Press Strum to hear this three-note D7 on strings 3–2–1 (frets 7–7–8), and tap the 3 dot at fret 7 on string 2 to sing F♯. Alternate both shapes and listen for string 2 dropping one semitone from G to F♯.',
     },
     blues: {
       intro:
-        'Watch the marked 3rds and 7ths change with the backing. Tap the target dots to hear them. F♯ is outside A minor pentatonic, and the neck adds it at fret 7 on string 2 as a third of D7.',
+        'Keep Key on A (lower Tempo to 65–70 BPM if 80 BPM feels fast) and press Play. Marked target dots show each bar’s 3rds and ♭7s as the chord changes: F♯ (outside the A minor blues box) appears at fret 7 on string 2 once bar 5 (D7) arrives. Tap any dot to hear it, and try E or G once A feels steady.',
     },
     jazz: {
       intro:
-        'Optional ii–V–I in C: the backing here plays Dm–G7–C–C. When bar 2 reaches G7, find B at fret 7 on string 1 (3rd) and F at fret 6 on string 2 (♭7). Play F on beat 1 of G7, then drop one fret to E (3rd of C) when C arrives.',
+        'Optional ii–V–I in C (Dm–G7–C–C): lower Tempo if 88 BPM feels fast and press Play. When bar 2 reaches G7, spot B at fret 7 on string 1 (3rd) and F at fret 6 on string 2 (♭7). Play F on beat 1 of bar 2 (G7), then drop one fret to fret 5 on string 2 (E, 3rd of C) on beat 1 of bar 3.',
     },
   },
   check: [
@@ -80,7 +86,8 @@ export const en: SessionCopy = {
     },
   ],
   canDo: [
-    'I can sing G–F♯ and play it on string 2 as A7 changes to D7.',
-    'I can lead into F♯ with E and G and reach it on beat 1 of D7.',
+    'I can hear whether a lead note moves to the new chord’s 3rd or stays on the key’s root when I7 changes to IV7.',
+    'I can sing G–F♯ and play it on string 2 (frets 8–7) on beat 1 as A7 changes to D7.',
+    'I can lead into F♯ with E (beat 3) and G (beat 4) of bar 4 on string 2 and land cleanly on beat 1 of D7.',
   ],
 };
