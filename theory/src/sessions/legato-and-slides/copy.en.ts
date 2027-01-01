@@ -13,60 +13,62 @@ export const en: SessionCopy = {
     listen: {
       title: 'Listen',
       body: [
-        'Listen to how the second pitch arrives. A separately picked note has a fresh attack. Legato joins the two notes with a quick change of pitch. A slide lets you hear the pitch move between the frets.',
+        'Two notes on the same string can connect in three ways, going up or down. Two separate picks give the second note a fresh attack. Legato (a hammer-on going up or a pull-off going down) switches pitch cleanly without a second pick. A slide lets you hear the pitch glide through the space between the frets.',
       ],
     },
     understand: {
       title: 'Understand',
       body: [
-        'On string 1, pick frets 5 and 8 separately. Then try 5h8. Pick fret 5 once and bring your little finger down firmly at fret 8 to sound the second note. This is a hammer-on, marked h.',
-        'For 8p5, hold fret 5 before picking fret 8. Pull your little finger slightly across the string as you lift it so fret 5 sounds. That is a pull-off, marked p. For a slide, marked / here, keep your finger pressing the string as you move it along the neck. The ~ marks vibrato on a held note.',
+        'On string 1, hold fret 5 with your index finger and pick frets 5 and 8 separately first. Then try 5h8: pick fret 5 once and bring your little finger down firmly just behind fret 8 to sound the second note. This is a hammer-on, marked h.',
+        'For 8p5, keep your index finger on fret 5 before picking fret 8 with your little finger. Pull your little finger slightly downward across the string as you release it — do not just lift straight up — so fret 5 rings out. This is a pull-off, marked p.',
+        'For a slide (marked /), press fret 5 with your index finger, pick once, and keep steady pressure on the string as you glide up to fret 8. Hold fret 8 and add the small, even vibrato from the last session, marked ~.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Start the backing in A minor. On string 1, play 5h8 on beats 1 and 2 and 8p5 on beats 3 and 4. Leave the next bar free to listen. When Dm arrives, pick fret 5 and slide to fret 8. Hold the last note, then try a small vibrato.',
+        'Press Play on the A minor backing at 80 BPM (drag Tempo slower if it feels rushed). In bar 1 on Am, play on string 1: pick fret 5 on beat 1, hammer on to fret 8 on beat 2, pick fret 8 on beat 3, and pull off to fret 5 on beat 4. Leave bar 2 open to listen.',
+        'When Dm arrives in bar 3, pick fret 5 on beat 1, slide to fret 8 on beat 2, and hold with a small vibrato through beats 3 and 4. Use bar 4 to rest and place your index finger back on fret 5. Once you get two clean four-bar loops in a row, try moving the same pattern to D or G.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'Listen to the full tab, then play it slowly on your guitar. Use one pick stroke at the start of each pair. Listen for two clear pitches on each pair and a smooth move on the slide.',
+        'Now join both halves with no empty bar in between. Press Play the tab to hear the two-bar phrase, practise it slowly on your guitar, then play along until you get two clean passes in a row: one pick stroke per pair, the second note clear, and a smooth slide into fret 8 before the vibrato starts.',
       ],
     },
   },
   blocks: {
     articulation: {
       intro:
-        'The two notes are on one string. Listen for a second pick attack, a sudden change of pitch, or the glide between the notes.',
+        'Use Hear first to compare all three on the same two notes, then press Start for an 8-question round. Aim for 6 or more right on the first try.',
       ask: 'How were the two notes played?',
       answers: { picked: 'Two separate picks', legato: 'Hammer-on or pull-off', slide: 'Slide' },
       right: 'Yes. {answer}.',
-      wrong: 'You heard {answer}. Listen to the same example played slower.',
+      wrong: 'That was {answer}. Listen to the same pair played slower.',
     },
     techniques: {
       intro:
-        'Choose Hammer-on and press Play. The diagram uses frets 5 and 7 on string 3. Choose Pull-off to hear the same pair in reverse. The Slide example uses frets 5 and 7 on string 4. Watch the pitch curve on each example, then choose Vibrato to hear it on a held note.',
+        'Keep Key on A. Hammer-on is already selected: press Play to hear 5h7 on string 3 and see the pitch curve jump straight up. Try Pull-off (7p5, sharp step down), Slide (5/7 on string 4, smooth ramp) and Vibrato (7~, even wave). If 5h8 feels like a stretch on string 1, warm up on 5h7 and 7p5 on string 3 with your index and ring fingers.',
     },
     backing: {
       intro:
-        'Use the highlighted bars to tell when Am changes to Dm. The same fret pair works in both parts of the exercise.',
+        'Watch the highlighted bar to catch the change to the iv chord in bar 3. Stay on string 1 in box 1 for each key: frets 5 and 8 in A, 3 and 6 in G, or 10 and 13 in D.',
     },
     tab: {
       intro:
-        'All six notes are on string 1. Play 5h8, then 8p5, then pick fret 5 and slide to fret 8. Hold fret 8 and let the vibrato start after the slide arrives.',
+        'All six notes are on string 1: 5h8 and 8p5 in bar 1, then straight into 5/8~ in bar 2. Click any tab number to check its pitch, or press Play the tab to hear the full phrase.',
       label: 'Tab for the hammer-on, pull-off and slide phrase',
       play: 'Play the tab',
     },
     echo: {
       intro:
-        'For extra practice, listen to a short new phrase and echo it on the diagram. Try it on your guitar too. Connect a pair when both notes are on the same string.',
+        'For extra ear practice, press Start to hear a three-note phrase in A minor pentatonic box 1. The first note is already marked on the neck; tap the other two notes to finish the phrase, then play it on guitar and connect any two notes on the same string with a hammer-on, pull-off or slide.',
       ask: 'Can you find the rest of the phrase in box 1?',
-      right: 'You found the note. Keep going, or choose Next when the phrase is complete.',
+      right: 'Right note. Keep going, or press Next when the phrase is complete.',
       higher: 'Listen for a higher pitch.',
       lower: 'Listen for a lower pitch.',
-      done: 'You echoed four phrases. Try connecting two notes on your guitar.',
+      done: 'You echoed four phrases. Play one on your guitar and connect any two notes on the same string.',
     },
   },
   check: [
@@ -99,7 +101,7 @@ export const en: SessionCopy = {
     },
   ],
   canDo: [
-    'I can recognise the sound of two picks, a hammer-on or pull-off, and a slide.',
-    'I can play the tab with one pick attack per pair and make both notes of each pair sound clearly.',
+    'I can tell apart two separate picks, a hammer-on or pull-off, and a slide by ear.',
+    'I can play 5h8, 8p5 and 5/8~ on string 1 with one pick stroke per pair and both notes sounding clearly.',
   ],
 };

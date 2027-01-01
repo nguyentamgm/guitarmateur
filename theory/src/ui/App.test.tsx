@@ -2135,6 +2135,8 @@ describe('Theory app', () => {
       const { player, plucked } = fakePlayer();
       render('/theory/s/legato-and-slides', player);
       expect(container.querySelector('h1')?.textContent).toBe('Legato and slides');
+      const listen = container.querySelector('#listen')!;
+      expect(listen.textContent).toContain('Hear first');
       const challenge = container.querySelector('#challenge')!;
       const marks = [...challenge.querySelectorAll('.tab [role="button"]')].map((note) => note.textContent);
       expect(marks).toEqual(['5', 'h8', '8', 'p5', '5', '/8~']);

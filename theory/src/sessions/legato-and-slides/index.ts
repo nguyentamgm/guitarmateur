@@ -32,7 +32,8 @@ export const legatoAndSlides: Session = {
         style: 'rock',
         bpm: 80,
         scale: 'minorPentatonic',
-        keys: ['A', 'E', 'D'],
+        // Every key here starts box 1 on a fretted note so slides work on string 1.
+        keys: ['A', 'G', 'D'],
       },
     ],
     challenge: [
