@@ -1,6 +1,6 @@
 import { choice, int } from '@shared/core/rng';
-import { midiAt, pitchAtPos, powerChord } from '../../core/fretboard';
-import { format } from '../../core/music';
+import { homeFret, midiAt, pitchAtPos, powerChord } from '../../core/fretboard';
+import { format, parseNote } from '../../core/music';
 import { then, type Sound } from '../sound';
 import type { Drill } from './types';
 
@@ -17,8 +17,20 @@ function hearPair(low: number, high: number): Sound {
   };
 }
 
+// Worked-example preview from A at string 6 fret 5.
+const [exampleLow, exampleFifth, exampleOctave] = powerChord({
+  string: 6,
+  fret: homeFret(parseNote('A')),
+})!.map(midiAt);
+
+const EXAMPLES: Readonly<Record<(typeof answers)[number], Sound>> = {
+  octave: hearPair(exampleLow!, exampleOctave!),
+  fifth: hearPair(exampleLow!, exampleFifth!),
+};
+
 export const octaveOrFifth: Drill = {
   answers,
+  examples: EXAMPLES,
   next(random, previous) {
     const answer = choice(
       random,
@@ -30,11 +42,13 @@ export const octaveOrFifth: Drill = {
     const octaveSound = hearPair(low!, octave!);
     const sound = answer === 'octave' ? octaveSound : fifthSound;
     const other = answer === 'octave' ? fifthSound : octaveSound;
+    const otherAnswer = answer === 'octave' ? 'fifth' : 'octave';
     return {
       answer,
       sound,
       compare: then(other, sound),
       detail: format(pitchAtPos(root)),
+      vars: { other: otherAnswer },
       run: previous?.answer === answer ? (previous.run ?? 1) + 1 : 1,
     };
   },
