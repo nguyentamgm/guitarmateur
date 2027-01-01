@@ -4,9 +4,21 @@ import { meter } from './meter';
 import type { DrillQuestion } from './types';
 
 describe('meter drill', () => {
+  it('exposes preview examples for both meters with matching accents', () => {
+    expect(meter.examples).toBeDefined();
+    expect(Object.keys(meter.examples!).sort()).toEqual(['four', 'three']);
+    expect(
+      meter.examples!.three!.events.filter((e) => e.click === 'accent').map((e) => e.at),
+    ).toEqual([0, 3, 6, 9]);
+    expect(
+      meter.examples!.four!.events.filter((e) => e.click === 'accent').map((e) => e.at),
+    ).toEqual([0, 4, 8]);
+  });
+
   it('accented clicks are 3 beats apart for three and 4 for four', () => {
     const qThree = meter.next(() => 0.1);
     expect(qThree.answer).toBe('three');
+    expect(qThree.vars).toEqual({ other: 'four' });
     const threeAccents = qThree.sound.events
       .filter((e) => e.click === 'accent')
       .map((e) => e.at);
@@ -17,6 +29,7 @@ describe('meter drill', () => {
 
     const qFour = meter.next(() => 0.9);
     expect(qFour.answer).toBe('four');
+    expect(qFour.vars).toEqual({ other: 'three' });
     const fourAccents = qFour.sound.events
       .filter((e) => e.click === 'accent')
       .map((e) => e.at);
