@@ -36,3 +36,14 @@ it('compares a repeated motif with a continuous line in the same three-bar windo
   );
   expect(new Set(figures).size).toBe(figures.length);
 });
+
+it('exposes per-key preview examples and honours a chosen key', () => {
+  expect(motifOrNoodling.keys?.[0]).toBe('A');
+  const dExamples = motifOrNoodling.examplesFor?.('D');
+  const dLead = dExamples?.motif?.events.filter((event) => !event.mute);
+  expect(dLead?.map((event) => event.midis?.[0])).toEqual([50, 53, 57, 50, 53, 57, 50, 53, 50]);
+  expect(dExamples?.noodling?.events.filter((event) => !event.mute)).toHaveLength(24);
+
+  const dQuestion = motifOrNoodling.next(() => 0.9, undefined, { key: 'D' });
+  expect(dQuestion).toMatchObject({ answer: 'noodling', detail: 'D' });
+});

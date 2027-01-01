@@ -2314,6 +2314,16 @@ describe('Theory app', () => {
       const { player, plucked, clicks } = fakePlayer();
       render('/theory/s/phrasing-and-motifs', player);
       expect(container.querySelector('h1')?.textContent).toBe('Phrasing and motifs');
+      const listen = container.querySelector('#listen')!;
+      expect(listen.textContent).toContain('Hear first');
+      click(
+        [...listen.querySelectorAll('button')].find(
+          (b) => b.textContent === 'Motif with a changed ending',
+        )!,
+      );
+      expect(plucked.length).toBeGreaterThan(9);
+      plucked.length = 0;
+
       expect(container.querySelector('#play [aria-label^="F, fret 8, string 5"]')).not.toBeNull();
       click(button('Hear the motif'));
       act(() => vi.advanceTimersByTime(11_000));
