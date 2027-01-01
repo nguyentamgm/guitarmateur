@@ -2345,6 +2345,13 @@ describe('Theory app', () => {
       render('/theory/s/three-notes-per-string', player);
       expect(container.querySelector('h1')?.textContent).toBe('Three notes per string');
       const listen = container.querySelector('#listen')!;
+      expect(listen.textContent).toContain('Hear first');
+      click(
+        [...listen.querySelectorAll('button')].find((b) => b.textContent === 'Two eighth notes')!,
+      );
+      expect(pluck).toHaveBeenCalledTimes(8);
+      pluck.mockClear();
+
       click([...listen.querySelectorAll('button')].find((control) => control.textContent === 'Play')!);
       act(() => vi.advanceTimersByTime(5_700));
       // The rock backing uses mute(), so these plucks are the lead line.
