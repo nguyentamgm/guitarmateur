@@ -40,6 +40,8 @@ import {
 export const BARRE_FRETS = 15;
 /** The variants both shapes cover (their open templates exist). */
 export const VARIANTS: readonly ChordId[] = ['major', 'minor', 'dom7', 'm7', 'maj7', 'sus4'];
+/** Variants taught in the barre-chords session (major and minor only). */
+export const SESSION_VARIANTS: readonly ChordId[] = ['major', 'minor'];
 
 /** The 12 roots, C to B, named as major keys are. */
 export const ROOTS: readonly NoteName[] = [...MAJOR_KEY_TONICS].sort((a, b) => pc(a) - pc(b));

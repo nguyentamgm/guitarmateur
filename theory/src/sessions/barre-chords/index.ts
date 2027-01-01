@@ -19,7 +19,15 @@ export const barreChords: Session = {
     play: [
       { kind: 'chords', key: 'inF', in: { tonic: 'F', mode: 'major' }, chords: [1, 4, 5] },
       { kind: 'chords', key: 'bm', in: { tonic: 'D', mode: 'major' }, chords: [6] },
-      { kind: 'strumAlong', key: 'loop', in: { tonic: 'F', mode: 'major' }, bars: [1, 4, 5, 1], bpm: 70, keys: ['F', 'Bb'] },
+      {
+        kind: 'strumAlong',
+        key: 'loop',
+        in: { tonic: 'F', mode: 'major' },
+        bars: [1, 4, 5, 1],
+        bpm: 70,
+        keys: ['F', 'Bb'],
+        countIn: true,
+      },
     ],
     challenge: [
       {
@@ -31,9 +39,10 @@ export const barreChords: Session = {
         keys: ['F', 'Bb', 'Eb'],
         numeralsOnly: true,
         pattern: 'D-D-D-DU',
+        countIn: true,
       },
     ],
   },
-  checkAnswers: [0, 0, 0],
+  checkAnswers: [0, 1, 2],
   copy: { en, vi },
 };

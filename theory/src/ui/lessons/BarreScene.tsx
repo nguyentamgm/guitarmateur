@@ -8,6 +8,7 @@ import {
   PROGRESSION_KEYS,
   PROGRESSION_TONIC,
   ROOTS,
+  SESSION_VARIANTS,
   VARIANTS,
   barreView,
   chordPath,
@@ -34,14 +35,22 @@ import { STRUM_LOOP_BPM, useStrumLoop } from '../useBacking';
 import { useStrum } from '../useStrum';
 import { useLastTempo } from '../useStoredTempo';
 
-export function BarreScene({ step, copy }: { step: StepId; copy: SceneCopy }) {
+export function BarreScene({
+  step,
+  copy,
+  inSession = false,
+}: {
+  step: StepId;
+  copy: SceneCopy;
+  inSession?: boolean;
+}) {
   switch (step) {
     case 'slide':
       return <SlideScene copy={copy} />;
     case 'eShape':
-      return <ShapeScene copy={copy} shape="E" defaultRoot="G" />;
+      return <ShapeScene copy={copy} shape="E" defaultRoot="G" inSession={inSession} />;
     case 'aShape':
-      return <ShapeScene copy={copy} shape="A" defaultRoot="C" />;
+      return <ShapeScene copy={copy} shape="A" defaultRoot="C" inSession={inSession} />;
     case 'find':
       return <FindScene copy={copy} />;
     case 'changes':
@@ -106,12 +115,23 @@ function SlideScene({ copy }: { copy: SceneCopy }) {
 
 // --- Steps 2 and 3 ---
 
-function ShapeScene({ copy, shape, defaultRoot }: { copy: SceneCopy; shape: BarreShape; defaultRoot: string }) {
+function ShapeScene({
+  copy,
+  shape,
+  defaultRoot,
+  inSession = false,
+}: {
+  copy: SceneCopy;
+  shape: BarreShape;
+  defaultRoot: string;
+  inSession?: boolean;
+}) {
   const strum = useStrum();
   const g = useNeckGeometry(BARRE_FRETS, { fretWidth: 46 });
   const [root, setRoot] = useState(defaultRoot);
   const [id, setId] = useState<ChordId>('major');
   const [labels, setLabels] = useState<Labels>('degrees');
+  const variants = inSession ? SESSION_VARIANTS : VARIANTS;
   const view = useMemo(() => barreView({ root: rootOf(root), id }, shape)!, [root, id, shape]);
   const base = useMemo(() => barreView({ root: rootOf(root), id: 'major' }, shape)!, [root, shape]);
   const moved = movedStrings(base, view).map((s) => degreeText(view.notes.find((n) => n.string === s)!.degree));
@@ -133,7 +153,7 @@ function ShapeScene({ copy, shape, defaultRoot }: { copy: SceneCopy; shape: Barr
         <ChipGroup<string> label={copy.root} items={rootItems} value={root} onChange={setRoot} />
       </div>
       <div className="controls">
-        <ChipGroup<ChordId> label={copy.shape.variant} items={VARIANTS.map((v) => ({ value: v, text: kindOf(copy, v) }))} value={id} onChange={pick} />
+        <ChipGroup<ChordId> label={copy.shape.variant} items={variants.map((v) => ({ value: v, text: kindOf(copy, v) }))} value={id} onChange={pick} />
         <ChipGroup<Labels>
           label={copy.labels}
           items={[
