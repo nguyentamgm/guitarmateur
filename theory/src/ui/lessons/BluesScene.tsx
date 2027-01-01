@@ -77,7 +77,7 @@ export function BluesScene({
     case 'twelveBar':
       return <TwelveBarScene copy={copy} inSession={inSession} />;
     case 'bends':
-      return <BendsScene copy={copy} />;
+      return <BendsScene copy={copy} inSession={inSession} />;
     case 'legato':
       return <LegatoScene copy={copy} />;
   }
@@ -264,7 +264,7 @@ function TwelveBarScene({ copy, inSession = false }: { copy: SceneCopy; inSessio
 const BEND_AFTER = 0.9;
 const BEND_GLIDE = (semis: number) => bend(semis, 0.15, 0.2);
 
-function BendsScene({ copy }: { copy: SceneCopy }) {
+function BendsScene({ copy, inSession = false }: { copy: SceneCopy; inSession?: boolean }) {
   const c = copy.bends;
   const { player } = useTheory();
   const g = useNeckGeometry(12, { fretWidth: 52 });
@@ -324,7 +324,7 @@ function BendsScene({ copy }: { copy: SceneCopy }) {
       <p className="caption" aria-live="polite">
         {caption}
       </p>
-      <BendQuiz copy={copy} />
+      {!inSession && <BendQuiz copy={copy} />}
     </div>
   );
 }
