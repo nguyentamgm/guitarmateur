@@ -307,7 +307,7 @@ the learner opens it and may play a reference note or show a chord shape then.
 | `bendPitch` | 23 (listen and challenge) | A reference pitch and a whole-step bend that lands flat, in tune or sharp. | `flat`, `inTune`, `sharp` | the reference and the in-tune bend |
 | `pickOrLegato` | 24 | Two box notes a whole step apart on one string, picked separately, joined by hammer-on or pull-off, or slid. | `picked`, `legato`, `slide` | the same pair, slower |
 | `callAndResponse` | 25 | A three-note call and an exact repeat or a reversed answer back to the root. | `response`, `repeat` | both bars again |
-| `muteOrOpen` | 26 (listen and challenge) | E5–G5–A5 in eighth-note pairs, muted or allowed to ring. Beat 4 is silent. | `muted`, `open` | the other articulation, then the original |
+| `muteOrOpen` | 26 (listen and challenge) | The one-bar power-chord riff (E, A or G; E5–G5–A5 in E) in eighth-note pairs, muted or allowed to ring. Beat 4 is silent. | `muted`, `open` | the other articulation, then the original |
 | `singleDoubleOrOctave` | 27 | A four-note box phrase, single notes or doubled at a fourth or octave. | `single`, `doubleStop`, `octave` | the same phrase, slower |
 | `landedOnChordTone` | 28 | A strummed major or minor chord and a three-note phrase with a held final note. | `chordTone`, `outside` | the alternate landing, then the original |
 | `thirdOrRoot` | 29 | I7 to IV7 with an upper voice that either moves to the third of IV7 or stays on the key's root. | `third`, `root` | the alternate landing, then the original |

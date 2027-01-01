@@ -2199,6 +2199,9 @@ describe('Theory app', () => {
       const { player, plucked } = fakePlayer();
       render('/theory/s/power-chords-and-palm-mute', player);
       expect(container.querySelector('h1')?.textContent).toBe('Power chords and palm mute');
+      const listen = container.querySelector('#listen')!;
+      expect(listen.textContent).toContain('Hear first');
+      expect(listen.textContent).toContain('Palm muted');
       const riff = container.querySelector('#play .board')!;
       click(riff.querySelector('button.btn')!);
       act(() => vi.advanceTimersByTime(1_900));
