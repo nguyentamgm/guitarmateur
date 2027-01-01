@@ -8,70 +8,70 @@ export const vi: SessionCopy = {
   needs: 'Một cây đàn guitar đã lên dây chuẩn. Khoảng 15 phút.',
   recap: [
     'I, IV, V là các hợp âm chính của một giọng trưởng (G, C, D trong giọng G).',
-    'Hợp âm I là nhà, V kéo về nhà, và IV đi ra xa.',
+    'Hợp âm I nghe như về nhà, V kéo về nhà, và IV đi ra xa.',
     'Hợp âm thường đổi ở phách 1 hoặc phách 3 của bar.',
   ],
   parts: {
     listen: {
       title: 'Lắng nghe',
       body: [
-        'Một số bài hát chỉ cần một hợp âm duy nhất cho toàn bộ giai điệu.',
-        'Lắng nghe Frère Jacques: toàn bộ giai điệu nằm trọn vẹn trên hợp âm I (G).',
-        'Bấm Phát để nghe giai điệu trên nền hợp âm I. Hãy để ý cách từng nốt hòa quyện.',
+        'Một số bài hát chỉ cần một hợp âm cho cả bài. Giai điệu Frère Jacques nằm trọn trên hợp âm I (G) từ đầu đến cuối.',
+        'Mỗi bar bên dưới được chia thành hai ô hợp âm: phách 1 và phách 3. Hãy để ý rằng không có ô nào nghe chỏi với giai điệu.',
       ],
     },
     understand: {
       title: 'Hiểu',
       body: [
-        'Nốt giai điệu rơi vào phách mạnh (phách 1 hoặc 3) thường là nốt của hợp âm đang vang (bậc 1, 3 hoặc 5 của hợp âm đó), nên là gợi ý tốt để bạn chọn hợp âm thử.',
-        'Trước khi xem thẻ hợp âm bên dưới, hãy tự đổi hai mốc cho C (IV trong G): tên nốt C / E / G → bậc từ G: 4 / 6 / 1 → bậc từ C: 1 / 3 / 5. Vậy G là bậc mấy của hợp âm C, và D là bậc mấy trong giọng G (D / F♯ / A)?',
-        'Trong giọng G: G (I) gồm G–B–D (bậc giọng 1–3–5, bậc hợp âm 1–3–5); C (IV) gồm C–E–G (bậc giọng 4–6–1, bậc hợp âm 1–3–5); D (V) gồm D–F♯–A (bậc giọng 5–7–2, bậc hợp âm 1–3–5). Buổi 28 sẽ dùng lại hai mốc này khi solo.',
-        'Hãy ngân nốt G trên cả hai hợp âm G và C: vì G có mặt ở cả hai hợp âm nên một nốt phách mạnh chỉ là gợi ý chứ không quyết định duy nhất một đáp án. Hãy thử cả hai cách đệm rồi nghe nốt tiếp theo, câu kết và chỗ đổi hợp âm—thử I trước, rồi đến V hoặc IV.',
+        'Nốt giai điệu rơi vào phách mạnh (phách 1 hoặc phách 3) thường là nốt của hợp âm đang vang: bậc 1, 3 hoặc 5 của hợp âm đó.',
+        'Trong giọng G: G (I) gồm G–B–D, C (IV) gồm C–E–G, và D (V) gồm D–F♯–A. Các chấm 1, 3, 5 trên từng thẻ bên dưới là bậc của hợp âm đếm từ root của chính hợp âm đó, không phải từ giọng: trong hợp âm C, nốt G là bậc 5 dù G là bậc 1 của giọng.',
+        'Vì hai hợp âm có thể chung một nốt (G có trong cả G và C), một nốt đơn lẻ chỉ là gợi ý. Hãy thử I trước; nếu nghe chỏi, thử V rồi đến IV, và nghe tiếp hướng đi của câu nhạc.',
       ],
     },
     play: {
       title: 'Chơi đàn',
       body: [
-        'Luyện tập chuyển giữa I và V với vòng hợp âm tám bar này.',
-        'Đây là vòng hợp âm của một bài hát thiếu nhi quen thuộc: sáu bar I và hai bar V.',
-        'Quạt theo kiểu D-D-D-DU ở 80 BPM cho đến khi các lần chuyển tay trở nên tự nhiên.',
+        'Vòng hợp âm tám bar này trích từ một bài hát thiếu nhi quen thuộc: sáu bar I (G) và hai bar V (D, ở bar 3 và bar 7).',
+        'Giữ tay quạt đều theo kiểu D-D-D-DU. Hạ Tempo trước nếu 80 BPM hơi nhanh.',
       ],
     },
     challenge: {
       title: 'Thử thách',
       body: [
-        'Bây giờ hãy tự tìm hợp âm cho hai giai điệu bằng tai.',
-        'Lắng nghe từng giai điệu, chọn hợp âm cho mỗi ô nhịp, rồi kiểm tra đáp án.',
-        'Dùng nốt ở phách mạnh làm gợi ý để thử I trước; nếu chọi hoặc có hai hợp âm cùng chứa nốt đó, hãy thử V hoặc IV rồi nghe tiếp câu và chỗ kết để chọn.',
+        'Tự tìm hợp âm cho hai giai điệu bằng tai trong giọng G trưởng. Mỗi bar có hai ô: phách 1 và phách 3.',
+        'Thử I trước; nếu nghe chỏi hoặc hai hợp âm cùng chứa nốt giai điệu đó, hãy thử V hoặc IV rồi nghe tiếp câu nhạc để chọn.',
+        'Bấm vào một ô để chọn, bấm nút hợp âm để điền, rồi bấm Phát để nghe hợp âm bạn chọn cùng giai điệu trước khi bấm Kiểm tra. Nếu ô nào hiện dấu ✗, bấm lại vào ô đó để thử hợp âm khác hoặc bấm Mở đáp án để nghe bản mẫu.',
       ],
     },
   },
   blocks: {
     listenSong: {
-      intro: 'Lắng nghe cách một hợp âm (I) nâng đỡ toàn bộ giai điệu từ đầu đến cuối.',
-      ask: 'Bấm Phát để nghe giai điệu cùng hợp âm I, sau đó Kiểm tra.',
+      intro:
+        'Cả 16 ô đã được đặt sẵn hợp âm I (G). Bấm Phát để nghe Frère Jacques cùng hợp âm I, hoặc Nghe giai điệu để nghe riêng giai điệu, rồi bấm Kiểm tra.',
+      ask: 'Chọn hợp âm cho từng ô',
       result: '{right} / {total} ô đúng.',
       allRight: 'Mọi ô đều vừa vặn với hợp âm I!',
     },
     chords: {
-      intro: 'Xem lại ba hợp âm trong giọng G trưởng và các bậc tạo nên mỗi hợp âm.',
+      intro:
+        'Bấm Quạt trên từng thẻ để nghe G (I), C (IV) và D (V). Chấm 1 nổi bật là root của hợp âm đó; bấm vào bất kỳ chấm nào để nghe riêng nốt đó.',
     },
     playMary: {
-      intro: 'Chơi theo vòng hợp âm tám bar: I và V. Chú ý những vị trí chuyển hợp âm.',
+      intro:
+        'Bấm Phát, chờ một bar đếm vào 1 2 3 4 rồi quạt theo kiểu D-D-D-DU ở 80 BPM. Nhắm chơi sạch hai vòng liên tiếp mà không bị vấp ở bar 3 và bar 7.',
     },
     challengeMary: {
       intro:
-        'Trước tiên hãy nghe riêng giai điệu. Điền hợp âm cho từng ô bằng I, IV và V, sau đó bấm Kiểm tra.',
+        'Bài 1 (8 bar): bấm Nghe giai điệu để nghe riêng giai điệu, điền I, IV hoặc V vào từng ô, nghe thử bằng Phát, rồi bấm Kiểm tra.',
       ask: 'Chọn hợp âm cho từng ô',
       result: '{right} / {total} ô đúng.',
-      allRight: 'Chính xác: Mary Had a Little Lamb chỉ dùng I và V!',
+      allRight: 'Đúng hết: Mary Had a Little Lamb chỉ dùng I và V.',
     },
     challengeTwinkle: {
       intro:
-        'Giai điệu 12 bar này luân chuyển giữa I, IV và V. Hãy lắng nghe kỹ xem hợp âm đổi ở đâu theo giai điệu.',
+        'Bài 2 (12 bar): bài này dùng cả I, IV và V, và hầu hết các bar đều đổi hợp âm ở phách 3 (ô thứ hai). Bấm Nghe giai điệu trước, nghe thử lựa chọn của bạn bằng Phát, rồi bấm Kiểm tra.',
       ask: 'Chọn hợp âm cho từng ô',
       result: '{right} / {total} ô đúng.',
-      allRight: 'Chính xác: Twinkle Twinkle Little Star với I, IV và V!',
+      allRight: 'Đúng hết: Twinkle Twinkle Little Star dùng I, IV và V.',
     },
   },
   check: [
@@ -83,17 +83,17 @@ export const vi: SessionCopy = {
     {
       question: 'Khi tìm hợp âm bằng tai, bạn nên thử hợp âm nào đầu tiên?',
       options: ['IV', 'I', 'V'],
-      why: 'Bắt đầu với I vì đó là hợp âm chủ nhà. Nếu bị chọi nốt, hãy thử V rồi đến IV.',
+      why: 'Bắt đầu với I vì đó là hợp âm nghe như về nhà. Nếu nghe chỏi, hãy thử V rồi đến IV.',
     },
     {
       question: 'Trong giọng G, các nốt của hợp âm IV (C) là…',
       options: ['G, B, D', 'D, F♯, A', 'C, E, G'],
-      why: 'Hợp âm IV xây dựng trên bậc 4 (C) là C trưởng, gồm các nốt C (bậc 1 của hợp âm), E (bậc 3), và G (bậc 5).',
+      why: 'Hợp âm IV xây dựng trên bậc 4 (C) là C trưởng, gồm các nốt C (root của hợp âm), E (bậc 3) và G (bậc 5).',
     },
   ],
   canDo: [
-    'Tôi có thể tìm hợp âm I cho một bài hát và nhận ra cảm giác về nhà.',
-    'Tôi có thể nhận ra khi một nốt giai điệu ở phách 1 là nốt của hợp âm.',
-    'Tôi có thể tự tìm hợp âm cho một bài hát đơn giản bằng tai dùng I, IV và V.',
+    'Tôi có thể nghe ra khi một giai điệu nằm trọn trên hợp âm I và nhận biết lúc hợp âm nghe chỏi với giai điệu.',
+    'Tôi có thể quạt sạch vòng tám bar I–V theo kiểu D-D-D-DU đúng nhịp.',
+    'Tôi có thể tự tìm hợp âm cho một bài hát đơn giản bằng tai với I, IV và V (thử I, rồi V, rồi IV).',
   ],
 };
