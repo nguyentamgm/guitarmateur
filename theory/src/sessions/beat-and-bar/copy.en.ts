@@ -7,63 +7,62 @@ export const en: SessionCopy = {
   needs: 'A guitar in tune. About 15 minutes.',
   recap: [
     'A chord is several notes played together: major sounds bright and minor dark.',
-    'You can play Em with two fingers: middle and ring fingers on fret 2 of strings 5 and 4.',
+    'You can play Em with middle and ring fingers on fret 2 of strings 5 and 4, strumming all six strings.',
   ],
   parts: {
     listen: {
       title: 'Listen',
       body: [
         'Music has a steady pulse you can tap your foot to.',
-        'Hear the click and the guitar: is the guitar exactly on the click, or between the clicks?',
+        'You will hear four clicks and four guitar strums: listen for whether each strum lands right on the click or halfway between clicks.',
       ],
     },
     understand: {
       title: 'Understand',
       body: [
         'The pulse is the beat. Beats come in groups, usually of four: one group is a bar.',
-        'Count "1 2 3 4"; beat 1 is a little stronger. Tempo is how fast the beats go, measured in BPM (beats per minute): one click per beat—60 BPM is one beat per second, and 80 BPM is 80 beats per minute.',
+        'Count "1 2 3 4"; beat 1 is a little stronger. Tempo is how fast the beats go, measured in BPM (beats per minute): one click per beat, so 60 BPM is one beat per second.',
         'Chords almost always change on beat 1.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Am is a new chord (the card shows it). Notice the × on string 6 and the open dot on string 5: skip string 6 and start your strum from the open string 5.',
-        'Strum down once on every beat. First two bars of Em (all six strings), then two of Am (from string 5). Start moving your fingers on beat 4, so they land on beat 1.',
-        'If you are late, lower the tempo.',
-        'The small numbers i and iv above the chords are explained in a later session.',
+        'Am is a new chord: move your Em fingers (middle and ring) one string thinner to string 4 fret 2 and string 3 fret 2, and add your index finger on string 2 fret 1. The × on string 6 means skip it — strum down from open string 5 across strings 5 to 1.',
+        'Strum down once on every beat: two bars of Em (all six strings), then two bars of Am (from string 5). Right after you strum beat 4, move your fingers so the next chord lands on beat 1.',
+        'If a change lands late, lower Tempo (even to 50 BPM) until you can play two full loops cleanly before speeding back up.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'One bar each, eight bars in a row with no late change at 80 BPM (80 beats per minute).',
-        'Slower is fine; steady matters more than fast.',
+        'Now change every bar: Em, Am, Em, Am. Aim for two full loops in a row (eight bars) at 80 BPM with every chord landing on beat 1.',
+        'If 80 BPM feels rushed, lower Tempo to 60–70 BPM first; steady matters more than fast.',
       ],
     },
   },
   blocks: {
     onBeat: {
-      intro: 'Listen to the guitar and the click.',
+      intro: 'Compare On the click and Between the clicks with Hear first, then press Start for eight questions. Aim for at least 6 of 8 right on the first try. If you miss one, use Compare to hear both again.',
       ask: 'Is the guitar on the click or between the clicks?',
       answers: { on: 'On the click', off: 'Between the clicks' },
       right: 'Right: {answer}.',
-      wrong: 'That was {answer}. Both will play again.',
+      wrong: 'That was {answer}. Listen: first {other}, then {answer}.',
     },
     beat: {
-      intro: 'Tap your foot with the click: beat 1 has the higher click.',
+      intro: 'Press Start, tap your foot on every click, and say "1" on the higher click. Lower Tempo if you want it slower.',
     },
     counting: {
-      intro: 'Count out loud with the numbers: 1 2 3 4.',
+      intro: 'Press Start and count 1 2 3 4 out loud with the cursor (leave Count on Beats for now). Switch Sound to Click only to count without the guide note.',
     },
     shapes: {
-      intro: 'Place your fingers for Em and Am. For Em, strum all six strings; for Am, the × on string 6 means skip string 6 and start strumming from the open string 5.',
+      intro: 'Press Strum on Em and Am to hear each chord, then pluck strings 6 to 1 on Em and strings 5 to 1 on Am so every string rings cleanly (ignore the small marks beside the names and inside the dots for now).',
     },
     slow: {
-      intro: 'Strum down once on every beat at 60 BPM (one beat per second), counting 1 2 3 4 with the clicks. Two bars of Em, then two bars of Am.',
+      intro: 'Press Play, count the 1 2 3 4 count-in, then strum down on every beat at 60 BPM: two bars of Em, then two bars of Am. Aim for two clean loops in a row.',
     },
     changes: {
-      intro: 'Change chord on beat 1 of every bar: Em, Am, Em, Am at 80 BPM.',
+      intro: 'Press Play, count the 1 2 3 4 count-in, then strum down on every beat and switch between Em and Am on beat 1 of every bar.',
     },
   },
   check: [
@@ -85,7 +84,7 @@ export const en: SessionCopy = {
   ],
   canDo: [
     'I can count 1 2 3 4 with the click.',
-    'I can strum Em and Am on every beat.',
-    'I can change chord on beat 1 without stopping.',
+    'I can strum Em and Am cleanly on every beat (skipping string 6 on Am).',
+    'I can change between Em and Am on beat 1 for two full loops without stopping.',
   ],
 };

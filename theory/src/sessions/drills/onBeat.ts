@@ -1,5 +1,5 @@
 import { chordIn } from '../chordSpec';
-import { strummed, type Sound, type SoundEvent } from '../sound';
+import { strummed, then, type Sound, type SoundEvent } from '../sound';
 import { chordShape, shapeMidis } from '../voicing';
 import type { Drill, DrillQuestion } from './types';
 
@@ -30,8 +30,14 @@ const OFF_SOUND: Sound = {
   events: makeEvents(false),
 };
 
+const EXAMPLES: Readonly<Record<(typeof ANSWERS)[number], Sound>> = {
+  on: ON_SOUND,
+  off: OFF_SOUND,
+};
+
 export const onBeat: Drill = {
   answers: ANSWERS,
+  examples: EXAMPLES,
   next(random: () => number, previous?: DrillQuestion): DrillQuestion {
     let answer: (typeof ANSWERS)[number];
     let run: number;
@@ -45,13 +51,16 @@ export const onBeat: Drill = {
       run = previous && previous.answer === answer ? (previous.run ?? 1) + 1 : 1;
     }
 
+    const other: (typeof ANSWERS)[number] = answer === 'on' ? 'off' : 'on';
     const sound = answer === 'on' ? ON_SOUND : OFF_SOUND;
-    const compare = answer === 'on' ? OFF_SOUND : ON_SOUND;
+    const otherSound = other === 'on' ? ON_SOUND : OFF_SOUND;
+    const compare = then(otherSound, sound);
 
     return {
       answer,
       sound,
       compare,
+      vars: { other },
       run,
     };
   },

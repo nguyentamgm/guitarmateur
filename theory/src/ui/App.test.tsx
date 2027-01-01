@@ -992,7 +992,8 @@ describe('Theory app', () => {
       expect(playBtn).toBeDefined();
 
       click(playBtn);
-      act(() => vi.advanceTimersByTime(2500));
+      // 1-bar count-in at 60 BPM lasts 4.0s before bar 1 strums begin
+      act(() => vi.advanceTimersByTime(4500));
 
       // The player received an accented click and plucks
       expect(clicks).toContain(true);
@@ -1168,13 +1169,20 @@ describe('Theory app', () => {
       });
       expect(playSection.textContent).toContain('120 BPM');
 
-      // Play and watch bars advance
+      // Counting scene defaults to Beats (1 2 3 4) inside session 2
+      const understandSection = container.querySelector('section#understand')!;
+      const beatsRadio = [...understandSection.querySelectorAll('[role="radio"]')].find(
+        (el) => el.textContent === 'Beats',
+      );
+      expect(beatsRadio?.getAttribute('aria-checked')).toBe('true');
+
+      // Play and watch bars advance after the 1-bar count-in
       click(playBtn);
 
-      // At 120 BPM: 1 beat = 0.5s, 1 eighth = 0.25s, 1 bar (4 beats) = 2.0s
-      // Initially at step 0 (bar 0)
-      act(() => vi.advanceTimersByTime(100));
-      expect(playSection.querySelector('.bars .bar.on text.deg')?.textContent).toBe('i');
+      // At 120 BPM: 1 bar (4 beats) = 2.0s; bar 0 starts right after the 2.0s count-in
+      act(() => vi.advanceTimersByTime(2100));
+      expect(playSection.querySelector('.bars .bar.on text.deg')?.textContent).toBe('');
+      expect(playSection.querySelector('.bars .bar.on text.sym')?.textContent).toBe('Em');
 
       // Advance by 2.1s -> should be in bar 1
       act(() => vi.advanceTimersByTime(2100));

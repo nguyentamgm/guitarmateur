@@ -7,63 +7,62 @@ export const vi: SessionCopy = {
   needs: 'Một cây đàn guitar đã lên dây chuẩn. Khoảng 15 phút.',
   recap: [
     'Một hợp âm gồm nhiều nốt vang lên cùng lúc: hợp âm trưởng nghe tươi sáng và hợp âm thứ nghe trầm buồn.',
-    'Bạn đã có thể chơi Em bằng hai ngón tay: ngón giữa và ngón áp út ở phím 2 của dây 5 và dây 4.',
+    'Bạn đã bấm được Em bằng ngón giữa và ngón áp út ở phím 2 dây 5 và dây 4, quạt cả sáu dây.',
   ],
   parts: {
     listen: {
       title: 'Lắng nghe',
       body: [
         'Âm nhạc có một nhịp đập đều đặn mà bạn có thể gõ chân theo.',
-        'Hãy nghe tiếng click và tiếng đàn guitar: tiếng đàn rơi đúng tiếng click, hay rơi vào giữa các tiếng click?',
+        'Bạn sẽ nghe bốn tiếng click và bốn lần quạt đàn: hãy nghe xem mỗi lần quạt rơi đúng tiếng click hay rơi vào giữa các tiếng click.',
       ],
     },
     understand: {
       title: 'Hiểu',
       body: [
         'Nhịp đập đều đặn đó gọi là phách. Các phách đi theo từng nhóm, thường là bốn: một nhóm như vậy là một bar.',
-        'Hãy đếm "1 2 3 4"; phách 1 nhấn mạnh hơn một chút. Tempo là tốc độ đi của các phách, tính bằng BPM (số phách mỗi phút), mỗi tiếng click là một phách: 60 BPM là một phách mỗi giây, còn 80 BPM là 80 phách mỗi phút.',
+        'Đếm "1 2 3 4"; phách 1 nhấn mạnh hơn một chút. Tempo là tốc độ đi của các phách, tính bằng BPM (số phách mỗi phút): mỗi tiếng click là một phách, nên 60 BPM là một phách mỗi giây.',
         'Hợp âm hầu như luôn đổi ở phách 1.',
       ],
     },
     play: {
       title: 'Chơi đàn',
       body: [
-        'Am là một hợp âm mới (hình hợp âm sẽ chỉ cách bấm). Để ý dấu × ở dây 6 và chấm buông ở dây 5: bỏ dây 6 và bắt đầu quạt từ dây 5 buông.',
-        'Quạt xuống một lần trên mỗi phách. Hai bar đầu chơi Em (cả sáu dây), rồi hai bar tiếp theo chơi Am (từ dây 5). Hãy bắt đầu di chuyển các ngón tay từ phách 4, để ngón chạm dây đúng phách 1.',
-        'Nếu bạn bị trễ, hãy giảm tempo xuống.',
-        'Các chữ số La Mã nhỏ i và iv phía trên hợp âm sẽ được giải thích trong một buổi học sau.',
+        'Am là hợp âm mới: dời hai ngón bấm Em (ngón giữa và áp út) sang dây mảnh hơn một dây — vào dây 4 phím 2 và dây 3 phím 2 — rồi thêm ngón trỏ ở dây 2 phím 1. Dấu × trên dây 6 nghĩa là bỏ dây 6: quạt xuống từ dây 5 buông qua các dây 5 tới 1.',
+        'Quạt xuống một lần trên mỗi phách: hai bar Em (cả sáu dây), rồi hai bar Am (từ dây 5). Ngay sau khi quạt phách 4, chuyển ngón tay để hợp âm tiếp theo chạm dây đúng phách 1.',
+        'Nếu chuyển bị trễ, hạ Tempo xuống (kể cả 50 BPM) cho tới khi bạn chơi sạch hai vòng liên tiếp rồi mới tăng dần.',
       ],
     },
     challenge: {
       title: 'Thử thách',
       body: [
-        'Mỗi hợp âm một bar, tám bar liên tục không bị trễ nhịp ở 80 BPM (80 phách mỗi phút).',
-        'Chậm hơn cũng được; đều nhịp quan trọng hơn nhanh.',
+        'Bây giờ đổi hợp âm sau mỗi bar: Em, Am, Em, Am. Mục tiêu là chơi liền hai vòng trọn vẹn (tám bar) ở 80 BPM mà mọi lần đổi đều rơi đúng phách 1.',
+        'Nếu 80 BPM còn gấp, hạ Tempo xuống 60–70 BPM trước; đều nhịp quan trọng hơn nhanh.',
       ],
     },
   },
   blocks: {
     onBeat: {
-      intro: 'Lắng nghe tiếng đàn guitar và tiếng click.',
+      intro: 'Bấm Đúng tiếng click và Ở giữa các tiếng click ở mục Nghe mẫu trước để so sánh, rồi bấm Bắt đầu cho tám câu hỏi. Nhắm đạt ít nhất 6/8 câu đúng ngay lần đầu. Nếu chọn sai, bấm Nghe so sánh để nghe lại cả hai.',
       ask: 'Tiếng đàn rơi đúng tiếng click hay ở giữa các tiếng click?',
       answers: { on: 'Đúng tiếng click', off: 'Ở giữa các tiếng click' },
       right: 'Đúng: {answer}.',
-      wrong: 'Đó là {answer}. Cả hai sẽ phát lại.',
+      wrong: 'Đó là {answer}. Nghe so sánh: trước là {other}, sau là {answer}.',
     },
     beat: {
-      intro: 'Gõ chân theo tiếng click: phách 1 có tiếng click cao hơn.',
+      intro: 'Bấm Bắt đầu, gõ chân theo từng tiếng click và đọc "1" ở tiếng click cao hơn. Hạ Tempo nếu muốn chậm hơn.',
     },
     counting: {
-      intro: 'Đếm to theo các con số: 1 2 3 4.',
+      intro: 'Bấm Bắt đầu và đếm to 1 2 3 4 theo con trỏ (giữ mục Đếm ở Phách). Đổi Âm thanh sang Chỉ click để tự đếm chỉ với tiếng click.',
     },
     shapes: {
-      intro: 'Đặt ngón tay cho Em và Am. Với Em bạn quạt cả sáu dây; với Am, dấu × trên dây 6 nghĩa là bỏ dây 6 và bắt đầu quạt từ dây 5 buông.',
+      intro: 'Bấm Quạt trên thẻ Em và Am để nghe từng hợp âm, rồi gảy từng dây từ 6 tới 1 trên Em và từ 5 tới 1 trên Am sao cho mọi dây vang rõ (tạm bỏ qua các ký hiệu nhỏ cạnh tên hợp âm và trong chấm ở buổi này).',
     },
     slow: {
-      intro: 'Quạt xuống một lần trên mỗi phách ở 60 BPM (mỗi giây một phách), đếm 1 2 3 4 theo từng tiếng click. Hai bar Em, rồi hai bar Am.',
+      intro: 'Bấm Phát, đếm theo một bar đếm vào 1 2 3 4 rồi quạt xuống trên mỗi phách ở 60 BPM: hai bar Em, rồi hai bar Am. Nhắm chơi sạch hai vòng liên tiếp.',
     },
     changes: {
-      intro: 'Đổi hợp âm ở phách 1 của mỗi bar: Em, Am, Em, Am ở 80 BPM (80 phách mỗi phút).',
+      intro: 'Bấm Phát, đếm theo bar đếm vào 1 2 3 4, rồi quạt xuống trên mỗi phách và đổi giữa Em và Am ở phách 1 của từng bar.',
     },
   },
   check: [
@@ -85,7 +84,7 @@ export const vi: SessionCopy = {
   ],
   canDo: [
     'Tôi có thể đếm 1 2 3 4 theo tiếng click.',
-    'Tôi có thể quạt Em và Am trên mỗi phách.',
-    'Tôi có thể đổi hợp âm ở phách 1 mà không bị ngắt quãng.',
+    'Tôi có thể quạt Em và Am rõ tiếng trên mỗi phách (bỏ dây 6 khi bấm Am).',
+    'Tôi có thể đổi giữa Em và Am đúng phách 1 qua hai vòng liên tiếp mà không bị khựng.',
   ],
 };
