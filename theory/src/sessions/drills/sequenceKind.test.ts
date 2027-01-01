@@ -24,3 +24,15 @@ it('asks for a different pattern after two answers of the same kind', () => {
   expect(second.answer).toBe(first.answer);
   expect(third.answer).not.toBe(first.answer);
 });
+
+it('provides preview examples for all three patterns in A minor pentatonic', () => {
+  expect(sequenceKind.examples?.straight?.events.map((e) => e.midis?.[0])).toEqual([
+    45, 48, 50, 52, 55, 57, 60, 62,
+  ]);
+  expect(sequenceKind.examples?.threes?.events.map((e) => e.midis?.[0])).toEqual([
+    45, 48, 50, 48, 50, 52, 50, 52, 55,
+  ]);
+  expect(sequenceKind.examples?.skips?.events.map((e) => e.midis?.[0])).toEqual([
+    45, 50, 48, 52, 50, 55, 52, 57,
+  ]);
+});

@@ -57,11 +57,11 @@ export function PentatonicScene({
 }) {
   switch (step) {
     case 'boxes':
-      return <BoxesScene copy={copy.boxes} />;
+      return <BoxesScene copy={copy.boxes} inSession={inSession} />;
     case 'connect':
-      return <ConnectScene copy={copy.connect} />;
+      return <ConnectScene copy={copy.connect} inSession={inSession} />;
     case 'sequences':
-      return <SequencesScene copy={copy.sequences} />;
+      return <SequencesScene copy={copy.sequences} inSession={inSession} />;
     case 'major':
       return <MajorScene copy={copy.major} inSession={inSession} />;
     case 'choose':
@@ -81,7 +81,13 @@ const dotOf = (n: NeckNote, label: string, tone: DotTone = 'plain', dim = false)
 
 // --- Step 1 ---
 
-function BoxesScene({ copy }: { copy: SceneCopy['boxes'] }) {
+function BoxesScene({
+  copy,
+  inSession = false,
+}: {
+  copy: SceneCopy['boxes'];
+  inSession?: boolean;
+}) {
   const { player } = useTheory();
   const g = useNeckGeometry(NECK_FRETS, { fretWidth: 50 });
   const all = useMemo(() => boxes(), []);
@@ -147,14 +153,20 @@ function BoxesScene({ copy }: { copy: SceneCopy['boxes'] }) {
       <p className="caption" aria-live="polite">
         {caption}
       </p>
-      <VampLink trainerKey={{ tonic: EXAMPLE_TONIC, scale: 'minorPentatonic' }} boxes={[index]} />
+      {!inSession && <VampLink trainerKey={{ tonic: EXAMPLE_TONIC, scale: 'minorPentatonic' }} boxes={[index]} />}
     </div>
   );
 }
 
 // --- Step 2 ---
 
-function ConnectScene({ copy }: { copy: SceneCopy['connect'] }) {
+function ConnectScene({
+  copy,
+  inSession = false,
+}: {
+  copy: SceneCopy['connect'];
+  inSession?: boolean;
+}) {
   const { player } = useTheory();
   const g = useNeckGeometry(PAIR_FRETS, { fretWidth: 46 });
   const [k, setK] = useState(1);
@@ -200,14 +212,22 @@ function ConnectScene({ copy }: { copy: SceneCopy['connect'] }) {
       <p className="caption" aria-live="polite">
         {caption}
       </p>
-      <VampLink trainerKey={{ tonic: EXAMPLE_TONIC, scale: 'minorPentatonic' }} boxes={[k, (k % 5) + 1]} />
+      {!inSession && (
+        <VampLink trainerKey={{ tonic: EXAMPLE_TONIC, scale: 'minorPentatonic' }} boxes={[k, (k % 5) + 1]} />
+      )}
     </div>
   );
 }
 
 // --- Step 3 ---
 
-function SequencesScene({ copy }: { copy: SceneCopy['sequences'] }) {
+function SequencesScene({
+  copy,
+  inSession = false,
+}: {
+  copy: SceneCopy['sequences'];
+  inSession?: boolean;
+}) {
   const { player } = useTheory();
   const g = useNeckGeometry(NECK_FRETS, { fretWidth: 50 });
   const all = useMemo(() => boxes(), []);
@@ -287,7 +307,7 @@ function SequencesScene({ copy }: { copy: SceneCopy['sequences'] }) {
       <p className="caption" aria-live="polite">
         {clock.playing ? fill(copy.round, { round: Math.max(1, round), bpm }) : idle}
       </p>
-      <VampLink trainerKey={{ tonic: EXAMPLE_TONIC, scale: 'minorPentatonic' }} boxes={[index]} />
+      {!inSession && <VampLink trainerKey={{ tonic: EXAMPLE_TONIC, scale: 'minorPentatonic' }} boxes={[index]} />}
     </div>
   );
 }
