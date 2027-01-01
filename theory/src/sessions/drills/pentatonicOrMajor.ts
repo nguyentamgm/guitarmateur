@@ -16,8 +16,16 @@ function example(root: number, answer: Answer): Sound {
   };
 }
 
+const exampleRoot = bassMidi(parseNote('A'));
+
+const EXAMPLES: Readonly<Record<Answer, Sound>> = {
+  pentatonic: example(exampleRoot, 'pentatonic'),
+  majorScale: example(exampleRoot, 'majorScale'),
+};
+
 export const pentatonicOrMajor: Drill = {
   answers,
+  examples: EXAMPLES,
   next(random, previous) {
     const answer = choice(
       random,
@@ -26,12 +34,14 @@ export const pentatonicOrMajor: Drill = {
     const detail = choice(random, ['A', 'G', 'E', 'C', 'D']);
     const root = bassMidi(parseNote(detail));
     const sound = example(root, answer);
-    const other = example(root, answer === 'pentatonic' ? 'majorScale' : 'pentatonic');
+    const otherAnswer: Answer = answer === 'pentatonic' ? 'majorScale' : 'pentatonic';
+    const other = example(root, otherAnswer);
     return {
       answer,
       detail,
       sound,
       compare: then(other, sound),
+      vars: { other: otherAnswer },
       run: previous?.answer === answer ? (previous.run ?? 1) + 1 : 1,
     };
   },

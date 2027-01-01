@@ -1917,13 +1917,16 @@ describe('Theory app', () => {
     const listen = container.querySelector('#listen')!;
     click(listen.querySelector('button')!);
     const call = plucked.slice();
-    expect(call).toHaveLength(3);
+    expect(call).toEqual([45, 48, 50]);
     const box = earWindow(parseNote('A'));
     for (const midi of call.slice(1)) {
       const note = box.notes.find((n) => n.midi === midi)!;
       click(listen.querySelector(`.dot[aria-label*="fret ${note.fret}, string ${note.string}"]`)!);
     }
     expect(listen.textContent).toContain('Next');
+    const understand = container.querySelector('#understand')!;
+    expect(understand.querySelector('a.trainer')).toBeNull();
+    expect(understand.querySelector('[role="radiogroup"][aria-label="Box"]')).toBeNull();
     const track = [...container.querySelectorAll('#play .board')].find((b) => b.querySelector('.bars'))!;
     const control = (label: string) => [...track.querySelectorAll('button')].find((b) => b.textContent === label)!;
     click(control('E'));
