@@ -13,7 +13,7 @@ export const minorPentatonicBox: Session = {
   practice: { in: key, bars: [1, 4], scale: 'minorPentatonic', boxes: [1] },
   appendix: ['two-octave-minor-e'],
   parts: {
-    listen: [{ kind: 'boxEcho', key: 'call', tonic: 'A', notes: 3 }],
+    listen: [{ kind: 'boxEcho', key: 'call', tonic: 'A', notes: 3, firstPhrase: ['1', 'b3', '4'] }],
     understand: [
       { kind: 'lesson', key: 'tab', lesson: 'fretboard', step: 'tab' },
       { kind: 'lesson', key: 'formula', lesson: 'pentatonic-map', step: 'formula' },

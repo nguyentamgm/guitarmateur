@@ -59,7 +59,13 @@ export function LessonScene({
     case 'major-scale':
       return <MajorScaleScene step={step as MajorScale.StepId} copy={copy as MajorScale.SceneCopy} />;
     case 'pentatonic-map':
-      return <PentatonicMapScene step={step as PentatonicMap.StepId} copy={copy as PentatonicMap.SceneCopy} />;
+      return (
+        <PentatonicMapScene
+          step={step as PentatonicMap.StepId}
+          copy={copy as PentatonicMap.SceneCopy}
+          inSession={inSession}
+        />
+      );
     case 'pentatonic':
       return <PentatonicScene step={step as Pentatonic.StepId} copy={copy as Pentatonic.SceneCopy} />;
     case 'blues':

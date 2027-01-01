@@ -29,14 +29,22 @@ import { VampLink } from '../TrainerLink';
 
 const homeMidi = (tonic: NoteName) => midiAt({ string: 6, fret: homeFret(tonic, 6) });
 
-export function PentatonicMapScene({ step, copy }: { step: StepId; copy: SceneCopy }) {
+export function PentatonicMapScene({
+  step,
+  copy,
+  inSession = false,
+}: {
+  step: StepId;
+  copy: SceneCopy;
+  inSession?: boolean;
+}) {
   switch (step) {
     case 'grid':
       return <GridScene copy={copy.grid} />;
     case 'formula':
       return <FormulaScene copy={copy.formula} />;
     case 'boxes':
-      return <BoxesScene copy={copy.boxes} />;
+      return <BoxesScene copy={copy.boxes} inSession={inSession} />;
     case 'keys':
       return <KeysScene copy={copy.keys} />;
     case 'home':
@@ -144,7 +152,13 @@ function FormulaScene({ copy }: { copy: SceneCopy['formula'] }) {
 
 // --- Step 3 ---
 
-function BoxesScene({ copy }: { copy: SceneCopy['boxes'] }) {
+function BoxesScene({
+  copy,
+  inSession = false,
+}: {
+  copy: SceneCopy['boxes'];
+  inSession?: boolean;
+}) {
   const { player } = useTheory();
   const g = useNeckGeometry(NECK_FRETS, { fretWidth: 50 });
   const all = useMemo(() => boxes(), []);
@@ -174,7 +188,9 @@ function BoxesScene({ copy }: { copy: SceneCopy['boxes'] }) {
   return (
     <div className="board">
       <div className="controls">
-        <ChipGroup label={copy.box} items={all.map((b) => ({ value: b.index, text: b.index }))} value={index} onChange={choose} />
+        {!inSession && (
+          <ChipGroup label={copy.box} items={all.map((b) => ({ value: b.index, text: b.index }))} value={index} onChange={choose} />
+        )}
         <ChipGroup<'degrees' | 'notes'>
           label={copy.labels}
           items={[
@@ -196,7 +212,7 @@ function BoxesScene({ copy }: { copy: SceneCopy['boxes'] }) {
       <p className="caption" aria-live="polite">
         {caption}
       </p>
-      <VampLink trainerKey={{ tonic: EXAMPLE_TONIC, scale: SCALE }} boxes={[index]} />
+      {!inSession && <VampLink trainerKey={{ tonic: EXAMPLE_TONIC, scale: SCALE }} boxes={[index]} />}
     </div>
   );
 }
