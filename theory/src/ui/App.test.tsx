@@ -2278,6 +2278,12 @@ describe('Theory app', () => {
       const { player, plucked } = fakePlayer();
       render('/theory/s/guide-tones', player);
       expect(container.querySelector('h1')?.textContent).toBe('Guide tones on the change');
+      const listen = container.querySelector('#listen')!;
+      expect(listen.textContent).toContain('Hear first');
+      click([...listen.querySelectorAll('button')].find((b) => b.textContent === 'Moved to the 3rd')!);
+      expect(plucked.length).toBeGreaterThan(2);
+      plucked.length = 0;
+
       container.querySelectorAll('#understand .power-symbol').forEach(click);
       expect(plucked).toEqual([61, 67, 69, 62, 66, 72]);
 
