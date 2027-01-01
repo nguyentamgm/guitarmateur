@@ -2,98 +2,95 @@ import type { SessionCopy } from '../types';
 
 export const vi: SessionCopy = {
   title: 'Các bài hát ở giọng thứ',
-  summary: 'Khám phá giọng thứ, hiểu cách mỗi giọng trưởng chia sẻ hợp âm với một relative minor (giọng song song), và chơi sức hút V–i đầy kịch tính.',
-  goal: 'Sau buổi học này bạn có thể phân biệt giọng trưởng và giọng thứ bằng tai, chơi các vòng hợp âm ở giọng A minor, và hiểu về relative minor.',
+  summary: 'Nghe phân biệt giọng trưởng và giọng thứ, thấy cách mỗi giọng trưởng dùng chung hợp âm với relative minor, và chơi vòng hợp âm ở giọng thứ.',
+  goal: 'Sau buổi học này bạn có thể phân biệt giọng trưởng và giọng thứ bằng tai, chơi vòng hợp âm ở giọng A thứ và E thứ, và giải thích cách giọng trưởng dùng chung hợp âm với relative minor.',
   needs: 'Một cây đàn guitar đã lên dây chuẩn. Khoảng 15 phút.',
   recap: [
     'Hợp âm thứ nghe trầm và lắng đọng hơn hợp âm trưởng.',
-    'Hợp âm vi trong C major là Am, dùng chung các nốt của scale C major.',
+    'Trong giọng G trưởng, bậc 6 là Em (vi); trong giọng C trưởng, bậc 6 là Am (vi).',
     'Hợp âm đổi ở phách 1.',
   ],
   parts: {
     listen: {
       title: 'Lắng nghe',
       body: [
-        'Một đoạn nhạc có thể mang cảm giác tươi sáng, mở rộng (giọng trưởng) hoặc trầm lắng, kịch tính hơn (giọng thứ).',
-        'Màu sắc này do hợp âm nào được bản nhạc chọn làm điểm nghỉ quyết định.',
-        'Hãy nghe bốn hợp âm. Bạn có nhận ra vòng hợp âm này đang nghỉ lại ở giọng trưởng hay giọng thứ không?',
+        'Một bài hát có thể nghe tươi sáng, mở rộng (giọng trưởng) hoặc trầm và lắng hơn (giọng thứ), tùy hợp âm về nghỉ là trưởng hay thứ.',
+        'Bên dưới, ứng dụng phát bốn hợp âm bắt đầu và kết thúc trên hợp âm về nghỉ đó (trên root A, E hoặc D). Nghe kỹ hợp âm đầu và cuối để nhận ra giọng.',
       ],
     },
     understand: {
       title: 'Hiểu',
       body: [
-        'C major và A minor ở dạng tự nhiên dùng chung đúng bảy nốt: A, B, C, D, E, F, G. A minor được gọi là relative minor (giọng song song) của C major.',
-        'Nếu coi C là nhà (I), âm nhạc nghe tươi sáng. Nếu coi A là nhà (i), âm nhạc chuyển sang màu trầm lắng và sâu sắc hơn.',
-        'Lúc nào ta nâng bậc 7? Trong dạng tự nhiên, hợp âm bậc 5 là hợp âm thứ (v, tức Em trong A minor). Khi muốn kéo dứt khoát về A (i) ở cuối câu—như vòng 1 bên dưới—ta nâng nốt bậc 7 lên nửa cung (G lên G♯). G♯ là bậc 3 của hợp âm E trưởng và chỉ cách A nửa cung, biến v (Em) thành V trưởng (E) hoặc dominant 7 (E7).',
+        'Giọng C trưởng và giọng A thứ dùng đúng cùng bảy nốt: A, B, C, D, E, F và G. Vì dùng chung toàn bộ nốt và hợp âm, giọng A thứ là relative minor (giọng song song) của giọng C trưởng (và giọng E thứ là relative minor của giọng G trưởng).',
+        'Hợp âm nào đứng vai trò điểm nghỉ sẽ quyết định màu sắc và số La Mã. Khi C là điểm nghỉ (I), nhạc nghe tươi sáng; khi A là điểm nghỉ (i), Am thành i, Dm là iv, F là VI và G là VII.',
+        'Trong bộ hợp âm dùng chung đó, hợp âm bậc 5 của giọng A thứ là hợp âm thứ (v = Em), kéo về khá nhẹ. Để kéo mạnh về Am (i), nhiều bài nâng nốt bậc 7 lên nửa cung—G lên G♯—biến Em (v) thành E trưởng (V).',
       ],
     },
     play: {
       title: 'Chơi đàn',
       body: [
-        'Trên đàn của bạn, hãy hát G → A rồi G♯ → A. Chơi Em → Am, sau đó E → Am: nghe G♯ (bậc 3 của E) kéo nửa cung về A.',
-        'Làm quen với ba hợp âm của vòng 1 ở A minor: Am (i), Dm (iv) và E (V). Trong i–iv–V–i, hãy cảm nhận E kéo về lại Am.',
-        'Trong vòng lặp thứ hai (i–VI–VII–i, dùng dạng tự nhiên), vòng đi qua F và G trước khi về lại Am. Lưu ý: F không có open shape nên được bấm dạng hợp âm chặn ở phím 1.',
+        'Trước tiên, nghe lý do hợp âm V trưởng kéo mạnh về nhà: trên dây 3, gảy dây buông G → phím 2 A, rồi phím 1 G♯ → phím 2 A. Sau đó quạt Em → Am rồi E → Am để nghe nốt G♯ trên dây 3 kéo nửa cung vào A.',
+        'Vòng 1 ở giọng A thứ dùng các open chord Am (i), Dm (iv) và E (V). Vòng 2 chơi i–VI–VII–i ở giọng E thứ (Em–C–D–Em), dùng toàn open chord bạn đã biết—ở giọng A thứ, VI là F, là hợp âm chặn học ở buổi 14.',
       ],
     },
     challenge: {
       title: 'Thử thách',
       body: [
-        'Bốn bar ở giọng thứ (A minor hoặc E minor), với bar 1 luôn bắt đầu bằng hợp âm i.',
-        'Lắng nghe vị trí xuất hiện của các hợp âm iv, V, VI và VII, rồi điền vào các bar còn thiếu.',
-        'Hãy nhắm tới mục tiêu làm đúng ba vòng liên tiếp.',
+        'Trước hết nghe phân biệt bar thứ và bar trưởng: i (điểm nghỉ) và iv là hợp âm thứ; V, VI và VII là hợp âm trưởng. Trong các bar trưởng, V kéo gắt về i, còn VI và VII nghe ấm hơn và bước dần lên i.',
+        'Bắt đầu ở giọng A thứ và đặt mục tiêu đúng ba vòng liên tiếp, rồi đổi Giọng sang E để thử cùng các số bậc ở giọng E thứ. Đây là bài luyện tai nên bạn chỉ cần nghe.',
       ],
     },
   },
   blocks: {
     mode: {
-      intro: 'Mỗi giọng có một màu sắc riêng: giọng trưởng sáng và mở, còn giọng thứ trầm và lắng đọng. Hãy nghe bốn hợp âm.',
+      intro: 'Bấm Trưởng và Thứ ở mục Nghe mẫu trước để so hai giọng trên cùng root A, rồi bấm Bắt đầu cho tám câu hỏi. Đặt mục tiêu đúng ít nhất 6 / 8 câu ngay lần đầu.',
       ask: 'Vòng hợp âm này ở giọng trưởng hay giọng thứ?',
       answers: {
         major: 'Trưởng',
         minor: 'Thứ',
       },
-      right: 'Đúng: {answer}. Hợp âm về nhà là {detail}.',
-      wrong: 'Đó là {answer}: {detail}. Hãy nghe giọng còn lại trên cùng nốt root, rồi nghe lại câu hỏi.',
+      right: 'Đúng: {answer}. Hợp âm về nghỉ là {detail}.',
+      wrong: 'Đó là {answer} ({detail}). Nghe so sánh: trước là {other} trên cùng root, sau là {answer}.',
     },
     relative: {
-      intro: 'C major và A minor dùng chung các nốt và hợp âm. Sự khác biệt nằm ở việc hợp âm nào là nhà.',
+      intro: 'Bấm Phát vòng khi đang chọn C trưởng, rồi chuyển sang A thứ và bấm Phát vòng lại. Quan sát hàng số La Mã dịch chuyển trên cùng bảy hợp âm—sau đó đổi Giọng sang G để xem G trưởng và E thứ.',
     },
     shapes: {
-      intro: 'Ba hợp âm cơ bản của giọng A minor: Am (i), Dm (iv) và E (V). Bấm vào hợp âm bất kỳ để nghe thử.',
+      intro: 'Bấm Quạt trên từng thẻ để kiểm tra Am (i), Dm (iv) và E (V)—chú ý dấu × ở dây 6 của Am và dây 6, 5 của Dm. Tập chuyển sạch Am → Dm → E → Am trước khi bật vòng.',
     },
     loopA: {
-      intro: 'Chơi i–iv–V–i ở 80 BPM. Lắng nghe cách hợp âm trưởng V (E) kéo dứt khoát về Am (i).',
+      intro: 'Bấm Phát, chờ một bar đếm vào 1 2 3 4 rồi quạt i–iv–V–i (Am–Dm–E–Am) theo kiểu D-D-D-DU (giảm Tempo nếu 80 BPM hơi nhanh). Nhắm chơi sạch hai vòng liên tiếp và nghe E kéo về Am.',
     },
     loopB: {
-      intro: 'Vòng i–VI–VII–i rất được yêu thích trong nhạc rock và pop. F được bấm dạng hợp âm chặn ở phím 1.',
+      intro: 'Bấm Phát, chờ bar đếm vào rồi quạt i–VI–VII–i ở giọng E thứ (Em–C–D–Em) theo kiểu D-D-D-DU. Nhắm chơi sạch hai vòng liên tiếp và nghe C, D bước lên về Em.',
     },
     fill: {
-      intro: 'Bốn bar ở giọng thứ, bar 1 luôn là i. Lắng nghe, chọn hợp âm cho mỗi bar, rồi kiểm tra.',
+      intro: 'Bar 1 luôn là i. Bấm Bắt đầu để nghe bốn bar (giảm Tempo nếu cần), chọn số La Mã cho bar 2, 3 và 4—mỗi nút sẽ quạt hợp âm đó để bạn dò bằng tai—rồi bấm Kiểm tra.',
       ask: 'Chọn hợp âm cho mỗi bar',
-      allRight: 'Cả bốn bar đều đúng!',
-      someWrong: 'Một số bar chưa đúng. Bấm Nghe lại để so sánh.',
+      allRight: 'Cả bốn bar đều đúng.',
+      someWrong: 'Một số bar chưa đúng. Bấm Nghe lại để so sánh, rồi bấm Tiếp theo cho vòng mới.',
     },
   },
   check: [
     {
-      question: 'C major và A minor là relative keys (giọng song song) vì chúng…',
+      question: 'Giọng C trưởng và giọng A thứ là hai giọng relative (song song) vì chúng…',
       options: ['dùng chung đúng bảy nốt.', 'có cùng một nốt root.', 'đều là giọng trưởng.'],
-      why: 'A minor dùng cùng các nốt với C major, nhưng coi nốt A là nhà (i) thay vì nốt C (I).',
+      why: 'Giọng A thứ dùng cùng bảy nốt với giọng C trưởng, nhưng lấy A làm điểm nghỉ (i) thay vì C (I).',
     },
     {
-      question: 'Trong giọng thứ, vì sao hợp âm V lại được chơi là hợp âm trưởng (hoặc dominant 7) thay vì hợp âm thứ?',
-      options: ['Để tạo sức kéo mạnh hơn về hợp âm i.', 'Giọng thứ bị cấm dùng hợp âm thứ.', 'Vì hợp âm thứ mở quá khó bấm.'],
-      why: 'Nâng bậc 7 lên nửa cung tạo ra nốt dẫn kéo căng thẳng trực tiếp vào hợp âm i.',
+      question: 'Trong giọng thứ, vì sao hợp âm bậc 5 thường được chơi là hợp âm trưởng (V) thay vì hợp âm thứ (v)?',
+      options: ['Để kéo mạnh hơn về hợp âm i.', 'Giọng thứ không được dùng hợp âm thứ ở các bậc khác.', 'Vì open chord thứ quá khó bấm.'],
+      why: 'Nâng bậc 7 lên nửa cung đưa bậc 3 của hợp âm V nằm ngay dưới root nửa cung, tạo lực kéo mạnh về hợp âm i.',
     },
     {
-      question: 'Trong giọng A minor, ba hợp âm i, iv và V lần lượt là…',
+      question: 'Trong giọng A thứ, ba hợp âm i, iv và V lần lượt là…',
       options: ['Am, Dm, E', 'Am, C, D', 'A, D, E'],
-      why: 'Bậc 1 là Am (i), bậc 4 là Dm (iv), và bậc 5 có nốt dẫn được nâng lên là E trưởng (V).',
+      why: 'Bậc 1 là Am (i), bậc 4 là Dm (iv), và bậc 5 khi nâng nốt bậc 7 (G lên G♯) là E trưởng (V).',
     },
   ],
   canDo: [
-    'Tôi có thể phân biệt giọng trưởng và giọng thứ bằng tai.',
-    'Tôi có thể chơi i–iv–V–i và i–VI–VII–i ở giọng A minor.',
-    'Tôi có thể giải thích vì sao relative minor dùng chung hợp âm với giọng trưởng.',
+    'Tôi có thể phân biệt một vòng hợp âm ở giọng trưởng hay giọng thứ bằng tai.',
+    'Tôi có thể chơi sạch i–iv–V–i ở giọng A thứ và i–VI–VII–i ở giọng E thứ.',
+    'Tôi có thể giải thích cách một giọng trưởng và relative minor dùng chung cùng bộ hợp âm.',
   ],
 };

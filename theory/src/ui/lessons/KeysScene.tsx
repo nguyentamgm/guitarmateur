@@ -70,7 +70,7 @@ export function KeysScene({
     case 'twoFive':
       return <TwoFiveScene copy={copy} />;
     case 'relative':
-      return <RelativeScene copy={copy} />;
+      return <RelativeScene copy={copy} inSession={inSession} />;
   }
 }
 
@@ -487,7 +487,7 @@ function TwoFiveScene({ copy }: { copy: SceneCopy }) {
 
 // --- Step 5 ---
 
-function RelativeScene({ copy }: { copy: SceneCopy }) {
+function RelativeScene({ copy, inSession = false }: { copy: SceneCopy; inSession?: boolean }) {
   const c = copy.relative;
   const g = useNeck();
   const [tonic, setTonic] = useState<NoteName>(RELATIVE_TONIC);
@@ -495,17 +495,19 @@ function RelativeScene({ copy }: { copy: SceneCopy }) {
   const [bpm, setBpm] = useLastTempo('keys-relative', STRUM_LOOP_BPM);
   const chords = useMemo(() => relativeChords(tonic), [tonic]);
   const path = useMemo(() => relativeLoop(tonic, home), [tonic, home]);
-  const scale = useMemo(() => homePentatonic(tonic, home), [tonic, home]);
+  const scale = useMemo(() => (inSession ? [] : homePentatonic(tonic, home)), [tonic, home, inSession]);
   const seq = useStrumLoop(path, bpm);
   const root = format(homeTonic(tonic, home));
   const majorRoot = format(tonic);
   const minorRoot = format(homeTonic(tonic, 'minor'));
   const now = seq.bar === null ? null : path[seq.bar]!;
-  const caption = fill(c.caption, {
-    chords: symbols(path),
-    root,
-    scale: fill(home === 'major' ? c.majorScale : c.minorScale, { root }),
-  });
+  const caption = inSession
+    ? fill(c.sessionCaption, { chords: symbols(path), root })
+    : fill(c.caption, {
+        chords: symbols(path),
+        root,
+        scale: fill(home === 'major' ? c.majorScale : c.minorScale, { root }),
+      });
   const dots: FretDot[] = scale.map((d) => ({
     key: posKey(d),
     string: d.string,
@@ -572,7 +574,7 @@ function RelativeScene({ copy }: { copy: SceneCopy }) {
           </li>
         ))}
       </ol>
-      <Fretboard geometry={g} dots={dots} label={caption} />
+      {!inSession && <Fretboard geometry={g} dots={dots} label={caption} />}
       <p className="caption" aria-live="polite">
         {caption}
       </p>

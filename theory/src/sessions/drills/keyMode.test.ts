@@ -96,8 +96,9 @@ describe('keyMode drill', () => {
         expect(q.compare!.events[idx]!.midis).toEqual(otherMidis);
       });
 
-      // detail is the last chord's symbol
+      // detail is the last chord's symbol, vars.other is the contrasting mode
       expect(q.detail).toBe(chordSymbol(expectedChords[3]!));
+      expect(q.vars).toEqual({ other: q.answer === 'major' ? 'minor' : 'major' });
 
       // No 3 same answers in a row
       if (i >= 2) {
@@ -108,6 +109,19 @@ describe('keyMode drill', () => {
     });
 
     expect(seenAnswers).toEqual(new Set(['major', 'minor']));
+  });
+
+  it('provides major and minor preview examples on root A', () => {
+    const aChords = chordsByTonic.get('A')!;
+    expect(keyMode.examples).toBeDefined();
+    for (const mode of ['major', 'minor'] as const) {
+      const example = keyMode.examples![mode]!;
+      expect(example.bpm).toBe(80);
+      expect(example.events).toHaveLength(4);
+      aChords[mode].forEach((chord, idx) => {
+        expect(example.events[idx]!.midis).toEqual(shapeMidis(chordShape(chord)));
+      });
+    }
   });
 
   it('breaks a run even when random always picks the same', () => {

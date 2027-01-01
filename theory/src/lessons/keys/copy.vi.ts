@@ -109,6 +109,7 @@ export const vi: KeysCopy = {
       rowMajor: 'Giọng {root} trưởng',
       rowMinor: 'Giọng {root} thứ',
       caption: '{chords} đáp xuống {root}. Solo bằng {scale}.',
+      sessionCaption: '{chords} đáp xuống {root}.',
       majorScale: '{root} major pentatonic',
       minorScale: '{root} minor pentatonic',
     },
