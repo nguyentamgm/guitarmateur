@@ -13,53 +13,53 @@ export const vi: SessionCopy = {
     listen: {
       title: 'Nghe',
       body: [
-        'Nghe vài nốt đầu rồi để ý câu chạy đi tiếp thế nào. Khi chạy thẳng, cao độ cứ đi lên từng nốt trong scale. Với bộ ba, bạn nghe ba nốt liền nhau rồi nhóm sau bắt đầu thấp hơn một chút. Khi chơi cách một, mỗi cặp bỏ qua một nốt trong scale.',
+        'Để ý câu chạy đi tiếp thế nào sau hai hoặc ba nốt đầu. Chạy thẳng đi lên từng nốt một trong scale mà không quay xuống. Bộ ba đi lên ba nốt rồi lùi xuống một nốt để bắt đầu bộ ba tiếp theo. Cách một bỏ qua ngay nốt kế tiếp trong scale rồi quay lại chơi nốt vừa bỏ.',
       ],
     },
     understand: {
       title: 'Hiểu',
       body: [
-        'Trên dây 1, chơi A–C–D ở phím 5–8–10, rồi qua C về lại A. Phím 5 thuộc box 1, còn phím 10 thuộc box 2. C ở phím 8 nằm trong cả hai box, nên bạn có thể dời tay ở nốt C cả lúc đi lẫn lúc về.',
+        'Hai box kề nhau dùng chung một cạnh: trên mỗi dây, nốt cao của box này là nốt thấp của box kế. Trên dây 1, phím 5 (A) thuộc box 1 và phím 10 (D) thuộc box 2, còn phím 8 (C) nằm trong cả hai. Dời tay ở phím 8 để với tới phím 10 thoải mái, rồi dời ngược qua phím 8 về phím 5.',
       ],
     },
     play: {
       title: 'Chơi',
       body: [
-        'Trong một sequence, mỗi nhóm theo cùng một mẫu và bắt đầu ở nốt kế tiếp trong scale. Chơi A–C–D, rồi C–D–E với tốc độ đều. Nhóm thứ hai bắt đầu ở C, ngay sau A trong scale. Hát nốt C trước khi chơi nhóm thứ hai, rồi thử hát nốt đầu của nhóm thứ ba.',
+        'Một sequence lặp lại cùng một mẫu ngắn từ từng nốt kế tiếp trong scale. Với bộ ba, chơi A–C–D rồi C–D–E với tốc độ đều: nhóm thứ hai bắt đầu cao hơn một nốt trong scale, ở C. Hát nốt C trước khi chơi nhóm thứ hai, rồi thử hát nốt mở đầu nhóm thứ ba và kiểm tra lại với nốt D ở dây 5, phím 5.',
       ],
     },
     challenge: {
       title: 'Thử thách',
       body: [
-        'Đếm bốn phách chậm và đều. Trên dây 1, chơi A–C–D ở phách 1, 2, 3 và nghỉ ở phách 4. Giữ nguyên nhịp, chơi D–C–A ở ba phách tiếp theo rồi nghỉ. Nghe xem các nốt có cách đều nhau khi bạn đổi vị trí tay qua nốt C ở cả hai lượt không.',
+        'Đếm bốn phách chậm và đều. Trên dây 1, chơi A–C–D ở phím 5–8–10 vào phách 1, 2, 3 rồi nghỉ ở phách 4. Giữ nguyên nhịp, chơi D–C–A ở phím 10–8–5 vào ba phách tiếp theo rồi nghỉ ở phách 4. Đặt mục tiêu chơi sạch hai lượt đi–về liên tiếp mà không khựng lại khi dời tay ở phím 8.',
       ],
     },
   },
   blocks: {
     phrase: {
       intro:
-        'Thử ngân nga ba nốt đầu khi nghe. Khi nghe lại, để ý chỗ câu chạy nhảy qua một nốt hoặc quay xuống lần đầu.',
+        'Nghe thử Chạy thẳng, Bộ ba và Cách một ở mục Nghe mẫu trước, rồi bấm Bắt đầu. Ngân nga vài nốt đầu và để ý chỗ câu chạy nhảy qua nốt hoặc quay xuống lần đầu. Đặt mục tiêu đúng ít nhất 6/8 câu ngay lần đầu.',
       ask: 'Bạn vừa nghe kiểu chạy nào?',
       answers: { straight: 'Chạy thẳng', threes: 'Bộ ba', skips: 'Cách một' },
       right: 'Đúng. {answer} trong {detail} minor pentatonic.',
       wrong:
-        'Kiểu vừa nghe là {answer} trong {detail} minor pentatonic. Nghe lại đúng các nốt đó ở tempo chậm hơn.',
+        'Đó là {answer} trong {detail} minor pentatonic. Nghe lại đúng các nốt đó chậm hơn.',
     },
     join: {
       intro:
-        'Chọn 1→2 rồi bấm lần lượt phím 5, 8 và 10 trên dây 1. Vòng tròn ở phím 8 đánh dấu nốt C chung. Năm dây còn lại cũng có một nốt được khoanh trên mỗi dây.',
+        'Với cặp 1→2 đang chọn, bấm các phím 5 (1), 8 (♭3, có vòng tròn) và 10 (4) trên dây 1 rồi đi ngược lại. Để ý mỗi dây còn lại cũng có một nốt chung được khoanh, rồi bấm Lên box này, xuống box kế để nghe hai box nối liền.',
     },
     map: {
       intro:
-        'Khi đã chuyển được giữa hai box, chọn lần lượt từ box 1 đến box 5. Mỗi box bắt đầu ở nốt kế tiếp của scale trên dây 6 và có hai nốt trên mỗi dây. Năm box phủ kín cần đàn và lặp lại ở quãng 8 cao hơn.',
+        'Chọn lần lượt box 1 đến box 5 và bấm Phát box để nghe từng box. Chuyển Nhãn sang Tên nốt để xem nốt mở đầu của từng box trên dây 6 (A, C, D, E, G—box 5 vòng xuống phím 2–5 ngay dưới box 1). Buổi hôm nay chỉ cần tập trên box 1 và box 2.',
     },
     patterns: {
       intro:
-        'Chọn box 1, Bộ 3 và Lên. Bấm Bắt đầu và nhìn sáu nốt đầu trên tab. Trên đàn, bắt đầu ở phím 5 rồi phím 8 dây 6, sau đó sang phím 5 dây 5. Phát lại với Bộ 4 rồi với Cách một. Nghe A–C–D–E ở bộ 4, còn với Cách một, nghe A–D rồi C–E.',
+        'Giữ nguyên box 1, Bộ 3 và Lên, giảm Tempo nếu 60 BPM thấy nhanh, rồi bấm Bắt đầu. Nhìn sáu nốt đầu trên tab và chơi trên đàn: nhóm 1 là dây 6 phím 5–8 rồi dây 5 phím 5 (A–C–D), nhóm 2 là dây 6 phím 8 rồi dây 5 phím 5–7 (C–D–E). Khi hai nhóm này đã gọn theo click, thử đổi sang Bộ 4 (A–C–D–E) và Cách một (A–D, C–E).',
     },
     cross: {
       intro:
-        'Thử chơi lick trên đàn trước. Sau đó chọn 1→2 và bấm các phím trên dây 1 theo cả hai chiều để so lại cao độ. Nốt C được khoanh là chỗ dời tay ở cả hai lượt.',
+        'Thử chơi câu này trên đàn trước. Với cặp 1→2 đang chọn, bấm phím 5, 8, 10 trên dây 1 theo cả hai chiều để so cao độ. Khi dây 1 đã đều, thử đúng kiểu chuyển ba nốt đó trên dây 2 ở phím 5–8–10, dời tay ở phím 8 (G) được khoanh.',
     },
   },
   check: [
@@ -74,12 +74,13 @@ export const vi: SessionCopy = {
       why: 'Nhóm tiếp theo bắt đầu ở C, nốt liền sau A trong scale.',
     },
     {
-      question: 'Hai hình box pentatonic kề nhau dùng chung bao nhiêu vị trí dây–phím?',
+      question: 'Hai box pentatonic kề nhau dùng chung bao nhiêu vị trí dây–phím?',
       options: ['Sáu', 'Năm', 'Mười hai'],
-      why: 'Hai box dùng chung cả năm tên nốt, còn đáp án sáu là sáu vị trí dây–phím trùng nhau—mỗi dây có một điểm chung trên hai hình.',
+      why: 'Hai box dùng chung năm tên nốt và trùng nhau ở sáu vị trí dây–phím—mỗi dây có một nốt chung giữa hai box.',
     },
   ],
   canDo: [
+    'Tôi nghe phân biệt được câu chạy pentatonic đi thẳng, theo bộ ba hay cách một.',
     'Tôi chơi được A–C–D từ box 1 sang box 2 rồi chơi D–C–A từ box 2 về box 1, giữ đều phách qua cả hai lần dời tay.',
     'Tôi chơi được hai nhóm đầu của sequence bộ ba trong box 1 và hát được nốt mở đầu nhóm thứ hai.',
   ],

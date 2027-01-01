@@ -14,53 +14,53 @@ export const en: SessionCopy = {
     listen: {
       title: 'Listen',
       body: [
-        'Listen to the first few notes and notice what happens next. In a straight run, the pitch keeps rising one scale note at a time. In groups of three, you hear three notes in a row before the next group starts a little lower. In skips, each pair jumps over a scale note.',
+        'Listen to how the line moves after the first two or three notes. A straight run climbs one scale note after another without dropping back. Groups of three climb three notes, then drop back a note to start the next three. Skip one jumps over the next scale note right away, then steps back to play it.',
       ],
     },
     understand: {
       title: 'Understand',
       body: [
-        'On string 1, play A–C–D at frets 5–8–10, then come back through C to A. Fret 5 belongs to box 1 and fret 10 belongs to box 2. Both boxes use C at fret 8, so you can shift your hand at C on the way there and on the way back.',
+        'Neighbouring boxes share an edge: on every string, the higher note of one box is the lower note of the next. On string 1, fret 5 (A) is in box 1 and fret 10 (D) is in box 2, while fret 8 (C) belongs to both. Shift your hand at fret 8 so you can reach fret 10 smoothly, then shift back through fret 8 to fret 5.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'A sequence repeats a pattern from each successive scale note. Play A–C–D, then C–D–E at the same pace. The second group starts one scale note later, on C. Sing C before you play the second group, then try to sing the start of the third.',
+        'A sequence repeats a short pattern from each next scale note. In groups of three, play A–C–D, then C–D–E at the same pace: the second group starts one scale note higher, on C. Sing C before playing the second group, then try singing the start of the third group and check it against D at string 5, fret 5.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'Count four slow, even beats. On string 1, play A–C–D on beats 1, 2 and 3. Rest on beat 4. With the same pulse, play D–C–A on the next three beats and rest again. Listen for any pause as your hand shifts at C in either direction.',
+        'Count four slow, even beats. On string 1, play A–C–D at frets 5–8–10 on beats 1, 2 and 3, then rest on beat 4. Keeping the same pulse, play D–C–A at frets 10–8–5 on the next three beats and rest on beat 4. Aim for two clean back-and-forth rounds with no pause as your hand shifts at fret 8.',
       ],
     },
   },
   blocks: {
     phrase: {
       intro:
-        'As you listen, try humming the first three notes. On a replay, focus on where the melody first jumps or turns back.',
+        'Preview Straight run, Groups of three and Skip one under Hear first, then press Start. Hum the first few notes and listen for where the line first jumps or turns back. Aim for at least 6 of 8 right on the first try.',
       ask: 'What pattern did you hear?',
       answers: { straight: 'Straight run', threes: 'Groups of three', skips: 'Skip one' },
       right: 'Yes. {answer} in {detail} minor pentatonic.',
       wrong:
-        'You heard {answer} in {detail} minor pentatonic. Listen to the same notes again at a slower tempo.',
+        'That was {answer} in {detail} minor pentatonic. Listen to the same notes again, slower.',
     },
     join: {
       intro:
-        'Select 1→2 and tap frets 5, 8 and 10 on string 1. The ring around fret 8 marks the shared C. Each of the other five strings also has one ringed note.',
+        'With 1→2 selected, tap frets 5 (1), 8 (♭3, ringed) and 10 (4) on string 1, then back down. Notice the ringed shared note on each of the other five strings, and press Up one, down the next to hear both boxes joined.',
     },
     map: {
       intro:
-        'Once you can make that crossing, select boxes 1 to 5 in order. Each box starts on the next scale note on string 6 and uses two notes per string. Together the five boxes cover the neck, and the same layout repeats an octave higher.',
+        'Select boxes 1 to 5 in order and press Play the box to hear each one. Switch Labels to Notes to see each box’s starting note on string 6 (A, C, D, E, G—box 5 wraps down to frets 2–5 below box 1). You only need boxes 1 and 2 for today’s playing.',
     },
     patterns: {
       intro:
-        'Select box 1, Groups of 3 and Up. Start playback and watch the first six notes on the tab. Start your own run on string 6 at fret 5, then fret 8, then string 5 at fret 5. Restart with Groups of 4, then with Skip one. Listen for A–C–D–E with four notes, and A–D followed by C–E with skips.',
+        'Keep box 1, Groups of 3 and Up selected, slow Tempo if 60 BPM feels fast, and press Start. Watch the first six notes on the tab, then play them on your guitar: group 1 is string 6 frets 5–8 then string 5 fret 5 (A–C–D), and group 2 is string 6 fret 8 then string 5 frets 5–7 (C–D–E). Once those two groups feel clean on the click, switch to Groups of 4 (A–C–D–E) and Skip one (A–D, C–E).',
     },
     cross: {
       intro:
-        'Try the lick on your guitar first. Then select 1→2 and tap the frets on string 1 in each direction to check your notes. The ringed C is where you change hand position both times.',
+        'Try the phrase on your guitar first. With 1→2 selected, tap frets 5, 8 and 10 on string 1 in both directions to check your pitches. Once string 1 feels even, try the same three-note crossing on string 2 at frets 5–8–10, shifting at the ringed fret 8 (G).',
     },
   },
   check: [
@@ -75,12 +75,13 @@ export const en: SessionCopy = {
       why: 'The next group starts on C, one scale note after A.',
     },
     {
-      question: 'How many string–fret positions do two neighbouring pentatonic box diagrams share?',
+      question: 'How many string–fret positions do two neighbouring pentatonic boxes share?',
       options: ['Six', 'Five', 'Twelve'],
-      why: 'Both boxes use the same five note names, but the diagrams share six string–fret positions—one on each of the six strings.',
+      why: 'Both boxes use the same five note names, and they share six string–fret positions—one on each of the six strings.',
     },
   ],
   canDo: [
+    'I can tell by ear whether a pentatonic run goes straight up, in groups of three, or skips a note.',
     'I can play A–C–D from box 1 into box 2, then D–C–A from box 2 back into box 1, keeping the beat through both shifts.',
     'I can play the first two groups of three in box 1 and sing the starting note of the second group.',
   ],

@@ -1988,6 +1988,17 @@ describe('Theory app', () => {
     render('/theory/s/five-boxes-and-sequences', player);
     expect(text()).toContain('Connect the pentatonic boxes');
 
+    const listen = container.querySelector('#listen')!;
+    const preview = [...listen.querySelectorAll('button')].find((b) => b.textContent === 'Groups of three')!;
+    expect(preview).toBeDefined();
+    click(preview);
+    expect(plucked).toEqual([45, 48, 50, 48, 50, 52, 50, 52, 55]);
+    plucked.length = 0;
+
+    expect(container.querySelector('#understand a.trainer')).toBeNull();
+    expect(container.querySelector('#play a.trainer')).toBeNull();
+    expect(container.querySelector('#challenge a.trainer')).toBeNull();
+
     const challenge = container.querySelector('#challenge')!;
     for (const fret of [5, 8, 10, 10, 8, 5]) {
       click(challenge.querySelector(`[aria-label*="fret ${fret}, string 1"]`)!);
