@@ -1652,6 +1652,17 @@ describe('Theory app', () => {
     // In E minor, bar 1 given chord is Em
     expect(challengeSection.querySelector('.deg')?.textContent).toBe('i');
     expect(challengeSection.querySelector('.sym')?.textContent).toBe('Em');
+
+    // Understand hides the pentatonic solo neck and caption in session context
+    const understandSection = container.querySelector('section#understand')!;
+    expect(understandSection.querySelector('svg')).toBeNull();
+    expect(understandSection.textContent).not.toContain('pentatonic');
+    expect(understandSection.textContent).toContain('C G Am F lands on C.');
+
+    // Play loops stay on open shapes (Am–Dm–E–Am and Em–C–D–Em, no F barre)
+    const playSection = container.querySelector('section#play')!;
+    const playSymbols = [...playSection.querySelectorAll('.bars .sym')].map((el) => el.textContent);
+    expect(playSymbols).toEqual(['Am', 'Dm', 'E', 'Am', 'Em', 'C', 'D', 'Em']);
   });
 
   it('renders session 12 (/theory/s/seventh-chords) top to bottom in English and Vietnamese', () => {

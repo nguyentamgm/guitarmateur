@@ -22,8 +22,26 @@ function makeModeSound(chords: readonly Chord[]): Sound {
   return { bpm: 80, events };
 }
 
+function modeChords(tonic: NoteName): { major: readonly Chord[]; minor: readonly Chord[] } {
+  const majorDiatonic = diatonicChords({ tonic, mode: 'major' }).map((d) => d.chord);
+  const minorDiatonic = diatonicChords({ tonic, mode: 'minor' }).map((d) => d.chord);
+  const v7 = chordIn({ tonic: format(tonic), mode: 'minor' }, { root: '5', id: 'dom7' }).chord;
+  return {
+    major: [majorDiatonic[0]!, majorDiatonic[3]!, majorDiatonic[4]!, majorDiatonic[0]!],
+    minor: [minorDiatonic[0]!, minorDiatonic[3]!, v7, minorDiatonic[0]!],
+  };
+}
+
+// Worked-example previews on root A (I–IV–V–I vs i–iv–V7–i).
+const A_EXAMPLES = modeChords(TONICS[0]!);
+const EXAMPLES: Readonly<Record<KeyModeAnswer, Sound>> = {
+  major: makeModeSound(A_EXAMPLES.major),
+  minor: makeModeSound(A_EXAMPLES.minor),
+};
+
 export const keyMode: Drill = {
   answers: ANSWERS,
+  examples: EXAMPLES,
   next(random: () => number, previous?: DrillQuestion): DrillQuestion {
     const tonic = pick(TONICS, random);
 
@@ -38,22 +56,8 @@ export const keyMode: Drill = {
       run = previous && previous.answer === answer ? (previous.run ?? 1) + 1 : 1;
     }
 
-    const majorDiatonic = diatonicChords({ tonic, mode: 'major' }).map((d) => d.chord);
-    const majorChords: readonly Chord[] = [
-      majorDiatonic[0]!,
-      majorDiatonic[3]!,
-      majorDiatonic[4]!,
-      majorDiatonic[0]!,
-    ];
-
-    const minorDiatonic = diatonicChords({ tonic, mode: 'minor' }).map((d) => d.chord);
-    const v7 = chordIn({ tonic: format(tonic), mode: 'minor' }, { root: '5', id: 'dom7' }).chord;
-    const minorChords: readonly Chord[] = [
-      minorDiatonic[0]!,
-      minorDiatonic[3]!,
-      v7,
-      minorDiatonic[0]!,
-    ];
+    const { major: majorChords, minor: minorChords } = modeChords(tonic);
+    const otherAnswer: KeyModeAnswer = answer === 'major' ? 'minor' : 'major';
 
     const chords = answer === 'major' ? majorChords : minorChords;
     const otherChords = answer === 'major' ? minorChords : majorChords;
@@ -69,6 +73,7 @@ export const keyMode: Drill = {
       sound,
       compare,
       detail: chordSymbol(lastChord),
+      vars: { other: otherAnswer },
       chord: lastChord,
       run,
     };

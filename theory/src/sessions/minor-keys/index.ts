@@ -25,14 +25,17 @@ export const minorKeys: Session = {
         bars: [1, 4, { root: '5', id: 'major' }, 1],
         bpm: 80,
         pattern: 'D-D-D-DU',
+        countIn: true,
       },
       {
         kind: 'strumAlong',
         key: 'loopB',
-        in: { tonic: 'A', mode: 'minor' },
+        // E minor keeps i–VI–VII–i on open shapes (Em–C–D–Em); A minor needs F barre (session 14).
+        in: { tonic: 'E', mode: 'minor' },
         bars: [1, 6, 7, 1],
         bpm: 80,
         pattern: 'D-D-D-DU',
+        countIn: true,
       },
     ],
     challenge: [

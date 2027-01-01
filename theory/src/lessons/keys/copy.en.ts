@@ -109,6 +109,7 @@ export const en: KeysCopy = {
       rowMajor: 'In {root} major',
       rowMinor: 'In {root} minor',
       caption: '{chords} lands on {root}. Solo with {scale}.',
+      sessionCaption: '{chords} lands on {root}.',
       majorScale: '{root} major pentatonic',
       minorScale: '{root} minor pentatonic',
     },

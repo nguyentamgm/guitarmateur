@@ -80,6 +80,8 @@ export interface SceneCopy {
     readonly rowMinor: string;
     /** {chords} {scale} {root} */
     readonly caption: string;
+    /** {chords} {root} */
+    readonly sessionCaption: string;
     /** {root} */
     readonly majorScale: string;
     /** {root} */
