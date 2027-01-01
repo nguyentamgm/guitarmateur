@@ -36,8 +36,14 @@ function phraseSound(key: KeyName, answer: Answer): Sound {
   };
 }
 
+const EXAMPLES: Readonly<Record<Answer, Sound>> = {
+  minorPenta: phraseSound('A', 'minorPenta'),
+  majorPenta: phraseSound('A', 'majorPenta'),
+};
+
 export const pentaMode: Drill = {
   answers,
+  examples: EXAMPLES,
   next(random, previous) {
     const answer = choice(
       random,
@@ -45,7 +51,8 @@ export const pentaMode: Drill = {
     );
     const detail = choice(random, KEYS);
     const sound = phraseSound(detail, answer);
-    const other = phraseSound(detail, answer === 'minorPenta' ? 'majorPenta' : 'minorPenta');
+    const otherAnswer: Answer = answer === 'minorPenta' ? 'majorPenta' : 'minorPenta';
+    const other = phraseSound(detail, otherAnswer);
     const rootNote = parseNote(detail);
 
     return {
@@ -54,6 +61,7 @@ export const pentaMode: Drill = {
       chord: { root: rootNote, id: 'major' },
       sound,
       compare: then(other, sound),
+      vars: { other: otherAnswer },
       run: previous?.answer === answer ? (previous.run ?? 1) + 1 : 1,
     };
   },

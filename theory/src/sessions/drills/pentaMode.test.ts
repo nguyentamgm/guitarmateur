@@ -15,6 +15,8 @@ it('strums the major I chord, then plays the asked pentatonic phrase from its ro
   // The last of the keys (D), and after two minor phrases in a row, the other answer.
   const major = pentaMode.next(values(0, 0.99), { ...minor, run: 2 });
   expect([minor.answer, minor.detail, major.answer, major.detail]).toEqual(['minorPenta', 'A', 'majorPenta', 'D']);
+  expect(minor.vars).toEqual({ other: 'majorPenta' });
+  expect(major.vars).toEqual({ other: 'minorPenta' });
   for (const [q, intervals] of [
     [minor, [0, 3, 5, 7, 12]],
     [major, [0, 2, 4, 7, 12]],
@@ -27,4 +29,10 @@ it('strums the major I chord, then plays the asked pentatonic phrase from its ro
     // The other scale first, then the question again after a beat's gap.
     expect(q.compare!.events.slice(6)).toEqual(q.sound.events.map((e) => ({ ...e, at: e.at + 8 })));
   }
+});
+
+it('provides minor and major pentatonic preview examples over A', () => {
+  const root = bassMidi(parseNote('A'));
+  expect(pentaMode.examples?.minorPenta?.events.slice(1).map((e) => e.midis![0]! - root)).toEqual([0, 3, 5, 7, 12]);
+  expect(pentaMode.examples?.majorPenta?.events.slice(1).map((e) => e.midis![0]! - root)).toEqual([0, 2, 4, 7, 12]);
 });

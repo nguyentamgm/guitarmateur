@@ -67,7 +67,13 @@ export function LessonScene({
         />
       );
     case 'pentatonic':
-      return <PentatonicScene step={step as Pentatonic.StepId} copy={copy as Pentatonic.SceneCopy} />;
+      return (
+        <PentatonicScene
+          step={step as Pentatonic.StepId}
+          copy={copy as Pentatonic.SceneCopy}
+          inSession={inSession}
+        />
+      );
     case 'blues':
       return <BluesScene step={step as Blues.StepId} copy={copy as Blues.SceneCopy} />;
     case 'electric':
