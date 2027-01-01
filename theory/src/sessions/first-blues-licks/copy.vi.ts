@@ -13,61 +13,62 @@ export const vi: SessionCopy = {
     listen: {
       title: 'Nghe',
       body: [
-        'Chơi A–C–D ở phách 1, 2 và 3. Nghỉ ở phách 4. Đáp lại bằng D–C–A và giữ A hai phách. Hát nốt D cuối câu gọi rồi hát nốt A cuối câu đáp. Nốt nào nghe như đã về tới nơi?',
+        'Đếm 1–2–3–4 và chơi A–C–D ở phách 1, 2 và 3, rồi nghỉ ở phách 4. Sang bar sau, đáp lại bằng D–C–A và giữ A hai phách. Hát nốt D cuối câu gọi rồi hát nốt A cuối câu đáp. Nốt nào nghe như đã về tới nơi?',
       ],
     },
     understand: {
       title: 'Hiểu',
       body: [
         'Câu gọi đưa ra một ý ngắn dễ nhớ. Bạn có thể đáp bằng cùng các nốt theo thứ tự mới rồi về root để câu nghe có điểm dừng. Vẫn đếm qua các dấu lặng để mỗi câu có chỗ vang lên rõ ràng.',
+        'Chỗ nốt bắt đầu và độ ngân quan trọng không kém việc chọn nốt nào. Bên dưới, hãy nghe dấu lặng định hình một bar ra sao, rồi nghe một lick blues hai bar chừa hai bar trống cho câu đáp.',
       ],
     },
     play: {
       title: 'Chơi',
       body: [
-        'Giữ ba nốt A–C–D cho mọi lượt. Lượt đầu vào phách 1 và nghỉ ở phách 4. Lượt sau vào tiếng “và” sau phách 1, rồi gảy cả ba nốt vào tiếng “và”. Trên nền shuffle, tiếng “và” đi theo cảm giác dài–ngắn đã học ở buổi 21.',
-        'Với hai cách kết thúc từ D ở phách 4: gảy A vào phách 1, C vào phách 2, D vào phách 4 rồi (a) để D ngân qua phách 1 của bar sau và ngắt ở phách 2, hoặc (b) ngắt D đúng ở vạch bar. Đếm giống hệt nhau (“1 2 3 4”) ở cả hai lượt để nghe rõ sự khác nhau ở phách 1 khi tay không gảy thêm.',
+        'Giữ cùng ba nốt — A (dây 6, phím 5), C (phím 8), D (dây 5, phím 5) — và thử ba tiết tấu. Kiểu đầu (bar 1): chơi A–C–D vào phách 1, 2 và 3, rồi nghỉ ở phách 4. Kiểu hai (bar 2): dời cả ba nốt sang tiếng “và” — bỏ trống phách 1, rồi gảy A, C và D vào tiếng “và” của phách 1, 2 và 3.',
+        'Kiểu ba (bar 3–4): gảy A ở phách 1, C ở phách 2, nghỉ ở phách 3, rồi gảy D ở phách 4. Thử hai cách kết khi vẫn đếm y hệt “1 2 3 4”: (a) để D ngân qua vạch bar tới hết phách 1 của bar 4 rồi ngắt ở phách 2, sau đó (b) ngắt D gọn ngay tại vạch bar. Nghe sự khác biệt ở phách 1 khi tay không gảy thêm.',
       ],
     },
     challenge: {
       title: 'Thử thách',
       body: [
-        'Đếm thành tiếng. Nghe hết bar 1–2 rồi đáp trên đàn ở bar 3–4. Thử gảy D và C vào hai phách đầu của bar 3. Đáp vào A ở phách 1 của bar 4, giữ hai phách rồi chừa chỗ cho câu gọi kế tiếp ở bar 5.',
-        'Nghe tiếp ở bar 5–6 và 9–10, rồi đáp ở bar 7–8 và 11–12. Khi cả vòng bắt đầu lại, giữ D và C rồi đổi nốt đáp từ A sang E. Tự kiểm bằng cách nghe xem câu gọi sau có vang lên rõ khi bạn đã đáp xong không.',
+        'Đếm thành tiếng theo khuôn 12 bar: nghe câu gọi ở bar 1–2 rồi đáp trên đàn ở bar 3–4. Dùng đúng các nốt box 1 trên dây 5 và 6: gảy D (dây 5, phím 5) ở phách 1 và C (dây 6, phím 8) ở phách 2 của bar 3, nghỉ ở phách 3 và 4, rồi đáp vào A (dây 6, phím 5) ở phách 1 của bar 4 và ngân hai phách. Chừa trống phách 3 và 4 để câu gọi mới vào rõ ở bar 5.',
+        'Tiếp tục đối đáp như vậy: nghe ở bar 5–6 và 9–10, đáp ở bar 7–8 và 11–12. Sang vòng 12 bar thứ hai, giữ D và C rồi đổi nốt đáp sang E (dây 5, phím 7). Bạn đã đạt khi chơi trọn cả hai vòng mà không đè lên câu gọi kế tiếp.',
       ],
     },
   },
   blocks: {
     ending: {
       intro:
-        'Để ý dấu lặng sau câu gọi. Sau đó nghe nốt cuối của câu thứ hai. Câu đó có thể đáp về nốt xuất phát hoặc lặp lại nốt kết ban đầu.',
+        'Dùng Nghe mẫu trước để so hai kiểu kết trên A–C–D, rồi bấm Bắt đầu cho 8 câu hỏi. Để ý dấu lặng ở phách 4, rồi nghe xem câu sau đi ngược xuống ngân root hay lặp lại câu gọi. Đặt mục tiêu đúng từ 6 câu trở lên ở lần thử đầu.',
       ask: 'Câu thứ hai đáp lại hay lặp lại câu gọi?',
       answers: { response: 'Đáp về root', repeat: 'Lặp lại' },
-      right: 'Đúng. Bạn vừa nghe {answer} trong {detail} minor pentatonic.',
+      right: 'Đúng: {answer} ({detail} minor pentatonic).',
       wrong:
-        'Bạn vừa nghe {answer} trong {detail} minor pentatonic. Nghe lại cả hai câu rồi so hai nốt kết.',
+        'Đó là {answer} ({detail} minor pentatonic). Nghe lại cả hai bar: lặp lại sẽ dừng ở cùng nốt cao hơn, còn đáp về root sẽ đi ngược xuống và ngân root.',
     },
     lengths: {
       intro:
-        'Chọn nốt đen rồi bấm thanh thứ tư để đổi thành dấu lặng. Bấm Bắt đầu và tiếp tục gõ chân qua phách trống.',
+        'Nốt đen đang được chọn sẵn. Bấm thanh thứ tư để đổi phách 4 thành dấu lặng, rồi bấm Bắt đầu và giữ nhịp gõ chân qua phách trống.',
     },
     legato: {
       intro:
-        'Chọn Lick rồi phát trên nền 12-bar. Nghe cú bend ở đầu và cú slide dẫn vào nốt ngân cuối câu. Sau khi lick kết thúc, đếm hai bar được chừa trống.',
+        'Chọn Lick rồi bấm Lick trên nền 12-bar. Nghe cú bend ở đầu (7b9 trên dây 3) và cú slide vào nốt root A ngân dài (/7~ trên dây 4). Đếm hai bar chừa trống sau mỗi câu lick (bar 3–4, 7–8 và 11–12) — đó là chỗ cho câu đáp.',
     },
     rhythms: {
       intro:
-        'Nghe ba cách chơi trên cùng tiếng click đều. Nhìn ba chỗ vào câu trên tab và gõ chân tiếp qua bar mà D còn ngân.',
+        'Bấm Nghe ba cách chơi để nghe cả ba tiết tấu chơi thẳng theo tiếng click (bấm từng số trên tab để nghe cao độ). Bar 4 không có số mới vì nốt D từ phách 4 của bar 3 ngân qua phách 1 của bar 4 — giữ nhịp gõ chân qua cả bar này.',
       label: 'Ba cách chơi A–C–D theo tiết tấu',
       play: 'Nghe ba cách chơi',
     },
     backing: {
       intro:
-        'Phát shuffle giọng A và thử trên đàn. Để tiếng “và” đi theo cảm giác dài–ngắn của shuffle, và đếm cùng một cách dù D ngân qua vạch bar hay ngắt đúng ở vạch bar.',
+        'Bấm Phát trên backing shuffle giọng A (kéo Tempo chậm lại nếu 84 BPM hơi nhanh) và tập lần lượt cả ba tiết tấu. Trên nhịp shuffle, tiếng “và” rơi muộn theo cảm giác dài–ngắn. Khi từng kiểu đã vững ở giọng A, thử đổi sang giọng E, G hoặc D theo box 1 trên cần đàn.',
     },
     exchange: {
       intro:
-        'Câu gọi mở đầu bằng A–C–D, với hammer-on vào D. Nghe E♭ dẫn vào E, rồi nghe cú bend từ D lên E ở bar thứ hai. Backing vẫn giữ nhịp khi đến lượt bạn đáp.',
+        'Bấm Phát (kéo chậm Tempo nếu cần) và nhìn dòng báo bên dưới các bar chuyển từ Nghe câu gọi sang Đến lượt bạn đáp. Câu gọi mở đầu bằng A–C–D (hammer-on vào D), đi qua E♭ lên E, rồi bend D lên E ở bar thứ hai.',
     },
   },
   check: [

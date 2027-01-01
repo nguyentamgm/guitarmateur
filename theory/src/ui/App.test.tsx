@@ -2160,6 +2160,8 @@ describe('Theory app', () => {
       const lead = () => pluck.mock.calls.filter(([, , , glide]) => glide).map(([midi]) => midi);
       render('/theory/s/first-blues-licks', player);
       expect(container.querySelector('h1')?.textContent).toBe('First blues licks');
+      const listen = container.querySelector('#listen')!;
+      expect(listen.textContent).toContain('Hear first');
       const challenge = container.querySelector('#challenge')!;
       click(challenge.querySelector('button')!);
       act(() => vi.advanceTimersByTime(6_000));
