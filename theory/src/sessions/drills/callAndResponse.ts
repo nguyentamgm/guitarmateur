@@ -7,9 +7,33 @@ import type { Sound } from '../sound';
 import type { Drill } from './types';
 
 const answers = ['response', 'repeat'] as const;
+type Answer = (typeof answers)[number];
+
+function exchangeSound(call: readonly { readonly midi: number }[], answer: Answer): Sound {
+  const response = answer === 'response';
+  const reply = response ? [...call].reverse() : call;
+  return {
+    bpm: BLUES_BPM,
+    events: [
+      ...call.map((note, at) => ({ at, midis: [note.midi], length: 1 })),
+      ...reply.map((note, i) => ({
+        at: 4 + i,
+        midis: [note.midi],
+        length: response && i === 2 ? 2 : 1,
+      })),
+    ],
+  };
+}
+
+const exampleCall = fixedBoxPhrase(soloWindow(parseNote('A'), 'minorPentatonic'), ['1', 'b3', '4']);
+const EXAMPLES: Readonly<Record<Answer, Sound>> = {
+  response: exchangeSound(exampleCall, 'response'),
+  repeat: exchangeSound(exampleCall, 'repeat'),
+};
 
 export const callAndResponse: Drill = {
   answers,
+  examples: EXAMPLES,
   next(random, previous) {
     const answer = choice(
       random,
@@ -22,19 +46,7 @@ export const callAndResponse: Drill = {
       ['1', '4', '5'],
     ] as const);
     const call = fixedBoxPhrase(box, degrees);
-    const response = answer === 'response';
-    const reply = response ? [...call].reverse() : call;
-    const sound: Sound = {
-      bpm: BLUES_BPM,
-      events: [
-        ...call.map((note, at) => ({ at, midis: [note.midi], length: 1 })),
-        ...reply.map((note, i) => ({
-          at: 4 + i,
-          midis: [note.midi],
-          length: response && i === 2 ? 2 : 1,
-        })),
-      ],
-    };
+    const sound = exchangeSound(call, answer);
     return {
       answer,
       detail,
