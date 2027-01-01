@@ -2087,6 +2087,10 @@ describe('Theory app', () => {
     const { player, plucked } = fakePlayer();
     render('/theory/s/the-blue-note', player);
     expect(container.querySelector('h1')?.textContent).toBe('The blue note');
+    const listen = container.querySelector('#listen')!;
+    expect(listen.textContent).toContain('Hear first');
+    const understand = container.querySelector('#understand')!;
+    expect(understand.textContent).not.toContain('C major blues');
     const challenge = container.querySelector('#challenge')!;
     click(challenge.querySelector('button')!);
     expect(plucked).toEqual([45, 50, 51, 52]);

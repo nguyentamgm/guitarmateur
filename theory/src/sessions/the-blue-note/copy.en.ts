@@ -13,55 +13,56 @@ export const en: SessionCopy = {
     listen: {
       title: 'Listen',
       body: [
-        'On string 5, play D–E at frets 5 and 7. Then play D–E♭–E at frets 5, 6 and 7. Give both versions the same pulse. Listen for the extra note between D and E, then hear how the tension releases when you land on E.',
+        'On string 5, play D–E at frets 5 and 7. Then play D–E♭–E at frets 5, 6 and 7, keeping an even pulse. Listen for the extra note squeezed between D and E, and hear the tension release when you land on E.',
       ],
     },
     understand: {
       title: 'Understand',
       body: [
-        'Add ♭5 to minor pentatonic and you have the minor blues scale. In A, that added note is E♭. It sits between D (4) and E (5). Use it as a passing note, a brief sound on the way to the next note.',
-        'You heard a different kind of blues tension earlier when C, the ♭3 of A, rubbed against C♯, the 3 in A7. Strum an open A7 on your guitar, then pick C on string 5 at fret 3 while the upper strings ring. That tension comes from the notes sounding together. You can hear E♭ pull towards E even with no backing.',
+        'Add ♭5 to minor pentatonic and you get the minor blues scale (1 ♭3 4 ♭5 5 ♭7). In A, ♭5 is E♭, sitting between D (4) and E (5). Treat it as a passing note: move through it into E or D instead of stopping on it.',
+        'You heard a second kind of blues tension in session 18 when C (♭3) rubbed against C♯ (the major 3rd in A7). Strum an open A7, then pick C at fret 3 on string 5 while the upper strings ring. That clash comes from two notes sounding together, while E♭ pulls towards E even when you play alone.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Start the backing in A. Over the first A7 bar, play D–E. In the next bar, play D–E♭–E and let E ring. Give E♭ just a moment before you land.',
+        'Keep your hand in box 1 of A minor blues: on string 5, put your index finger on D (fret 5), middle finger on E♭ (fret 6) and ring finger on E (fret 7). In bar 1 (A7), play D on beat 1 and land on E on beat 2, letting E ring through beats 2–4. In bar 2 (A7), play D–E♭–E so E♭ passes briefly into E, and let E ring.',
+        'Repeat that two-bar pair over bars 3–4, or rest and count along until A7 returns. Aim for two clean passes in time with E♭ brief and E landing steadily, then try coming down (E–E♭–D into C or A) or switching to G or E.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'Listen to the four-note lick and sing the last note, E. Echo the lick on your guitar and hold E at the end. Then point to the fret that gave the lick its moment of tension.',
+        'Listen to the four-note model lick (A–D–E♭–E) and sing the landing note, E. Play it on your guitar—string 6 fret 5, then frets 5, 6 and 7 on string 5—holding E at the end and noticing how fret 6 (E♭) creates the brief tension right before E.',
+        'After you check the model lick on the diagram, continue through three more four-note phrases in box 1 by ear. Find each phrase on your guitar first before tapping the dots.',
       ],
     },
   },
   blocks: {
     phrase: {
       intro:
-        'Listen for three neighbouring pitches a half-step apart. The middle one is ♭5. The phrase can pass through it going up or coming down.',
+        'Preview With ♭5 and Plain pentatonic under Hear first, then press Start. Listen for three notes in a row a half step apart—the middle one is ♭5, heard going up or coming down. Aim for at least 6 of 8 right on the first try.',
       ask: 'Did the phrase pass through ♭5?',
       answers: { withBlue: 'With ♭5', plain: 'Plain pentatonic' },
       right: 'Yes. {answer} in {detail}.',
-      wrong:
-        'You heard {answer} in {detail}. Hear the other phrase in the same key first, then the original.',
+      wrong: 'That was {answer} in {detail}. Compare: {other} first, then {answer}.',
     },
     blue: {
       intro:
-        'Choose A minor blues and box 1. Play the phrase with Blue note on, then turn it off and play again. Watch the diagram as the phrase goes up to E and back through D. Listen for E♭ between them.',
+        'Keep Box on 1 and press Play the phrase with Blue note On, then switch Blue note to Off and play again. Watch the diagram climb through D (4) and E♭ (♭5) to E (5) and back down, or click any dot to hear a single note.',
     },
     backing: {
       intro:
-        'Follow the highlighted bar to find the first A7. Keep your hand in box 1, with D, E♭ and E on string 5.',
+        'Keep Key on A, lower Tempo if 84 BPM feels fast, and press Play. Follow the highlighted bar to catch bar 1 (A7); the diagram labels chord tones from the current chord while ♭5 stays at fret 6 on string 5. Switch Key to G or E when you want to move the same box.',
     },
     echo: {
       intro:
-        'Press Start for the model lick. After echoing it on guitar, tap the notes after the given root on the diagram. A is at fret 5 on string 6. On string 5, D, E♭ and E are at frets 5, 6 and 7. Choose Next for a new phrase.',
+        'Press Start to hear the model lick. The first note lights up on the neck (1, fret 5 on string 6); tap the next three notes in order on the diagram (4, ♭5 and 5 on string 5, frets 5, 6 and 7). Press Play again anytime, then Next for three more phrases starting from each new lit dot.',
       ask: 'Can you echo the lick in box 1?',
-      right: 'That’s the note. Keep going, or choose Next if you finished the phrase.',
-      higher: 'The next note is higher. Listen again and try another fret.',
-      lower: 'The next note is lower. Listen again and try another fret.',
-      done: 'You echoed four phrases. Try the model on your guitar once more and listen to where it lands.',
+      right: 'That’s the note. Find the next one, or press Next when it appears.',
+      higher: 'The next note is higher. Press Play again and try a higher dot.',
+      lower: 'The next note is lower. Press Play again and try a lower dot.',
+      done: 'You echoed all four phrases. Play the model lick on your guitar once more and listen to E settle at the end.',
     },
   },
   check: [
@@ -71,18 +72,23 @@ export const en: SessionCopy = {
       why: 'E♭ is the added blue note between D and E.',
     },
     {
-      question: 'Where can you land after passing through E♭ on the way up from D?',
-      options: ['Stay on E♭', 'Back on D', 'Up on E'],
-      why: 'E is a half-step above E♭. Try holding E to hear the tension settle.',
+      question: 'In A minor blues, how does ♭5 (E♭) usually work in a lick?',
+      options: [
+        'As a resting note to hold at the end of a bar',
+        'As a replacement for the root A',
+        'As a passing note moving into E (5) or D (4)',
+      ],
+      why: '♭5 creates brief tension; stepping a half step into E (5) or D (4) lets the tension settle.',
     },
     {
       question: 'Which note of A7 rubs against C when you play them together?',
       options: ['A', 'C♯', 'E'],
-      why: 'C♯ is the major 3rd of A7, a half-step above the ♭3 you play.',
+      why: 'C♯ is the major 3rd of A7, a half step above the ♭3 you play.',
     },
   ],
   canDo: [
-    'I can hear the difference between D–E and D–E♭–E on string 5.',
-    'I can sing the E landing, play the model lick, and find the E♭ that leads into E.',
+    'I can hear whether a phrase passes through ♭5 or stays in plain pentatonic.',
+    'I can play D–E and D–E♭–E in box 1 over the A blues backing, keeping E♭ brief and landing on E.',
+    'I can sing the E landing, play the model lick on guitar, and echo new box 1 phrases by ear.',
   ],
 };
