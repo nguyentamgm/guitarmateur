@@ -10,64 +10,63 @@ export const en: SessionCopy = {
     listen: {
       title: 'Listen',
       body: [
-        'Tap four even beats as you listen. Both examples play twice per beat. Listen for whether the second attack is halfway to the next tap or arrives later.',
+        'Tap four even beats as you listen. Both feels play two notes per beat: listen for whether the second note lands halfway to the next beat or arrives later.',
       ],
     },
     understand: {
       title: 'Understand',
       body: [
-        'Split each beat into three equal parts and count “1 trip-let, 2 trip-let”. That gives you a triplet. For a shuffle, pick on the number and on “let”. The second note lands two thirds of the way through the beat. Keep tapping on the numbers.',
+        'Split each beat into three equal parts and count “1 trip-let, 2 trip-let”. That gives you a triplet. For a shuffle, pick on the number and on “let” so the second note lands two thirds of the way through the beat, while your foot keeps tapping the numbers.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'In A blues, I7, IV7 and V7 are A7, D7 and E7. Listen to A7 at bar 1 (resting at home), E7 at bar 9 (pulling toward the turnaround), and A7 again at bar 1 of the next chorus (or bars 11–12). Even though A7 is built as a dominant 7 chord, here it acts as home.',
-        'Start the backing in A and count three groups of four bars. At the end of bar 4, say “D7 next”, then play D7 on beat 1 of bar 5. Do the same for E7 at bar 9 and D7 at bar 10. One strum on beat 1 is enough. Leave the rest of the bar to count.',
+        'Start in A and lower the tempo if 84 BPM feels fast. Count three lines of four bars (1–4, 5–8, 9–12). Strum once on beat 1 of each bar, then use beats 2–4 to count and prepare the next shape: say “D7 next” on beat 4 of bar 4, “E7 next” before bar 9, and “D7 next” before bar 10.',
+        'Aim for two clean 12-bar choruses in A without missing beat 1 of any change. On the next pass, try strumming on all four beats or switch to E, G or D.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'Listen to the whole chorus and count along before filling the gaps (standard form: A7 bars 1–4, 7–8, 11–12; D7 bars 5–6, 10; E7 bar 9).',
-        'After checking your answers, return to the 12-bar diagram in Understand. Switch Quick change on to move D7 into bar 2, or Turnaround on to place E7 in bar 12 leading back to A7 at bar 1.',
+        'Count all 12 bars by ear and match the missing chords at bars 5, 9 and 10 on your guitar (A7, D7 or E7) before picking the Roman numerals and pressing Check.',
+        'Once you get all three right, return to the 12-bar diagram in Understand. Switch Quick change on (D7 in bar 2), then Turnaround on (E7 in bar 12), and play one chorus with each to hear how the pull back to bar 1 changes.',
       ],
     },
   },
   blocks: {
     feel: {
       intro:
-        'The click stays on the beat and the riff alternates two pitches. If you hear a replay with a different feel, see whether your foot can keep tapping at the same pace.',
+        'Try Straight and Shuffle under Hear first, then press Start. The click stays on the beat while the riff alternates two notes; aim for at least 6 of 8 right on the first try.',
       ask: 'Are the eighth notes straight or shuffled?',
       answers: { straight: 'Straight', shuffle: 'Shuffle' },
       right: 'Yes. You heard {answer}.',
-      wrong:
-        'You heard {answer}. Listen to the same riff in the other feel, then hear the original again.',
+      wrong: 'That was {answer}. First hear {other}, then {answer} again.',
     },
     shuffle: {
       intro:
-        'Play the single-note example and switch between Straight and Shuffle. Watch the second note move on the grid while the next numbered beat stays in place. Try both feels on the open A string.',
+        'Press Play, then switch between Shuffle and Straight. Watch the second note move on the grid while the numbered beats stay in place. Try both feels on the open A string (string 5).',
     },
     form: {
       intro:
-        'Keep the key on A and both switches off (standard form). A7 (I7) fills bars 1–4, 7–8 and 11–12; D7 (IV7) is in bars 5–6 and 10; E7 (V7) is in bar 9. Notice how A7 still sounds settled at the start and end even with a dominant 7 build. Quick change puts D7 in bar 2; Turnaround puts E7 in bar 12.',
+        'Keep the key on A with both switches off for the standard form: four bars of A7 (I7), two of D7 (IV7), two of A7, then E7 (V7), D7 and two of A7. Even with a dominant 7th build, A7 sounds settled as home here. Quick change puts D7 in bar 2; Turnaround puts E7 in bar 12.',
     },
     open: {
       intro:
-        'A dominant 7 chord adds ♭7 to a major triad. Select A7, D7 and E7 to hear and see the open shapes for this blues. Pick one chord and switch to its triad to hear what the ♭7 adds.',
+        'A dominant 7th chord adds ♭7 to a major triad. Check A7, D7 and E7 for A blues (plus G7, C7 and B7 for the other keys in Play). Press Together to strum, then press Compare with A (or D / E) to toggle the triad and hear what the ♭7 adds.',
     },
     backing: {
       intro:
-        'Press Play and use the highlighted bar to check your count. Try the changes in A before choosing another key.',
+        'Press Play and watch the lit bar to check your count. Get steady in A before trying E, G or D.',
     },
     chorus: {
       intro:
-        'Press Start. The grid follows all 12 bars as they sound. Listen for the missing chords at bars 5, 9 and 10.',
+        'Press Start. All 12 bars play once before the choices for bars 5, 9 and 10 appear. Lower the tempo or press Play again if needed, and tap any numeral to hear its chord before pressing Check.',
       ask: 'Which chord goes in each blank bar?',
       allRight:
         'You found all three changes. Play the chorus again and name each change one beat early.',
       someWrong:
-        'The grid now shows the full form. Play it again and listen to where your choices differed.',
+        'The grid now shows the full form. Press Play again and listen to where your choices differed.',
     },
   },
   check: [
@@ -86,12 +85,13 @@ export const en: SessionCopy = {
       why: 'Bar 5 moves to IV7 (D7). Bar 9 moves to V7 (E7).',
     },
     {
-      question: 'Which note does a dominant 7 chord add to a major triad?',
+      question: 'Which degree does a dominant 7th chord add to a major triad?',
       options: ['3', '7', '♭7'],
-      why: 'The dominant 7 formula is 1, 3, 5 and ♭7.',
+      why: 'The dominant 7th formula is 1, 3, 5 and ♭7.',
     },
   ],
   canDo: [
+    'I can tell straight eighth notes from a shuffle by ear.',
     'I can play shuffled eighth notes while tapping four steady beats.',
     'I can count the full 12 bars in A and play D7, E7 and D7 on beat 1 of bars 5, 9 and 10.',
   ],

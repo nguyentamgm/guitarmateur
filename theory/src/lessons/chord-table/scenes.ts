@@ -173,6 +173,11 @@ export const OPEN_SEVENTHS: readonly Chord[] = (
   ] as const
 ).map(([r, id]) => ({ root: parseNote(r), id }));
 
+/** Session 21 focuses on open dominant 7th shapes, starting with A blues (A7, D7, E7). */
+export const SESSION_OPEN_SEVENTHS: readonly Chord[] = (
+  ['A', 'D', 'E', 'G', 'C', 'B'] as const
+).map((r) => ({ root: parseNote(r), id: 'dom7' }));
+
 export interface VoicingView {
   readonly chord: Chord;
   readonly symbol: string;

@@ -60,14 +60,22 @@ import { useClock } from '../useClock';
 import { useSequence } from '../useSequence';
 import { useLastTempo } from '../useStoredTempo';
 
-export function BluesScene({ step, copy }: { step: StepId; copy: SceneCopy }) {
+export function BluesScene({
+  step,
+  copy,
+  inSession = false,
+}: {
+  step: StepId;
+  copy: SceneCopy;
+  inSession?: boolean;
+}) {
   switch (step) {
     case 'blueNote':
       return <BlueNoteScene copy={copy} />;
     case 'shuffle':
       return <ShuffleScene copy={copy} />;
     case 'twelveBar':
-      return <TwelveBarScene copy={copy} />;
+      return <TwelveBarScene copy={copy} inSession={inSession} />;
     case 'bends':
       return <BendsScene copy={copy} />;
     case 'legato':
@@ -212,7 +220,7 @@ function ShuffleScene({ copy }: { copy: SceneCopy }) {
 
 // --- Step 3 ---
 
-function TwelveBarScene({ copy }: { copy: SceneCopy }) {
+function TwelveBarScene({ copy, inSession = false }: { copy: SceneCopy; inSession?: boolean }) {
   const c = copy.twelveBar;
   const [tonic, setTonic] = useState<NoteName>(EXAMPLE_TONIC);
   const [quickChange, setQuickChange] = useState(false);
@@ -235,13 +243,15 @@ function TwelveBarScene({ copy }: { copy: SceneCopy }) {
       <p className="caption" aria-live="polite">
         {bar === null ? fill(c.idle, { key: format(tonic) }) : fill(c.playing, { n: bar + 1, chord: form[bar]!.symbol, degree: form[bar]!.degree })}
       </p>
-      <TrainerLink
-        trainerKey={{ tonic, scale: 'minorBlues' }}
-        chords={form.map((b) => b.chord)}
-        tempoBpm={bpm}
-        swing
-        progressionKey={`${format(tonic)} ${quickChange} ${turnaround}`}
-      />
+      {!inSession && (
+        <TrainerLink
+          trainerKey={{ tonic, scale: 'minorBlues' }}
+          chords={form.map((b) => b.chord)}
+          tempoBpm={bpm}
+          swing
+          progressionKey={`${format(tonic)} ${quickChange} ${turnaround}`}
+        />
+      )}
     </div>
   );
 }
