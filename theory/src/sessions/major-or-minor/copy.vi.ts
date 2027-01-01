@@ -17,48 +17,47 @@ export const vi: SessionCopy = {
     understand: {
       title: 'Hiểu',
       body: [
-        'Một nốt là một cao độ có tên chữ cái từ A đến G. Ở lên dây chuẩn, sáu dây buông từ dây dày nhất (dây 6) đến dây mỏng nhất (dây 1) là E–A–D–G–B–E (hai dây E khác cao độ).',
-        'Cầm đàn lên và gảy từng dây buông từ dây 6 tới dây 1 để so với tuner ngoài. Trên sơ đồ, dây 1 (mỏng nhất) nằm ở hàng trên cùng và dây 6 (dày nhất) ở dưới cùng; số phím đếm các ô dọc cần đàn, với 0 ở nut là dây buông.',
-        'Các hợp âm tươi sáng được gọi là trưởng, các hợp âm trầm buồn là thứ (viết thêm chữ m thường, như Em).',
-        'Trên sơ đồ hợp âm, chấm ở nut là dây buông và dấu × nghĩa là không gảy dây đó. Hãy chuyển qua lại giữa E và Em: chỉ dây 3 thay đổi, dời một phím từ G buông lên G♯.',
+        'Một nốt là một cao độ mang tên chữ cái từ A đến G. Trên guitar, sáu dây được đánh số từ mảnh nhất (1) đến dày nhất (6); khi lên dây chuẩn, từ dây 6 tới dây 1 các dây buông là E–A–D–G–B–E.',
+        'Trên mọi sơ đồ ở đây, dây 1 nằm ở hàng trên cùng và dây 6 ở dưới cùng. Số phím đếm các ngăn dọc cần đàn tính từ nut (0 là dây buông), còn dấu × nghĩa là không gảy dây đó.',
+        'Hợp âm tươi sáng gọi là trưởng (viết mỗi chữ cái, như E); hợp âm trầm buồn gọi là thứ (thêm chữ m thường, như Em). Trưởng và thứ cùng tên chữ cái chỉ khác nhau đúng một phím trên một dây.',
       ],
     },
     play: {
       title: 'Chơi đàn',
       body: [
-        'Nhìn hình hợp âm và bấm ngón ngay sát phía sau thanh phím. Cả Em và E đều không có dấu ×, nên hãy quạt xuống qua cả sáu dây.',
-        'Bấm Em trước bằng hai ngón, rồi thêm một ngón ở dây 3, phím 1 để thành E.',
-        'Gảy riêng dây 3 hoặc hát theo khi chuyển Em → E để nghe nốt G lên một phím thành G♯.',
+        'Để bấm Em, đặt hai ngón vào dây 5 phím 2 và dây 4 phím 2, ngay sát sau thanh phím. Cả Em và E đều không có dấu ×, nên hãy quạt xuống qua cả sáu dây.',
+        'Giữ nguyên hai ngón đó rồi thêm một ngón ở dây 3 phím 1 để thành E. Gảy riêng dây 3 khi chuyển Em → E để nghe G buông lên một phím thành G♯.',
+        'Tự kiểm tra: gảy lần lượt từng dây từ dây 6 tới dây 1 trên Em và E sao cho mọi dây vang rõ, rồi chuyển Em → E → Em bốn lần liền mạch không bị khựng.',
       ],
     },
     challenge: {
       title: 'Thử thách',
       body: [
-        'Ứng dụng sẽ chơi E hoặc Em. Hãy chơi lại trên đàn những gì bạn vừa nghe, rồi mở đáp án.',
-        'Mục tiêu là đúng 10 lần liên tiếp.',
+        'Ứng dụng sẽ phát một hợp âm dây buông trưởng hoặc thứ (E, Em, A, Am, D hoặc Dm). Hãy nghe xem nó là trưởng hay thứ, rồi quạt E (nếu nghe trưởng) hoặc Em (nếu nghe thứ) trên đàn để so cảm giác — khi đúng là E hoặc Em, tiếng đàn của bạn sẽ khớp hẳn.',
+        'Bấm Mở đáp án để xem tên hợp âm (có chữ m là thứ) và shape bấm, rồi bấm Tiếp theo. Nhắm đoán đúng trưởng hay thứ ít nhất 8 trên 10 lần.',
       ],
     },
   },
   blocks: {
     quality: {
-      intro: 'Lắng nghe hợp âm và chú ý cảm giác của nó.',
+      intro: 'Bấm Vui và Buồn ở mục Nghe mẫu trước để so sánh, rồi bấm Bắt đầu cho tám câu hỏi. Nhắm đạt ít nhất 6/8 câu đúng ngay lần đầu. Nếu chọn sai, bấm Nghe so sánh để nghe lại cả hai, hoặc chỉnh Tốc độ quạt ở trên về Chậm.',
       ask: 'Vui hay buồn?',
       answers: { major: 'Vui', minor: 'Buồn' },
-      right: 'Đúng. Đó là {detail}: một hợp âm {answer}.',
-      wrong: 'Đó là {detail}: một hợp âm {answer}. Cả hai sẽ phát lại.',
+      right: 'Đúng. Đó là {answer} ({detail}).',
+      wrong: 'Đó là {answer} ({detail}). Nghe so sánh: trước là {other}, sau là {answer}.',
     },
     strings: {
-      intro: 'Gảy từng dây buông trên đàn từ dây 6 (dây dày nhất) tới dây 1 (dây mỏng nhất) và so E–A–D–G–B–E với tuner ngoài. Trên hình, dây 1 nằm ở hàng trên cùng.',
+      intro: 'Bấm Gảy dây 6 → 1 (hoặc bấm vào từng chấm ở nut) để nghe các dây buông. Gảy từ dây 6 tới dây 1 trên đàn và chỉnh đúng E–A–D–G–B–E bằng tuner ngoài.',
     },
     open: {
-      intro: 'Chọn E, rồi Em (chữ m chỉ hợp âm thứ). Chấm ở nut là dây buông; dấu × là bỏ không gảy dây đó. Đổi Nhãn sang Tên nốt để thấy nốt G trên dây 3 đổi thành G♯.',
+      intro: 'Chọn Em, đổi Nhãn sang Tên nốt, rồi bấm Đổi sang E và ngược lại: chỉ dây 3 thay đổi, dời một phím từ G buông lên G♯. Bấm Quạt để nghe rõ sự khác nhau.',
     },
     shapes: {
-      intro: 'Đặt ngón tay ngay sau thanh phím (cả sáu dây đều vang, không có dấu ×) và quạt xuống qua cả sáu dây. Gảy riêng dây 3 khi chuyển Em sang E để nghe G lên một phím thành G♯.',
+      intro: 'Bấm Quạt trên thẻ Em rồi chơi khớp theo trên đàn, sau đó làm tương tự với E. Nhìn vị trí các chấm để biết bấm dây nào, phím nào (tạm bỏ qua các số nhỏ trong chấm ở buổi này).',
     },
     echo: {
-      intro: 'Lắng nghe kỹ, chơi lại hợp âm trên đàn guitar của bạn, rồi mở đáp án.',
-      ask: 'Chơi lại những gì bạn vừa nghe.',
+      intro: 'Bấm Bắt đầu, dùng Nghe lại nếu cần nghe thêm, quạt E hoặc Em trên đàn rồi bấm Mở đáp án.',
+      ask: 'Trưởng hay thứ? Quạt E hoặc Em trên đàn rồi mở đáp án.',
       answer: 'Đó là {detail}.',
     },
   },
@@ -70,7 +69,7 @@ export const vi: SessionCopy = {
         'Một nốt thấp hơn một phím.',
         'Có thêm hai nốt nữa.',
       ],
-      why: 'E và E thứ có cùng root; chỉ một nốt dịch chuyển một phím.',
+      why: 'E và E thứ đều dùng cả sáu dây; chỉ dây 3 hạ xuống một phím (từ G♯ ở phím 1 về G buông).',
     },
     {
       question: 'Dây nào là dây 6?',

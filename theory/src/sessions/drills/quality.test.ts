@@ -44,13 +44,17 @@ describe('quality drill', () => {
         expect(threeInARow, `Found 3 equal answers '${q.answer}' at index ${i}`).toBe(false);
       }
 
-      // the sound's chord differs from compare's first chord in exactly one midi
+      // vars.other names the contrasting quality played first in compare
+      expect(q.vars).toEqual({ other: q.answer === 'major' ? 'minor' : 'major' });
+
+      // the sound's chord differs from compare's first chord in exactly one midi, and compare ends on sound
       expect(q.sound.events).toHaveLength(1);
       const soundMidis = q.sound.events[0]!.midis!;
 
       expect(q.compare).toBeDefined();
-      expect(q.compare!.events.length).toBeGreaterThanOrEqual(1);
+      expect(q.compare!.events).toHaveLength(2);
       const compareMidis = q.compare!.events[0]!.midis!;
+      expect(q.compare!.events[1]!.midis).toEqual(soundMidis);
 
       expect(soundMidis).toHaveLength(compareMidis.length);
       let midiDiffs = 0;
@@ -67,5 +71,16 @@ describe('quality drill', () => {
     expect(answersSeen).toEqual(new Set(['major', 'minor']));
     // Only roots E, A, D occur
     expect(rootsSeen).toEqual(new Set(['E', 'A', 'D']));
+  });
+
+  it('provides E major and E minor preview examples differing by one semitone', () => {
+    const majorMidis = quality.examples?.major?.events[0]?.midis;
+    const minorMidis = quality.examples?.minor?.events[0]?.midis;
+    expect(majorMidis).toBeDefined();
+    expect(minorMidis).toBeDefined();
+    expect(majorMidis).toHaveLength(6);
+    expect(minorMidis).toHaveLength(6);
+    const diffs = majorMidis!.map((m, i) => m - minorMidis![i]!).filter((d) => d !== 0);
+    expect(diffs).toEqual([1]);
   });
 });

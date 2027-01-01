@@ -1,6 +1,7 @@
 import {
   MAJOR_KEY_TONICS,
   chordSymbol,
+  parseNote,
   type Chord,
   type ChordId,
   type NoteName,
@@ -15,8 +16,21 @@ const QUALITY_ROOTS: readonly NoteName[] = MAJOR_KEY_TONICS.filter(
 
 const ANSWERS = ['major', 'minor'] as const;
 
+const strumChord = (chord: Chord): Sound => ({
+  bpm: 80,
+  events: [strummed(shapeMidis(chordShape(chord)), 0, 2)],
+});
+
+// Worked-example preview on E major and E minor.
+const E_ROOT = parseNote('E');
+const EXAMPLES: Readonly<Record<(typeof ANSWERS)[number], Sound>> = {
+  major: strumChord({ root: E_ROOT, id: 'major' }),
+  minor: strumChord({ root: E_ROOT, id: 'minor' }),
+};
+
 export const quality: Drill = {
   answers: ANSWERS,
+  examples: EXAMPLES,
   next(random: () => number, previous?: DrillQuestion): DrillQuestion {
     const rootIndex = Math.min(QUALITY_ROOTS.length - 1, Math.floor(random() * QUALITY_ROOTS.length));
     const root = QUALITY_ROOTS[rootIndex]!;
@@ -34,18 +48,11 @@ export const quality: Drill = {
     }
 
     const chord: Chord = { root, id: answer as ChordId };
-    const otherId: ChordId = answer === 'major' ? 'minor' : 'major';
+    const otherId: (typeof ANSWERS)[number] = answer === 'major' ? 'minor' : 'major';
     const otherChord: Chord = { root, id: otherId };
 
-    const soundChord: Sound = {
-      bpm: 80,
-      events: [strummed(shapeMidis(chordShape(chord)), 0, 2)],
-    };
-
-    const soundOther: Sound = {
-      bpm: 80,
-      events: [strummed(shapeMidis(chordShape(otherChord)), 0, 2)],
-    };
+    const soundChord = strumChord(chord);
+    const soundOther = strumChord(otherChord);
 
     const compare = then(soundOther, soundChord);
 
@@ -54,6 +61,7 @@ export const quality: Drill = {
       sound: soundChord,
       compare,
       detail: chordSymbol(chord),
+      vars: { other: otherId },
       chord,
       run,
     };

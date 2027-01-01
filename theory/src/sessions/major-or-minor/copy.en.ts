@@ -17,48 +17,47 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'A note is a single pitch with a letter name from A to G. In standard tuning, the six open strings from thickest (string 6) to thinnest (string 1) are E–A–D–G–B–E (two different E pitches).',
-        'Hold your guitar and pluck each open string from 6 to 1 against an external tuner before you start. On diagrams, string 1 (thinnest) is the top line and string 6 (thickest) is the bottom line; fret numbers count the spaces along the neck, with 0 at the nut for open strings.',
-        'The bright chords are called major, the dark ones minor (written with a lowercase m, as in Em).',
-        'In the chord diagram, dots at the nut are open strings and × means do not strum that string. Switch between E and Em: only string 3 changes, moving one fret from open G to G♯.',
+        'A note is a single pitch named with a letter from A to G. On guitar, the six strings are numbered from thinnest (1) to thickest (6); in standard tuning, from string 6 to string 1, the open strings are E–A–D–G–B–E.',
+        'On every diagram here, string 1 sits on top and string 6 on the bottom. Fret numbers count the spaces along the neck from the nut (0 is an open string), and × means do not strum that string.',
+        'Bright chords are called major (written as the letter alone, like E); dark chords are called minor (written with a lowercase m, like Em). Major and minor on the same letter differ by only one fret on one string.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Read the chord picture and press your fingers just behind the fret. Neither Em nor E has an ×, so strum down across all six strings.',
-        'Play Em first with two fingers, then add one finger on string 3, fret 1 for E.',
-        'Pluck or sing string 3 by itself as you switch Em → E to hear G rise one fret to G♯.',
+        'For Em, press string 5 fret 2 and string 4 fret 2 with two fingers, just behind the fret wire. Neither Em nor E has an ×, so strum down across all six strings.',
+        'Keep those two fingers down and add one finger on string 3 fret 1 to play E. Pluck string 3 alone as you switch Em → E to hear open G rise one fret to G♯.',
+        'Check yourself: pluck all six strings one by one on Em and on E so every string rings cleanly, then switch Em → E → Em four times without pausing.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'The app plays E or Em. Play back what you heard on your guitar, then show the answer.',
-        'Ten in a row is the aim.',
+        'The app plays an open major or minor chord (E, Em, A, Am, D or Dm). Decide whether it sounds major or minor, and strum E (for major) or Em (for minor) on your guitar to check the mood — when the chord is E or Em, your chord will match it.',
+        'Press Show answer to see the chord name (m means minor) and its shape, then press Next. Aim to call major or minor right on at least 8 out of 10 chords.',
       ],
     },
   },
   blocks: {
     quality: {
-      intro: 'Listen to the chord and notice how it feels.',
+      intro: 'Compare Happy and Sad with Hear first, then press Start for eight questions. Aim for at least 6 of 8 right on the first try. If you miss one, use Compare to hear both again, or set Strum speed at the top to Slow.',
       ask: 'Happy or sad?',
       answers: { major: 'Happy', minor: 'Sad' },
-      right: 'Right. That was {detail}: a {answer} chord.',
-      wrong: 'That was {detail}: a {answer} chord. Both will play again.',
+      right: 'Right. That was {answer} ({detail}).',
+      wrong: 'That was {answer} ({detail}). Listen: first {other}, then {answer}.',
     },
     strings: {
-      intro: 'Pluck each open string on your guitar from string 6 (thickest) to string 1 (thinnest) and match E–A–D–G–B–E with your tuner. String 1 sits at the top of the diagram.',
+      intro: 'Press Play strings 6 → 1 (or click any dot at the nut) to hear each open string. Pluck strings 6 to 1 on your guitar and match E–A–D–G–B–E with your tuner.',
     },
     open: {
-      intro: 'Pick E, then Em (m means minor). Dots at the nut are open strings; × means do not strum that string. Switch Labels to Notes to see G change to G♯ on string 3.',
+      intro: 'Pick Em, switch Labels to Notes, then press Switch to E and back: only string 3 moves, shifting one fret from open G up to G♯. Press Strum to hear the difference.',
     },
     shapes: {
-      intro: 'Place your fingers just behind the fret (all six strings ring, with no ×) and strum down across all six strings. Pluck string 3 alone from Em to E to hear G move up one fret to G♯.',
+      intro: 'Press Strum on Em and match it on your guitar, then do the same for E. Follow the dot positions to see which string and fret to press (ignore the small numbers inside the dots for now).',
     },
     echo: {
-      intro: 'Listen closely, play the chord back on your guitar, then show the answer.',
-      ask: 'Play back what you heard.',
+      intro: 'Press Start, use Play again if you need another listen, strum E or Em on your guitar, then press Show answer.',
+      ask: 'Major or minor? Strum E or Em, then show the answer.',
       answer: 'It was {detail}.',
     },
   },
@@ -70,7 +69,7 @@ export const en: SessionCopy = {
         'One note is one fret lower.',
         'It has two more notes.',
       ],
-      why: 'E and E minor share the same root; only one note moves by one fret.',
+      why: 'E and E minor use the same six strings; only string 3 moves one fret lower (from G♯ on fret 1 to open G).',
     },
     {
       question: 'Which string is string 6?',
