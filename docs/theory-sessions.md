@@ -353,7 +353,7 @@ Blocks are listed part by part. `lesson a/b` is the lesson block `{ lesson: 'a',
 | 7 | `listen fourOrFive` | `lesson keys/numbers` | `strumAlong` I IV I V, then I V IV I | `fillBars` pool I IV V |
 | 8 | `song` Frère Jacques (listen: one chord fits the whole tune) | `chords` G C D with the degrees of each chord | `strumAlong` over Mary Had a Little Lamb's chords | `song` Mary Had a Little Lamb, then Twinkle Twinkle |
 | 9 | `transpose` I IV V I in G and D (listen: same song, two keys) | `transpose` in G, D, A, C with G capo shapes | `chords` A, D, E; `strumAlong` I IV V I with keys G D A | `song` Twinkle Twinkle with keys D, A |
-| 10 | `listen minorBar` | `lesson keys/family` | `chords` G, D, Em, C in G; `strumAlong` I V vi IV and I vi IV V (keys G, D) | `fillBars` pool I IV V vi, keys G D |
+| 10 | `listen minorBar` | `lesson keys/family` | `chords` G, D, Em, C in G; `strumAlong` I V vi IV and I vi IV V (`countIn`) | `fillBars` pool I IV V vi, keys G D |
 | 11 | `listen keyMode` | `lesson keys/relative` | `chords` Am Dm E; `strumAlong` in A minor: i iv V i, then i VI VII i | `fillBars` pool i iv V VI VII, keys A minor and E minor |
 | 12 | `listen seventh` | `lesson chord-table/sevenths`, `lesson keys/twoFive` | `chords` D/D7, A/A7, E/E7; `strumAlong` I IV V7 I in G, D, A | `song` Twinkle Twinkle with V7 offered, keys G, D, A |
 | 13 | `listen meter` | `lesson rhythm/beat` | `strumAlong` 3 beats in a bar: I I IV I, then I V V I (`D-DUDU`) | `song` Happy Birthday, then Amazing Grace |
