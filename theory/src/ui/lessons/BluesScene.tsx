@@ -71,7 +71,7 @@ export function BluesScene({
 }) {
   switch (step) {
     case 'blueNote':
-      return <BlueNoteScene copy={copy} />;
+      return <BlueNoteScene copy={copy} inSession={inSession} />;
     case 'shuffle':
       return <ShuffleScene copy={copy} />;
     case 'twelveBar':
@@ -89,7 +89,7 @@ const EIGHTHS = 8;
 
 // --- Step 1 ---
 
-function BlueNoteScene({ copy }: { copy: SceneCopy }) {
+function BlueNoteScene({ copy, inSession = false }: { copy: SceneCopy; inSession?: boolean }) {
   const c = copy.blueNote;
   const { player } = useTheory();
   const g = useNeckGeometry(NECK_FRETS, { fretWidth: 50 });
@@ -125,15 +125,17 @@ function BlueNoteScene({ copy }: { copy: SceneCopy }) {
   return (
     <div className="board">
       <div className="controls">
-        <ChipGroup<BluesKind>
-          label={c.scale}
-          items={[
-            { value: 'minor', text: c.minor },
-            { value: 'major', text: c.major },
-          ]}
-          value={kind}
-          onChange={(k) => change(() => setKind(k))}
-        />
+        {!inSession && (
+          <ChipGroup<BluesKind>
+            label={c.scale}
+            items={[
+              { value: 'minor', text: c.minor },
+              { value: 'major', text: c.major },
+            ]}
+            value={kind}
+            onChange={(k) => change(() => setKind(k))}
+          />
+        )}
         <ChipGroup label={c.box} items={[1, 2, 3, 4, 5].map((i) => ({ value: i, text: i }))} value={index} onChange={(i) => change(() => setIndex(i))} />
         <ChipGroup<'on' | 'off'>
           label={c.blue}
