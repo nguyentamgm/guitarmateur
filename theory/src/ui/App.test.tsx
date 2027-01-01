@@ -2250,8 +2250,11 @@ describe('Theory app', () => {
       const muted = vi.spyOn(player, 'mute');
       render('/theory/s/chord-tones-in-the-box', player);
       expect(container.querySelector('h1')?.textContent).toBe('Chord tones in the box');
-      click(container.querySelector('#listen button')!);
+      const listen = container.querySelector('#listen')!;
+      expect(listen.textContent).toContain('Hear first');
+      click([...listen.querySelectorAll('button')].find((b) => b.textContent === 'Chord tone')!);
       expect(plucked.length).toBeGreaterThan(3);
+      expect(container.querySelector('#understand a.trainer')).toBeNull();
 
       const play = container.querySelector('#play')!;
       const onStringTwo = (note: string, fret: number) => play.querySelector(`[aria-label^="${note}, fret ${fret}, string 2"]`);

@@ -13,58 +13,59 @@ export const en: SessionCopy = {
     listen: {
       title: 'Listen',
       body: [
-        'Listen to the strummed chord, then to the note that stays at the end of the phrase. Hum it against the chord. Does it feel settled, or does it sound like the phrase could keep going?',
+        'Each clip strums one chord, plays two short lead notes, then holds a third note. Hum that long last note against the chord: a chord tone feels settled, while an outside note feels unresolved and wants to move.',
       ],
     },
     understand: {
       title: 'Understand',
       body: [
-        'The scale is your set of notes for the key. The sounding chord gives you places to land. A triad has a root, a third and a fifth. A seventh chord adds a seventh. A scale note outside the chord can add tension and lead into a chord tone.',
+        'The scale gives you the notes that fit the key. The chord playing right now tells you which of those notes make the strongest landings.',
+        'A triad holds a root (1), a 3rd and a 5th; a seventh chord adds a 7th. Scale notes outside the chord add brief tension and work best on the way into a chord tone.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Keep your hand in box 1 of A minor pentatonic. Just as you switched between key root and chord root in session 8, name the chord-root degree of E (string 2, fret 5) over Am and G (string 2, fret 8) over G before checking the labels.',
-        'On beat 1 of Am, play E at fret 5 on string 2 (the fifth of Am). On beat 1 of G, play G at fret 8 on the same string (the root of G). Listen through the other two bars and repeat.',
+        'Keep your hand in box 1 of A minor pentatonic (frets 5–8). Start with just the first two bars: on beat 1 of Am, play E at fret 5 on string 2 (the 5th of Am); on beat 1 of G, play G at fret 8 on string 2 (the root of G). Let G ring or rest through bars 3 and 4, then repeat.',
+        'Once two loops feel steady, add bar 3 (F): play A at fret 5 on string 1 (the 3rd of F) or C at fret 5 on string 3 (the 5th of F) on beat 1, then return to G at fret 8 on string 2 for bar 4. Aim for four clean loops in a row.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'In G major, land on B on the open second string on beat 1 of G. It is the third of G. Play D at fret 3 on that string when D arrives. In the last bar, try ending on G at fret 3 on string 1. Over C, that G is a fifth.',
+        'Switch to G major pentatonic in open position (frets 0–3) over G–D–Em–C. On beat 1 of each bar, play one chord tone: open string 2 on G (B, the 3rd), fret 3 string 2 on D (D, the root), open string 1 on Em (E, the root), and fret 3 string 1 on C (G, the 5th).',
+        'Hold that four-bar path cleanly for two loops. On the next pass, swap at least two landings for a different highlighted chord tone—for example, fret 2 string 3 on D (A, the 5th) or open string 1 on C (E, the 3rd)—and listen to how the same note shifts colour when the chord changes.',
       ],
     },
   },
   blocks: {
     landing: {
       intro:
-        'Judge only the long last note. In the replay, the first two lead notes and the chord stay the same.',
+        'Press Chord tone and Outside the chord under Hear first to compare both endings over Am before pressing Start. Focus on the held last note; aim for at least 6 of 8 right on the first try.',
       ask: 'Does the last note belong to the chord?',
       answers: { chordTone: 'Chord tone', outside: 'Outside the chord' },
       right: 'Yes. The landing was {detail}.',
-      wrong:
-        'You heard {answer}. The landing was {detail}. Hear the other ending first, then the original.',
+      wrong: 'That was {answer}: {detail}. Compare: {other} first, then {answer}.',
     },
     intervals: {
       intro:
-        'Tap fret 7 on string 5 to find E above C. Play the pair and hear the major third. Lower E a half step to hear the minor third.',
+        'Chord tones are named by interval from the chord root. Root C sits at fret 3 on string 5. Click fret 7 on string 5 (E) and press Play apart, then together to hear a major 3rd. Press Lower ½ step, then Play apart, then together again to hear a minor 3rd.',
     },
     scale: {
       intro:
-        'Choose Rock i–VII–VI–VII. Look at the A minor pentatonic box and listen to the changing roots. The backing in Play adds the thirds so you can hear the full chords.',
+        'Choose Rock i–VII–VI–VII and press Play the backing. Keep your eyes on box 1 of A minor pentatonic (frets 5–8) and listen to the chord roots shift underneath. Switch Scale to The wrong one once to hear why the matching box matters.',
     },
     tones: {
       intro:
-        'Choose the same rock backing here. While stopped, select Am, then G. Watch which notes light up while your hand stays in the same box.',
+        'Choose Rock i–VII–VI–VII here too. While stopped, click Am, G and F under Chord and watch which dots light up inside frets 5–8, labelled by their degree in each chord. Press Play the backing to follow the lit notes as each bar arrives.',
     },
     rock: {
       intro:
-        'Start in A. As the bar lights up, say the name of the sounding chord before reading the degree on the neck.',
+        'Keep Key on A (full chords Am–G–F–G) and press Play. Coloured dots mark the current chord tones, numbered from that chord’s root. Lower Tempo to 70 BPM if the changes feel quick; once A feels easy, try E or D.',
     },
     pop: {
       intro:
-        'Start in G and try one note on each new beat 1. Use the bright dots to find a landing, then listen to how its role changes with the chord.',
+        'Keep Key on G, lower Tempo if needed, and press Play. Watch the highlighted dots shift on each new bar, then try C, D or A once you can land cleanly in G.',
     },
   },
   check: [
@@ -85,7 +86,8 @@ export const en: SessionCopy = {
     },
   ],
   canDo: [
-    'I can play E over Am and G over G on beat 1 from the same box.',
-    'I can choose a different chord tone on beat 1 over the G major backing.',
+    'I can hear whether a held landing note belongs to the chord or sits outside it.',
+    'I can stay in A minor pentatonic box 1 and land on E over Am, G over G and A or C over F on beat 1.',
+    'I can land on a chord tone on beat 1 of each bar over the G major backing, then choose a different chord tone on the next pass.',
   ],
 };

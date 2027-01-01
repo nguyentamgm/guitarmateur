@@ -13,56 +13,59 @@ export const vi: SessionCopy = {
     listen: {
       title: 'Nghe',
       body: [
-        'Nghe hợp âm được quạt rồi để ý nốt ngân ở cuối câu. Ngân nga nốt đó trên nền hợp âm. Câu nhạc nghe đã tới chỗ dừng hay vẫn muốn đi tiếp?',
+        'Mỗi lượt quạt một hợp âm, chơi hai nốt ngắn rồi ngân nốt thứ ba. Ngân nga nốt dài cuối câu trên nền hợp âm: nốt của hợp âm nghe ổn định, còn nốt ngoài hợp âm nghe lơ lửng và muốn đi tiếp.',
       ],
     },
     understand: {
       title: 'Hiểu',
       body: [
-        'Scale cho bạn nhóm nốt của giọng. Hợp âm đang vang cho bạn chỗ đáp. Triad gồm root, bậc 3 và bậc 5. Hợp âm 7 thêm một bậc 7. Nốt trong scale nằm ngoài hợp âm có thể tạo độ căng rồi dẫn vào một nốt của hợp âm.',
+        'Scale cho bạn nhóm nốt hợp với giọng. Hợp âm đang vang cho bạn biết nốt nào trong nhóm đó tạo chỗ đáp chắc nhất.',
+        'Triad gồm root (1), bậc 3 và bậc 5; hợp âm 7 thêm bậc 7. Nốt của scale nằm ngoài hợp âm tạo độ căng ngắn và hay nhất khi dẫn vào một nốt của hợp âm.',
       ],
     },
     play: {
       title: 'Chơi',
       body: [
-        'Giữ tay trong box 1 của A minor pentatonic. Giống cách đổi hai mốc ở buổi 8, hãy tự nói xem E (dây 2, phím 5) là bậc mấy tính từ Am và G (dây 2, phím 8) là bậc mấy tính từ G trước khi nhìn nhãn trên hình.',
-        'Khi Am vào phách 1, chơi E ở phím 5 dây 2 (bậc 5 của Am). Khi sang G, chơi G ở phím 8 cùng dây vào phách 1 (root của G). Nghe hai bar còn lại rồi lặp lại.',
+        'Giữ tay trong box 1 của A minor pentatonic (phím 5–8). Bắt đầu với hai bar đầu trước: đúng phách 1 của Am, gảy E ở phím 5 dây 2 (bậc 5 của Am); đúng phách 1 của G, gảy G ở phím 8 dây 2 (root của G). Để nốt ngân hoặc nghỉ qua bar 3 và 4 rồi lặp lại.',
+        'Khi đã đều tay hai vòng, thêm bar 3 (F): gảy A ở phím 5 dây 1 (bậc 3 của F) hoặc C ở phím 5 dây 3 (bậc 5 của F) vào phách 1, rồi quay lại G ở phím 8 dây 2 ở bar 4. Đặt mục tiêu bốn vòng sạch tiếng liên tiếp.',
       ],
     },
     challenge: {
       title: 'Thử thách',
       body: [
-        'Trong giọng G trưởng, đáp vào B trên dây 2 buông đúng phách 1 của G. B là bậc 3 của G. Khi tới D, chơi D ở phím 3 trên dây đó. Ở bar cuối, thử kết ở G tại phím 3 dây 1. Trên hợp âm C, G là bậc 5.',
+        'Chuyển sang G major pentatonic ở thế dây buông (phím 0–3) trên vòng G–D–Em–C. Đúng phách 1 mỗi bar, gảy một nốt của hợp âm: dây 2 buông trên G (B, bậc 3), phím 3 dây 2 trên D (D, root), dây 1 buông trên Em (E, root), và phím 3 dây 1 trên C (G, bậc 5).',
+        'Chơi gọn bốn bar đó hai vòng liên tiếp. Sang vòng kế, đổi ít nhất hai nốt đáp sang một chấm sáng khác của hợp âm—ví dụ phím 2 dây 3 trên D (A, bậc 5) hoặc dây 1 buông trên C (E, bậc 3)—và nghe cùng một nốt đổi màu âm ra sao khi hợp âm đổi.',
       ],
     },
   },
   blocks: {
     landing: {
-      intro: 'Chỉ xét nốt ngân ở cuối câu. Khi nghe lại, hai nốt đầu và hợp âm vẫn giữ nguyên.',
+      intro:
+        'Bấm Nốt của hợp âm và Nốt ngoài hợp âm ở mục Nghe mẫu trước để so hai nốt kết trên hợp âm Am trước khi bấm Bắt đầu. Chỉ xét nốt ngân ở cuối câu; đặt mục tiêu đúng ít nhất 6/8 câu ở lần thử đầu.',
       ask: 'Nốt cuối có thuộc hợp âm đang vang không?',
       answers: { chordTone: 'Nốt của hợp âm', outside: 'Nốt ngoài hợp âm' },
       right: 'Đúng. Nốt đáp là {detail}.',
-      wrong:
-        'Bạn vừa nghe {answer}. Nốt đáp là {detail}. Nghe nốt kết còn lại trước, rồi nghe lại câu ban đầu.',
+      wrong: 'Đó là {answer}: {detail}. Nghe so sánh: trước là {other}, sau là {answer}.',
     },
     intervals: {
       intro:
-        'Bấm phím 7 dây 5 để tìm E cao hơn C. Phát cặp nốt để nghe quãng 3 trưởng. Hạ E nửa cung để nghe quãng 3 thứ.',
+        'Nốt của hợp âm được gọi tên theo quãng tính từ root của hợp âm. Root C nằm ở phím 3 dây 5. Bấm phím 7 dây 5 (E) rồi bấm Nghe lần lượt, rồi cùng lúc để nghe quãng 3 trưởng. Bấm Hạ nửa cung rồi bấm Nghe lần lượt, rồi cùng lúc lần nữa để nghe quãng 3 thứ.',
     },
     scale: {
-      intro: 'Chọn Rock i–VII–VI–VII. Nhìn box A minor pentatonic và nghe các root thay đổi. Backing ở phần Chơi thêm các nốt bậc 3 để bạn nghe rõ từng hợp âm.',
+      intro:
+        'Chọn Rock i–VII–VI–VII rồi bấm Phát backing. Nhìn box 1 của A minor pentatonic (phím 5–8) và nghe các root của hợp âm đổi bên dưới. Đổi Scale sang Scale sai một lần để nghe vì sao chọn đúng box lại quan trọng.',
     },
     tones: {
       intro:
-        'Chọn cùng backing rock ở đây. Khi đang dừng, chọn Am rồi G. Nhìn các nốt sáng lên trong khi tay vẫn giữ nguyên box.',
+        'Chọn Rock i–VII–VI–VII ở đây luôn. Khi đang dừng, lần lượt bấm Am, G và F ở mục Hợp âm và xem những chấm nào sáng lên ngay trong phím 5–8, ghi theo bậc của từng hợp âm. Bấm Phát backing để theo dõi các nốt sáng đổi theo từng bar.',
     },
     rock: {
       intro:
-        'Phát ở giọng A. Khi bar sáng lên, gọi tên hợp âm đang vang rồi mới đọc bậc trên cần đàn.',
+        'Giữ Giọng ở A (đầy đủ hợp âm Am–G–F–G) rồi bấm Phát. Các chấm nổi màu đánh dấu nốt của hợp âm đang vang, đánh số từ root của hợp âm đó. Hạ Tempo xuống 70 BPM nếu đổi hợp âm còn nhanh; khi quen giọng A, thử sang E hoặc D.',
     },
     pop: {
       intro:
-        'Bắt đầu ở giọng G và thử một nốt vào mỗi phách 1 mới. Dùng các chấm sáng để tìm nốt đáp rồi nghe xem vai trò của nó đổi thế nào khi hợp âm đổi.',
+        'Giữ Giọng ở G, hạ Tempo nếu cần rồi bấm Phát. Quan sát các chấm nổi màu đổi theo từng bar mới, rồi thử sang C, D hoặc A khi đã đáp gọn ở giọng G.',
     },
   },
   check: [
@@ -72,7 +75,7 @@ export const vi: SessionCopy = {
       why: 'Am gồm A, C và E. E cao hơn A bảy nửa cung.',
     },
     {
-      question: 'Điều gì đổi khi sang G từ Am mà bạn vẫn giữ nguyên box?',
+      question: 'Điều gì thay đổi khi chuyển từ Am sang G mà bạn vẫn giữ nguyên box?',
       options: ['Những nốt thuộc hợp âm đang vang', 'Các phím trong box', 'Cách lên dây'],
       why: 'Hợp âm đổi bên dưới cùng các nốt của scale, nên vai trò của các nốt cũng đổi.',
     },
@@ -87,7 +90,8 @@ export const vi: SessionCopy = {
     },
   ],
   canDo: [
-    'Tôi chơi được E trên Am và G trên G vào phách 1 trong cùng một box.',
-    'Tôi chọn được một nốt khác của hợp âm để đáp vào phách 1 trên backing giọng G trưởng.',
+    'Tôi nghe ra được nốt ngân ở cuối câu thuộc hợp âm hay nằm ngoài hợp âm.',
+    'Tôi giữ tay trong box 1 của A minor pentatonic và đáp vào E trên Am, G trên G và A hoặc C trên F vào phách 1.',
+    'Tôi đáp vào một nốt của hợp âm đúng phách 1 mỗi bar trên backing giọng G trưởng, rồi chọn một nốt khác của hợp âm ở vòng kế.',
   ],
 };
