@@ -20,48 +20,47 @@ export const en: SessionCopy = {
     understand: {
       title: 'Understand',
       body: [
-        'From A at fret 5 on string 6, cross to string 4 and move two frets towards the guitar body. Pick fret 7. You hear A again, 12 semitones higher. A fifth spans seven semitones, so a fifth above A gives you E.',
-        'From fret 7 on string 4, predict where the next A falls on string 2. This move crosses the G and B strings. They are tuned four semitones apart, while the other adjacent pairs are five apart. Move one extra fret to make up the difference: A is at fret 10 on string 2. This is the G–B shift.',
+        'From A at fret 5 on string 6, cross to string 4 and move two frets towards the guitar body (+2). Pick fret 7: you hear A again, 12 semitones higher. A fifth spans seven semitones, so a fifth above A gives you E.',
+        'From fret 7 on string 4, predict where the next A falls on string 2. This move crosses the G and B strings. They are tuned four semitones apart, while the other adjacent pairs are five apart. Move one extra fret (+3) to make up the difference: A is at fret 10 on string 2. This is the G–B shift.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Play the three As on strings 6, 4 and 2, then retrace your steps. Start again from G at fret 3 on string 6 and try the same shapes. Sing the next note before picking it to check your prediction.',
+        'Play the three As on your guitar: string 6 fret 5, string 4 fret 7, string 2 fret 10, then back down. Start again from G at fret 3 on string 6 and use the same two shapes (+2 to string 4 fret 5, +3 to string 2 fret 8). Sing the next note before picking it to check yourself.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'You will hear a root and see its starting fret on string 6. Play the next two octaves on your guitar before revealing the answer. Listen back and match each of your three notes to the example.',
+        'Press Start to hear a root and see its fret on string 6. Play the next two octaves on strings 4 and 2 on your guitar before pressing Show answer. Press Play again to match each of your three notes to the example, and try at least four different roots cleanly.',
       ],
     },
   },
   blocks: {
     pair: {
       intro:
-        'Each pair sounds one note at a time, then together. Hum the low note an octave higher and compare it with the second note.',
+        'Compare Octave and Fifth with Hear first, then press Start. Each pair plays one note at a time, then together: hum the low note an octave higher and hear whether the second note matches it. Aim for at least 6 of 8 right on the first try.',
       ask: 'Which interval did you hear?',
       answers: { octave: 'Octave', fifth: 'Fifth' },
       right: 'Yes. From {detail}, you heard {answer}.',
-      wrong:
-        'That was {answer} from {detail}. Listen to the other interval from the same low note, then hear the original again.',
+      wrong: 'That was {answer} from {detail}. Listen: first {other}, then {answer}.',
     },
     grid: {
       intro:
-        'Play the string pairs. When a fretted note matches the next open string, look at its fret number. From G to B, fret 4 is enough.',
+        'Press Play the pairs. When a fretted note matches the next open string, look at its fret number: every pair uses fret 5 except G to B, which uses fret 4.',
     },
     octaves: {
       intro:
-        'Select A and tap the three As at frets 5, 7 and 10 on strings 6, 4 and 2. Also try A at fret 5 on string 1. It sounds two octaves above A at the same fret on string 6.',
+        'A is already selected. Tap the three As at frets 5, 7 and 10 on strings 6, 4 and 2 (or press Play them all), and check A at fret 5 on string 1: two octaves above string 6. Then pick G to see the +2 and +3 lines stay the same.',
     },
     homes: {
       intro:
-        'Use the note map on strings 6 and 5 to find your starting note. Try naturals first, then select all 12 notes. For example, G at fret 3 on string 6 becomes G♯ one fret higher.',
+        'Switch Note names to Show to view and hear the natural notes on string 6, then switch to Hide and find at least 5 in a row on the first try. After each match, play its next two octaves on strings 4 and 2 on your guitar.',
     },
     roots: {
       intro:
-        'Find the same note name on string 4, then on string 2. Allow for the G–B shift on the second move.',
+        'Move +2 frets from string 6 to string 4, then +3 frets from string 4 to string 2 for the G–B shift.',
       ask: 'Start on {detail}, string 6 fret {start}. Where are the next two octaves?',
       answer:
         '{detail} is on string 6 fret {start}, string 4 fret {middle}, then string 2 fret {high}.',
@@ -77,7 +76,7 @@ export const en: SessionCopy = {
       question: 'Why does the octave shape move three frets from string 4 to string 2?',
       options: [
         'String 2 is thicker than string 4',
-        'Each fret adds a whole tone',
+        'Each fret adds a whole step',
         'G and B are tuned four semitones apart',
       ],
       why: 'G to B spans one semitone less than the other adjacent pairs. The extra fret makes up the difference.',
