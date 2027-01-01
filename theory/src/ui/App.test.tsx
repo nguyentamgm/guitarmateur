@@ -2398,6 +2398,14 @@ describe('Theory app', () => {
     try {
       const { player, plucked } = fakePlayer();
       render('/theory/s/barre-chords', player);
+      // Listen drill previews same vs different chord; Understand shapes show only major/minor in session
+      const listenSection = container.querySelector('section#listen')!;
+      expect(listenSection.textContent).toContain('Hear first');
+      expect(listenSection.textContent).toContain('Same chord');
+      expect(listenSection.textContent).toContain('Different chord');
+      const understandSection = container.querySelector('section#understand')!;
+      expect(understandSection.textContent).not.toContain('maj7');
+      expect(understandSection.textContent).not.toContain('sus4');
       const done = () => container.querySelector('section#done')!;
       done().querySelectorAll('input[type="checkbox"]').forEach(click);
       expect(done().textContent).toContain('Session complete.');

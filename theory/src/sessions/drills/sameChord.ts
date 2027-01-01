@@ -1,11 +1,12 @@
 import {
   MAJOR_KEY_TONICS,
   chordSymbol,
+  parseNote,
   sameNote,
   type Chord,
   type NoteName,
 } from '../../core/music';
-import { barreOptions, midiAt, type BarreVoicing } from '../../core/fretboard';
+import { barreOptions, barreVoicing, midiAt, type BarreVoicing } from '../../core/fretboard';
 import { strummed, type Sound } from '../sound';
 import { chordShape, shapeMidis } from '../voicing';
 import type { Drill, DrillQuestion } from './types';
@@ -27,6 +28,27 @@ const POOL: readonly Chord[] = [...MAJOR_POOL, ...MINOR_POOL];
 const pick = <T>(items: readonly T[], random: () => number): T =>
   items[Math.min(items.length - 1, Math.floor(random() * items.length))]!;
 
+// Worked-example preview: open G -> G barre (fret 3) vs open G -> A barre (fret 5).
+const G_MAJOR: Chord = { root: parseNote('G'), id: 'major' };
+const A_MAJOR: Chord = { root: parseNote('A'), id: 'major' };
+const OPEN_G_MIDIS = shapeMidis(chordShape(G_MAJOR));
+const EXAMPLES: Readonly<Record<SameChordAnswer, Sound>> = {
+  same: {
+    bpm: 80,
+    events: [
+      strummed(OPEN_G_MIDIS, 0, 2),
+      strummed(barreVoicing(G_MAJOR, 'E')!.notes.map(midiAt), 3, 2),
+    ],
+  },
+  different: {
+    bpm: 80,
+    events: [
+      strummed(OPEN_G_MIDIS, 0, 2),
+      strummed(barreVoicing(A_MAJOR, 'E')!.notes.map(midiAt), 3, 2),
+    ],
+  },
+};
+
 export interface SameChordQuestion extends DrillQuestion {
   readonly barre?: BarreVoicing;
   readonly firstChord?: Chord;
@@ -35,6 +57,7 @@ export interface SameChordQuestion extends DrillQuestion {
 
 export const sameChord: Drill = {
   answers: ANSWERS,
+  examples: EXAMPLES,
   next(random: () => number, previous?: DrillQuestion): SameChordQuestion {
     let answer: (typeof ANSWERS)[number];
     let run: number;
@@ -86,13 +109,16 @@ export const sameChord: Drill = {
       ],
     };
 
-    const detail = `${chordSymbol(firstChord)}, then ${chordSymbol(secondChord)}`;
+    const first = chordSymbol(firstChord);
+    const second = chordSymbol(secondChord);
+    const detail = `${first}, then ${second}`;
 
     return {
       answer,
       sound,
       compare,
       detail,
+      vars: { first, second },
       chord: secondChord,
       run,
       barre: chosenBarre,
