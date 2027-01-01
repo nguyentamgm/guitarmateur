@@ -2296,15 +2296,21 @@ describe('Theory app', () => {
     expect(plucked).toEqual([]);
 
     const listen = container.querySelector('#listen')!;
+    const preview = [...listen.querySelectorAll('button')].find((b) => b.textContent === 'Minor pentatonic')!;
+    expect(preview).toBeDefined();
+    click(preview);
+    expect(plucked.length).toBeGreaterThan(0);
+
     const startBtn = [...listen.querySelectorAll('button')].find((b) => b.textContent === 'Start')!;
     expect(startBtn).toBeDefined();
     click(startBtn);
-    expect(plucked.length).toBeGreaterThan(0);
 
     const minorBtn = [...listen.querySelectorAll('button')].find((b) => b.textContent === 'Minor pentatonic')!;
     expect(minorBtn).toBeDefined();
     click(minorBtn);
     expect(listen.textContent).toMatch(/over (A|G|E|C|D)/);
+
+    expect(container.querySelector('#understand a.trainer')).toBeNull();
 
     const tracks = [...container.querySelectorAll('#play .board')].filter((b) => b.querySelector('.bars'));
     expect(tracks).toHaveLength(2);

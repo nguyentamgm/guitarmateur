@@ -46,9 +46,9 @@ export function PentatonicMapScene({
     case 'boxes':
       return <BoxesScene copy={copy.boxes} inSession={inSession} />;
     case 'keys':
-      return <KeysScene copy={copy.keys} />;
+      return <KeysScene copy={copy.keys} inSession={inSession} />;
     case 'home':
-      return <HomeScene copy={copy.home} />;
+      return <HomeScene copy={copy.home} inSession={inSession} />;
   }
 }
 
@@ -219,7 +219,13 @@ function BoxesScene({
 
 // --- Step 4 ---
 
-function KeysScene({ copy }: { copy: SceneCopy['keys'] }) {
+function KeysScene({
+  copy,
+  inSession = false,
+}: {
+  copy: SceneCopy['keys'];
+  inSession?: boolean;
+}) {
   const { player } = useTheory();
   const g = useNeckGeometry(NECK_FRETS, { fretWidth: 50 });
   const [tonic, setTonic] = useState<NoteName>(EXAMPLE_TONIC);
@@ -293,14 +299,20 @@ function KeysScene({ copy }: { copy: SceneCopy['keys'] }) {
       <p className="caption" aria-live="polite">
         {caption}
       </p>
-      <VampLink trainerKey={{ tonic, scale: SCALE }} boxes={[1]} />
+      {!inSession && <VampLink trainerKey={{ tonic, scale: SCALE }} boxes={[1]} />}
     </div>
   );
 }
 
 // --- Step 5 ---
 
-function HomeScene({ copy }: { copy: SceneCopy['home'] }) {
+function HomeScene({
+  copy,
+  inSession = false,
+}: {
+  copy: SceneCopy['home'];
+  inSession?: boolean;
+}) {
   const { player } = useTheory();
   const g = useNeckGeometry(NECK_FRETS, { fretWidth: 50 });
   const [mode, setMode] = useState<HomeMode>('minor');
@@ -351,7 +363,9 @@ function HomeScene({ copy }: { copy: SceneCopy['home'] }) {
       <p className="caption" aria-live="polite">
         {caption}
       </p>
-      <VampLink trainerKey={{ tonic: view.home, scale: mode === 'minor' ? 'minorPentatonic' : 'majorPentatonic' }} />
+      {!inSession && (
+        <VampLink trainerKey={{ tonic: view.home, scale: mode === 'minor' ? 'minorPentatonic' : 'majorPentatonic' }} />
+      )}
     </div>
   );
 }

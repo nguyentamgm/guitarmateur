@@ -46,7 +46,15 @@ import { VampLink } from '../TrainerLink';
 import { useStoredTempo } from '../useStoredTempo';
 import { useSequence } from '../useSequence';
 
-export function PentatonicScene({ step, copy }: { step: StepId; copy: SceneCopy }) {
+export function PentatonicScene({
+  step,
+  copy,
+  inSession = false,
+}: {
+  step: StepId;
+  copy: SceneCopy;
+  inSession?: boolean;
+}) {
   switch (step) {
     case 'boxes':
       return <BoxesScene copy={copy.boxes} />;
@@ -55,7 +63,7 @@ export function PentatonicScene({ step, copy }: { step: StepId; copy: SceneCopy 
     case 'sequences':
       return <SequencesScene copy={copy.sequences} />;
     case 'major':
-      return <MajorScene copy={copy.major} />;
+      return <MajorScene copy={copy.major} inSession={inSession} />;
     case 'choose':
       return <ChooseScene copy={copy.choose} />;
   }
@@ -286,7 +294,13 @@ function SequencesScene({ copy }: { copy: SceneCopy['sequences'] }) {
 
 // --- Step 4 ---
 
-function MajorScene({ copy }: { copy: SceneCopy['major'] }) {
+function MajorScene({
+  copy,
+  inSession = false,
+}: {
+  copy: SceneCopy['major'];
+  inSession?: boolean;
+}) {
   const { player } = useTheory();
   const g = useNeckGeometry(NECK_FRETS, { fretWidth: 50 });
   const [tonic, setTonic] = useState<NoteName>(MAJOR_KEYS[3]!);
@@ -339,7 +353,7 @@ function MajorScene({ copy }: { copy: SceneCopy['major'] }) {
       <p className="caption" aria-live="polite">
         {clock.playing ? fill(copy.playing, { key }) : caption}
       </p>
-      <VampLink trainerKey={{ tonic, scale: 'majorPentatonic' }} boxes={[1]} />
+      {!inSession && <VampLink trainerKey={{ tonic, scale: 'majorPentatonic' }} boxes={[1]} />}
     </div>
   );
 }
