@@ -68,7 +68,7 @@ export function KeysScene({
     case 'home':
       return <HomeScene copy={copy} />;
     case 'twoFive':
-      return <TwoFiveScene copy={copy} />;
+      return <TwoFiveScene copy={copy} inSession={inSession} />;
     case 'relative':
       return <RelativeScene copy={copy} inSession={inSession} />;
   }
@@ -406,12 +406,15 @@ function HomeScene({ copy }: { copy: SceneCopy }) {
 
 // --- Step 4 ---
 
-function TwoFiveScene({ copy }: { copy: SceneCopy }) {
+function TwoFiveScene({ copy, inSession = false }: { copy: SceneCopy; inSession?: boolean }) {
   const c = copy.twoFive;
   const strum = useStrum();
-  const [tonic, setTonic] = useState<NoteName>(TWO_FIVE_TONIC);
+  const [tonic, setTonic] = useState<NoteName>(inSession ? FAMILY_TONIC : TWO_FIVE_TONIC);
   const [target, setTarget] = useState<Approach>('IV');
-  const pull = useMemo(() => pullViews(tonic), [tonic]);
+  const pull = useMemo(() => {
+    const raw = pullViews(tonic);
+    return inSession ? raw.map(sessionChordView) : raw;
+  }, [tonic, inSession]);
   const [resolved, setResolved] = useState<boolean | null>(null);
   const hang = useSequence(3, LEAD_MS, (i) => strum(pull[i]!));
   const resolve = useSequence(4, LEAD_MS, (i) => strum(pull[i]!));
@@ -471,16 +474,20 @@ function TwoFiveScene({ copy }: { copy: SceneCopy }) {
       <p className="caption" aria-live="polite">
         {pullCaption}
       </p>
-      <div className="controls">
-        <ChipGroup<Approach> label={c.approach} items={APPROACHES.map((a) => ({ value: a, text: targetText[a] }))} value={target} onChange={choose} />
-        <Button onClick={playLoop}>{loop.playing ? copy.stop : copy.playLoop}</Button>
-        <Tempo label={copy.tempo} text={fill(copy.bpm, { bpm })} bpm={bpm} onChange={setBpm} />
-      </div>
-      <BarGrid label={c.grid} bars={bars(path)} current={loop.bar} />
-      <LoopNeck path={path} current={loop.bar} label={caption} />
-      <p className="caption" aria-live="polite">
-        {caption}
-      </p>
+      {!inSession && (
+        <>
+          <div className="controls">
+            <ChipGroup<Approach> label={c.approach} items={APPROACHES.map((a) => ({ value: a, text: targetText[a] }))} value={target} onChange={choose} />
+            <Button onClick={playLoop}>{loop.playing ? copy.stop : copy.playLoop}</Button>
+            <Tempo label={copy.tempo} text={fill(copy.bpm, { bpm })} bpm={bpm} onChange={setBpm} />
+          </div>
+          <BarGrid label={c.grid} bars={bars(path)} current={loop.bar} />
+          <LoopNeck path={path} current={loop.bar} label={caption} />
+          <p className="caption" aria-live="polite">
+            {caption}
+          </p>
+        </>
+      )}
     </div>
   );
 }

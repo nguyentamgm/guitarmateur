@@ -25,6 +25,8 @@ export interface SceneCopy {
   readonly sevenths: {
     /** {symbol} {formula} {notes} {gaps} */
     readonly caption: string;
+    /** {symbol} {formula} {notes} */
+    readonly sessionCaption: string;
   };
   readonly table: {
     readonly group: string;

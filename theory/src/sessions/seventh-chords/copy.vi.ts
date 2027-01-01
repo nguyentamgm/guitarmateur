@@ -6,77 +6,76 @@ export const vi: SessionCopy = {
   goal: 'Sau buổi học này bạn có thể nghe ra hợp âm 7, chơi D7, A7 và E7, và dùng V7 để dẫn về I.',
   needs: 'Một cây đàn guitar đã lên dây chuẩn. Khoảng 15 phút.',
   recap: [
-    'Hợp âm V hút mạnh về I.',
-    'Một hợp âm có ba chord tone: 1, 3, 5.',
-    'Đổi giọng vẫn giữ nguyên các con số.',
+    'Hợp âm V kéo về I.',
+    'Một hợp âm trưởng gồm ba nốt của hợp âm: 1, 3, 5.',
+    'Đổi giọng vẫn giữ nguyên các số La Mã.',
   ],
   parts: {
     listen: {
       title: 'Lắng nghe',
       body: [
-        'Hợp âm trưởng nghe mộc mạc và an định.',
-        'Hợp âm 7 nghe bồn chồn, hơi gắt và muốn chuyển động.',
-        'Hãy lắng nghe một hợp âm được quạt: bạn có phân biệt được nó là hợp âm thường hay có thêm nốt 7 không?',
+        'Hợp âm trưởng thường nghe êm và đứng yên.',
+        'Hợp âm 7 nghe bồn chồn, hơi gắt và muốn đi tiếp.',
       ],
     },
     understand: {
       title: 'Hiểu',
       body: [
-        'Thêm một nốt cách root một cung bên dưới (viết là ♭7) vào hợp âm trưởng để tạo hợp âm dominant 7 (1, 3, 5, ♭7). Chữ 7 nói về cấu tạo hợp âm: ví dụ G7 là G–B–D thêm F, còn D7 là D–F♯–A thêm C.',
-        'Chữ số La Mã V nói về vị trí và vai trò so với âm chủ: G7 là V7 trong giọng C (F rơi nửa cung xuống E của C), còn D7 là V7 trong giọng G (C rơi nửa cung xuống B của G).',
-        'Bạn có thể tự thử G → G7 → C trên đàn thật để nghe F → E. Khi bấm Phát ở giọng G bên dưới, hãy nghe D7 → G: nốt C (♭7 của D7) hạ nửa cung xuống B (bậc 3 của G).',
+        'Thêm một nốt cách root một cung (hai phím) bên dưới—viết là ♭7—vào triad trưởng là được hợp âm dominant 7 (1, 3, 5, ♭7). Với hợp âm D, thêm nốt C vào D–F♯–A sẽ thành D7.',
+        'Số 7 gọi tên loại hợp âm (D7 là hợp âm dominant 7); số La Mã V7 gọi tên vai trò trong giọng (D7 là V7 trong giọng G, A7 trong giọng D, E7 trong giọng A).',
+        'Trong giọng G, D7 kéo rất mạnh về G vì C (♭7 của D7) nằm ngay trên B (bậc 3 của G) đúng nửa cung. Trên đàn, gảy dây 2 phím 1 (C) rồi dây 2 buông (B) để nghe bước rơi đó.',
       ],
     },
     play: {
       title: 'Chơi đàn',
       body: [
-        'So sánh ba cặp hợp âm, mỗi cặp gồm một hợp âm V và hợp âm V7 tương ứng: D và D7 ở giọng G, A và A7 ở giọng D, E và E7 ở giọng A. Trong mỗi cặp, chỉ một ngón tay thay đổi.',
-        'Sau đó quạt I–IV–V7–I bắt đầu ở giọng G (G–C–D7–G), nghe C (♭7 của D7) xuống B (bậc 3 của G), rồi thử sang giọng D và A.',
+        'Trong từng cặp V → V7 bên dưới, chỉ một nốt hạ xuống hai phím từ quãng 8 của root về ♭7. Chú ý dấu × để không quạt vào các dây cần bỏ.',
+        'Gảy riêng dây thay đổi khi chuyển V → V7, rồi quạt V → V7 → I trên đàn trước khi vào vòng tập.',
       ],
     },
     challenge: {
       title: 'Thử thách',
       body: [
-        'Chơi lại bài Twinkle Twinkle Little Star, lần này có thêm lựa chọn hợp âm V7.',
-        'Dùng V7 ở nơi giai điệu chuẩn bị quay về nhà ở I.',
-        'Cả V và V7 đều được chấp nhận, nhưng hãy nghe cách V7 tạo thêm sức hút.',
+        'Tìm lại hợp âm cho bài Twinkle Twinkle Little Star ở giọng G, lần này có thêm V7 bên cạnh I, IV và V. Đặt V7 ở những chỗ giai điệu sắp quay về I.',
+        'Cả V và V7 đều được tính đúng, nên hãy thử đổi một ô giữa V và V7 để nghe thêm lực kéo về nhà.',
+        'Khi đúng cả 24 ô, cầm đàn quạt theo nút Phát ở giọng G, rồi đổi Giọng sang D hoặc A.',
       ],
     },
   },
   blocks: {
     plain: {
-      intro: 'Hợp âm 7 nghe bồn chồn và muốn chuyển động, trong khi hợp âm trưởng thường nghe êm dịu.',
-      ask: 'Thường, hay có thêm nốt 7?',
+      intro: 'Bấm Trưởng thường và Hợp âm 7 ở mục Nghe mẫu trước để so D với D7, rồi bấm Bắt đầu cho tám câu hỏi. Nhắm đạt ít nhất 6 / 8 câu đúng ngay lần đầu; nếu sai, bấm Nghe so sánh hoặc chỉnh Tốc độ quạt ở trên về Chậm.',
+      ask: 'Trưởng thường hay hợp âm 7?',
       answers: {
-        plain: 'Thường',
-        seventh: 'Có thêm nốt 7',
+        plain: 'Trưởng thường',
+        seventh: 'Hợp âm 7',
       },
-      right: 'Đúng: {answer}. Hợp âm là {detail}.',
-      wrong: 'Đó là {answer}: {detail}. Hãy nghe hợp âm còn lại, rồi nghe lại hợp âm này.',
+      right: 'Đúng: {answer} ({detail}).',
+      wrong: 'Đó là {answer} ({detail}). Nghe so sánh: trước là {other} ({otherDetail}), sau là {answer} ({detail}).',
     },
     sevenths: {
-      intro: 'Thêm nốt cách root một cung bên dưới (♭7) vào triad trưởng để tạo thành hợp âm dominant 7.',
+      intro: 'Đổi qua lại giữa D và D7 (hoặc chọn Root khác) rồi bấm Từng nốt để nghe nốt ♭7 được thêm lên trên 1, 3 và 5.',
     },
     pull: {
-      intro: 'Chỉ tập trung vào phần đầu: quan sát nốt ♭7 của V7 nghiêng về bậc 3 của I (V7 → I). Vòng ii–V–I sẽ học sau.',
+      intro: 'Ở Giọng G, bấm Dừng ở V7 để nghe G–C–D7 bị bỏ lửng, rồi bấm Về I để nghe D7 đáp về G. Bạn cũng có thể thử sang giọng D và A.',
     },
     inG: {
-      intro: 'Trong giọng G: V là D và V7 là D7. Để ý chỉ có một ngón tay thay đổi để thêm C (♭7 của D7).',
+      intro: 'Giọng G: D (V) và D7 (V7). Bỏ dây 6 và 5 (×); trên dây 2, dời từ phím 3 (D) xuống phím 1 (C, bậc ♭7). Bấm Quạt trên cả hai thẻ để so sánh.',
     },
     inD: {
-      intro: 'Trong giọng D: V là A và V7 là A7. Nhấc một ngón tay ra để tạo nốt ♭7.',
+      intro: 'Giọng D: A (V) và A7 (V7). Bỏ dây 6 (×); nhấc ngón ở dây 3 phím 2 để dây 3 buông vang nốt G (bậc ♭7). Bấm Quạt trên cả hai thẻ.',
     },
     inA: {
-      intro: 'Trong giọng A: V là E và V7 là E7. Tương tự, chỉ cần đổi một ngón tay.',
+      intro: 'Giọng A: E (V) và E7 (V7). Quạt cả sáu dây; nhấc ngón ở dây 4 phím 2 để dây 4 buông vang nốt D (bậc ♭7). Bấm Quạt trên cả hai thẻ.',
     },
     loop: {
-      intro: 'Quạt I–IV–V7–I ở 85 BPM, bắt đầu ở giọng G (D7 → G: nghe C xuống nửa cung về B). Sau đó thử ở giọng D và A.',
+      intro: 'Bấm Phát, chờ một bar đếm vào 1 2 3 4 rồi quạt I–IV–V7–I theo kiểu D-D-D-DU (hạ Tempo nếu 85 BPM hơi nhanh). Nhắm chơi sạch hai vòng liên tiếp ở giọng G (G–C–D7–G), rồi đổi Giọng sang D (D–G–A7–D) và A (A–D–E7–A).',
     },
     with7: {
-      intro: 'Giai điệu quen thuộc, lần này có thêm V7: hãy dùng nó ở nơi giai điệu chuẩn bị về nhà.',
+      intro: 'Bấm Nghe giai điệu để nghe trước (mỗi bar có hai ô). Bấm vào một ô rồi chọn nút hợp âm—mỗi nút sẽ quạt hợp âm đó—rồi bấm Phát để nghe thử và bấm Kiểm tra khi xong.',
       ask: 'Chọn hợp âm cho mỗi ô',
-      result: 'Đúng {right} trên {total} ô.',
-      allRight: 'Hoàn toàn chính xác: bạn đã dùng V7 để dẫn về nhà!',
+      result: 'Đúng {right} / {total} ô.',
+      allRight: 'Tất cả các ô đều đúng. Bấm Phát và thử so V với V7 ở những chỗ giai điệu quay về I.',
     },
   },
   check: [
@@ -88,10 +87,10 @@ export const vi: SessionCopy = {
     {
       question: 'Trong giọng G, hợp âm V7 là…',
       options: ['D7', 'G7', 'C7'],
-      why: 'Hợp âm V trong giọng G major là D, do đó hợp âm V7 là D7.',
+      why: 'Hợp âm V trong giọng G trưởng là D, do đó hợp âm V7 là D7.',
     },
     {
-      question: 'Hợp âm V7 tạo sức căng muốn dẫn về nhất là…',
+      question: 'Hợp âm V7 tạo sức căng và muốn kéo về hợp âm nào nhất?',
       options: ['I', 'IV', 'vi'],
       why: 'Nốt ♭7 của hợp âm V7 tựa trực tiếp vào bậc 3 của hợp âm I, tạo lực hút mạnh mẽ về nhà ở I.',
     },

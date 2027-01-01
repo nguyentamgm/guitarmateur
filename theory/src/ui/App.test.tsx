@@ -1678,6 +1678,20 @@ describe('Theory app', () => {
     expect(container.querySelector('section#check')).not.toBeNull();
     expect(container.querySelector('section#done')).not.toBeNull();
 
+    // Listen drill previews plain vs 7th before starting
+    const listenSection = container.querySelector('section#listen')!;
+    expect(listenSection.textContent).toContain('Hear first');
+    expect(listenSection.textContent).toContain('Plain major');
+    expect(listenSection.textContent).toContain('7th chord');
+
+    // Understand scenes stay on D/D7 and G pull without untaught sevenths or ii–V–I
+    const understandSection = container.querySelector('section#understand')!;
+    expect(understandSection.textContent).toContain('D7 = 1 3 5 ♭7 = D F♯ A C.');
+    expect(understandSection.textContent).not.toContain('Dmaj7');
+    expect(understandSection.textContent).not.toContain('Stacked:');
+    expect(understandSection.textContent).toContain('V7 · D7');
+    expect(understandSection.textContent).not.toContain('Add a ii–V');
+
     // Vietnamese
     act(() => root.unmount());
     root = createRoot(container);

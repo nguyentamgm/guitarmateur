@@ -70,6 +70,7 @@ export const en: ChordTableCopy = {
     },
     sevenths: {
       caption: '{symbol} = {formula} = {notes}. Stacked: {gaps}.',
+      sessionCaption: '{symbol} = {formula} = {notes}.',
     },
     table: {
       group: 'Group',
