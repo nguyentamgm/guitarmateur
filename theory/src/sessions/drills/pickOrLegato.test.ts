@@ -28,3 +28,17 @@ it('compares distinct pick attacks, a pitch jump and a slide between the same tw
   expect(glideEnd(slowMove)).toBeGreaterThan(glideEnd(move));
   expect(semisAt(slowMove, 1)).toBe(-2);
 });
+
+it('offers Hear first previews for picked, legato and slide on the same whole-step pair', () => {
+  expect(Object.keys(pickOrLegato.examples ?? {})).toEqual(['picked', 'legato', 'slide']);
+  const { picked, legato, slide } = pickOrLegato.examples!;
+  expect(picked!.events).toEqual([
+    { at: 0, length: 0.7, midis: [60] },
+    { at: 0.75, length: 1, midis: [62] },
+  ]);
+  expect(legato!.events.map((e) => e.midis)).toEqual([[60]]);
+  expect(semisAt(legato!.events[0]!.glide!, 0.4)).toBe(2);
+  expect(slide!.events.map((e) => e.midis)).toEqual([[60]]);
+  expect(semisAt(slide!.events[0]!.glide!, 0.425)).toBeCloseTo(1);
+  expect(semisAt(slide!.events[0]!.glide!, 0.55)).toBe(2);
+});

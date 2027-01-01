@@ -13,60 +13,62 @@ export const vi: SessionCopy = {
     listen: {
       title: 'Nghe',
       body: [
-        'Để ý cách nốt thứ hai cất lên. Khi gảy rời, nốt thứ hai có tiếng gảy mới. Khi nối bằng legato, cao độ đổi nhanh sang nốt thứ hai. Khi slide, bạn nghe cao độ di chuyển giữa hai phím.',
+        'Hai nốt trên cùng một dây có thể nối với nhau theo ba cách, đi lên hoặc đi xuống. Gảy riêng hai nốt tạo tiếng gảy mới ở nốt thứ hai. Legato (hammer-on khi đi lên, pull-off khi đi xuống) đổi cao độ gọn sang nốt thứ hai mà không gảy lại. Slide cho bạn nghe cao độ lướt qua khoảng giữa hai phím.',
       ],
     },
     understand: {
       title: 'Hiểu',
       body: [
-        'Trên dây 1, gảy riêng phím 5 và phím 8. Sau đó thử 5h8. Gảy phím 5 một lần rồi đặt ngón út xuống phím 8 đủ dứt khoát để nốt thứ hai vang lên. Đây là hammer-on, ký hiệu h.',
-        'Với 8p5, giữ phím 5 trước khi gảy phím 8. Lúc nhấc ngón út, kéo nhẹ ngón ngang qua dây để nốt ở phím 5 vang lên. Đây là pull-off, ký hiệu p. Với slide, ở đây ghi bằng dấu /, giữ ngón ép dây khi di chuyển dọc cần đàn. Dấu ~ là vibrato trên nốt đang ngân.',
+        'Trên dây 1, đặt ngón trỏ ở phím 5 và gảy riêng phím 5 rồi phím 8 trước. Sau đó thử 5h8: gảy phím 5 một lần rồi đập ngón út dứt khoát sát thanh phím 8 để nốt thứ hai vang lên. Đây là hammer-on, ký hiệu h.',
+        'Với 8p5, đặt sẵn ngón trỏ ở phím 5 trước khi dùng ngón út bấm và gảy phím 8. Khi thả ngón út, kéo nhẹ ngón hướng xuống ngang qua dây — đừng chỉ nhấc thẳng lên — để phím 5 kêu rõ. Đây là pull-off, ký hiệu p.',
+        'Với slide (ký hiệu /), giữ ngón trỏ ở phím 5, gảy một lần rồi giữ lực bấm đều khi lướt ngón lên phím 8. Giữ nốt ở phím 8 và thêm vibrato nhỏ, đều như buổi trước, ký hiệu ~.',
       ],
     },
     play: {
       title: 'Chơi',
       body: [
-        'Phát backing giọng A thứ. Trên dây 1, chơi 5h8 vào phách 1 và 2, rồi 8p5 vào phách 3 và 4. Để trống bar kế tiếp để nghe. Khi tới Dm, gảy phím 5 rồi slide tới phím 8. Giữ nốt cuối và thử thêm một chút vibrato.',
+        'Bấm Phát trên backing giọng A thứ ở 80 BPM (kéo Tempo chậm lại nếu thấy vội). Ở bar 1 trên Am, chơi trên dây 1: gảy phím 5 vào phách 1, hammer-on lên phím 8 vào phách 2, gảy phím 8 vào phách 3 và pull-off về phím 5 vào phách 4. Để trống bar 2 để nghe.',
+        'Khi tới Dm ở bar 3, gảy phím 5 vào phách 1, slide lên phím 8 vào phách 2, rồi giữ nốt và thêm vibrato nhỏ qua phách 3 và 4. Dùng bar 4 để nghỉ và đặt ngón trỏ về lại phím 5. Khi đã chơi sạch hai vòng 4 bar liên tiếp, thử đổi sang giọng D hoặc G.',
       ],
     },
     challenge: {
       title: 'Thử thách',
       body: [
-        'Nghe cả câu trên tab rồi chơi chậm trên đàn. Mỗi cặp chỉ gảy ở nốt đầu. Nghe xem hai cao độ có rõ không và đoạn slide có liền tiếng không.',
+        'Giờ hãy ghép liền cả hai nửa, không nghỉ một bar ở giữa. Bấm Phát câu trên tab để nghe câu 2 bar, tập chậm trên đàn rồi chơi theo cho tới khi được hai lượt sạch tiếng liên tiếp: mỗi cặp chỉ gảy một lần, nốt thứ hai kêu rõ, và slide mượt tới phím 8 rồi mới thêm vibrato.',
       ],
     },
   },
   blocks: {
     articulation: {
       intro:
-        'Hai nốt nằm trên cùng một dây. Hãy nghe tiếng gảy thứ hai, cú đổi cao độ đột ngột, hoặc đoạn cao độ đi liền giữa hai nốt.',
+        'Dùng Nghe mẫu trước để so cả ba kiểu trên cùng hai nốt, rồi bấm Bắt đầu cho lượt 8 câu. Đặt mục tiêu đúng từ 6 câu trở lên ngay lần thử đầu.',
       ask: 'Hai nốt vừa rồi được chơi bằng cách nào?',
       answers: { picked: 'Gảy riêng hai nốt', legato: 'Hammer-on hoặc pull-off', slide: 'Slide' },
       right: 'Đúng. {answer}.',
-      wrong: 'Bạn vừa nghe {answer}. Nghe lại cùng ví dụ ở tốc độ chậm hơn.',
+      wrong: 'Đáp án là {answer}. Nghe lại cùng cặp nốt ở tốc độ chậm hơn.',
     },
     techniques: {
       intro:
-        'Chọn Hammer-on rồi bấm Phát. Sơ đồ dùng phím 5 và 7 trên dây 3. Chọn Pull-off để nghe cặp đó theo chiều ngược lại. Ví dụ Slide dùng phím 5 và 7 trên dây 4. Nhìn đường cao độ trong từng ví dụ, rồi chọn Vibrato để nghe trên một nốt ngân dài.',
+        'Giữ Giọng ở A. Hammer-on đã được chọn sẵn: bấm Phát để nghe 5h7 trên dây 3 và nhìn đường cao độ nhảy thẳng lên. Thử tiếp Pull-off (7p5, nhảy thẳng xuống), Slide (5/7 trên dây 4, dốc nối liền) và Vibrato (7~, sóng đều). Nếu 5h8 trên dây 1 còn hơi căng tay, bạn có thể khởi động bằng 5h7 và 7p5 trên dây 3 với ngón trỏ và ngón áp út.',
     },
     backing: {
       intro:
-        'Nhìn bar đang sáng để biết lúc Am chuyển sang Dm. Bạn dùng cùng một cặp phím ở cả hai đoạn.',
+        'Nhìn bar đang sáng để bắt nhịp chuyển sang hợp âm iv ở bar 3. Giữ đúng hai phím của box 1 trên dây 1 ở mỗi giọng: phím 5 và 8 ở A, 3 và 6 ở G, hoặc 10 và 13 ở D.',
     },
     tab: {
       intro:
-        'Cả sáu nốt nằm trên dây 1. Chơi 5h8, rồi 8p5, sau đó gảy phím 5 và slide đến phím 8. Giữ phím 8 và thêm vibrato khi nốt đã tới đúng cao độ.',
+        'Cả sáu nốt đều ở dây 1: 5h8 và 8p5 ở bar 1, rồi nối thẳng sang 5/8~ ở bar 2. Bấm vào từng số trên tab để nghe cao độ, hoặc bấm Phát câu trên tab để nghe cả câu.',
       label: 'Tab cho câu hammer-on, pull-off và slide',
       play: 'Phát câu trên tab',
     },
     echo: {
       intro:
-        'Nếu muốn tập thêm, nghe một câu ngắn mới và chơi lại trên sơ đồ. Sau đó thử trên đàn. Nếu hai nốt nằm trên cùng một dây, thử nối chúng bằng một lần gảy.',
+        'Để luyện tai thêm, bấm Bắt đầu để nghe một câu 3 nốt trong box 1 của A minor pentatonic. Nốt đầu đã được đánh dấu sẵn trên cần đàn; bấm hai nốt còn lại để hoàn thành câu, rồi chơi trên đàn và nối hai nốt cùng dây bằng hammer-on, pull-off hoặc slide.',
       ask: 'Bạn tìm được các nốt còn lại trong box 1 không?',
-      right: 'Đúng nốt rồi. Chơi tiếp hoặc chọn Tiếp theo nếu đã hết câu.',
+      right: 'Đúng nốt rồi. Chọn tiếp, hoặc bấm Tiếp theo khi đã hết câu.',
       higher: 'Nghe và tìm một nốt cao hơn.',
       lower: 'Nghe và tìm một nốt thấp hơn.',
-      done: 'Bạn đã chơi lại bốn câu. Thử nối hai nốt trên đàn.',
+      done: 'Bạn đã chơi lại bốn câu. Thử chơi một câu trên đàn và nối hai nốt nằm trên cùng một dây.',
     },
   },
   check: [
@@ -99,7 +101,7 @@ export const vi: SessionCopy = {
     },
   ],
   canDo: [
-    'Tôi nghe ra hai lần gảy, hammer-on hoặc pull-off, và slide.',
-    'Tôi chơi được tab với một lần gảy cho mỗi cặp và nghe rõ cả hai nốt của từng cặp.',
+    'Tôi nghe phân biệt được hai lần gảy rời, hammer-on hoặc pull-off, và slide.',
+    'Tôi chơi được 5h8, 8p5 và 5/8~ trên dây 1, mỗi cặp chỉ gảy một lần và nghe rõ cả hai nốt.',
   ],
 };

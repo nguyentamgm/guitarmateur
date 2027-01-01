@@ -37,8 +37,16 @@ function pairSound(answer: Answer, first: number, second: number, bpm: number): 
   return { bpm, events: [{ at: 0, length: 1.75, midis: [first], glide }] };
 }
 
+const [exampleLow, exampleHigh] = pairs[2]!;
+const EXAMPLES: Readonly<Record<Answer, Sound>> = {
+  picked: pairSound('picked', exampleLow, exampleHigh, BPM),
+  legato: pairSound('legato', exampleLow, exampleHigh, BPM),
+  slide: pairSound('slide', exampleLow, exampleHigh, BPM),
+};
+
 export const pickOrLegato: Drill = {
   answers,
+  examples: EXAMPLES,
   next(random, previous) {
     const answer = choice(
       random,
