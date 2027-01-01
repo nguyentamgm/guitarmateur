@@ -12,55 +12,56 @@ export const vi: SessionCopy = {
   parts: {
     listen: {
       title: 'Nghe để tìm giọng',
-      body: ['Bắt đầu với một backing giấu tên giọng. Lắng nghe nốt mà backing quay về ở cuối đoạn.'],
+      body: [
+        'Bắt đầu với một backing giấu tên giọng. Nghe hợp âm bài hát về nghỉ ở cuối đoạn, rồi tìm root và xác định giọng trưởng hay thứ.',
+      ],
     },
     understand: {
       title: 'Bốn bước để solo',
       body: [
-        '1. Tìm root. Ngân nốt mà bài hát về nghỉ rồi dò đúng nốt đó trên dây 6.',
-        '2. Chọn scale. Thử hợp âm trưởng và hợp âm thứ trên root đó. Bắt đầu với pentatonic hợp tai. Với blues, thử minor pentatonic thêm blue note.',
-        '3. Lên ý cho câu. Đếm qua cả vòng, chọn hai chỗ đổi hợp âm và nhắm một nốt của mỗi hợp âm sắp tới. Chừa khoảng lặng cho motif ngắn.',
-        '4. Chơi trọn vòng rồi nghe lại. Tiếp tục đếm qua dấu lặng. So sánh một nốt đáp với nốt của hợp âm ở gần đó rồi giữ nốt bạn thích.',
-        'Thử vòng G–D–Em–C. Ngân G, kiểm tra ở phím 3 dây 6 và chọn G major pentatonic. Nhắm A, bậc 5 của D, rồi G, bậc ♭3 của Em.',
-        'Ở bar 1, chơi G–B vào phách 1 và 2. Đếm thầm phách 3 và 4. Lặp lại tiết tấu đó với A–B trên D, rồi G–B trên Em. Chơi E–G trên C và đếm hết vòng. G ở dây 3 buông, A ở phím 2 dây 3, B ở dây 2 buông và E ở dây 1 buông.',
+        '1. Tìm root bằng cách ngân nốt bài hát về nghỉ rồi dò trên dây 6. 2. Chọn scale bằng cách thử hợp âm trưởng và thứ trên root đó—chọn pentatonic hợp tai, hoặc minor pentatonic thêm blue note cho blues.',
+        '3. Lên ý cho câu: đếm qua cả vòng, chọn một nốt của hợp âm ở hai chỗ đổi hợp âm và chừa khoảng lặng quanh motif ngắn. 4. Chơi trọn vòng, đếm đều qua các dấu lặng, rồi nghe lại để so một nốt đáp với nốt của hợp âm ở gần đó.',
+        'Với vòng G–D–Em–C, root G nằm ở phím 3 dây 6 nên G major pentatonic ở thế dây buông (phím 0–3) hợp với cả vòng. Nhắm A (bậc 5 của D) và G (bậc ♭3 của Em) để người nghe nhận ra chỗ đổi hợp âm.',
       ],
     },
     play: {
       title: 'Chơi qua các lần đổi hợp âm',
-      body: ['Nghe một đường nốt đi theo hợp âm rồi chơi ví dụ bốn bar trên đàn của bạn.'],
+      body: [
+        'Trước tiên nghe một đường nốt đơn đi theo từng hợp âm, rồi chơi motif bốn bar trên vòng G–D–Em–C bằng đàn của bạn.',
+      ],
     },
     challenge: {
       title: 'Thu, so sánh và chơi trọn vòng',
       body: [
-        'Trước tiên, thu các nốt bạn bấm trên sơ đồ cần đàn rồi so sánh hai bản. Số nốt thuộc hợp âm chỉ để tham khảo cho bản thu đó.',
-        'Sau đó, quay lại backing pop giọng G ở phần Chơi và solo trọn một vòng trên đàn của bạn. Trước khi chơi, gọi tên hai chỗ đổi hợp âm bạn đã chọn. Tiếp tục đếm qua các phách lặng, nhắc lại motif và lắng nghe cả hai nốt đáp.',
+        'Trước tiên, bấm bản thu của bạn trên cần đàn màn hình để so một nốt đáp ngoài hợp âm với nốt của hợp âm. Số nốt của hợp âm chỉ để tham khảo cho bản thu đó.',
+        'Sau đó, quay lại backing pop giọng G ở Phần 3 và solo trọn một vòng bốn bar trên đàn của bạn. Gọi tên hai chỗ đổi hợp âm bạn nhắm tới trước khi bấm Phát, đếm qua các dấu lặng đã định, nhắc lại motif và nghe kỹ cả hai nốt đáp.',
       ],
     },
   },
   blocks: {
     key: {
       intro:
-        'Bật backing. Trước khi mở đáp án, ngân root, tìm nốt đó trên đàn rồi chọn giọng trưởng hay thứ và pentatonic phù hợp.',
+        'Bấm Bắt đầu. Trước khi bấm Mở đáp án, ngân root, dò đúng phím trên dây 6 rồi quyết định giọng trưởng hay thứ và pentatonic phù hợp. Sau khi kiểm tra, bấm Tiếp theo để thử giọng ẩn còn lại.',
       ask: 'Nốt nào nghe như root? Hợp âm trưởng hay thứ trên nốt đó nghe hợp hơn?',
       answer:
-        'Root {detail} ở phím {fret} dây 6. Bắt đầu với {detail} {answer} pentatonic. Nghe lại root rồi phát lại backing và thử scale đó.',
+        'Root {detail} ở phím {fret} dây 6. Bắt đầu với {detail} {answer} pentatonic. Bấm Nghe root, rồi bấm Nghe lại để thử scale đó trên backing.',
       replayAnswer: 'Nghe root',
     },
     scale: {
       intro:
-        'Chọn Pop ở giọng G rồi thử hai lựa chọn scale trên cùng vòng hợp âm. Thử cả 12-bar blues, Rock và Jazz ii–V–I. Nghe màu sáng hơn của major pentatonic trong blues và các nốt bổ sung của major scale trong jazz. Dừng backing trước khi sang phần tiếp theo.',
+        'Chọn Pop I–V–vi–IV (giọng G), bấm Phát backing rồi đổi Scale giữa Scale hợp và Scale sai để nghe vì sao chọn đúng scale lại quan trọng. Thử thêm Blues 12-bar, Rock i–VII–VI–VII và Jazz ii–V–I—nghe màu sáng hơn của major pentatonic trên blues và các nốt bổ sung của major scale trong jazz. Bấm Dừng trước khi sang phần tiếp theo.',
     },
     guide: {
       intro:
-        'Chọn Pop ở giọng G, mở backing với Phát đường nốt ở chế độ Bật. Nghe nốt đầu mỗi bar. Sau đó thử một vòng với mỗi phong cách còn lại.',
+        'Chọn Pop I–V–vi–IV (giọng G), giữ Phát đường nốt ở chế độ Bật rồi bấm Phát backing. Nghe nốt đơn ở đầu mỗi bar, sau đó chuyển Phát đường nốt sang Tắt và tự chơi các nốt đích phách 1 đó trên đàn. Thử thêm một vòng với phong cách khác.',
     },
     pop: {
       intro:
-        'Bắt đầu ở giọng G. Chơi motif bốn bar ở trên và đếm hai phách lặng ở mỗi bar. Nghe A khi sang D và G khi sang Em. Nếu đổi giọng, chọn nốt đích mới từ các hợp âm đang hiện. Dừng backing trước khi thu.',
+        'Giữ Giọng ở G và bấm Phát (hạ Tempo xuống 70 BPM nếu 88 còn nhanh). Chơi hai nốt vào phách 1–2 và đếm thầm phách 3–4 ở mỗi bar: G (dây 3 buông, 1) → B (dây 2 buông, 3) trên G; A (phím 2 dây 3, 5) → B (dây 2 buông) trên D; G (dây 3 buông, ♭3) → B (dây 2 buông, 5) trên Em; E (phím 2 dây 4, 3) → G (dây 3 buông, 5) trên C. Nhắm chơi gọn hai vòng ở G, rồi thử C, D hoặc A theo các bậc của hợp âm đang sáng.',
     },
     record: {
       intro:
-        'Chọn Pop ở giọng G, bấm Thu rồi bấm các nốt của ví dụ bốn bar. Lần đầu, thử đáp vào E thay cho A khi sang D để có chỗ so sánh. Hết vòng, dùng Nghe lại cho cả Bản của bạn và Đã sửa chỗ đáp. Nghe bar D trong hai bản, chọn nốt đáp bạn thích rồi thu lại với nốt đó.',
+        'Chọn Pop I–V–vi–IV (giọng G) và hạ Tempo nếu cần thêm thời gian bấm. Bấm Thu rồi bấm motif bốn bar ở trên, nhưng ở bar 2 (D) thử bấm phím 2 dây 4 (E, chấm không ghi số) thay cho phím 2 dây 3 (A, ghi số 5) để bar 2 hiện dấu chéo. Hết vòng, bấm Nghe lại cho cả Bản của bạn và Đã sửa chỗ đáp để so sánh bar D, chọn nốt đáp bạn thích rồi bấm Thu lại với nốt đó.',
     },
   },
   check: [
@@ -85,11 +86,11 @@ export const vi: SessionCopy = {
         'Một nốt gần đó của hợp âm làm thay đổi tiếng đáp ra sao.',
         'Số dấu lặng cần lấp đầy.',
       ],
-      why: 'Nếu nốt đầu bar nằm ngoài hợp âm và có nốt của hợp âm ở gần, app sẽ dời nốt đầu đến đó. Hãy nghe để chọn nốt đáp.',
+      why: 'Đã sửa chỗ đáp dời nốt đầu bar tới nốt của hợp âm gần nhất khi nốt đó nằm ngoài hợp âm. Hãy nghe để chọn nốt đáp bạn thích.',
     },
   ],
   canDo: [
-    'Trên đàn của mình, tôi giữ được vị trí qua cả vòng, kể cả các phách lặng.',
+    'Trên đàn của mình, tôi giữ được vị trí qua cả vòng, kể cả các dấu lặng.',
     'Tôi nhắc lại một motif mà mình vẫn nhận ra.',
     'Tôi xác định trước hai chỗ đổi hợp âm và nghe được nốt đáp mình đã chọn ở cả hai chỗ.',
   ],
