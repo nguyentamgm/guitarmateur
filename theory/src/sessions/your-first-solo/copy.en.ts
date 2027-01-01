@@ -13,58 +13,55 @@ export const en: SessionCopy = {
     listen: {
       title: 'Find the key by ear',
       body: [
-        'Start with a backing whose key is hidden. Listen for the note it comes back to at the end.',
+        'Start with a backing whose key is hidden. Listen for the chord it settles on at the end, then find its root and decide whether it sounds major or minor.',
       ],
     },
     understand: {
       title: 'A four-step solo routine',
       body: [
-        '1. Find the root. Hum the note the song settles on and match it on string 6.',
-        '2. Choose a scale. Try the major and minor chords on that root. Start with the pentatonic that fits. For blues, try the minor pentatonic with the blue note.',
-        '3. Plan the phrase. Count through the form, choose two chord changes and pick a note from each incoming chord. Give a short motif room to breathe.',
-        '4. Play a full pass and listen back. Keep counting through the rests. Compare one landing with a nearby chord tone and keep the one you prefer.',
-        'Take G–D–Em–C. Hum G, check it at fret 3 on string 6, and choose G major pentatonic. Plan to land on A, the 5 of D, and then G, the ♭3 of Em.',
-        'In bar 1, play G–B on beats 1 and 2. Count beats 3 and 4 in silence. Repeat that rhythm with A–B over D, then G–B over Em. Play E–G over C and count to the end. Use open string 3 for G, fret 2 on that string for A, open string 2 for B and open string 1 for E.',
+        '1. Find the root by humming where the song settles and matching it on string 6. 2. Choose a scale by testing major and minor on that root—pick the matching pentatonic, or minor pentatonic with the blue note for blues.',
+        '3. Plan your phrase: count the form, pick a chord tone for two changes and leave space around a short motif. 4. Play a full pass, count through the rests, then listen back and compare one landing against a nearby chord tone.',
+        'On G–D–Em–C, root G sits at fret 3 on string 6, so G major pentatonic in open position (frets 0–3) fits the whole loop. Aiming for A (the 5 of D) and G (the ♭3 of Em) lets the listener hear the changes.',
       ],
     },
     play: {
       title: 'Play through the changes',
       body: [
-        'Listen to a line that follows the chords, then play the four-bar example on your guitar.',
+        'First hear a single-note guide line follow each chord, then play a four-bar motif over the G–D–Em–C loop on your guitar.',
       ],
     },
     challenge: {
       title: 'Record, compare and play a full pass',
       body: [
-        'First, record your taps on the on-screen neck and compare the two versions. The chord-tone counts are feedback for that take.',
-        'Then return to the G pop backing in Play and solo through one full form on your guitar. Name the two changes you are aiming for before you start. Count through your planned rests, bring back your motif and listen for both landings.',
+        'First, tap your take on the on-screen neck to compare an outside landing with a chord tone. The chord-tone counts are feedback for that take.',
+        'Then go back to the G pop backing in Part 3 and solo through one full four-bar pass on your guitar. Name the two chord changes you are aiming for before you press Play, count through your planned rests, bring back your motif and listen for both landings.',
       ],
     },
   },
   blocks: {
     key: {
       intro:
-        'Start the backing. Before opening the answer, sing the root, find it on your guitar and decide which mode and pentatonic fit.',
+        'Press Start. Before pressing Show answer, hum the root, match it on string 6 and decide whether major or minor pentatonic fits. After checking, press Next to try the other hidden key.',
       ask: 'Which note feels like the root? Which chord on it fits, major or minor?',
       answer:
-        'Root {detail}, string 6 fret {fret}. Start with {detail} {answer} pentatonic. Hear the root again, then replay the backing and try your scale.',
+        'Root {detail}, string 6 fret {fret}. Start with {detail} {answer} pentatonic. Press Hear the root, then Play again to test that scale over the backing.',
       replayAnswer: 'Hear the root',
     },
     scale: {
       intro:
-        'Choose Pop in G and compare both scale choices over the same chord loop. Try the 12-bar blues, Rock and Jazz ii–V–I too. Hear the brighter major pentatonic in blues and the extra notes of the major scale in jazz. Stop the backing before moving on.',
+        'Select Pop I–V–vi–IV (key G), press Play the backing and switch Scale between The one that fits and The wrong one to hear why the scale choice matters. Then try 12-bar blues, Rock i–VII–VI–VII and Jazz ii–V–I—hear the brighter major pentatonic over blues and the extra major-scale notes in jazz. Press Stop before moving on.',
     },
     guide: {
       intro:
-        'Choose Pop in G and play the backing with Play the line set to On. Listen for the note at the start of each bar. Then try one pass with each of the other three styles.',
+        'Select Pop I–V–vi–IV (key G), keep Play the line set to On and press Play the backing. Listen to the single note at the start of each bar, then switch Play the line to Off and play those beat-1 targets on your guitar. Try one pass on another style too.',
     },
     pop: {
       intro:
-        'Start in G. Play the four-bar motif above and count the two silent beats in each bar. Listen for A as D arrives and G as Em arrives. If you switch keys, choose new targets from the chords shown. Stop the loop before recording.',
+        'Keep Key on G and press Play (lower Tempo to 70 BPM if 88 feels fast). Play two notes on beats 1–2 and count beats 3–4 silent in each bar: G (open string 3, 1) → B (open string 2, 3) on G; A (fret 2 string 3, 5) → B (open string 2) on D; G (open string 3, ♭3) → B (open string 2, 5) on Em; E (fret 2 string 4, 3) → G (open string 3, 5) on C. Aim for two clean loops in G, then try C, D or A using the lit chord tones.',
     },
     record: {
       intro:
-        'Choose Pop in G, press Record and tap the four-bar example. On your first take, try E in place of A as D arrives so you have a landing to compare. After the pass, use Hear it back for Your take and Fixed landings. Listen to the D bar in both, decide which landing you prefer, then record it again with your chosen note.',
+        'Select Pop I–V–vi–IV (key G) and lower Tempo if you want more time to click. Press Record and tap the four-bar motif, but on bar 2 (D) tap fret 2 on string 4 (E, an unlabelled dot) instead of fret 2 on string 3 (A, labelled 5) so bar 2 gets a cross. After the pass, use Hear it back on Your take and Fixed landings to compare the D bar, decide which landing you prefer, then press Record again with your chosen note.',
     },
   },
   check: [
@@ -89,7 +86,7 @@ export const en: SessionCopy = {
         'How one nearby chord tone changes the sound of an arrival.',
         'How many rests you should fill.',
       ],
-      why: 'The booth changes the first note of a bar when it falls outside the chord and a nearby chord tone is available. Use your ear to choose a landing.',
+      why: 'Fixed landings moves a bar’s first note to the nearest chord tone when it falls outside the chord. Use your ear to decide which landing you prefer.',
     },
   ],
   canDo: [
