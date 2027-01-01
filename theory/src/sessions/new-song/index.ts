@@ -30,6 +30,7 @@ export const newSong: Session = {
         pattern: 'D-D-D-DU',
         keys: ['G', 'D', 'A', 'C'],
         numeralsOnly: true,
+        countIn: true,
       },
     ],
     challenge: [
@@ -65,6 +66,6 @@ export const newSong: Session = {
       },
     ],
   },
-  checkAnswers: [0, 0, 0],
+  checkAnswers: [1, 0, 2],
   copy: { en, vi },
 };

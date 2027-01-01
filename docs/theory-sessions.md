@@ -359,7 +359,7 @@ Blocks are listed part by part. `lesson a/b` is the lesson block `{ lesson: 'a',
 | 13 | `listen meter` | `lesson rhythm/beat` | `strumAlong` 3 beats in a bar: I I IV I, then I V V I (`D-DUDU`, `countIn`) | `song` Happy Birthday, then Amazing Grace |
 | 14 | `listen sameChord` | `lesson barre/slide`, `lesson barre/eShape`, `lesson barre/aShape` | `chords` F, B♭, C and Bm; `strumAlong` I IV V I in F and B♭ (`countIn`) | `strumAlong` I V vi IV, `numeralsOnly`, keys F B♭ E♭ (`countIn`) |
 | 15 | `listen oddChord` | `chords` V, ♭VII, IV, iv, III7, vi in G | `strumAlong` I ♭VII IV I; I IV iv I; I III7 vi IV (`countIn`) | `fillBars` pool I IV V vi ♭VII iv III7, keys G, D |
-| 16 | — (text only: the five steps) | `transpose` I V vi IV in G, D, A, C, F with G capo shapes | `strumAlong` review: I V vi IV in G, D, A, C (`numeralsOnly`) | `song` London Bridge, Ode to Joy, Jingle Bells (`start: 'none'`, keys G, D, A) |
+| 16 | — (text only: the five steps) | `transpose` I V vi IV in G, D, A, C, F with G capo shapes | `strumAlong` review: I V vi IV in G, D, A, C (`numeralsOnly`, `countIn`) | `song` London Bridge, Ode to Joy, Jingle Bells (`start: 'none'`, keys G, D, A) |
 
 ### Words, in order
 
