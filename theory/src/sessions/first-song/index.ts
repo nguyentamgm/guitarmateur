@@ -35,6 +35,7 @@ export const firstSong: Session = {
         bars: [1, 1, 5, 1, 1, 1, 5, 1],
         bpm: 80,
         pattern: 'D-D-D-DU',
+        countIn: true,
       },
     ],
     challenge: [

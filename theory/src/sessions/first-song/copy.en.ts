@@ -8,69 +8,70 @@ export const en: SessionCopy = {
   needs: 'A guitar in tune. About 15 minutes.',
   recap: [
     'I, IV, V are the main chords of a major key (G, C, D in the key of G).',
-    'The I chord is home, V pulls home, and IV moves away.',
+    'The I chord sounds like home, V pulls home, and IV moves away.',
     'Chords usually change on beat 1 or beat 3 of a bar.',
   ],
   parts: {
     listen: {
       title: 'Listen',
       body: [
-        'Some songs need only one chord for the whole tune.',
-        'Listen to Frère Jacques: the entire melody sits comfortably over the I chord (G).',
-        'Press Play to hear the tune over the I chord. Notice how every note fits.',
+        'Some songs need only one chord for the whole tune. Frère Jacques sits over the I chord (G) from start to finish.',
+        'Each bar below is split into two chord slots: beat 1 and beat 3. Notice how no slot clashes with the melody.',
       ],
     },
     understand: {
       title: 'Understand',
       body: [
-        'A melody note on a strong beat (beat 1 or 3) is often a chord tone—degree 1, 3 or 5 of the chord underneath—making it a helpful clue for which chords to test.',
-        'Before looking at the cards below, work out the two ways to number C (IV in G): note names C / E / G → degrees from G: 4 / 6 / 1 → degrees from C: 1 / 3 / 5. What degree is G in the C chord, and what is D in G (D / F♯ / A)?',
-        'In G major: G (I) is G–B–D (key 1–3–5, chord 1–3–5); C (IV) is C–E–G (key 4–6–1, chord 1–3–5); D (V) is D–F♯–A (key 5–7–2, chord 1–3–5). You will reuse both reference points when soloing in session 28.',
-        'Hold or hum G over both G and C: because G is in both chords, a single note never guarantees one answer. Try both accompaniments and listen to the next note, the phrase ending and the chord change—start with I, then test V or IV.',
+        'A melody note on a strong beat (beat 1 or beat 3) is often a chord tone: degree 1, 3 or 5 of the chord underneath.',
+        'In G major, G (I) is G–B–D, C (IV) is C–E–G, and D (V) is D–F♯–A. The 1, 3 and 5 dots on each card below are chord degrees counted from that chord’s own root, not from the key: in C, G is the 5th even though G is degree 1 of the key.',
+        'Because two chords can share a note (G is in both G and C), one note is only a clue. Start with I; if it clashes, test V, then IV, and listen to how the phrase moves.',
       ],
     },
     play: {
       title: 'Play',
       body: [
-        'Practise changing between I and V with this eight-bar progression.',
-        'This is the progression of a famous nursery rhyme: six bars of I and two bars of V.',
-        'Strum along with D-D-D-DU at 80 BPM until the changes feel automatic.',
+        'This eight-bar progression is from a familiar nursery rhyme: six bars of I (G) and two bars of V (D, on bars 3 and 7).',
+        'Keep your strumming hand moving steadily in D-D-D-DU. Lower Tempo first if 80 BPM feels rushed.',
       ],
     },
     challenge: {
       title: 'Challenge',
       body: [
-        'Now work out the chords for two melodies by ear.',
-        'Listen to each tune, pick a chord for each slot, then check your answers.',
-        'Use strong-beat notes as a clue to try I first; if it clashes or two chords share that note, test V or IV and listen to the next note and phrase ending.',
+        'Work out the chords for two melodies by ear in G major. Each bar has two slots: beat 1 and beat 3.',
+        'Start with I; if it clashes or two chords share the melody note, test V or IV and listen to the rest of the phrase.',
+        'Click any slot to select it, click a chord button to fill it, and press Play to hear your choices with the melody before pressing Check. If any slot is marked ✗, click it to try another chord or press Show answer to hear the reference.',
       ],
     },
   },
   blocks: {
     listenSong: {
-      intro: 'Listen to how one chord (I) supports the entire melody from start to finish.',
-      ask: 'Press Play to hear the tune with the I chord, then Check.',
+      intro:
+        'All 16 slots are set to I (G). Press Play to hear Frère Jacques with the I chord, or Play tune for the melody alone, then press Check.',
+      ask: 'Pick a chord for each slot',
       result: '{right} of {total} slots right.',
       allRight: 'Every slot fits the I chord!',
     },
     chords: {
-      intro: 'Review the three chords in G major and the scale degrees that make up each chord.',
+      intro:
+        'Press Strum on each card to hear G (I), C (IV) and D (V). The highlighted 1 marks each chord’s root, and clicking any dot plays that chord tone.',
     },
     playMary: {
-      intro: 'Play along with the eight-bar progression: I and V. Notice where the changes happen.',
+      intro:
+        'Press Play, wait through the four-beat count-in, then strum along with D-D-D-DU at 80 BPM. Aim for two clean loops in a row without stumbling on bars 3 and 7.',
     },
     challengeMary: {
-      intro: 'Listen to the melody alone first. Fill in each chord slot using I, IV and V, then press Check.',
+      intro:
+        'Song 1 (8 bars): press Play tune to hear the melody alone, fill each slot with I, IV or V, test with Play, then press Check.',
       ask: 'Pick a chord for each slot',
       result: '{right} of {total} slots right.',
-      allRight: 'All right: Mary Had a Little Lamb uses only I and V!',
+      allRight: 'All right: Mary Had a Little Lamb uses only I and V.',
     },
     challengeTwinkle: {
       intro:
-        'This 12-bar melody moves between I, IV and V. Listen carefully to where the chord changes on the changes in melody.',
+        'Song 2 (12 bars): this tune uses I, IV and V, and most bars change chord on beat 3 (the second slot). Press Play tune first, test your choices with Play, then press Check.',
       ask: 'Pick a chord for each slot',
       result: '{right} of {total} slots right.',
-      allRight: 'All right: Twinkle Twinkle Little Star with I, IV and V!',
+      allRight: 'All right: Twinkle Twinkle Little Star uses I, IV and V.',
     },
   },
   check: [
@@ -82,7 +83,7 @@ export const en: SessionCopy = {
     {
       question: 'When searching for chords by ear, which chord should you try first?',
       options: ['IV', 'I', 'V'],
-      why: 'Start with I because it is the home chord. If it clashes, try V, then IV.',
+      why: 'Start with I because it sounds like home. If it clashes, try V, then IV.',
     },
     {
       question: 'In the key of G, the notes of the IV chord (C) are…',
@@ -91,8 +92,8 @@ export const en: SessionCopy = {
     },
   ],
   canDo: [
-    'I can find the I chord for a tune and hear that it feels like home.',
-    'I can identify when a melody note on beat 1 is a chord tone.',
-    'I can work out the chords for a simple tune using I, IV and V by ear.',
+    'I can hear when a tune stays on the I chord and tell when a chord clashes with the melody.',
+    'I can strum the eight-bar I–V progression cleanly with D-D-D-DU in time.',
+    'I can work out the chords for a simple tune by ear using I, IV and V (trying I, then V, then IV).',
   ],
 };
