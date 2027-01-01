@@ -87,7 +87,7 @@ export function LessonScene({
     case 'keys':
       return <KeysScene step={step as Keys.StepId} copy={copy as Keys.SceneCopy} inSession={inSession} />;
     case 'solo':
-      return <SoloScene step={step as Solo.StepId} copy={copy as Solo.SceneCopy} />;
+      return <SoloScene step={step as Solo.StepId} copy={copy as Solo.SceneCopy} inSession={inSession} />;
     case 'three-per-string':
       return <ThreePerStringScene step={step as ThreePerString.StepId} copy={copy as ThreePerString.SceneCopy} />;
     default:

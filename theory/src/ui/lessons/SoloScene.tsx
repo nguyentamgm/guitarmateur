@@ -56,10 +56,18 @@ import { useClock } from '../useClock';
 import { forgetTakeParam, initialTake, storeTake, takeLink } from '../savedTake';
 import { loadTempo, saveTempo } from '../tempos';
 
-export function SoloScene({ step, copy }: { step: StepId; copy: SceneCopy }) {
+export function SoloScene({
+  step,
+  copy,
+  inSession = false,
+}: {
+  step: StepId;
+  copy: SceneCopy;
+  inSession?: boolean;
+}) {
   switch (step) {
     case 'scale':
-      return <ScaleScene copy={copy} />;
+      return <ScaleScene copy={copy} inSession={inSession} />;
     case 'tones':
       return <TonesScene copy={copy} />;
     case 'guide':
@@ -143,7 +151,7 @@ const quietDot = (n: SoloNote): FretDot => ({ key: posKey(n), string: n.string, 
 
 // --- Step 1 ---
 
-function ScaleScene({ copy }: { copy: SceneCopy }) {
+function ScaleScene({ copy, inSession = false }: { copy: SceneCopy; inSession?: boolean }) {
   const c = copy.scale;
   const g = useNeck();
   const choice = useBackingChoice();
@@ -177,13 +185,15 @@ function ScaleScene({ copy }: { copy: SceneCopy }) {
       <p className="caption" aria-live="polite">
         {caption}
       </p>
-      <TrainerLink
-        trainerKey={{ tonic: choice.tonic, scale: BACKINGS[choice.id].scale }}
-        chords={choice.bars.map((b) => b.chord)}
-        tempoBpm={choice.bpm}
-        swing={BACKINGS[choice.id].style === 'shuffle'}
-        progressionKey={`${format(choice.tonic)} ${choice.id}`}
-      />
+      {!inSession && (
+        <TrainerLink
+          trainerKey={{ tonic: choice.tonic, scale: BACKINGS[choice.id].scale }}
+          chords={choice.bars.map((b) => b.chord)}
+          tempoBpm={choice.bpm}
+          swing={BACKINGS[choice.id].style === 'shuffle'}
+          progressionKey={`${format(choice.tonic)} ${choice.id}`}
+        />
+      )}
     </div>
   );
 }
