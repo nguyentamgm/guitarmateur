@@ -11,7 +11,8 @@ export type EchoStep = 'next' | 'done' | 'wrong';
 /**
  * Judges one tap. `expected` holds the phrase indexes of the window's notes in order (`windowNotes`),
  * `done` how many the learner has echoed so far, `tapped` the phrase index of the note they tapped.
- * Notes are told apart by index, not by pitch: a line often plays the same fret twice.
+ * Notes are told apart by index, not by pitch: a line often plays the same fret twice. A `wrong` tap
+ * leaves `done` alone: the caller keeps the notes already echoed and asks for the same note again.
  */
 export function judgeEcho(expected: readonly number[], done: number, tapped: number): EchoStep {
   if (expected[done] !== tapped) return 'wrong';

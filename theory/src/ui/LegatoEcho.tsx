@@ -1,8 +1,9 @@
 /**
  * Part 6 of a legato page: Echo the line. A short window of the level's line plays at the level's
  * start tempo (the same window as Spot the slip, with no slip in it) and the learner taps the same
- * notes back on the tab, in order. A wrong note replays the model and starts the echo over; a round
- * counts as right when it was echoed without a miss. The score lasts for the visit (nothing is
+ * notes back on the tab, in order. A wrong note replays the model once and the echo goes on from the
+ * note that was wrong (the notes already right stay right); a round counts as right when it was
+ * echoed without a miss. The score lasts for the visit (nothing is
  * stored). The rules are in `legato/echo.ts`; this draws the round and plays it through `legatoPlan()`.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -100,7 +101,8 @@ function EchoRound({ exercise, level, phrase, feel, rng, score, onScore }: Props
     if (playing) stop();
     const step = judgeEcho(expected, done, expected[column]!);
     if (step === 'wrong') {
-      setRound({ ...round, done: 0, missed: true, wrong: true });
+      // The notes already echoed stay right: the learner goes on from the note that was wrong.
+      setRound({ ...round, missed: true, wrong: true });
       // Replay the model once, on the clock that is not playing (a toggle on a playing one stops it).
       (listen.clock.playing ? replay.clock : replay.clock.playing ? listen.clock : replay.clock).toggle();
       return;

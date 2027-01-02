@@ -85,19 +85,20 @@ describe('LegatoEcho', () => {
     expect(score()).toContain('1 in a row');
   });
 
-  it('replays the model after a wrong note and does not score it until the echo is finished', () => {
+  it('replays the model after a wrong note, keeps the notes already right, and a finish after a miss is not right', () => {
     const { plucked, press, tap, run, score, columns } = setup();
     press('Listen');
     run(5000);
 
-    tap(1);
+    // Two notes right, then a wrong one (the first note again).
+    tap(0, 1, 0);
     const afterTap = plucked.length;
     expect(score()).toBe('');
     run(5000);
     expect(plucked.length).toBeGreaterThan(afterTap);
 
-    // The echo starts over from the first note; finishing it after a miss is not right on the first try.
-    tap(...Array.from({ length: columns }, (_, c) => c));
+    // The echo goes on from the note that was wrong: only the rest is tapped, not the notes already right.
+    tap(...Array.from({ length: columns - 2 }, (_, c) => c + 2));
     expect(score()).toContain('0 of 1 rounds right');
     expect(score()).toContain('0 in a row');
   });
