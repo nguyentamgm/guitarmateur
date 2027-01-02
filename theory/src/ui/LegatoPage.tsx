@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { STYLE_SWINGS, legatoPlan, planGlide, planSeconds, type PluckPlan } from '../core/audio';
+import { STYLE_SWINGS } from '../core/audio';
 import { legatoText, type LegatoNote } from '../core/fretboard';
 import { parseNote } from '../core/music';
 import { beatSeconds, cellSeconds, clampBpm, swingDelay } from '../core/rhythm';
@@ -24,7 +24,8 @@ import { Button, ChipGroup, OnOff, Tempo } from './controls';
 import { Fretboard, type FretDot } from './Fretboard';
 import { useNeckGeometry } from './geometry';
 import { degreeText, posKey } from './keys';
-import { countWord, SPEED_STEP } from './legatoView';
+import { countWord, plansByCell, sound, SPEED_STEP } from './legatoView';
+import { LegatoSlip } from './LegatoSlip';
 import { Link } from './Link';
 import { PositionFrame } from './PositionFrame';
 import { hrefFor } from './router';
@@ -40,19 +41,6 @@ type Sound = 'legato' | 'picked';
 /** The notes as the chosen sound plays them: every note picked, for comparison, or as written. */
 const soundNotes = (notes: readonly LegatoNote[], sound: Sound): readonly LegatoNote[] =>
   sound === 'legato' ? notes : notes.map((n) => ({ ...n, technique: 'pick' }));
-
-/** Plans by the cell they start on. */
-function plansByCell(notes: readonly LegatoNote[], perBeat: number): Map<number, PluckPlan[]> {
-  const out = new Map<number, PluckPlan[]>();
-  for (const plan of legatoPlan(notes, perBeat)) out.set(plan.cell, [...(out.get(plan.cell) ?? []), plan]);
-  return out;
-}
-
-/** A picked note sounds as is; a legato line rings longer; a hammer from nowhere is softer. */
-function sound(player: ReturnType<typeof useTheory>['player'], plan: PluckPlan, at: number, bpm: number, swing: number, perBeat: number) {
-  const tone = plan.fretted ? 'fretted' : plan.notes > 1 ? 'legato' : 'pick';
-  player.pluck(plan.midi, at, planSeconds(plan, bpm, swing, perBeat) * 0.95, planGlide(plan, bpm, swing, perBeat), plan.fretted ? 0.75 : 1, 'note', tone);
-}
 
 export function LegatoPage({ exercise, fromSession }: { exercise: LegatoExercise; fromSession?: string }) {
   const { ui, lang } = useTheory();
@@ -183,6 +171,9 @@ export function LegatoPage({ exercise, fromSession }: { exercise: LegatoExercise
         <p className="prose">{copy.backingNote}</p>
         <LegatoBacking exercise={exercise} level={level} keyName={keyName} phrase={phrase} soundMode={soundMode} feel={feel} />
       </section>
+
+      {/* Part 5: Spot the slip. The score lasts for the visit; a new key, level or lick starts a new round. */}
+      <LegatoSlip exercise={exercise} level={level} phrase={phrase} feel={feel} roundKey={`${exercise.slug}:${keyName}:${levelId}:${dir}:${seed}:${feel}`} />
 
       <nav className="lesson-nav" aria-label={ui.lessonNavLabel}>
         <div className="lesson-nav-links">
