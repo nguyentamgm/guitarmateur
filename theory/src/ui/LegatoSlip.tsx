@@ -6,8 +6,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { int, type Rng } from '@shared/core/rng';
-import { legatoText, type LegatoNote } from '../core/fretboard';
-import { cellSeconds, swingDelay } from '../core/rhythm';
+import { legatoText } from '../core/fretboard';
 import { fill } from '../i18n';
 import {
   judgeSlip,
@@ -23,10 +22,10 @@ import {
 } from '../legato';
 import { useTheory } from './context';
 import { Button } from './controls';
-import { countWord, plansByCell, sound } from './legatoView';
+import { countWord } from './legatoView';
 import { Tab, type TabNote } from './Tab';
-import { useClock } from './useClock';
 import { nextScore, NO_SCORE, type QuizScore } from './useQuizScore';
+import { useWindowPlayer } from './useWindowPlayer';
 
 interface Round {
   readonly window: SlipWindow;
@@ -75,27 +74,6 @@ export function LegatoSlip(props: Props) {
       <SlipRound key={props.roundKey} {...props} score={score} onScore={(right) => setScore((s) => nextScore(s, right))} />
     </section>
   );
-}
-
-/** Plays the window's notes (one version, or several with a beat between) on a clock of its own. */
-function useWindowPlayer(versions: readonly (readonly LegatoNote[])[], w: SlipWindow, perBeat: number, swing: number) {
-  const { player } = useTheory();
-  const plans = useMemo(() => versions.map((v) => plansByCell(v, perBeat)), [versions, perBeat]);
-  const length = w.to - w.from;
-  const pass = length + perBeat;
-  const barCells = 4 * perBeat;
-  const clock = useClock(versions.length * pass - perBeat, cellSeconds(w.bpm, perBeat), (i, delay) => {
-    const v = Math.floor(i / pass);
-    const local = i - v * pass;
-    if (local % perBeat === 0) player.click(local < length && (w.from + local) % barCells === 0, delay);
-    if (local >= length) return;
-    const at = swing ? delay + swingDelay(w.from + local, swing, w.bpm) : delay;
-    for (const plan of plans[v]?.get(w.from + local) ?? []) sound(player, plan, at, w.bpm, swing, perBeat);
-  });
-  const now = clock.current;
-  /** Which version is sounding: its index, or null between them and when stopped. */
-  const version = now === null || now % pass >= length ? null : Math.floor(now / pass);
-  return { clock, version };
 }
 
 function SlipRound({ exercise, level, phrase, feel, rng, score, onScore }: Props & { score: QuizScore; onScore(right: boolean): void }) {

@@ -25,6 +25,7 @@ import { Fretboard, type FretDot } from './Fretboard';
 import { useNeckGeometry } from './geometry';
 import { degreeText, posKey } from './keys';
 import { countWord, plansByCell, sound, SPEED_STEP } from './legatoView';
+import { LegatoEcho } from './LegatoEcho';
 import { LegatoSlip } from './LegatoSlip';
 import { Link } from './Link';
 import { PositionFrame } from './PositionFrame';
@@ -174,6 +175,9 @@ export function LegatoPage({ exercise, fromSession }: { exercise: LegatoExercise
 
       {/* Part 5: Spot the slip. The score lasts for the visit; a new key, level or lick starts a new round. */}
       <LegatoSlip exercise={exercise} level={level} phrase={phrase} feel={feel} roundKey={`${exercise.slug}:${keyName}:${levelId}:${dir}:${seed}:${feel}`} />
+
+      {/* Part 6: Echo the line. Same window as Part 5; the score lasts for the visit too. */}
+      <LegatoEcho exercise={exercise} level={level} phrase={phrase} feel={feel} roundKey={`${exercise.slug}:${keyName}:${levelId}:${dir}:${seed}:${feel}`} />
 
       <nav className="lesson-nav" aria-label={ui.lessonNavLabel}>
         <div className="lesson-nav-links">

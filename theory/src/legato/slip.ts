@@ -45,10 +45,12 @@ export const windowBeats = (perBeat: number): number => (perBeat === 2 ? BEATS_P
 
 const legato = (n: LegatoNote): boolean => isLegato(n.technique);
 
-/** Indexes of the notes that start inside the window. */
-function inside(phrase: LegatoPhrase, from: number, to: number): number[] {
-  return phrase.notes.flatMap((n, i) => (n.cell >= from && n.cell < to ? [i] : []));
+/** Indexes into `phrase.notes` of the notes that start inside the window. */
+export function windowNotes(phrase: LegatoPhrase, window: Pick<SlipWindow, 'from' | 'to'>): number[] {
+  return phrase.notes.flatMap((n, i) => (n.cell >= window.from && n.cell < window.to ? [i] : []));
 }
+
+const inside = (phrase: LegatoPhrase, from: number, to: number): number[] => windowNotes(phrase, { from, to });
 
 /** Notes in the window that can slip: legato notes whose previous note also starts in the window. */
 export function slipCandidates(phrase: LegatoPhrase, window: Pick<SlipWindow, 'from' | 'to'>): number[] {

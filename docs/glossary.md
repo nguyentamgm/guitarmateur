@@ -161,6 +161,7 @@ còn *parallel* là hai giọng cùng root. Lời giảng dùng *relative*.
 | slip (a small mistake in a legato line that Spot the slip plays on purpose); clean (a line with no slip) | lỗi; sạch | | |
 | extra pick (slip `extraPick`: a hammer-on, pull-off or slide note picked again; says "picked again") | nốt bị gảy thêm (nói "bị gảy thêm") | | |
 | late note (slip `late`: a legato note that arrives about a third of a beat cell late; says "late") | nốt vào trễ (nói "vào trễ") | | |
+| echo (Echo the line: tap back the notes the app just played, in order) | đàn lại | | |
 | trill (two notes back and forth by hammer-on and pull-off) | trill | | |
 | hammer-on from nowhere (a new string sounded by the fretting hand alone) | hammer-on from nowhere | | |
 | pedal tone (a note the line keeps coming back to) | nốt pedal | | |
