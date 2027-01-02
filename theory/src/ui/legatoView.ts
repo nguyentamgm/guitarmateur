@@ -1,7 +1,22 @@
 /** Pure helpers of the legato pages: count words under the tab, the speed-up step, stored progress. */
+import { legatoPlan, planGlide, planSeconds, type Player, type PluckPlan } from '../core/audio';
+import type { LegatoNote } from '../core/fretboard';
 import type { UiStrings } from '../i18n';
 import { legatoTempoId, type LegatoExercise } from '../legato';
 import { loadTempo } from './tempos';
+
+/** Plans by the cell they start on. */
+export function plansByCell(notes: readonly LegatoNote[], perBeat: number): Map<number, PluckPlan[]> {
+  const out = new Map<number, PluckPlan[]>();
+  for (const plan of legatoPlan(notes, perBeat)) out.set(plan.cell, [...(out.get(plan.cell) ?? []), plan]);
+  return out;
+}
+
+/** A picked note sounds as is; a legato line rings longer; a hammer from nowhere is softer. */
+export function sound(player: Player, plan: PluckPlan, at: number, bpm: number, swing: number, perBeat: number) {
+  const tone = plan.fretted ? 'fretted' : plan.notes > 1 ? 'legato' : 'pick';
+  player.pluck(plan.midi, at, planSeconds(plan, bpm, swing, perBeat) * 0.95, planGlide(plan, bpm, swing, perBeat), plan.fretted ? 0.75 : 1, 'note', tone);
+}
 
 /** BPM added after every whole round when Speed up is on, until the level's goal. */
 export const SPEED_STEP = 4;
