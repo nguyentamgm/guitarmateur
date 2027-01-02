@@ -22,6 +22,7 @@ import type { LegatoExercise, LegatoGroupId, LegatoLevelId } from './types';
 export * from './types';
 export { chordsIn } from './build';
 export * from './slip';
+export * from './echo';
 export {
   scaleStepTrills,
   oneStringThreeNoteShapes,
